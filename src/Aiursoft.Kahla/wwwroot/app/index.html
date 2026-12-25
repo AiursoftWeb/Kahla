@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aiursoft Kahla</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/app/app.css" />
+</head>
+<body>
+    <div id="kahla-root" class="kahla-shell">
+        <aside class="kahla-rail">
+            <div class="kahla-brand">
+                <img src="/logo.svg" alt="Kahla" width="32" height="32" />
+                <span id="kahla-project-name">Aiursoft Kahla</span>
+            </div>
+
+            <nav class="kahla-nav" aria-label="Primary navigation">
+                <a href="#/conversations" class="kahla-nav-link" data-route="conversations">Conversations</a>
+                <a href="#/about" class="kahla-nav-link" data-route="about">About</a>
+            </nav>
+
+            <div class="kahla-user-footer">
+                <div class="kahla-user-info">
+                    <img id="kahla-user-avatar" class="kahla-avatar" alt="Avatar" src="/images/default-avatar.jpg" />
+                    <div class="kahla-user-meta">
+                        <div id="kahla-user-name" class="kahla-user-name">Loading...</div>
+                        <div id="kahla-user-email" class="kahla-user-email"></div>
+                    </div>
+                </div>
+                <div class="kahla-user-actions">
+                    <a href="/Manage/Index" class="kahla-btn kahla-btn-secondary">Account</a>
+                    <form method="post" action="/Account/LogOff" class="kahla-inline-form">
+                        <button type="submit" class="kahla-btn kahla-btn-ghost">Sign out</button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+
+        <main class="kahla-main">
+            <section id="view-conversations" class="kahla-view" hidden>
+                <header class="kahla-view-header">
+                    <h1>Conversations</h1>
+                    <p class="kahla-subtitle">Single-domain consumer workspace on <code>/app#...</code></p>
+                </header>
+                <div class="kahla-empty-card">
+                    <h2>Ready for Kahla messaging</h2>
+                    <p>Authentication, single-domain session cookies, and the <code>/app#...</code> consumer shell are active. Conversations, real-time WebSocket sync, and IndexedDB offline storage will connect here in upcoming stages.</p>
+                </div>
+            </section>
+
+            <section id="view-about" class="kahla-view" hidden>
+                <header class="kahla-view-header">
+                    <h1>About Kahla</h1>
+                    <p class="kahla-subtitle">Cross-platform, offline-first business messaging by Aiursoft.</p>
+                </header>
+                <div class="kahla-about-card">
+                    <dl class="kahla-meta-list">
+                        <dt>Application</dt>
+                        <dd id="about-project-name">Aiursoft Kahla</dd>
+                        <dt>Authentication</dt>
+                        <dd id="about-auth-provider">-</dd>
+                        <dt>Source Code</dt>
+                        <dd><a href="https://github.com/aiursoftweb/kahla" target="_blank" rel="noopener noreferrer">github.com/aiursoftweb/kahla</a></dd>
+                    </dl>
+
+                    <div id="about-admin-section" class="kahla-admin-entry" hidden>
+                        <p class="kahla-admin-hint">You have server administration permissions.</p>
+                        <a id="about-admin-btn" href="/Dashboard/Index" class="kahla-btn kahla-btn-primary">Admin</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/app/app.js" defer></script>
+</body>
+</html>

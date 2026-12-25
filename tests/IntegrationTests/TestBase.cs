@@ -77,21 +77,25 @@ public abstract class TestBase
 
     protected async Task<string> GetAntiCsrfToken(string url)
     {
-        var response = await Http.GetAsync(url);
-        if (!response.IsSuccessStatusCode)
+        var candidates = new[] { url, "/", "/Manage/ChangeProfile", "/Account/Login" };
+        foreach (var candidate in candidates)
         {
-            response = await Http.GetAsync("/");
-        }
-        response.EnsureSuccessStatusCode();
-        var html = await response.Content.ReadAsStringAsync();
-        var match = Regex.Match(html,
-            @"<input name=""__RequestVerificationToken"" type=""hidden"" value=""([^""]+)"" />");
-        if (!match.Success)
-        {
-            throw new InvalidOperationException($"Could not find anti-CSRF token on page: {url}");
+            var response = await Http.GetAsync(candidate);
+            if (!response.IsSuccessStatusCode)
+            {
+                continue;
+            }
+
+            var html = await response.Content.ReadAsStringAsync();
+            var match = Regex.Match(html,
+                @"<input name=""__RequestVerificationToken"" type=""hidden"" value=""([^""]+)"" />");
+            if (match.Success)
+            {
+                return match.Groups[1].Value;
+            }
         }
 
-        return match.Groups[1].Value;
+        throw new InvalidOperationException($"Could not find anti-CSRF token on page: {url}");
     }
 
     protected async Task<HttpResponseMessage> PostForm(string url, Dictionary<string, string> data, string? tokenUrl = null, bool includeToken = true)

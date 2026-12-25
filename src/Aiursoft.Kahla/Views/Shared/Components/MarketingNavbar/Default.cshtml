@@ -7,20 +7,17 @@
             @Model.ProjectName
         </a>
         <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-                <a class="nav-link active text-lg px-lg-3" href="https://template-docs.aiursoft.com/">@Localizer["Documentation"]</a>
+            <li class="nav-item d-none d-md-inline-block">
+                <a class="nav-link active text-lg px-lg-3" href="https://github.com/aiursoftweb/kahla">@Localizer["Source Code"]</a>
             </li>
             <li class="nav-item d-none d-md-inline-block">
-                <a class="nav-link active text-lg px-lg-3" href="https://github.com/aiursoftweb/template">@Localizer["Source Code"]</a>
-            </li>
-            <li class="nav-item d-none d-md-inline-block">
-                <a class="nav-link active text-lg px-lg-3" href="https://github.com/aiursoftweb/template/discussions">@Localizer["Community"]</a>
+                <a class="nav-link active text-lg px-lg-3" href="https://github.com/aiursoftweb/kahla/issues">@Localizer["Report an Issue"]</a>
             </li>
         </ul>
-        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-lg btn-primary btn-pill my-2 my-sm-0 ms-3">
-            <i class="align-middle" data-lucide="rocket"></i> @Localizer["Try the dashboard"]
+        <a href="/app" class="btn btn-lg btn-primary btn-pill my-2 my-sm-0 ms-3">
+            <i class="align-middle" data-lucide="message-circle"></i> @Localizer["Open Kahla"]
         </a>
-        <a href="https://github.com/aiursoftweb/template" target="_blank" rel="noreferer" class="btn btn-lg btn-outline-light btn-pill my-2 my-sm-0 ms-3">
+        <a href="https://github.com/aiursoftweb/kahla" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-outline-light btn-pill my-2 my-sm-0 ms-3">
             <i class="fa-brands fa-github me-1"></i> @Localizer["GitHub"]
         </a>
     </div>
