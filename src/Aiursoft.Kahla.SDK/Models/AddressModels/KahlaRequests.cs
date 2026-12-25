@@ -7,6 +7,9 @@ public class UpdateChatPreferencesRequest
     [MaxLength(200)]
     public string? Bio { get; set; }
 
+    [StringLength(150)]
+    public string? AvatarRelativePath { get; set; }
+
     public int? ThemeId { get; set; }
     public bool? AllowHardInvitation { get; set; }
     public bool? AllowSearchByName { get; set; }
@@ -32,6 +35,9 @@ public class UpdateThreadRequest
 {
     [StringLength(128, MinimumLength = 1)]
     public string? Name { get; set; }
+
+    [StringLength(256)]
+    public string? IconFilePath { get; set; }
 
     public bool? AllowDirectJoinWithoutInvitation { get; set; }
     public bool? AllowSearchByName { get; set; }

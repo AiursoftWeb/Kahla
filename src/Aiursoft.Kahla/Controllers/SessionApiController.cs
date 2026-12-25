@@ -109,6 +109,24 @@ public class SessionApiController(
         }
 
         if (request.Bio != null) user.Bio = request.Bio.Trim();
+        if (request.AvatarRelativePath != null)
+        {
+            var normalizedAvatar = ChatStorageCleanupService.NormalizeScopedLogicalPath(request.AvatarRelativePath);
+            if (normalizedAvatar == null ||
+                (normalizedAvatar != Entities.User.DefaultAvatarPath &&
+                 !normalizedAvatar.StartsWith($"avatar/{user.Id}/", StringComparison.Ordinal)))
+            {
+                return this.Protocol(Code.InvalidInput, "Avatar path must belong to your own avatar folder.");
+            }
+
+            if (normalizedAvatar != Entities.User.DefaultAvatarPath &&
+                !System.IO.File.Exists(storageService.GetFilePhysicalPath(normalizedAvatar, isVault: false)))
+            {
+                return this.Protocol(Code.NotFound, "Uploaded avatar file was not found.");
+            }
+
+            user.AvatarRelativePath = normalizedAvatar;
+        }
         if (request.ThemeId.HasValue) user.ThemeId = request.ThemeId.Value;
         if (request.AllowHardInvitation.HasValue) user.AllowHardInvitation = request.AllowHardInvitation.Value;
         if (request.AllowSearchByName.HasValue) user.AllowSearchByName = request.AllowSearchByName.Value;
