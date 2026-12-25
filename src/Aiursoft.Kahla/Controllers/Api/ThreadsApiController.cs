@@ -6,6 +6,8 @@ using Aiursoft.Kahla.SDK.Models;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
+using Aiursoft.Kahla.Services.Messages;
+using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -23,7 +25,9 @@ namespace Aiursoft.Kahla.Controllers.Api;
 public class ThreadsApiController(
     TemplateDbContext dbContext,
     UserManager<User> userManager,
-    KahlaApiMapper mapper) : ControllerBase
+    KahlaApiMapper mapper,
+    MessageStorageService messageStorage,
+    KahlaRealtimeHub realtimeHub) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> Mine()
@@ -64,8 +68,12 @@ public class ThreadsApiController(
         {
             var count = memberCounts.GetValueOrDefault(r.ThreadId, 1);
             dmPeers.TryGetValue(r.ThreadId, out var peer);
-            return mapper.ToThreadSummary(r.Thread, r, count, peer, HttpContext);
-        }).ToList();
+            var head = messageStorage.GetThreadHead(r.ThreadId);
+            return mapper.ToThreadSummary(r.Thread, r, count, peer, HttpContext, head);
+        })
+        .OrderByDescending(t => t.Pinned)
+        .ThenByDescending(t => t.LastMessageTime ?? t.CreateTime)
+        .ToList();
 
         return this.Protocol(new AiurCollection<ThreadSummaryView>(items)
         {
@@ -119,7 +127,8 @@ public class ThreadsApiController(
             }
 
             return this.Protocol(mapper.ToThreadDetail(
-                existing, myRelation, existing.Members.Count, targetUser, HttpContext, "Direct message thread retrieved."));
+                existing, myRelation, existing.Members.Count, targetUser, HttpContext, "Direct message thread retrieved.",
+                messageStorage.GetThreadHead(existing.Id)));
         }
 
         if (!targetUser.AllowHardInvitation)
@@ -229,7 +238,8 @@ public class ThreadsApiController(
             ? thread.Members.FirstOrDefault(m => m.UserId != currentUserId)?.User
             : null;
         return this.Protocol(mapper.ToThreadDetail(
-            thread, myRelation, thread.Members.Count, peer, HttpContext, "Thread details retrieved."));
+            thread, myRelation, thread.Members.Count, peer, HttpContext, "Thread details retrieved.",
+            messageStorage.GetThreadHead(thread.Id)));
     }
 
     [HttpGet("{threadId:int}/members")]
@@ -326,7 +336,8 @@ public class ThreadsApiController(
 
         await dbContext.SaveChangesAsync();
         return this.Protocol(mapper.ToThreadDetail(
-            thread, myRelation, thread.Members.Count, peerUser: null, HttpContext, "Thread updated."));
+            thread, myRelation, thread.Members.Count, peerUser: null, HttpContext, "Thread updated.",
+            messageStorage.GetThreadHead(thread.Id)));
     }
 
     [HttpPut("{threadId:int}/me")]
@@ -479,7 +490,8 @@ public class ThreadsApiController(
             return this.Protocol(Code.Conflict, "Transfer thread ownership or dissolve the thread before leaving.");
         }
 
-        if (thread.Members.Count == 1)
+        var dissolvedByLastMember = thread.Members.Count == 1;
+        if (dissolvedByLastMember)
         {
             dbContext.ChatThreads.Remove(thread);
         }
@@ -489,6 +501,16 @@ public class ThreadsApiController(
         }
 
         await dbContext.SaveChangesAsync();
+        if (dissolvedByLastMember)
+        {
+            realtimeHub.RemoveThreadChannel(threadId);
+            await messageStorage.DeleteThreadPartitionAsync(threadId);
+        }
+        else
+        {
+            realtimeHub.DetachUserFromThread(currentUserId, threadId);
+        }
+
         return this.Protocol(Code.JobDone, "Successfully left thread.");
     }
 
@@ -540,6 +562,7 @@ public class ThreadsApiController(
 
         dbContext.UserThreadRelations.Remove(targetRelation);
         await dbContext.SaveChangesAsync();
+        realtimeHub.DetachUserFromThread(targetUserId, threadId);
         return this.Protocol(Code.JobDone, "Successfully removed member from thread.");
     }
 
@@ -645,6 +668,8 @@ public class ThreadsApiController(
 
         dbContext.ChatThreads.Remove(thread);
         await dbContext.SaveChangesAsync();
+        realtimeHub.RemoveThreadChannel(threadId);
+        await messageStorage.DeleteThreadPartitionAsync(threadId);
         return this.Protocol(Code.JobDone, "Thread dissolved.");
     }
 }
