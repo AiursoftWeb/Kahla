@@ -1,0 +1,516 @@
+using System.Net;
+using System.Net.WebSockets;
+using System.Text;
+using System.Text.RegularExpressions;
+using Aiursoft.AiurProtocol.Models;
+using Aiursoft.ArrayDb.Partitions;
+using Aiursoft.Kahla.SDK.Models.AddressModels;
+using Aiursoft.Kahla.SDK.Models.ViewModels;
+using Aiursoft.Kahla.Services.Messages;
+using Aiursoft.Kahla.Services.Push;
+using Newtonsoft.Json;
+
+namespace Aiursoft.Kahla.Tests.IntegrationTests;
+
+[TestClass]
+public class KahlaMessagesAndWebSocketTests : TestBase
+{
+    private sealed class UserSession(HttpClient client, CookieContainer cookies, string userId) : IDisposable
+    {
+        public HttpClient Client { get; } = client;
+        public CookieContainer Cookies { get; } = cookies;
+        public string UserId { get; } = userId;
+
+        public void Dispose() => Client.Dispose();
+    }
+
+    private async Task<UserSession> CreateUserSessionAsync(string prefix)
+    {
+        var cookies = new CookieContainer();
+        var handler = new HttpClientHandler
+        {
+            CookieContainer = cookies,
+            AllowAutoRedirect = false
+        };
+        var client = new HttpClient(handler) { BaseAddress = Http.BaseAddress };
+
+        var tokenPage = await client.GetAsync("/Account/Register");
+        tokenPage.EnsureSuccessStatusCode();
+        var html = await tokenPage.Content.ReadAsStringAsync();
+        var tokenMatch = Regex.Match(html, @"<input name=""__RequestVerificationToken"" type=""hidden"" value=""([^""]+)"" />");
+        Assert.IsTrue(tokenMatch.Success, "Missing CSRF token on /Account/Register");
+
+        var userName = $"{prefix}-{Guid.NewGuid():N}"[..20];
+        var email = $"{userName}@aiursoft.com";
+        const string password = "Test-Password-123";
+
+        var register = await client.PostAsync("/Account/Register", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["Email"] = email,
+            ["Password"] = password,
+            ["ConfirmPassword"] = password,
+            ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
+        }));
+        Assert.AreEqual(HttpStatusCode.Found, register.StatusCode);
+
+        var meResp = await client.GetAsync("/api/session/me");
+        meResp.EnsureSuccessStatusCode();
+        var meJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await meResp.Content.ReadAsStringAsync())!;
+        var userId = meJson["id"]!.ToString()!;
+        return new UserSession(client, cookies, userId);
+    }
+
+    private async Task<ClientWebSocket> ConnectWebSocketAsync(UserSession user)
+    {
+        var ws = new ClientWebSocket();
+        var cookieHeader = user.Cookies.GetCookieHeader(Http.BaseAddress!);
+        if (!string.IsNullOrEmpty(cookieHeader))
+        {
+            ws.Options.SetRequestHeader("Cookie", cookieHeader);
+        }
+
+        var wsUri = new Uri($"ws://localhost:{Http.BaseAddress!.Port}/api/ws");
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        await ws.ConnectAsync(wsUri, cts.Token);
+        return ws;
+    }
+
+    private static async Task SendWsFrameAsync(ClientWebSocket ws, WsClientFrame frame)
+    {
+        var json = JsonConvert.SerializeObject(frame, KahlaRealtimeHub.WireJsonSettings);
+        var bytes = Encoding.UTF8.GetBytes(json);
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        await ws.SendAsync(bytes, WebSocketMessageType.Text, true, cts.Token);
+    }
+
+    private static async Task<WsServerFrame> ReceiveWsFrameAsync(ClientWebSocket ws, int timeoutMs = 5000)
+    {
+        using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(timeoutMs));
+        var buffer = new byte[16 * 1024];
+        using var ms = new MemoryStream();
+        while (true)
+        {
+            var result = await ws.ReceiveAsync(buffer, cts.Token);
+            if (result.MessageType == WebSocketMessageType.Close)
+            {
+                throw new InvalidOperationException("WebSocket closed before receiving expected frame.");
+            }
+
+            ms.Write(buffer, 0, result.Count);
+            if (result.EndOfMessage)
+            {
+                break;
+            }
+        }
+
+        var json = Encoding.UTF8.GetString(ms.ToArray());
+        var frame = JsonConvert.DeserializeObject<WsServerFrame>(json, KahlaRealtimeHub.WireJsonSettings);
+        Assert.IsNotNull(frame, $"Failed to deserialize WS frame: {json}");
+        return frame;
+    }
+
+    private static async Task<T> ReadProtocolAsync<T>(HttpResponseMessage response) where T : AiurResponse
+    {
+        var raw = await response.Content.ReadAsStringAsync();
+        var parsed = JsonConvert.DeserializeObject<T>(raw);
+        Assert.IsNotNull(parsed, $"Failed to deserialize AiurProtocol response ({response.StatusCode}): {raw}");
+        return parsed;
+    }
+
+    [TestMethod]
+    public void Utf8RunePreviewEncodingNeverCorruptsMultiByteCharacters()
+    {
+        // 40 Chinese chars = 120 UTF-8 bytes -> must truncate cleanly at 33 chars (99 bytes), zero U+FFFD
+        var chinese = new string('中', 40);
+        var chineseBytes = MessageInDatabaseEntity.EncodePreview(chinese);
+        Assert.HasCount(MessageInDatabaseEntity.PreviewMaxBytes, chineseBytes);
+        var decodedChinese = MessageInDatabaseEntity.DecodeZeroPaddedUtf8(chineseBytes);
+        Assert.AreEqual(33, decodedChinese.Length);
+        Assert.IsFalse(decodedChinese.Contains('\uFFFD'));
+
+        // Mixed ASCII + 4-byte emoji crossing the 100-byte boundary
+        var emojiText = new string('a', 98) + "🚀🎉";
+        var emojiBytes = MessageInDatabaseEntity.EncodePreview(emojiText);
+        var decodedEmoji = MessageInDatabaseEntity.DecodeZeroPaddedUtf8(emojiBytes);
+        Assert.AreEqual(new string('a', 98), decodedEmoji);
+        Assert.IsFalse(decodedEmoji.Contains('\uFFFD'));
+
+        // Multiline whitespace & embedded NUL bytes normalized safely
+        var messy = "  Hello\r\n\tworld\0\n\nKahla!  ";
+        var messyDecoded = MessageInDatabaseEntity.DecodeZeroPaddedUtf8(MessageInDatabaseEntity.EncodePreview(messy));
+        Assert.AreEqual("Hello world Kahla!", messyDecoded);
+    }
+
+    [TestMethod]
+    public async Task RestMessagesAuthorizationPaginationValidationAndThreadSummary()
+    {
+        using var alice = await CreateUserSessionAsync("msgalice");
+        using var bob = await CreateUserSessionAsync("msgbob");
+        using var charlie = await CreateUserSessionAsync("msgchar");
+
+        var storage = GetService<MessageStorageService>();
+
+        var group = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest
+            {
+                Name = "Announcements",
+                AllowMembersSendMessages = false
+            }));
+        Assert.AreEqual(Code.ResultShown, group.Code);
+        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.PostAsync($"/api/threads/{group.Id}/invite/{bob.UserId}", null))).Code);
+
+        // Reading empty thread must NOT allocate empty ArrayDb partition files on disk
+        var emptyMessages = await ReadProtocolAsync<ThreadMessagesResponse>(
+            await alice.Client.GetAsync($"/api/messages/{group.Id}?start=0&take=50"));
+        Assert.AreEqual(Code.ResultShown, emptyMessages.Code);
+        Assert.AreEqual(0, emptyMessages.TotalCount);
+        Assert.IsEmpty(emptyMessages.Messages);
+        var structurePath = Path.Combine(storage.StorageDirectory, $"{MessageStorageService.DatabaseName}_{group.Id}_structure.dat");
+        Assert.IsFalse(File.Exists(structurePath), "Reading an empty thread must not create empty ArrayDb files.");
+
+        // Non-member Charlie is rejected on read and write
+        var charlieRead = await ReadProtocolAsync<AiurResponse>(await charlie.Client.GetAsync($"/api/messages/{group.Id}"));
+        Assert.AreEqual(Code.Unauthorized, charlieRead.Code);
+        var charlieSend = await ReadProtocolAsync<AiurResponse>(
+            await charlie.Client.PostAsJsonAsync($"/api/messages/{group.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Content = "Intruder" }]
+            }));
+        Assert.AreEqual(Code.Unauthorized, charlieSend.Code);
+
+        // Regular member Bob cannot send when AllowMembersSendMessages == false
+        var bobMuted = await ReadProtocolAsync<AiurResponse>(
+            await bob.Client.PostAsJsonAsync($"/api/messages/{group.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Content = "Can I talk?" }]
+            }));
+        Assert.AreEqual(Code.Unauthorized, bobMuted.Code);
+
+        // Invalid client commit GUID is rejected
+        var invalidGuid = await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{group.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Id = "not-a-valid-guid", Content = "Bad ID" }]
+            }));
+        Assert.AreEqual(Code.InvalidInput, invalidGuid.Code);
+
+        // Owner Alice sends 3 messages in one batch
+        var customGuid = Guid.NewGuid().ToString("D");
+        var aliceSend = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{group.Id}", new SendMessagesRequest
+            {
+                Commits =
+                [
+                    new PushMessageCommitInput { Id = customGuid, Content = "First message", Flags = 7, Ats = [bob.UserId] },
+                    new PushMessageCommitInput { Content = "第二条中文消息 🚀" },
+                    new PushMessageCommitInput { Content = "Third message" }
+                ]
+            }));
+        Assert.AreEqual(Code.JobDone, aliceSend.Code);
+        Assert.AreEqual(0, aliceSend.StartOffset);
+        Assert.AreEqual(3, aliceSend.TotalCount);
+        Assert.HasCount(3, aliceSend.Messages);
+        Assert.AreEqual(customGuid, aliceSend.Messages[0].Id);
+        Assert.AreEqual(0, aliceSend.Messages[0].Offset);
+        Assert.AreEqual(7, aliceSend.Messages[0].Flags);
+        CollectionAssert.AreEqual(new[] { bob.UserId }, aliceSend.Messages[0].Ats);
+
+        // Enable member messaging -> Bob sends 2 messages (offsets 3, 4)
+        var enableSend = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PutAsJsonAsync($"/api/threads/{group.Id}", new UpdateThreadRequest
+            {
+                AllowMembersSendMessages = true
+            }));
+        Assert.AreEqual(Code.ResultShown, enableSend.Code);
+
+        var bobSend = await ReadProtocolAsync<SendMessageResponse>(
+            await bob.Client.PostAsJsonAsync($"/api/messages/{group.Id}", new SendMessagesRequest
+            {
+                Commits =
+                [
+                    new PushMessageCommitInput { Content = "Bob reply 1" },
+                    new PushMessageCommitInput { Content = "Bob latest reply" }
+                ]
+            }));
+        Assert.AreEqual(Code.JobDone, bobSend.Code);
+        Assert.AreEqual(3, bobSend.StartOffset);
+        Assert.AreEqual(5, bobSend.TotalCount);
+
+        // Range read (start=1, take=2) returns exact offsets 1 and 2
+        var page = await ReadProtocolAsync<ThreadMessagesResponse>(
+            await bob.Client.GetAsync($"/api/messages/{group.Id}?start=1&take=2"));
+        Assert.AreEqual(Code.ResultShown, page.Code);
+        Assert.AreEqual(5, page.TotalCount);
+        Assert.AreEqual(1, page.StartOffset);
+        Assert.HasCount(2, page.Messages);
+        Assert.AreEqual(1, page.Messages[0].Offset);
+        Assert.AreEqual("第二条中文消息 🚀", page.Messages[0].Content);
+        Assert.AreEqual(DateTimeKind.Utc, page.Messages[0].SendTime.Kind);
+        Assert.AreEqual(2, page.Messages[1].Offset);
+
+        // Tail read (take=2) returns offsets 3 and 4
+        var tail = await ReadProtocolAsync<ThreadMessagesResponse>(
+            await alice.Client.GetAsync($"/api/messages/{group.Id}/tail?take=2"));
+        Assert.AreEqual(Code.ResultShown, tail.Code);
+        Assert.AreEqual(3, tail.StartOffset);
+        Assert.AreEqual(5, tail.TotalCount);
+        Assert.HasCount(2, tail.Messages);
+        Assert.AreEqual("Bob latest reply", tail.Messages[1].Content);
+
+        // Thread list reflects O(1) ArrayDb head summary & unread count accurately
+        var aliceThreads = await ReadProtocolAsync<AiurCollection<ThreadSummaryView>>(
+            await alice.Client.GetAsync("/api/threads"));
+        Assert.IsNotNull(aliceThreads.Items);
+        var summary = aliceThreads.Items.Single(t => t.Id == group.Id);
+        Assert.AreEqual(5, summary.TotalMessageCount);
+        Assert.AreEqual(3, summary.ReadMessageIndex);
+        Assert.AreEqual(2, summary.UnreadCount);
+        Assert.AreEqual("Bob latest reply", summary.LastMessagePreview);
+        Assert.AreEqual(bob.UserId, summary.LastMessageSenderId);
+
+        // Blocking in an existing DM prevents further messages
+        var dm = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsync($"/api/threads/direct/{bob.UserId}", null));
+        Assert.AreEqual(Code.ResultShown, dm.Code);
+        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.PostAsync($"/api/blocks/{bob.UserId}", null))).Code);
+        var blockedDmSend = await ReadProtocolAsync<AiurResponse>(
+            await bob.Client.PostAsJsonAsync($"/api/messages/{dm.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Content = "Should be blocked" }]
+            }));
+        Assert.AreEqual(Code.Unauthorized, blockedDmSend.Code);
+    }
+
+    [TestMethod]
+    public async Task MultiplexedWebSocketSubscribePushMentionSwitchCatchUpAndKickIsolation()
+    {
+        // Unauthenticated WS upgrade is rejected
+        using (var anonWs = new ClientWebSocket())
+        {
+            var wsUri = new Uri($"ws://localhost:{Http.BaseAddress!.Port}/api/ws");
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            await Assert.ThrowsExactlyAsync<WebSocketException>(async () => await anonWs.ConnectAsync(wsUri, cts.Token));
+        }
+
+        using var alice = await CreateUserSessionAsync("wsalice");
+        using var bob = await CreateUserSessionAsync("wsbob");
+        using var charlie = await CreateUserSessionAsync("wschar");
+
+        var groupA = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Group A" }));
+        var groupB = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Group B" }));
+
+        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.PostAsync($"/api/threads/{groupA.Id}/invite/{bob.UserId}", null))).Code);
+        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.PostAsync($"/api/threads/{groupA.Id}/invite/{charlie.UserId}", null))).Code);
+        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.PostAsync($"/api/threads/{groupB.Id}/invite/{bob.UserId}", null))).Code);
+
+        using var aliceWs = await ConnectWebSocketAsync(alice);
+        using var bobWs = await ConnectWebSocketAsync(bob);
+        using var charlieWs = await ConnectWebSocketAsync(charlie);
+
+        // Ping/Pong & malformed JSON resilience
+        await SendWsFrameAsync(aliceWs, new WsClientFrame { Type = WsFrameTypes.Ping });
+        var pong = await ReceiveWsFrameAsync(aliceWs);
+        Assert.AreEqual(WsFrameTypes.Pong, pong.Type);
+
+        var badJsonBytes = Encoding.UTF8.GetBytes("{invalid-json");
+        await aliceWs.SendAsync(badJsonBytes, WebSocketMessageType.Text, true, CancellationToken.None);
+        var badFrameResp = await ReceiveWsFrameAsync(aliceWs);
+        Assert.AreEqual(WsFrameTypes.Error, badFrameResp.Type);
+
+        // Bob subscribes to Group A; Charlie stays unsubscribed (on thread list)
+        await SendWsFrameAsync(bobWs, new WsClientFrame { Type = WsFrameTypes.Subscribe, ThreadId = groupA.Id, Take = 50 });
+        var bobSubA = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(WsFrameTypes.Subscribed, bobSubA.Type);
+        Assert.AreEqual(groupA.Id, bobSubA.ThreadId);
+        Assert.AreEqual(0, bobSubA.TotalCount);
+
+        // Alice pushes a message mentioning Charlie (while Alice is not subscribed to Group A -> tests outbox ack too)
+        var commitId1 = Guid.NewGuid().ToString("D");
+        await SendWsFrameAsync(aliceWs, new WsClientFrame
+        {
+            Type = WsFrameTypes.Push,
+            ThreadId = groupA.Id,
+            Commits = [new PushMessageCommitInput { Id = commitId1, Content = "Hello @charlie!", Ats = [charlie.UserId] }]
+        });
+
+        // Bob (viewing Group A) receives live 'messages' frame
+        var bobMsg0 = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(WsFrameTypes.Messages, bobMsg0.Type);
+        Assert.AreEqual(groupA.Id, bobMsg0.ThreadId);
+        Assert.AreEqual(0, bobMsg0.StartOffset);
+        Assert.AreEqual(1, bobMsg0.TotalCount);
+        Assert.IsNotNull(bobMsg0.Messages);
+        Assert.AreEqual(commitId1, bobMsg0.Messages[0].Id);
+        Assert.AreEqual("Hello @charlie!", bobMsg0.Messages[0].Content);
+
+        // Charlie (not viewing Group A) receives 'thread_updated' with AtMe == true
+        var charlieNotif = await ReceiveWsFrameAsync(charlieWs);
+        Assert.AreEqual(WsFrameTypes.ThreadUpdated, charlieNotif.Type);
+        Assert.AreEqual(groupA.Id, charlieNotif.ThreadId);
+        Assert.AreEqual(1, charlieNotif.TotalCount);
+        Assert.AreEqual(true, charlieNotif.AtMe);
+        Assert.AreEqual(alice.UserId, charlieNotif.SenderId);
+
+        // Alice receives thread_updated + direct messages confirmation for her outbox commit
+        var aliceFrames = new List<WsServerFrame>
+        {
+            await ReceiveWsFrameAsync(aliceWs),
+            await ReceiveWsFrameAsync(aliceWs)
+        };
+        var aliceAck = aliceFrames.Single(f => f.Type == WsFrameTypes.Messages);
+        Assert.AreEqual(commitId1, aliceAck.Messages![0].Id);
+        Assert.AreEqual(0, aliceAck.Messages[0].Offset);
+
+        // Bob switches in O(1) on the SAME WebSocket from Group A to Group B
+        await SendWsFrameAsync(bobWs, new WsClientFrame { Type = WsFrameTypes.Subscribe, ThreadId = groupB.Id, Take = 50 });
+        var bobSubB = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(WsFrameTypes.Subscribed, bobSubB.Type);
+        Assert.AreEqual(groupB.Id, bobSubB.ThreadId);
+
+        // Alice sends message #1 to Group A -> Bob (now viewing Group B) receives thread_updated (not messages)
+        var restSend = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{groupA.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Content = "Missed while in Group B" }]
+            }));
+        Assert.AreEqual(Code.JobDone, restSend.Code);
+
+        var bobUpdateA = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(WsFrameTypes.ThreadUpdated, bobUpdateA.Type);
+        Assert.AreEqual(groupA.Id, bobUpdateA.ThreadId);
+        Assert.AreEqual(2, bobUpdateA.TotalCount);
+
+        // Drain Charlie's update for message #1
+        var charlieNotif2 = await ReceiveWsFrameAsync(charlieWs);
+        Assert.AreEqual(WsFrameTypes.ThreadUpdated, charlieNotif2.Type);
+        Assert.AreEqual(false, charlieNotif2.AtMe);
+
+        // Bob switches back to Group A with start=1 -> catches up ONLY offset 1 in a single RTT!
+        await SendWsFrameAsync(bobWs, new WsClientFrame
+        {
+            Type = WsFrameTypes.Subscribe,
+            ThreadId = groupA.Id,
+            Start = 1,
+            Take = 50
+        });
+        var bobCatchUp = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(WsFrameTypes.Subscribed, bobCatchUp.Type);
+        Assert.AreEqual(1, bobCatchUp.StartOffset);
+        Assert.AreEqual(2, bobCatchUp.TotalCount);
+        Assert.IsNotNull(bobCatchUp.Messages);
+        Assert.HasCount(1, bobCatchUp.Messages);
+        Assert.AreEqual(1, bobCatchUp.Messages[0].Offset);
+        Assert.AreEqual("Missed while in Group B", bobCatchUp.Messages[0].Content);
+
+        // Bob marks Group A read via WebSocket -> unread drops to 0
+        await SendWsFrameAsync(bobWs, new WsClientFrame
+        {
+            Type = WsFrameTypes.MarkRead,
+            ThreadId = groupA.Id,
+            ReadMessageIndex = 2
+        });
+        var readUpdated = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(WsFrameTypes.ReadUpdated, readUpdated.Type);
+        Assert.AreEqual(2, readUpdated.ReadMessageIndex);
+        Assert.AreEqual(0, readUpdated.UnreadCount);
+
+        // Charlie subscribes to Group A, then Alice kicks Charlie -> Charlie must NOT receive post-kick messages!
+        await SendWsFrameAsync(charlieWs, new WsClientFrame { Type = WsFrameTypes.Subscribe, ThreadId = groupA.Id, Take = 0 });
+        var charlieSubA = await ReceiveWsFrameAsync(charlieWs);
+        Assert.AreEqual(WsFrameTypes.Subscribed, charlieSubA.Type);
+
+        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.DeleteAsync($"/api/threads/{groupA.Id}/members/{charlie.UserId}"))).Code);
+
+        await alice.Client.PostAsJsonAsync($"/api/messages/{groupA.Id}", new SendMessagesRequest
+        {
+            Commits = [new PushMessageCommitInput { Content = "Secret after Charlie kicked" }]
+        });
+
+        // Bob receives it; Charlie receives a pong immediately with no leaked secret message before it
+        var bobSecret = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(WsFrameTypes.Messages, bobSecret.Type);
+        Assert.AreEqual("Secret after Charlie kicked", bobSecret.Messages![0].Content);
+
+        await SendWsFrameAsync(charlieWs, new WsClientFrame { Type = WsFrameTypes.Ping });
+        var charliePong = await ReceiveWsFrameAsync(charlieWs);
+        Assert.AreEqual(WsFrameTypes.Pong, charliePong.Type);
+    }
+
+    [TestMethod]
+    public async Task GracefulShutdownFlushesArrayDbToDiskAndDissolveDeletesPartitionFiles()
+    {
+        using var alice = await CreateUserSessionAsync("persist");
+        var storage = GetService<MessageStorageService>();
+        var storageDir = storage.StorageDirectory;
+
+        // Thread 1: will survive shutdown and be verified directly from disk
+        var persistGroup = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Persist Check" }));
+        // Thread 2: will be dissolved and its ArrayDb files must be deleted
+        var dissolveGroup = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Dissolve Check" }));
+
+        var expectedGuid = Guid.NewGuid();
+        var send1 = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{persistGroup.Id}", new SendMessagesRequest
+            {
+                Commits =
+                [
+                    new PushMessageCommitInput
+                    {
+                        Id = expectedGuid.ToString("D"),
+                        Content = "Must survive graceful container restart!",
+                        Flags = 3
+                    }
+                ]
+            }));
+        Assert.AreEqual(Code.JobDone, send1.Code);
+
+        var send2 = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{dissolveGroup.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Content = "Temporary message" }]
+            }));
+        Assert.AreEqual(Code.JobDone, send2.Code);
+
+        var dissolveStruct = Path.Combine(storageDir, $"{MessageStorageService.DatabaseName}_{dissolveGroup.Id}_structure.dat");
+        var dissolveString = Path.Combine(storageDir, $"{MessageStorageService.DatabaseName}_{dissolveGroup.Id}_string.dat");
+        Assert.IsTrue(File.Exists(dissolveStruct));
+        Assert.IsTrue(File.Exists(dissolveString));
+
+        // Dissolve thread 2 -> ArrayDb partition files are removed from disk
+        var dissolveResp = await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.DeleteAsync($"/api/threads/{dissolveGroup.Id}"));
+        Assert.AreEqual(Code.JobDone, dissolveResp.Code);
+        Assert.IsFalse(File.Exists(dissolveStruct));
+        Assert.IsFalse(File.Exists(dissolveString));
+
+        // Stop host -> MessageStorageShutdownHostedService flushes write buffer & closes file handles
+        await Server!.StopAsync();
+
+        // Reopen ArrayDb directly on the same directory to confirm durable persistence on disk
+        await using var reopened = new PartitionedObjectBucket<MessageInDatabaseEntity, int>(
+            MessageStorageService.DatabaseName,
+            storageDir,
+            initialSizeIfNotExists: 64 * 1024,
+            cachePageSize: 64 * 1024,
+            maxCachedPagesCount: 4,
+            hotCacheItems: 2,
+            maxOpenPartitions: 256);
+
+        Assert.AreEqual(1, reopened.Count(persistGroup.Id));
+        var persisted = reopened.Read(persistGroup.Id, 0);
+        Assert.AreEqual(expectedGuid, persisted.MessageId);
+        Assert.AreEqual(alice.UserId, persisted.GetSenderId());
+        Assert.AreEqual("Must survive graceful container restart!", persisted.Content);
+        Assert.AreEqual(3, persisted.Flags);
+    }
+}

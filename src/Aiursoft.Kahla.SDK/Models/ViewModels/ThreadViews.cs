@@ -15,6 +15,11 @@ public class ThreadSummaryView
     public bool Pinned { get; init; }
     public bool Banned { get; init; }
     public int ReadMessageIndex { get; init; }
+    public int TotalMessageCount { get; init; }
+    public int UnreadCount { get; init; }
+    public string? LastMessagePreview { get; init; }
+    public DateTime? LastMessageTime { get; init; }
+    public string? LastMessageSenderId { get; init; }
     public int MemberCount { get; init; }
     public DateTime CreateTime { get; init; }
     public UserPublicView? PeerUser { get; init; }
@@ -38,6 +43,8 @@ public class ThreadDetailResponse : AiurResponse
     public bool Pinned { get; init; }
     public bool Banned { get; init; }
     public int ReadMessageIndex { get; init; }
+    public int TotalMessageCount { get; init; }
+    public int UnreadCount { get; init; }
     public int MemberCount { get; init; }
     public DateTime CreateTime { get; init; }
     public UserPublicView? PeerUser { get; init; }

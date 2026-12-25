@@ -11,6 +11,7 @@ using Aiursoft.Kahla.InMemory;
 using Aiursoft.Kahla.MySql;
 using Aiursoft.Kahla.Services.Authentication;
 using Aiursoft.Kahla.Services.BackgroundJobs;
+using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Sqlite;
 using Aiursoft.UiStack.Layout;
 using Aiursoft.UiStack.Navigation;
@@ -55,6 +56,7 @@ public class Startup : IWebStartup
         services.AddHttpClient();
         services.AddAssemblyDependencies(typeof(Startup).Assembly);
         services.AddSingleton<NavigationState<Startup>>();
+        services.AddHostedService<MessageStorageShutdownHostedService>();
 
         // Background job infrastructure
         services.AddTaskQueueEngine();
@@ -92,6 +94,7 @@ public class Startup : IWebStartup
         app.UseRouting();
         app.UseAuthentication();
         app.UseAuthorization();
+        app.UseWebSockets();
         app.MapDefaultControllerRoute();
     }
 }
