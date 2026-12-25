@@ -4,6 +4,7 @@ using Aiursoft.AiurProtocol.Models;
 using Aiursoft.Kahla.SDK.Models;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
+using Aiursoft.Kahla.Services;
 using Newtonsoft.Json;
 
 namespace Aiursoft.Kahla.Tests.IntegrationTests;
@@ -61,6 +62,25 @@ public class KahlaDomainApiTests : TestBase
         var parsed = JsonConvert.DeserializeObject<T>(raw);
         Assert.IsNotNull(parsed, $"Failed to deserialize AiurProtocol response ({response.StatusCode}): {raw}");
         return parsed;
+    }
+
+    private static async Task SoftInviteAndJoinAsync(UserSession inviter, UserSession invitee, int threadId)
+    {
+        var issued = await ReadProtocolAsync<CreateSoftInviteResponse>(
+            await inviter.Client.PostAsJsonAsync($"/api/threads/{threadId}/soft-invite", new CreateSoftInviteRequest
+            {
+                InvitedUserId = invitee.UserId
+            }));
+        Assert.AreEqual(Code.JobDone, issued.Code);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(issued.Token));
+
+        var accepted = await ReadProtocolAsync<ThreadDetailResponse>(
+            await invitee.Client.PostAsJsonAsync("/api/threads/soft-invite/complete", new SoftInviteTokenRequest
+            {
+                Token = issued.Token
+            }));
+        Assert.AreEqual(Code.ResultShown, accepted.Code);
+        Assert.AreEqual(threadId, accepted.Id);
     }
 
     [TestMethod]
@@ -188,9 +208,9 @@ public class KahlaDomainApiTests : TestBase
         var deniedDetails = await ReadProtocolAsync<AiurResponse>(await bob.Client.GetAsync($"/api/threads/{created.Id}"));
         Assert.AreEqual(Code.Unauthorized, deniedDetails.Code);
 
-        // Alice invites Bob and Charlie
-        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(await alice.Client.PostAsync($"/api/threads/{created.Id}/invite/{bob.UserId}", null))).Code);
-        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(await alice.Client.PostAsync($"/api/threads/{created.Id}/invite/{charlie.UserId}", null))).Code);
+        // Alice issues stateless soft invites; Bob and Charlie explicitly accept to join
+        await SoftInviteAndJoinAsync(alice, bob, created.Id);
+        await SoftInviteAndJoinAsync(alice, charlie, created.Id);
 
         // Non-admin Bob only sees Owner + himself when AllowMembersEnlistAllMembers == false
         var bobVisibleMembers = await ReadProtocolAsync<AiurCollection<ThreadMemberView>>(await bob.Client.GetAsync($"/api/threads/{created.Id}/members"));
@@ -326,5 +346,139 @@ public class KahlaDomainApiTests : TestBase
         Assert.HasCount(1, myReports.Items);
         Assert.AreEqual(ReportStatus.Pending, myReports.Items.First().Status);
         Assert.AreEqual(bob.UserId, myReports.Items.First().TargetUserId);
+    }
+
+    [TestMethod]
+    public async Task StatelessSoftInviteSecurityLifecycleAndRevocation()
+    {
+        using var alice = await CreateUserSessionAsync("sialice");
+        using var bob = await CreateUserSessionAsync("sibob");
+        using var charlie = await CreateUserSessionAsync("sichar");
+        using var dave = await CreateUserSessionAsync("sidave");
+
+        // Bob turns OFF AllowHardInvitation: strangers cannot hard-invite (DM) him,
+        // but soft-invite tokens for groups STILL work because Bob must explicitly accept.
+        await bob.Client.PutAsJsonAsync("/api/session/preferences", new UpdateChatPreferencesRequest
+        {
+            AllowHardInvitation = false
+        });
+        var blockedHardInvite = await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.PostAsync($"/api/threads/direct/{bob.UserId}", null));
+        Assert.AreEqual(Code.Unauthorized, blockedHardInvite.Code);
+
+        var group = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest
+            {
+                Name = "Zero-Spam Guild",
+                AllowMemberSoftInvitation = false
+            }));
+        Assert.AreEqual(Code.ResultShown, group.Code);
+
+        // Alice issues soft invite for Bob -> Bob is NOT forcibly added yet!
+        var bobInvite = await ReadProtocolAsync<CreateSoftInviteResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/threads/{group.Id}/soft-invite", new CreateSoftInviteRequest
+            {
+                InvitedUserId = bob.UserId
+            }));
+        Assert.AreEqual(Code.JobDone, bobInvite.Code);
+        Assert.AreEqual(group.Id, bobInvite.ThreadId);
+        Assert.AreEqual("Zero-Spam Guild", bobInvite.ThreadName);
+        Assert.AreEqual(bob.UserId, bobInvite.InvitedUserId);
+
+        var bobNotMemberYet = await ReadProtocolAsync<AiurResponse>(await bob.Client.GetAsync($"/api/threads/{group.Id}"));
+        Assert.AreEqual(Code.Unauthorized, bobNotMemberYet.Code);
+
+        // Forwarding protection: Charlie cannot inspect or complete Bob's token
+        var charlieInspect = await ReadProtocolAsync<AiurResponse>(
+            await charlie.Client.PostAsJsonAsync("/api/threads/soft-invite/inspect", new SoftInviteTokenRequest
+            {
+                Token = bobInvite.Token
+            }));
+        Assert.AreEqual(Code.Unauthorized, charlieInspect.Code);
+        var charlieSteal = await ReadProtocolAsync<AiurResponse>(
+            await charlie.Client.PostAsJsonAsync("/api/threads/soft-invite/complete", new SoftInviteTokenRequest
+            {
+                Token = bobInvite.Token
+            }));
+        Assert.AreEqual(Code.Unauthorized, charlieSteal.Code);
+
+        // Tampering & expiration protection
+        var tamperedToken = bobInvite.Token[..^2] + (bobInvite.Token.EndsWith("aa", StringComparison.Ordinal) ? "bb" : "aa");
+        var tamperedResp = await ReadProtocolAsync<AiurResponse>(
+            await bob.Client.PostAsJsonAsync("/api/threads/soft-invite/complete", new SoftInviteTokenRequest
+            {
+                Token = tamperedToken
+            }));
+        Assert.AreEqual(Code.Unauthorized, tamperedResp.Code);
+
+        var tokenService = GetService<SoftInviteTokenService>();
+        var (expiredToken, _) = tokenService.CreateToken(group.Id, alice.UserId, bob.UserId, TimeSpan.FromMilliseconds(-1));
+        var expiredResp = await ReadProtocolAsync<AiurResponse>(
+            await bob.Client.PostAsJsonAsync("/api/threads/soft-invite/complete", new SoftInviteTokenRequest
+            {
+                Token = expiredToken
+            }));
+        Assert.AreEqual(Code.Unauthorized, expiredResp.Code);
+
+        // Bob inspects and accepts his valid token -> becomes Member; duplicate complete returns Conflict
+        var bobPreview = await ReadProtocolAsync<SoftInvitePreviewResponse>(
+            await bob.Client.PostAsJsonAsync("/api/threads/soft-invite/inspect", new SoftInviteTokenRequest
+            {
+                Token = bobInvite.Token
+            }));
+        Assert.AreEqual(Code.ResultShown, bobPreview.Code);
+        Assert.AreEqual("Zero-Spam Guild", bobPreview.ThreadName);
+        Assert.AreEqual(alice.UserId, bobPreview.Inviter.Id);
+        Assert.IsFalse(bobPreview.AlreadyJoined);
+
+        var bobJoined = await ReadProtocolAsync<ThreadDetailResponse>(
+            await bob.Client.PostAsJsonAsync("/api/threads/soft-invite/complete", new SoftInviteTokenRequest
+            {
+                Token = bobInvite.Token
+            }));
+        Assert.AreEqual(Code.ResultShown, bobJoined.Code);
+        Assert.AreEqual(UserThreadRole.Member, bobJoined.MyRole);
+
+        var bobDoubleJoin = await ReadProtocolAsync<AiurResponse>(
+            await bob.Client.PostAsJsonAsync("/api/threads/soft-invite/complete", new SoftInviteTokenRequest
+            {
+                Token = bobInvite.Token
+            }));
+        Assert.AreEqual(Code.Conflict, bobDoubleJoin.Code);
+
+        // Regular member Bob cannot issue soft invites when AllowMemberSoftInvitation == false
+        var bobDeniedInvite = await ReadProtocolAsync<AiurResponse>(
+            await bob.Client.PostAsJsonAsync($"/api/threads/{group.Id}/soft-invite", new CreateSoftInviteRequest
+            {
+                InvitedUserId = dave.UserId
+            }));
+        Assert.AreEqual(Code.Unauthorized, bobDeniedInvite.Code);
+
+        // Owner enables AllowMemberSoftInvitation -> Bob issues token for Dave -> Owner disables it again -> token instantly revoked!
+        Assert.AreEqual(Code.ResultShown, (await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PutAsJsonAsync($"/api/threads/{group.Id}", new UpdateThreadRequest
+            {
+                AllowMemberSoftInvitation = true
+            }))).Code);
+
+        var daveInvite = await ReadProtocolAsync<CreateSoftInviteResponse>(
+            await bob.Client.PostAsJsonAsync($"/api/threads/{group.Id}/soft-invite", new CreateSoftInviteRequest
+            {
+                InvitedUserId = dave.UserId
+            }));
+        Assert.AreEqual(Code.JobDone, daveInvite.Code);
+
+        Assert.AreEqual(Code.ResultShown, (await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PutAsJsonAsync($"/api/threads/{group.Id}", new UpdateThreadRequest
+            {
+                AllowMemberSoftInvitation = false
+            }))).Code);
+
+        var daveRevoked = await ReadProtocolAsync<AiurResponse>(
+            await dave.Client.PostAsJsonAsync("/api/threads/soft-invite/complete", new SoftInviteTokenRequest
+            {
+                Token = daveInvite.Token
+            }));
+        Assert.AreEqual(Code.Unauthorized, daveRevoked.Code);
     }
 }
