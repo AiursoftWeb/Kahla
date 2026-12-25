@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>دعم &quot;Fire-and-forget&quot; للمهام الطويلة (مثل البريد الإلكتروني أو الذكاء الاصطناعي)، مع ميزة واجهة مستخدم رسومية لإدارة الطابور، والمعالجة المتوازية، والإلغاء.</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+    <value>نظام مدمج للتحكم في الوصول القائم على الأدوار (RBAC) لإدارة دقيقة للصلاحيات.</value>
+  </data>
+  <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
+    <value>حل متكامل لمصادقة المستخدم وإدارة الملف الشخصي جاهز للاستخدام مباشرة.</value>
+  </data>
+  <data name="A complete solution for user authentication and profile management." xml:space="preserve">
+    <value>حل كامل لإدارة المصادقة وملف التعريف للمستخدم.</value>
+  </data>
+  <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
+    <value>تصميم متجاوب بالكامل يبدو رائعًا على كل من أجهزة الكمبيوتر المكتبية والهواتف المحمولة.</value>
+  </data>
+  <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
+    <value>أساس حديث، غني بالميزات، وقابل للتوسعة بدرجة كبيرة لتطبيق الويب القادم الخاص بك.</value>
+  </data>
+  <data name="AI Driven Translation" xml:space="preserve">
+    <value>الترجمة المدفوعة بالذكاء الاصطناعي</value>
+  </data>
+  <data name="AI Readable" xml:space="preserve">
+    <value>قابل للقراءة بواسطة الذكاء الاصطناعي</value>
+  </data>
+  <data name="AI-Powered Translations" xml:space="preserve">
+    <value>الترجمات المدعومة بالذكاء الاصطناعي</value>
+  </data>
+  <data name="Achieve more with Aiursoft Template" xml:space="preserve">
+    <value>حقّق المزيد مع قالب Aiursoft</value>
+  </data>
+  <data name="Actuator health endpoints built-in" xml:space="preserve">
+    <value>واجهات نقاط نهاية صحة Actuator مدمجة</value>
+  </data>
+  <data name="Admin site included" xml:space="preserve">
+    <value>موقع الإدارة مضمن</value>
+  </data>
+  <data name="Aiursoft Template" xml:space="preserve">
+    <value>Aiursoft Template</value>
+  </data>
+  <data name="Aiursoft Template is our definitive choice for enterprise projects! It&apos;s built for developers and is lightweight yet powerful. We can skip all the boilerplate for authentication and user management." xml:space="preserve">
+    <value>يُعتبر قالب Aiursoft خيارنا النهائي لمشاريع المؤسسات! فهو مصمم خصيصًا للمطورين، ويتميز بخفته مع قوته. يمكننا تخطي جميع الإجراءات الروتينية للمصادقة وإدارة المستخدمين.</value>
+  </data>
+  <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
+    <value>يتم تسجيل جميع التبعيات تلقائيًا وهي متاحة دائمًا عبر حقن المُنشئ.</value>
+  </data>
+  <data name="Anduin" xml:space="preserve">
+    <value>أندوين</value>
+  </data>
+  <data name="Anduin Xue" xml:space="preserve">
+    <value>Anduin Xue</value>
+  </data>
+  <data name="Artificial Intelligence Translation" xml:space="preserve">
+    <value>الترجمة بالذكاء الاصطناعي</value>
+  </data>
+  <data name="Authentik &amp; Okta" xml:space="preserve">
+    <value>Authentik &amp; Okta</value>
+  </data>
+  <data name="Auto Deployment" xml:space="preserve">
+    <value>النشر التلقائي</value>
+  </data>
+  <data name="Auto compression and privacy" xml:space="preserve">
+    <value>الضغط التلقائي والخصوصية</value>
+  </data>
+  <data name="Automatic AI localization in 29 languages." xml:space="preserve">
+    <value>توطين تلقائي بالذكاء الاصطناعي بـ 29 لغة.</value>
+  </data>
+  <data name="Automatic AI translation into 28 languages." xml:space="preserve">
+    <value>ترجمة ذكاء اصطناعي تلقائية إلى 28 لغة.</value>
+  </data>
+  <data name="Automatic Dark Mode" xml:space="preserve">
+    <value>الوضع الداكن التلقائي</value>
+  </data>
+  <data name="Automatic Dependency Injection" xml:space="preserve">
+    <value>حقن التبعيات التلقائي</value>
+  </data>
+  <data name="Automatic Role Sync" xml:space="preserve">
+    <value>مزامنة الأدوار تلقائيًا</value>
+  </data>
+  <data name="Automatic Time Zone Handling" xml:space="preserve">
+    <value>التعامل التلقائي مع التوقيت الزمني</value>
+  </data>
+  <data name="Automatic UTC/Local conversion" xml:space="preserve">
+    <value>التحويل التلقائي بين توقيت UTC والتوقيت المحلي</value>
+  </data>
+  <data name="Automatic, AI-driven translation into 28 languages for global reach." xml:space="preserve">
+    <value>ترجمة آلية مدعومة بالذكاء الاصطناعي إلى 28 لغة للوصول إلى جمهور عالمي.</value>
+  </data>
+  <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
+    <value>ترجمة تلقائية، مدعومة بالذكاء الاصطناعي، إلى 28 لغة.</value>
+  </data>
+  <data name="Automatically deploy to Docker Swarm or Kubernetes clusters." xml:space="preserve">
+    <value>نشر تلقائي إلى مجموعات Docker Swarm أو Kubernetes</value>
+  </data>
+  <data name="Automatically sync OpenID roles. Unified Rule management." xml:space="preserve">
+    <value>مزامنة أدوار OpenID تلقائيًا. إدارة قواعد موحدة.</value>
+  </data>
+  <data name="Background Job Processing" xml:space="preserve">
+    <value>معالجة المهام الخلفية</value>
+  </data>
+  <data name="Bare-metal frameworks provide the hammer and nails, while Aiursoft Template delivers a finished, ready-to-move-in home. We respect great frameworks like ASP.NET, Spring Boot or Django, but we know that in {0}, you shouldn&apos;t spend a week writing login systems, configuring CI/CD, or dealing with OIDC." xml:space="preserve">
+    <value>توفر أطر العمل الأساسية المطرقة والمسامير، بينما يقدم قالب Aiursoft منزلاً مكتملاً وجاهزاً للسكن. نحن نحترم أطر العمل العظيمة مثل ASP.NET وSpring Boot أو Django، لكننا نعلم أنه في {0}، لا ينبغي أن تقضي أسبوعاً في كتابة أنظمة تسجيل الدخول، أو إعداد CI/CD، أو التعامل مع OIDC.</value>
+  </data>
+  <data name="Beginner Friendly" xml:space="preserve">
+    <value>سهل للمبتدئين</value>
+  </data>
+  <data name="Bilingual Tutorials" xml:space="preserve">
+    <value>دروس ثنائية اللغة</value>
+  </data>
+  <data name="Build once, run anywhere. Fully containerized architecture." xml:space="preserve">
+    <value>ابنِ مرة واحدة، شغّل في أي مكان. بنية تحتية محتواة بالكامل.</value>
+  </data>
+  <data name="Build your next big thing," xml:space="preserve">
+    <value>ابنِ مشروعك الكبير القادم،</value>
+  </data>
+  <data name="Built for engineers who care about quality." xml:space="preserve">
+    <value>مُصمم خصيصًا للمهندسين الذين يهتمون بالجودة.</value>
+  </data>
+  <data name="Built with Aiursoft Template" xml:space="preserve">
+    <value>مُبنى باستخدام قوالب Aiursoft</value>
+  </data>
+  <data name="Built with enterprise-grade yet easy-to-learn native C#." xml:space="preserve">
+    <value>مُصمم بجودة عالية للشركات مع سهولة التعلم في لغة C# الأصلية</value>
+  </data>
+  <data name="Built-in" xml:space="preserve">
+    <value>مدمج</value>
+  </data>
+  <data name="Built-in Auth" xml:space="preserve">
+    <value>مصادقة مدمجة</value>
+  </data>
+  <data name="Built-in Job Queue GUI" xml:space="preserve">
+    <value>واجهة مستخدم مدمجة لطابور المهام</value>
+  </data>
+  <data name="Built-in OAuth2/OIDC client support" xml:space="preserve">
+    <value>دعم مدمج لعميل OAuth2/OIDC</value>
+  </data>
+  <data name="Built-in OpenID Connect middleware" xml:space="preserve">
+    <value>وسيط OpenID Connect مدمج</value>
+  </data>
+  <data name="Built-in Policy-based authorization" xml:space="preserve">
+    <value>التفويض القائم على السياسات المدمج</value>
+  </data>
+  <data name="Built-in Roslyn Analyzers" xml:space="preserve">
+    <value>محللات Roslyn المدمجة</value>
+  </data>
+  <data name="Built-in User Management" xml:space="preserve">
+    <value>إدارة المستخدمين المدمجة</value>
+  </data>
+  <data name="Built-in administration panel" xml:space="preserve">
+    <value>لوحة تحكم إدارية مدمجة</value>
+  </data>
+  <data name="Built-in method-level security" xml:space="preserve">
+    <value>أمان مدمج على مستوى الدوال (Method-level)</value>
+  </data>
+  <data name="Built-in timezone configuration" xml:space="preserve">
+    <value>تكوين المنطقة الزمنية المدمج</value>
+  </data>
+  <data name="Built-in timezone support with USE_TZ" xml:space="preserve">
+    <value>دعم النطاق الزمني المدمج مع USE_TZ</value>
+  </data>
+  <data name="Checkstyle or similar needed" xml:space="preserve">
+    <value>يحتاج إلى Checkstyle أو ما شابه</value>
+  </data>
+  <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
+    <value>يأتي مع دعم Docker لنشر مبسط ومتسق.</value>
+  </data>
+  <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
+    <value>يأتي مع دعم كامل لـ Docker لنشر مبسط وموثوق ومتناسق.</value>
+  </data>
+  <data name="Comes with strict unit tests, making test-driven development easy." xml:space="preserve">
+    <value>يأتي مع اختبارات وحدة صارمة، مما يجعل تطوير البرمجيات القائم على الاختبار سهلًا.</value>
+  </data>
+  <data name="Comprehensive Documentation" xml:space="preserve">
+    <value>توثيق شامل</value>
+  </data>
+  <data name="Comprehensive usage tutorials in both English and Chinese." xml:space="preserve">
+    <value>دروس استخدام شاملة باللغتين الإنجليزية والصينية.</value>
+  </data>
+  <data name="Concise Docs" xml:space="preserve">
+    <value>وثائق موجزة</value>
+  </data>
+  <data name="Consistency Validation" xml:space="preserve">
+    <value>التحقق من الاتساق</value>
+  </data>
+  <data name="Coordinate Comfortably" xml:space="preserve">
+    <value>نسّق بسلاسة</value>
+  </data>
+  <data name="Core Routing &amp; DI" xml:space="preserve">
+    <value>التوجيه الأساسي وحقن التبعيات</value>
+  </data>
+  <data name="Coverage Report" xml:space="preserve">
+    <value>تقرير التغطية</value>
+  </data>
+  <data name="Cross Platform" xml:space="preserve">
+    <value>متعدد المنصات</value>
+  </data>
+  <data name="Custom dev required" xml:space="preserve">
+    <value>يتطلب تطوير مخصص</value>
+  </data>
+  <data name="Custom development required" xml:space="preserve">
+    <value>يتطلب تطويرًا مخصصًا</value>
+  </data>
+  <data name="Dashboard Website" xml:space="preserve">
+    <value>موقع لوحة التحكم</value>
+  </data>
+  <data name="Dashboard for background and scheduled tasks" xml:space="preserve">
+    <value>لوحة تحكم للمهام الخلفية والمجدولة</value>
+  </data>
+  <data name="Dashboard for background tasks" xml:space="preserve">
+    <value>لوحة تحكم للمهام الخلفية</value>
+  </data>
+  <data name="Day 1 Compliance &amp; Security." xml:space="preserve">
+    <value>الامتثال والأمان منذ اليوم الأول.</value>
+  </data>
+  <data name="Day 1 Ready" xml:space="preserve">
+    <value>جاهز من اليوم الأول</value>
+  </data>
+  <data name="Deep integration testing with Authentik. Compatible with Okta." xml:space="preserve">
+    <value>اختبارات دمج عميقة مع Authentik. متوافقة مع Okta.</value>
+  </data>
+  <data name="Deep integration with DotLang AI" xml:space="preserve">
+    <value>تكامل عميق مع DotLang AI</value>
+  </data>
+  <data name="Default SQLite database, no configuration needed." xml:space="preserve">
+    <value>قاعدة بيانات SQLite افتراضية، لا حاجة إلى تهيئة</value>
+  </data>
+  <data name="Designed for everyone, from beginners to experts." xml:space="preserve">
+    <value>مصمم للجميع، من المبتدئين إلى الخبراء.</value>
+  </data>
+  <data name="Designed for the container era. Includes pre-configured CI/CD pipelines for GitLab. Push code, pass strictly linting, auto-test, and deploy to Docker Swarm or Kubernetes automatically." xml:space="preserve">
+    <value>مُصمم خصيصًا لعصر الحاويات. يشمل خطوط تشغيل CI/CD المُهيأة مسبقًا لـ GitLab. قم برفع الكود، نجاح التحقق الصارم من التنسيق، الاختبار التلقائي، والنشر تلقائيًا إلى Docker Swarm أو Kubernetes.</value>
+  </data>
+  <data name="Dev &amp; Prod" xml:space="preserve">
+    <value>التطوير والإنتاج</value>
+  </data>
+  <data name="DevOps Native" xml:space="preserve">
+    <value>مُصمم لبيئة DevOps</value>
+  </data>
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+    <value>قم بتطوير النظام بشكل حصري باستخدام التوقيت العالمي الموحد (UTC) بينما يقوم النظام تلقائيًا بتحويل التواريخ وعرضها بتوقيت المستخدم المحلي.</value>
+  </data>
+  <data name="Developer Experience" xml:space="preserve">
+    <value>تجربة المطور</value>
+  </data>
+  <data name="Discussions page" xml:space="preserve">
+    <value>صفحة المناقشات</value>
+  </data>
+  <data name="Docker Native" xml:space="preserve">
+    <value>متوافق أصليًا مع Docker</value>
+  </data>
+  <data name="Dockerized for Deployment" xml:space="preserve">
+    <value>معبأ في حاويات للنشر</value>
+  </data>
+  <data name="Dockerized for Easy Deployment" xml:space="preserve">
+    <value>مُعبّأ في حاويات Docker لنشر سهل</value>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>التوثيق</value>
+  </data>
+  <data name="Dynamic Navigation Bar" xml:space="preserve">
+    <value>شريط التنقل الديناميكي</value>
+  </data>
+  <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
+    <value>يمكنك بسهولة التبديل بين مزودي قواعد البيانات، بما في ذلك SQLite وMySQL وSQL Server، وقاعدة بيانات داخل الذاكرة للاختبار.</value>
+  </data>
+  <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
+    <value>قم بالتبديل بسهولة بين مزودي الخدمة مثل SQLite وMySQL وSQL Server وقاعدة البيانات في الذاكرة لأغراض الاختبار.</value>
+  </data>
+  <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
+    <value>اكتب اختبارات التكامل بسهولة باستخدام قواعد بيانات الذاكرة، وأنظمة ملفات مؤقتة، والمحاكاة المدمجة، ومحاكاة طلبات HTTP الحقيقية.</value>
+  </data>
+  <data name="Enforced" xml:space="preserve">
+    <value>مُطبَّق</value>
+  </data>
+  <data name="Enforced quality gate" xml:space="preserve">
+    <value>بوابة جودة مفروضة</value>
+  </data>
+  <data name="Enterprise C#" xml:space="preserve">
+    <value>C# المؤسسي</value>
+  </data>
+  <data name="Enterprise Features" xml:space="preserve">
+    <value>ميزات المؤسسات</value>
+  </data>
+  <data name="Enterprise Ready" xml:space="preserve">
+    <value>جاهز للشركات</value>
+  </data>
+  <data name="Enterprise Security" xml:space="preserve">
+    <value>الأمان المؤسسي</value>
+  </data>
+  <data name="Entity Framework Core included" xml:space="preserve">
+    <value>تضمين Entity Framework Core</value>
+  </data>
+  <data name="FAQ" xml:space="preserve">
+    <value>الأسئلة الشائعة</value>
+  </data>
+  <data name="Feature tests available" xml:space="preserve">
+    <value>اختبارات الميزات متاحة</value>
+  </data>
+  <data name="Features" xml:space="preserve">
+    <value>الميزات</value>
+  </data>
+  <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
+    <value>يتميز بنظام إدارة ملفات مدمج مع ضغط الصور التلقائي وحماية الخصوصية.</value>
+  </data>
+  <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
+    <value>يتميز بنظام مدمج لإدارة الملفات مع ضغط تلقائي للصور الشخصية.</value>
+  </data>
+  <data name="File Mgmt &amp; Optimization" xml:space="preserve">
+    <value>إدارة الملفات والتحسين</value>
+  </data>
+  <data name="Fine-grained RBAC" xml:space="preserve">
+    <value>التحكم في الوصول القائم على الأدوار (RBAC) الدقيق</value>
+  </data>
+  <data name="Flake8/Pylint setup needed" xml:space="preserve">
+    <value>تثبيت Flake8/Pylint مطلوب</value>
+  </data>
+  <data name="Flexible API" xml:space="preserve">
+    <value>واجهة برمجة تطبيقات مرنة</value>
+  </data>
+  <data name="Founder &amp; Architect at Aiursoft" xml:space="preserve">
+    <value>مؤسس ومهندس في Aiursoft</value>
+  </data>
+  <data name="Framework vs. Solution" xml:space="preserve">
+    <value>الإطار مقابل الحل</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>مجاني</value>
+  </data>
+  <data name="Free Software" xml:space="preserve">
+    <value>برمجيات مجانية</value>
+  </data>
+  <data name="Free for Commercial Use" xml:space="preserve">
+    <value>مجاني للاستخدام التجاري</value>
+  </data>
+  <data name="Frequently asked questions" xml:space="preserve">
+    <value>الأسئلة الشائعة</value>
+  </data>
+  <data name="From the Architect" xml:space="preserve">
+    <value>كلمة المهندس المعماري</value>
+  </data>
+  <data name="Full RBAC" xml:space="preserve">
+    <value>التحكم بالوصول القائم على الصلاحيات الكامل</value>
+  </data>
+  <data name="Full Stack Open Source" xml:space="preserve">
+    <value>مفتوح المصدر متكامل المكونات</value>
+  </data>
+  <data name="Full stack open source. Completely free software, no paid features. Built entirely on open standards." xml:space="preserve">
+    <value>مصدر مفتوح كامل المدى. برنامج مجاني تمامًا، بدون ميزات مدفوعة. مبني بالكامل على المعايير المفتوحة.</value>
+  </data>
+  <data name="Fully Offline" xml:space="preserve">
+    <value>كاملة بدون اتصال</value>
+  </data>
+  <data name="Generic Dockerfile only" xml:space="preserve">
+    <value>ملف Docker عام فقط</value>
+  </data>
+  <data name="Generic configuration" xml:space="preserve">
+    <value>إعداد عام</value>
+  </data>
+  <data name="GitLab CI" xml:space="preserve">
+    <value>GitLab CI</value>
+  </data>
+  <data name="GitLab CI/CD Native" xml:space="preserve">
+    <value>GitLab CI/CD أصلي</value>
+  </data>
+  <data name="Global Scale" xml:space="preserve">
+    <value>النطاق العالمي</value>
+  </data>
+  <data name="Go global without extra effort." xml:space="preserve">
+    <value>الانتقال إلى السوق العالمي دون بذل جهد إضافي.</value>
+  </data>
+  <data name="Go to dashboard" xml:space="preserve">
+    <value>انتقل إلى لوحة التحكم</value>
+  </data>
+  <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
+    <value>إدارة المهام المتكررة مثل التنظيف والمزامنة باستخدام واجهة مستخدم شاملة لمراقبة سجلات التنفيذ والسجلات.</value>
+  </data>
+  <data name="Hands-on tutorials suitable for computer science interns." xml:space="preserve">
+    <value>دروس تطبيقية مناسبة لمتدربي علوم الحاسوب.</value>
+  </data>
+  <data name="Handwritten based on Policies" xml:space="preserve">
+    <value>مكتوب يدويًا بناءً على السياسات</value>
+  </data>
+  <data name="Health Checks &amp; Probes" xml:space="preserve">
+    <value>فحوصات الصحة والكاشفات</value>
+  </data>
+  <data name="Health Checks middleware available" xml:space="preserve">
+    <value>توفر وسيط فحوصات الصحة</value>
+  </data>
+  <data name="Health check package available" xml:space="preserve">
+    <value>حزمة فحص الصحة متاحة</value>
+  </data>
+  <data name="Hello World!" xml:space="preserve">
+    <value>مرحبًا أيها العالم!</value>
+  </data>
+  <data name="Here are some of the answers you might be looking for." xml:space="preserve">
+    <value>إليك بعض الإجابات التي قد تبحث عنها.</value>
+  </data>
+  <data name="Here&apos;s what developers from our community have to say." xml:space="preserve">
+    <value>إليكم ما يقوله المطورون من مجتمعنا.</value>
+  </data>
+  <data name="High Quality" xml:space="preserve">
+    <value>جودة عالية</value>
+  </data>
+  <data name="Horizon + Task Scheduling" xml:space="preserve">
+    <value>Horizon + جدولة المهام</value>
+  </data>
+  <data name="Horizon included" xml:space="preserve">
+    <value>Horizon مضمن</value>
+  </data>
+  <data name="How can I get support?" xml:space="preserve">
+    <value>كيف يمكنني الحصول على الدعم؟</value>
+  </data>
+  <data name="How do I deploy my application?" xml:space="preserve">
+    <value>كيف أقوم بنشر تطبيقي؟</value>
+  </data>
+  <data name="I built Aiursoft Template because I was tired of setting up the same Auth, Log, and CI/CD pipelines for every new enterprise project. This isn&apos;t just a template; it&apos;s the crystallized best practices from years of high-concurrency production environments. It allows my team to skip the boring setup and jump straight to business logic." xml:space="preserve">
+    <value>بنيت Aiursoft Template لأنني سئمت من إعداد نفس أنظمة المصادقة والسجلات وخطوط أنابيب CI/CD لكل مشروع مؤسسي جديد. هذا ليس مجرد قالب؛ بل هو خلاصة أفضل الممارسات من سنوات في بيئات الإنتاج عالية التزامن. إنه يتيح لفريقي تخطي الإعداد الممل والانتقال مباشرة إلى منطق الأعمال.</value>
+  </data>
+  <data name="IDE Support" xml:space="preserve">
+    <value>دعم بيئة التطوير المتكاملة</value>
+  </data>
+  <data name="In-memory DB, temp FS, and HTTP simulation" xml:space="preserve">
+    <value>قاعدة بيانات بالذاكرة، نظام ملفات مؤقت، ومحاكاة HTTP</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>مُضمن</value>
+  </data>
+  <data name="Includes Tutorials" xml:space="preserve">
+    <value>يحتوي على دروس تدريبية</value>
+  </data>
+  <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
+    <value>يشمل وثائق شاملة وأمثلة عملية لمساعدتك على البدء بسرعة.</value>
+  </data>
+  <data name="Integrated File Management" xml:space="preserve">
+    <value>إدارة الملفات المتكاملة</value>
+  </data>
+  <data name="Integration Testing Harness" xml:space="preserve">
+    <value>إطار عمل اختبار التكامل</value>
+  </data>
+  <data name="Intern Friendly" xml:space="preserve">
+    <value>مناسب للمبتدئين</value>
+  </data>
+  <data name="Interoperability" xml:space="preserve">
+    <value>التداخلية</value>
+  </data>
+  <data name="Is it free to use Aiursoft Template?" xml:space="preserve">
+    <value>هل استخدام قالب Aiursoft مجاني؟</value>
+  </data>
+  <data name="Job Queue &amp; Scheduling GUI" xml:space="preserve">
+    <value>واجهة مستخدم جدولة وطوابير المهام</value>
+  </data>
+  <data name="Join Discussions" xml:space="preserve">
+    <value>انضم إلى النقاشات</value>
+  </data>
+  <data name="Join our community and start building today!" xml:space="preserve">
+    <value>انضم إلى مجتمعنا وابدأ البناء اليوم!</value>
+  </data>
+  <data name="Join our growing community of developers building the next generation of web applications." xml:space="preserve">
+    <value>انضم إلى مجتمع المطورين الناشئ لدينا الذي يبني الجيل التالي من تطبيقات الويب.</value>
+  </data>
+  <data name="K8s / Swarm Ready" xml:space="preserve">
+    <value>جاهز لـ K8s / Swarm</value>
+  </data>
+  <data name="Lint Check" xml:space="preserve">
+    <value>فحص اللينت</value>
+  </data>
+  <data name="MIT Licence" xml:space="preserve">
+    <value>رخصة MIT</value>
+  </data>
+  <data name="MIT License" xml:space="preserve">
+    <value>رخصة MIT</value>
+  </data>
+  <data name="Maintain High Code Quality" xml:space="preserve">
+    <value>الحفاظ على جودة الكود العالية</value>
+  </data>
+  <data name="Management Dashboard" xml:space="preserve">
+    <value>لوحة تحكم الإدارة</value>
+  </data>
+  <data name="Markdown To HTML" xml:space="preserve">
+    <value>تحويل Markdown إلى HTML</value>
+  </data>
+  <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
+    <value>يتم التحقق من النماذج على الطرفين العميل والخادم بناءً على ملاحظات البيانات.</value>
+  </data>
+  <data name="Multi-timezone Handling" xml:space="preserve">
+    <value>التعامل مع مناطق زمنية متعددة</value>
+  </data>
+  <data name="Multiple Database Provider Support" xml:space="preserve">
+    <value>دعم مزودي قواعد البيانات المتعددين</value>
+  </data>
+  <data name="Multiple Database Support" xml:space="preserve">
+    <value>دعم قواعد بيانات متعددة</value>
+  </data>
+  <data name="Multiple Projects" xml:space="preserve">
+    <value>مشاريع متعددة</value>
+  </data>
+  <data name="Music Tools" xml:space="preserve">
+    <value>أدوات الموسيقى</value>
+  </data>
+  <data name="Needs CASL or similar" xml:space="preserve">
+    <value>يتطلب CASL أو ما شابه</value>
+  </data>
+  <data name="Needs Celery + Flower" xml:space="preserve">
+    <value>يتطلب Celery + Flower</value>
+  </data>
+  <data name="Needs ESLint/Prettier setup" xml:space="preserve">
+    <value>يتطلب إعداد ESLint/Prettier</value>
+  </data>
+  <data name="Needs Jetstream or Filament" xml:space="preserve">
+    <value>يتطلب Jetstream أو Filament</value>
+  </data>
+  <data name="Needs Laravel Sail" xml:space="preserve">
+    <value>يتطلب Laravel Sail</value>
+  </data>
+  <data name="Needs Medialibrary" xml:space="preserve">
+    <value>يتطلب مكتبة الوسائط</value>
+  </data>
+  <data name="Needs Passport or similar" xml:space="preserve">
+    <value>يتطلب Passport أو ما شابه</value>
+  </data>
+  <data name="Needs Spatie or similar" xml:space="preserve">
+    <value>يتطلب Spatie أو ما شابه</value>
+  </data>
+  <data name="Needs Spring Security config" xml:space="preserve">
+    <value>يتطلب تكوين Spring Security</value>
+  </data>
+  <data name="Needs TypeORM or similar" xml:space="preserve">
+    <value>يتطلب TypeORM أو ما شابه</value>
+  </data>
+  <data name="Needs complex authentication logic" xml:space="preserve">
+    <value>يتطلب منطق مصادقة معقد</value>
+  </data>
+  <data name="Needs config/plugins" xml:space="preserve">
+    <value>يتطلب إعدادات/إضافات</value>
+  </data>
+  <data name="Needs django-health-check package" xml:space="preserve">
+    <value>يتطلب حزمة django-health-check</value>
+  </data>
+  <data name="Needs manual configuration" xml:space="preserve">
+    <value>يتطلب إعدادًا يدويًا</value>
+  </data>
+  <data name="Needs third-party plugins" xml:space="preserve">
+    <value>يتطلب إضافات من جهات خارجية</value>
+  </data>
+  <data name="No dependency on any cloud vendor. Run anywhere, any time." xml:space="preserve">
+    <value>لا يعتمد على أي مزود سحابي. شغّل في أي مكان وفي أي وقت.</value>
+  </data>
+  <data name="OIDC &amp; SSO" xml:space="preserve">
+    <value>OIDC &amp; SSO</value>
+  </data>
+  <data name="ORM &amp; Migrations" xml:space="preserve">
+    <value>ORM وترحيلات قاعدة البيانات</value>
+  </data>
+  <data name="Offline Capable" xml:space="preserve">
+    <value>قادر على العمل دون اتصال</value>
+  </data>
+  <data name="One Click Start" xml:space="preserve">
+    <value>ابدأ بنقرة واحدة</value>
+  </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>مفتوح المصدر</value>
+  </data>
+  <data name="OpenID Connect Integration" xml:space="preserve">
+    <value>دمج OpenID Connect</value>
+  </data>
+  <data name="Optimized Docker &amp; K8s config" xml:space="preserve">
+    <value>تكوين Docker و K8s محسن</value>
+  </data>
+  <data name="Out-of-the-box" xml:space="preserve">
+    <value>جاهز للاستخدام فوراً</value>
+  </data>
+  <data name="Permission discovery and sync" xml:space="preserve">
+    <value>اكتشاف الصلاحيات ومزامنتها</value>
+  </data>
+  <data name="Pint or similar needed" xml:space="preserve">
+    <value>يتطلب استخدام Pint أو أداة مماثلة</value>
+  </data>
+  <data name="Pre-configured /healthz and readiness probes" xml:space="preserve">
+    <value>مؤشرات الصحة والاستعداد مُهيّأة مسبقاً /healthz</value>
+  </data>
+  <data name="Pre-configured CI/CD pipelines specifically for GitLab." xml:space="preserve">
+    <value>خطوط أنابيب CI/CD مُهيّأة مسبقًا خصيصًا لـ GitLab.</value>
+  </data>
+  <data name="Pre-configured and tested" xml:space="preserve">
+    <value>مُهيأة مسبقًا ومُختبرة</value>
+  </data>
+  <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
+    <value>خطوط أنابيب مُعدّة مسبقًا للتطوير والإنتاج</value>
+  </data>
+  <data name="Quality Gate" xml:space="preserve">
+    <value>بوابة الجودة</value>
+  </data>
+  <data name="Quick setup with H2 database" xml:space="preserve">
+    <value>إعداد سريع مع قاعدة بيانات H2</value>
+  </data>
+  <data name="Quick setup with NuGet packages" xml:space="preserve">
+    <value>إعداد سريع باستخدام حزم NuGet</value>
+  </data>
+  <data name="RBAC Authorization" xml:space="preserve">
+    <value>التحكم في الوصول القائم على الأدوار (RBAC)</value>
+  </data>
+  <data name="Read the document" xml:space="preserve">
+    <value>اقرأ المستند</value>
+  </data>
+  <data name="Requires Laravel Socialite config" xml:space="preserve">
+    <value>يتطلب إعداد Laravel Socialite</value>
+  </data>
+  <data name="Requires Spring Security configuration" xml:space="preserve">
+    <value>يتطلب تكوين Spring Security</value>
+  </data>
+  <data name="Responsive Design" xml:space="preserve">
+    <value>تصميم متجاوب</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>التقييمات</value>
+  </data>
+  <data name="Robust Integration Testing" xml:space="preserve">
+    <value>اختبارات التكامل القوية</value>
+  </data>
+  <data name="Runs without any internet connection required." xml:space="preserve">
+    <value>يعمل دون الحاجة إلى اتصال بالإنترنت.</value>
+  </data>
+  <data name="Scheduled Task Management" xml:space="preserve">
+    <value>إدارة المهام المجدولة</value>
+  </data>
+  <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
+    <value>دمج سلس مع أي موفر OpenID Connect، مع مزامنة تلقائية للأدوار.</value>
+  </data>
+  <data name="Shift with confidence" xml:space="preserve">
+    <value>انقل بثقة</value>
+  </data>
+  <data name="Simple &amp; Easy" xml:space="preserve">
+    <value>بسيط وسهل</value>
+  </data>
+  <data name="Single Container" xml:space="preserve">
+    <value>حاوية واحدة</value>
+  </data>
+  <data name="Smart Configuration Overrides" xml:space="preserve">
+    <value>تجاوزات الإعداد الذكية</value>
+  </data>
+  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+    <value>وضع الظلام الذكي الذي يتكيف مع إعدادات نظام المستخدم.</value>
+  </data>
+  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+    <value>وضع الظلام الذكي الذي يتكيف تلقائيًا مع إعدادات نظام المستخدم.</value>
+  </data>
+  <data name="Standard OpenID" xml:space="preserve">
+    <value>OpenID القياسي</value>
+  </data>
+  <data name="Standard implementation. Switch providers without compilation." xml:space="preserve">
+    <value>التنفيذ القياسي. تبديل المزودين دون إعادة التجميع.</value>
+  </data>
+  <data name="Start Shipping Value." xml:space="preserve">
+    <value>ابدأ في توصيل القيمة.</value>
+  </data>
+  <data name="Start a new project" xml:space="preserve">
+    <value>بدء مشروع جديد</value>
+  </data>
+  <data name="Start with a single &apos;docker run&apos; command." xml:space="preserve">
+    <value>ابدأ بتنفيذ أمر واحد فقط هو &apos;docker run&apos;.</value>
+  </data>
+  <data name="Starts without any configuration" xml:space="preserve">
+    <value>يبدأ بدون أي إعداد</value>
+  </data>
+  <data name="Stop Coding Boilerplate." xml:space="preserve">
+    <value>توقّف عن كتابة الكود المتكرر.</value>
+  </data>
+  <data name="Strict Lint Rules" xml:space="preserve">
+    <value>قواعد التحقق الصارمة</value>
+  </data>
+  <data name="Strict Unit Testing" xml:space="preserve">
+    <value>اختبارات الوحدة الصارمة</value>
+  </data>
+  <data name="Strict linting rules and zero warnings by default." xml:space="preserve">
+    <value>قواعد صارمة لفحص الكود وصفر تنبيهات افتراضيًا.</value>
+  </data>
+  <data name="Strict linting rules with 0 warnings in the default project." xml:space="preserve">
+    <value>قواعد التحقق الصارمة مع 0 تحذيرات في المشروع الافتراضي.</value>
+  </data>
+  <data name="Strongly Consistent Linting" xml:space="preserve">
+    <value>فحص كود صارم ومتسق</value>
+  </data>
+  <data name="Supports JetBrains Rider for easy code style fixes." xml:space="preserve">
+    <value>يدعم JetBrains Rider لتصحيح أنماط الكود بسهولة.</value>
+  </data>
+  <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
+    <value>يدعم كلًا من متغيرات البيئة والإعدادات المخزنة في قاعدة البيانات، مع إعطاء الأولوية التلقائية لمتغيرات البيئة لتمكين التجاوزات السلسة.</value>
+  </data>
+  <data name="Task Runner" xml:space="preserve">
+    <value>مُنَفِّذ المهام</value>
+  </data>
+  <data name="Technical Lead" xml:space="preserve">
+    <value>القائد التقني</value>
+  </data>
+  <data name="Terminus integration available" xml:space="preserve">
+    <value>توفر تكامل Terminus</value>
+  </data>
+  <data name="Test slices with MockMvc" xml:space="preserve">
+    <value>اختبار شرائح الاختبار باستخدام MockMvc</value>
+  </data>
+  <data name="TestCase with test client" xml:space="preserve">
+    <value>TestCase مع عميل الاختبار</value>
+  </data>
+  <data name="Testing module available" xml:space="preserve">
+    <value>وحدة الاختبار متاحة</value>
+  </data>
+  <data name="The Philosophy" xml:space="preserve">
+    <value>الفلسفة</value>
+  </data>
+  <data name="The definitive, battle-tested .NET enterprise foundation. From Auth to AI, we&apos;ve solved the hard parts so you don&apos;t have to." xml:space="preserve">
+    <value>الأساس المؤسسي المتميز، المختبر في الميدان، لمنصة .NET المؤسسية. من المصادقة إلى الذكاء الاصطناعي، فقد حللنا الجزء الصعب حتى لا يتعين عليك ذلك.</value>
+  </data>
+  <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
+    <value>يتم تعديل شريط التنقل تلقائيًا بناءً على أدوار المستخدمين وأذوناتهم.</value>
+  </data>
+  <data name="The template is built for easy deployment. It includes full Docker support, so you can containerize your app and run it anywhere. You can also deploy it directly to IIS, Azure App Service, or any server that supports ASP.NET Core." xml:space="preserve">
+    <value>تم بناء القالب لتسهيل النشر. وهو يتضمن دعمًا كاملاً لـ Docker، حتى تتمكن من تحويل تطبيقك إلى حاوية وتشغيله في أي مكان. يمكنك أيضًا نشره مباشرةً على IIS، أو Azure App Service، أو أي خادم يدعم ASP.NET Core.</value>
+  </data>
+  <data name="This is a template project" xml:space="preserve">
+    <value>هذا مشروع قالب</value>
+  </data>
+  <data name="This is a template project, where we start the voyager..." xml:space="preserve">
+    <value>هذا مشروع قالب، حيث نبدأ رحلة المستكشف...</value>
+  </data>
+  <data name="TimeZoneInfo API available" xml:space="preserve">
+    <value>يتوفر واجهة برمجة التطبيقات TimeZoneInfo</value>
+  </data>
+  <data name="Timezone-aware fields" xml:space="preserve">
+    <value>حقول مدركة للمنطقة الزمنية</value>
+  </data>
+  <data name="Trusted by production-grade applications including AnduinOS, StatHub, and Warp. We don&apos;t just share this code; we run our entire business on it." xml:space="preserve">
+    <value>مُوثوق به من قبل تطبيقات إنتاجية بما في ذلك AnduinOS وStatHub وWarp. لا نشارك هذا الكود فقط؛ بل نُدير عملنا بالكامل عليه.</value>
+  </data>
+  <data name="Unified Env" xml:space="preserve">
+    <value>بيئة موحدة</value>
+  </data>
+  <data name="Unified Identity" xml:space="preserve">
+    <value>هوية موحدة</value>
+  </data>
+  <data name="Usage" xml:space="preserve">
+    <value>الاستخدام</value>
+  </data>
+  <data name="Use it as a foundation for your SaaS, a backend for your mobile app, a corporate website, or a personal blog. The possibilities are endless." xml:space="preserve">
+    <value>استخدمه كأساس لخدماتك السحابية (SaaS)، أو كخلفية لتطبيقك المحمول، أو كموقع مؤسسي، أو مدونة شخصية. الإمكانيات لا حدود لها.</value>
+  </data>
+  <data name="View on GitHub" xml:space="preserve">
+    <value>عرض على GitHub</value>
+  </data>
+  <data name="WebApplicationFactory available" xml:space="preserve">
+    <value>WebApplicationFactory متاح</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>مرحباً بك</value>
+  </data>
+  <data name="What do I need to get started?" xml:space="preserve">
+    <value>ماذا أحتاج للبدء؟</value>
+  </data>
+  <data name="What our developers say" xml:space="preserve">
+    <value>ماذا يقول مطورونا</value>
+  </data>
+  <data name="Why choose Aiursoft Template?" xml:space="preserve">
+    <value>لماذا تختار قالب Aiursoft؟</value>
+  </data>
+  <data name="Why use the Aiursoft Template?" xml:space="preserve">
+    <value>لماذا تستخدم قالب Aiursoft؟</value>
+  </data>
+  <data name="Win/Lin/Mac" xml:space="preserve">
+    <value>وين/لين/ماك</value>
+  </data>
+  <data name="Yes, Aiursoft Template is completely free and open-source under the MIT License. You can use it for personal and commercial projects without any cost." xml:space="preserve">
+    <value>نعم، قالب Aiursoft مجاني تمامًا ومفتوح المصدر تحت رخصة MIT. يمكنك استخدامه في المشاريع الشخصية والتجارية دون أي تكلفة.</value>
+  </data>
+  <data name="You can get community support via GitHub Discussions. Please visit our" xml:space="preserve">
+    <value>يمكنك الحصول على دعم المجتمع عبر مناقشات GitHub. يرجى زيارة</value>
+  </data>
+  <data name="You&apos;ll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
+    <value>ستحتاج إلى .NET 10 SDK و npm وبيئة التطوير المتكاملة المفضلة لديك، مثل Visual Studio أو JetBrains Rider. يمكنك العثور على دليل الإعداد الكامل في وثائقنا.</value>
+  </data>
+  <data name="Your enterprise users don&apos;t need to register repeatedly." xml:space="preserve">
+    <value>لا يحتاج مستخدمو المؤسسة إلى التسجيل بشكل متكرر.</value>
+  </data>
+  <data name="Yubikey &amp; TOTP" xml:space="preserve">
+    <value>Yubikey &amp; TOTP</value>
+  </data>
+  <data name="Zero Config (SQLite)" xml:space="preserve">
+    <value>تكوين صفري (SQLite)</value>
+  </data>
+  <data name="Zero Configuration" xml:space="preserve">
+    <value>دون الحاجة إلى إعداد</value>
+  </data>
+  <data name="Zero Tolerance Lint" xml:space="preserve">
+    <value>فحص صارم بدون تسامح</value>
+  </data>
+  <data name="faster" xml:space="preserve">
+    <value>بسرعة أكبر</value>
+  </data>
+  <data name="for any inquiries or to report issues." xml:space="preserve">
+    <value>للاستفسارات أو الإبلاغ عن المشكلات.</value>
+  </data>
+  <data name="is Free Software" xml:space="preserve">
+    <value>هو برنامج مجاني</value>
+  </data>
+  <data name="java.time API available" xml:space="preserve">
+    <value>توفر واجهة برمجة التطبيقات java.time</value>
+  </data>
+
+</root>

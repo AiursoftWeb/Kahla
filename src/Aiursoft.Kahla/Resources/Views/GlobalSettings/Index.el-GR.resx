@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>Ενέργειες</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Διαμορφωμένο</value>
+  </data>
+  <data name="Configured - enter a new value to replace" xml:space="preserve">
+    <value>Διαμορφωμένο - εισαγάγετε μια νέα τιμή για αντικατάσταση</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Περιγραφή</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Απενεργοποιημένο</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Ενεργοποιημένο</value>
+  </data>
+  <data name="Enter secret" xml:space="preserve">
+    <value>Εισαγωγή μυστικού</value>
+  </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>Καθολικές Ρυθμίσεις</value>
+  </data>
+  <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
+    <value>Διαχείριση των γενικών ρυθμίσεων της εφαρμογής. Οι επικαλύψεις ρυθμίσεων είναι μόνο για ανάγνωση.</value>
+  </data>
+  <data name="Not configured" xml:space="preserve">
+    <value>Μη ρυθμισμένο</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Επαναφορά</value>
+  </data>
+  <data name="Reset to default" xml:space="preserve">
+    <value>Επαναφορά στις προεπιλεγμένες ρυθμίσεις</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="Setting" xml:space="preserve">
+    <value>Ρύθμιση</value>
+  </data>
+  <data name="System Configuration" xml:space="preserve">
+    <value>Διαμόρφωση Συστήματος</value>
+  </data>
+  <data name="This setting is overridden by configuration." xml:space="preserve">
+    <value>Αυτή η ρύθμιση αντικαθίσταται από τη διαμόρφωση.</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Τιμή</value>
+  </data>
+  <data name="View Current File" xml:space="preserve">
+    <value>Προβολή Τρέχοντος Αρχείου</value>
+  </data>
+
+</root>

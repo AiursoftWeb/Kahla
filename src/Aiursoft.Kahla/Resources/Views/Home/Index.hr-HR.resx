@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>&quot;Fire-and-forget&quot; podrška za duge zadatke (poput e-pošte ili AI), s grafičkim sučeljem za upravljanje redom, paralelnu obradu i otkazivanje.</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+    <value>Ugrađeni sustav za upravljanje pristupom temeljen na ulogama (RBAC) za precizno upravljanje dopuštenjima.</value>
+  </data>
+  <data name="A complete solution for user authentication and profile management." xml:space="preserve">
+    <value>Potpuno rješenje za autentifikaciju korisnika i upravljanje profilom.</value>
+  </data>
+  <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
+    <value>Potpuno responzivni raspored koji lijepo izgleda na desktop i mobilnim uređajima.</value>
+  </data>
+  <data name="AI Driven Translation" xml:space="preserve">
+    <value>Prijevodi pokretani umjetnom inteligencijom</value>
+  </data>
+  <data name="AI Readable" xml:space="preserve">
+    <value>Čitljivo za AI</value>
+  </data>
+  <data name="Actuator health endpoints built-in" xml:space="preserve">
+    <value>Ugrađene točke za provjeru stanja aktuatora</value>
+  </data>
+  <data name="Admin site included" xml:space="preserve">
+    <value>Uključeno administrativno sučelje</value>
+  </data>
+  <data name="Aiursoft Template" xml:space="preserve">
+    <value>Aiursoft Template</value>
+  </data>
+  <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
+    <value>Sve ovisnosti se automatski registriraju i uvijek su dostupne putem injekcije konstruktorom.</value>
+  </data>
+  <data name="Anduin Xue" xml:space="preserve">
+    <value>Anduin Xue</value>
+  </data>
+  <data name="Artificial Intelligence Translation" xml:space="preserve">
+    <value>Prijevodi pomoću umjetne inteligencije</value>
+  </data>
+  <data name="Authentik &amp; Okta" xml:space="preserve">
+    <value>Authentik &amp; Okta</value>
+  </data>
+  <data name="Auto Deployment" xml:space="preserve">
+    <value>Automatska implementacija</value>
+  </data>
+  <data name="Auto compression and privacy" xml:space="preserve">
+    <value>Automatska kompresija i privatnost</value>
+  </data>
+  <data name="Automatic AI localization in 29 languages." xml:space="preserve">
+    <value>Automatska lokalizacija umjetnom inteligencijom na 29 jezika.</value>
+  </data>
+  <data name="Automatic Dark Mode" xml:space="preserve">
+    <value>Automatski tamni način</value>
+  </data>
+  <data name="Automatic Dependency Injection" xml:space="preserve">
+    <value>Automatska injekcija ovisnosti</value>
+  </data>
+  <data name="Automatic Role Sync" xml:space="preserve">
+    <value>Automatska sinkronizacija uloga</value>
+  </data>
+  <data name="Automatic Time Zone Handling" xml:space="preserve">
+    <value>Automatsko upravljanje vremenskim zonama</value>
+  </data>
+  <data name="Automatic UTC/Local conversion" xml:space="preserve">
+    <value>Automatska konverzija UTC/Lokalno</value>
+  </data>
+  <data name="Automatically deploy to Docker Swarm or Kubernetes clusters." xml:space="preserve">
+    <value>Automatski rasporedite na Docker Swarm ili Kubernetes klasterima.</value>
+  </data>
+  <data name="Automatically sync OpenID roles. Unified Rule management." xml:space="preserve">
+    <value>Automatska sinkronizacija OpenID uloga. Ujednačeno upravljanje pravilima.</value>
+  </data>
+  <data name="Background Job Processing" xml:space="preserve">
+    <value>Obrada poslova u pozadini</value>
+  </data>
+  <data name="Bare-metal frameworks provide the hammer and nails, while Aiursoft Template delivers a finished, ready-to-move-in home. We respect great frameworks like ASP.NET, Spring Boot or Django, but we know that in {0}, you shouldn&apos;t spend a week writing login systems, configuring CI/CD, or dealing with OIDC." xml:space="preserve">
+    <value>Osnovni okvirni sustavi nude čekić i čavle, dok Aiursoft Template isporučuje dovršenu kuću spremnu za useljenje. Poštujemo odlične okvirne sustave poput ASP.NET-a, Spring Boota ili Djanga, ali znamo da u {0}. godini ne biste trebali provoditi tjedan pišući sustave za prijavu, konfigurirajući CI/CD ili se baveći OIDC-om.</value>
+  </data>
+  <data name="Beginner Friendly" xml:space="preserve">
+    <value>Pogodno za početnike</value>
+  </data>
+  <data name="Bilingual Tutorials" xml:space="preserve">
+    <value>Dvojezični tutorijali</value>
+  </data>
+  <data name="Build once, run anywhere. Fully containerized architecture." xml:space="preserve">
+    <value>Izgradi jednom, pokreni svugdje. Potpuno kontejnerizirana arhitektura.</value>
+  </data>
+  <data name="Built for engineers who care about quality." xml:space="preserve">
+    <value>Izgrađeno za inženjere kojima je kvaliteta na srcu.</value>
+  </data>
+  <data name="Built with Aiursoft Template" xml:space="preserve">
+    <value>Izgrađeno s Aiursoft predloškom</value>
+  </data>
+  <data name="Built with enterprise-grade yet easy-to-learn native C#." xml:space="preserve">
+    <value>Izgrađeno u nativnom C# jeziku poslovne razine, a jednostavnom za učenje.</value>
+  </data>
+  <data name="Built-in" xml:space="preserve">
+    <value>Ugrađeno</value>
+  </data>
+  <data name="Built-in Auth" xml:space="preserve">
+    <value>Ugrađena autentikacija</value>
+  </data>
+  <data name="Built-in OAuth2/OIDC client support" xml:space="preserve">
+    <value>Ugrađena podrška za OAuth2/OIDC klijent</value>
+  </data>
+  <data name="Built-in OpenID Connect middleware" xml:space="preserve">
+    <value>Ugrađeni OpenID Connect posrednik</value>
+  </data>
+  <data name="Built-in Policy-based authorization" xml:space="preserve">
+    <value>Ugrađena autorizacija temeljena na pravilima</value>
+  </data>
+  <data name="Built-in Roslyn Analyzers" xml:space="preserve">
+    <value>Ugrađeni Roslyn Analyzers</value>
+  </data>
+  <data name="Built-in User Management" xml:space="preserve">
+    <value>Ugrađeno upravljanje korisnicima</value>
+  </data>
+  <data name="Built-in administration panel" xml:space="preserve">
+    <value>Ugrađena administrativna ploča</value>
+  </data>
+  <data name="Built-in method-level security" xml:space="preserve">
+    <value>Ugrađena sigurnost na razini metoda</value>
+  </data>
+  <data name="Built-in timezone configuration" xml:space="preserve">
+    <value>Ugrađena postavka vremenske zone</value>
+  </data>
+  <data name="Built-in timezone support with USE_TZ" xml:space="preserve">
+    <value>Ugrađena podrška za vremenske zone s USE_TZ</value>
+  </data>
+  <data name="Checkstyle or similar needed" xml:space="preserve">
+    <value>Potreban Checkstyle ili slično</value>
+  </data>
+  <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
+    <value>Dolazi s Docker podrškom za pojednostavljenu i dosljednu implementaciju.</value>
+  </data>
+  <data name="Comes with strict unit tests, making test-driven development easy." xml:space="preserve">
+    <value>Uključuje stroge unit testove, čineći razvoj vođen testiranjem jednostavnim.</value>
+  </data>
+  <data name="Comprehensive Documentation" xml:space="preserve">
+    <value>Obuhvatna dokumentacija</value>
+  </data>
+  <data name="Comprehensive usage tutorials in both English and Chinese." xml:space="preserve">
+    <value>Obuhvatne upute za korištenje na engleskom i kineskom jeziku.</value>
+  </data>
+  <data name="Concise Docs" xml:space="preserve">
+    <value>Sažeti dokumenti</value>
+  </data>
+  <data name="Consistency Validation" xml:space="preserve">
+    <value>Validacija konzistentnosti</value>
+  </data>
+  <data name="Coordinate Comfortably" xml:space="preserve">
+    <value>Koordinirajte udobno</value>
+  </data>
+  <data name="Core Routing &amp; DI" xml:space="preserve">
+    <value>Osnovno usmjeravanje i DI</value>
+  </data>
+  <data name="Coverage Report" xml:space="preserve">
+    <value>Izvještaj o pokrivenosti</value>
+  </data>
+  <data name="Cross Platform" xml:space="preserve">
+    <value>Višeplatformski</value>
+  </data>
+  <data name="Custom dev required" xml:space="preserve">
+    <value>Potreban prilagođen razvoj</value>
+  </data>
+  <data name="Custom development required" xml:space="preserve">
+    <value>Potrebno prilagođeno razvijanje</value>
+  </data>
+  <data name="Dashboard for background and scheduled tasks" xml:space="preserve">
+    <value>Nadzorna ploča za pozadinske i planirane zadatke</value>
+  </data>
+  <data name="Day 1 Compliance &amp; Security." xml:space="preserve">
+    <value>Usklađenost i sigurnost od prvog dana.</value>
+  </data>
+  <data name="Day 1 Ready" xml:space="preserve">
+    <value>Spremno od prvog dana</value>
+  </data>
+  <data name="Deep integration testing with Authentik. Compatible with Okta." xml:space="preserve">
+    <value>Dubinsko integracijsko testiranje s Authentikom. Kompatibilno s Oktom.</value>
+  </data>
+  <data name="Deep integration with DotLang AI" xml:space="preserve">
+    <value>Duboka integracija s DotLang AI</value>
+  </data>
+  <data name="Default SQLite database, no configuration needed." xml:space="preserve">
+    <value>Zadana SQLite baza podataka, bez potrebe za konfiguracijom.</value>
+  </data>
+  <data name="Designed for everyone, from beginners to experts." xml:space="preserve">
+    <value>Dizajnirano za sve, od početnika do stručnjaka.</value>
+  </data>
+  <data name="Designed for the container era. Includes pre-configured CI/CD pipelines for GitLab. Push code, pass strictly linting, auto-test, and deploy to Docker Swarm or Kubernetes automatically." xml:space="preserve">
+    <value>Dizajnirano za eru kontejnera. Uključuje unaprijed konfigurirane CI/CD pipelineove za GitLab. Pošaljite kod, prođite strogi linting, automatski testirajte i automatski implementirajte na Docker Swarm ili Kubernetes.</value>
+  </data>
+  <data name="Dev &amp; Prod" xml:space="preserve">
+    <value>Dev &amp; Prod</value>
+  </data>
+  <data name="DevOps Native" xml:space="preserve">
+    <value>DevOps nativno</value>
+  </data>
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+    <value>Razvijajte isključivo u UTC, dok sustav automatski pretvara i prikazuje datume u lokalnom vremenskom pojasu korisnika.</value>
+  </data>
+  <data name="Developer Experience" xml:space="preserve">
+    <value>Iskustvo razvoja</value>
+  </data>
+  <data name="Discussions page" xml:space="preserve">
+    <value>stranicu za rasprave</value>
+  </data>
+  <data name="Docker Native" xml:space="preserve">
+    <value>Docker nativno</value>
+  </data>
+  <data name="Dockerized for Easy Deployment" xml:space="preserve">
+    <value>Dockerizirano za jednostavno razmještanje</value>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>Dokumentacija</value>
+  </data>
+  <data name="Dynamic Navigation Bar" xml:space="preserve">
+    <value>Dinamična navigacijska traka</value>
+  </data>
+  <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
+    <value>Lako prebacujte između pružatelja baza podataka, uključujući SQLite, MySQL, SQL Server i bazu podataka u memoriji za testiranje.</value>
+  </data>
+  <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
+    <value>Bez napora pišite integracijske testove koristeći baze podataka u memoriji, privremene datotečne sustave, ugrađeno oponašanje i simulaciju stvarnih HTTP zahtjeva.</value>
+  </data>
+  <data name="Enforced" xml:space="preserve">
+    <value>Nametnuto</value>
+  </data>
+  <data name="Enforced quality gate" xml:space="preserve">
+    <value>Prisilna kontrola kvalitete</value>
+  </data>
+  <data name="Enterprise C#" xml:space="preserve">
+    <value>Poslovni C#</value>
+  </data>
+  <data name="Enterprise Features" xml:space="preserve">
+    <value>Poduzetničke značajke</value>
+  </data>
+  <data name="Enterprise Ready" xml:space="preserve">
+    <value>Podržava enterprise razine</value>
+  </data>
+  <data name="Enterprise Security" xml:space="preserve">
+    <value>Poslovna sigurnost</value>
+  </data>
+  <data name="Entity Framework Core included" xml:space="preserve">
+    <value>Entity Framework Core uključen</value>
+  </data>
+  <data name="FAQ" xml:space="preserve">
+    <value>FAQ</value>
+  </data>
+  <data name="Feature tests available" xml:space="preserve">
+    <value>Dostupni testovi značajki</value>
+  </data>
+  <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
+    <value>Uključuje ugrađeni sustav za upravljanje datotekama s automatskom kompresijom avatara i zaštitom privatnosti.</value>
+  </data>
+  <data name="File Mgmt &amp; Optimization" xml:space="preserve">
+    <value>Upravljanje datotekama i optimizacija</value>
+  </data>
+  <data name="Fine-grained RBAC" xml:space="preserve">
+    <value>RBAC s granularnošću</value>
+  </data>
+  <data name="Flake8/Pylint setup needed" xml:space="preserve">
+    <value>Potrebna je konfiguracija Flake8/Pylint</value>
+  </data>
+  <data name="Flexible API" xml:space="preserve">
+    <value>Fleksibilni API</value>
+  </data>
+  <data name="Founder &amp; Architect at Aiursoft" xml:space="preserve">
+    <value>Osnivač i arhitekt u Aiursoftu</value>
+  </data>
+  <data name="Framework vs. Solution" xml:space="preserve">
+    <value>Okvir naspram rješenja</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>Besplatno</value>
+  </data>
+  <data name="Free Software" xml:space="preserve">
+    <value>Slobodni softver</value>
+  </data>
+  <data name="Free for Commercial Use" xml:space="preserve">
+    <value>Besplatno za komercijalnu upotrebu</value>
+  </data>
+  <data name="Frequently asked questions" xml:space="preserve">
+    <value>Često postavljana pitanja</value>
+  </data>
+  <data name="From the Architect" xml:space="preserve">
+    <value>Od arhitekta</value>
+  </data>
+  <data name="Full RBAC" xml:space="preserve">
+    <value>Potpuni RBAC</value>
+  </data>
+  <data name="Full Stack Open Source" xml:space="preserve">
+    <value>Full Stack open source</value>
+  </data>
+  <data name="Full stack open source. Completely free software, no paid features. Built entirely on open standards." xml:space="preserve">
+    <value>Potpuno otvoreni kod. Potpuno besplatan softver, bez plaćenih funkcija. Izgrađen isključivo na otvorenim standardima.</value>
+  </data>
+  <data name="Fully Offline" xml:space="preserve">
+    <value>Potpuno offline</value>
+  </data>
+  <data name="Generic Dockerfile only" xml:space="preserve">
+    <value>Samo generički Dockerfile</value>
+  </data>
+  <data name="Generic configuration" xml:space="preserve">
+    <value>Općenita konfiguracija</value>
+  </data>
+  <data name="GitLab CI" xml:space="preserve">
+    <value>GitLab CI</value>
+  </data>
+  <data name="GitLab CI/CD Native" xml:space="preserve">
+    <value>GitLab CI/CD nativno</value>
+  </data>
+  <data name="Global Scale" xml:space="preserve">
+    <value>Globalna razina</value>
+  </data>
+  <data name="Go global without extra effort." xml:space="preserve">
+    <value>Idite globalno bez dodatnog truda.</value>
+  </data>
+  <data name="Go to dashboard" xml:space="preserve">
+    <value>Idi na nadzornu ploču</value>
+  </data>
+  <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
+    <value>Upravljajte ponavljajućim zadacima, poput čišćenja i sinkronizacije, pomoću sveobuhvatnog grafičkog sučelja za praćenje povijesti izvršavanja i dnevničkih zapisa.</value>
+  </data>
+  <data name="Hands-on tutorials suitable for computer science interns." xml:space="preserve">
+    <value>Praktični tutorijali prilagođeni studentima informatike.</value>
+  </data>
+  <data name="Health Checks &amp; Probes" xml:space="preserve">
+    <value>Provjere stanja i sonde</value>
+  </data>
+  <data name="Health Checks middleware available" xml:space="preserve">
+    <value>Dostupno posredničko rješenje za provjere zdravlja</value>
+  </data>
+  <data name="Health check package available" xml:space="preserve">
+    <value>Paket za provjeru stanja je dostupan</value>
+  </data>
+  <data name="Here are some of the answers you might be looking for." xml:space="preserve">
+    <value>Evo nekih odgovora koje možda tražite.</value>
+  </data>
+  <data name="High Quality" xml:space="preserve">
+    <value>Visoka kvaliteta</value>
+  </data>
+  <data name="Horizon + Task Scheduling" xml:space="preserve">
+    <value>Horizon + Task Scheduling</value>
+  </data>
+  <data name="How can I get support?" xml:space="preserve">
+    <value>Kako mogu dobiti podršku?</value>
+  </data>
+  <data name="How do I deploy my application?" xml:space="preserve">
+    <value>Kako da implementiram svoju aplikaciju?</value>
+  </data>
+  <data name="I built Aiursoft Template because I was tired of setting up the same Auth, Log, and CI/CD pipelines for every new enterprise project. This isn&apos;t just a template; it&apos;s the crystallized best practices from years of high-concurrency production environments. It allows my team to skip the boring setup and jump straight to business logic." xml:space="preserve">
+    <value>Izradio sam Aiursoft Template jer me umorilo postavljanje istih Auth, Log i CI/CD pipelineova za svaki novi poslovni projekt. Ovo nije samo predložak; to su kristalizirane najbolje prakse iz godina rada u produkcijskim okruženjima s visokom konkurentnošću. Omogućuje mom timu da preskoči dosadno postavljanje i odmah prijeđe na poslovnu logiku.</value>
+  </data>
+  <data name="IDE Support" xml:space="preserve">
+    <value>Podrška za IDE</value>
+  </data>
+  <data name="In-memory DB, temp FS, and HTTP simulation" xml:space="preserve">
+    <value>Baza podataka u memoriji, privremeni FS i HTTP simulacija</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>Uključeno</value>
+  </data>
+  <data name="Includes Tutorials" xml:space="preserve">
+    <value>Uključuje tutorijale</value>
+  </data>
+  <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
+    <value>Uključuje opsežnu dokumentaciju i praktične primjere za brzi početak.</value>
+  </data>
+  <data name="Integrated File Management" xml:space="preserve">
+    <value>Integrirano upravljanje datotekama</value>
+  </data>
+  <data name="Integration Testing Harness" xml:space="preserve">
+    <value>Okvir za integracijsko testiranje</value>
+  </data>
+  <data name="Intern Friendly" xml:space="preserve">
+    <value>Prijateljski prema praktikantima</value>
+  </data>
+  <data name="Interoperability" xml:space="preserve">
+    <value>Interoperabilnost</value>
+  </data>
+  <data name="Is it free to use Aiursoft Template?" xml:space="preserve">
+    <value>Je li besplatno koristiti Aiursoft Template?</value>
+  </data>
+  <data name="Job Queue &amp; Scheduling GUI" xml:space="preserve">
+    <value>Red poslova i GUI za raspoređivanje</value>
+  </data>
+  <data name="Join Discussions" xml:space="preserve">
+    <value>Pridružite se raspravama</value>
+  </data>
+  <data name="Join our community and start building today!" xml:space="preserve">
+    <value>Pridružite se našoj zajednici i počnite graditi već danas!</value>
+  </data>
+  <data name="Join our growing community of developers building the next generation of web applications." xml:space="preserve">
+    <value>Pridružite se našoj rastućoj zajednici programera koji grade web aplikacije nove generacije.</value>
+  </data>
+  <data name="K8s / Swarm Ready" xml:space="preserve">
+    <value>K8s / Swarm spremno</value>
+  </data>
+  <data name="Lint Check" xml:space="preserve">
+    <value>Provjera koda</value>
+  </data>
+  <data name="MIT Licence" xml:space="preserve">
+    <value>MIT licenca</value>
+  </data>
+  <data name="MIT License" xml:space="preserve">
+    <value>MIT licenca</value>
+  </data>
+  <data name="Maintain High Code Quality" xml:space="preserve">
+    <value>Očuvajte visoku kvalitetu koda</value>
+  </data>
+  <data name="Management Dashboard" xml:space="preserve">
+    <value>Upravljačka ploča</value>
+  </data>
+  <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
+    <value>Modeli se validiraju na klijentskoj i poslužiteljskoj strani na temelju anotacija podataka.</value>
+  </data>
+  <data name="Multi-timezone Handling" xml:space="preserve">
+    <value>Obrada više vremenskih zona</value>
+  </data>
+  <data name="Multiple Database Provider Support" xml:space="preserve">
+    <value>Podrška za više pružatelja baza podataka</value>
+  </data>
+  <data name="Multiple Projects" xml:space="preserve">
+    <value>Više projekata</value>
+  </data>
+  <data name="Needs CASL or similar" xml:space="preserve">
+    <value>Potreban je CASL ili slično</value>
+  </data>
+  <data name="Needs Celery + Flower" xml:space="preserve">
+    <value>Zahtijeva Celery + Flower</value>
+  </data>
+  <data name="Needs ESLint/Prettier setup" xml:space="preserve">
+    <value>Potrebno postavljanje ESLint/Prettier</value>
+  </data>
+  <data name="Needs Jetstream or Filament" xml:space="preserve">
+    <value>Potrebno je Jetstream ili Filament</value>
+  </data>
+  <data name="Needs Laravel Sail" xml:space="preserve">
+    <value>Potreban Laravel Sail</value>
+  </data>
+  <data name="Needs Medialibrary" xml:space="preserve">
+    <value>Potreban je Medialibrary</value>
+  </data>
+  <data name="Needs Passport or similar" xml:space="preserve">
+    <value>Zahtijeva Passport ili slično</value>
+  </data>
+  <data name="Needs Spatie or similar" xml:space="preserve">
+    <value>Potrebno Spatie ili slično</value>
+  </data>
+  <data name="Needs TypeORM or similar" xml:space="preserve">
+    <value>Potrebno TypeORM ili slično</value>
+  </data>
+  <data name="Needs config/plugins" xml:space="preserve">
+    <value>Potrebna konfiguracija/pluginovi</value>
+  </data>
+  <data name="Needs django-health-check package" xml:space="preserve">
+    <value>Potreban je django-health-check paket</value>
+  </data>
+  <data name="Needs third-party plugins" xml:space="preserve">
+    <value>Potrebni su dodaci trećih strana</value>
+  </data>
+  <data name="No dependency on any cloud vendor. Run anywhere, any time." xml:space="preserve">
+    <value>Bez ovisnosti o bilo kojem pružatelju cloud usluga. Pokrenite bilo gdje, bilo kada.</value>
+  </data>
+  <data name="OIDC &amp; SSO" xml:space="preserve">
+    <value>OIDC &amp; SSO</value>
+  </data>
+  <data name="ORM &amp; Migrations" xml:space="preserve">
+    <value>ORM i migracije</value>
+  </data>
+  <data name="Offline Capable" xml:space="preserve">
+    <value>Radi u offline načinu</value>
+  </data>
+  <data name="One Click Start" xml:space="preserve">
+    <value>Pokretanje jednim klikom</value>
+  </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>Otvoreni izvor</value>
+  </data>
+  <data name="OpenID Connect Integration" xml:space="preserve">
+    <value>OpenID Connect integracija</value>
+  </data>
+  <data name="Optimized Docker &amp; K8s config" xml:space="preserve">
+    <value>Optimizirana Docker i K8s konfiguracija</value>
+  </data>
+  <data name="Out-of-the-box" xml:space="preserve">
+    <value>Ugrađeno</value>
+  </data>
+  <data name="Permission discovery and sync" xml:space="preserve">
+    <value>Otkrivanje i sinkronizacija dopuštenja</value>
+  </data>
+  <data name="Pint or similar needed" xml:space="preserve">
+    <value>Pint ili slično potrebno</value>
+  </data>
+  <data name="Pre-configured /healthz and readiness probes" xml:space="preserve">
+    <value>Unaprijed konfigurirane /healthz i sonde spremnosti</value>
+  </data>
+  <data name="Pre-configured CI/CD pipelines specifically for GitLab." xml:space="preserve">
+    <value>Unaprijed konfigurirani CI/CD pipelineovi posebno za GitLab.</value>
+  </data>
+  <data name="Pre-configured and tested" xml:space="preserve">
+    <value>Unaprijed konfigurirano i testirano</value>
+  </data>
+  <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
+    <value>Unaprijed konfigurirani pipelineovi za dev/prod</value>
+  </data>
+  <data name="Quality Gate" xml:space="preserve">
+    <value>Kontrola kvalitete</value>
+  </data>
+  <data name="Quick setup with H2 database" xml:space="preserve">
+    <value>Brzo postavljanje s H2 bazom podataka</value>
+  </data>
+  <data name="Quick setup with NuGet packages" xml:space="preserve">
+    <value>Brza postavka pomoću NuGet paketa</value>
+  </data>
+  <data name="RBAC Authorization" xml:space="preserve">
+    <value>RBAC ovlaštenje</value>
+  </data>
+  <data name="Requires Laravel Socialite config" xml:space="preserve">
+    <value>Zahtijeva Laravel Socialite konfiguraciju</value>
+  </data>
+  <data name="Responsive Design" xml:space="preserve">
+    <value>Responzivni dizajn</value>
+  </data>
+  <data name="Robust Integration Testing" xml:space="preserve">
+    <value>Robusno integracijsko testiranje</value>
+  </data>
+  <data name="Runs without any internet connection required." xml:space="preserve">
+    <value>Radi bez ikakve potrebe za internetskom vezom.</value>
+  </data>
+  <data name="Scheduled Task Management" xml:space="preserve">
+    <value>Upravljanje zakazanim zadacima</value>
+  </data>
+  <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
+    <value>Besprijekorno se integrirajte s bilo kojim OpenID Connect pružateljem, uz automatsku sinkronizaciju uloga.</value>
+  </data>
+  <data name="Shift with confidence" xml:space="preserve">
+    <value>Pomaknite se s povjerenjem</value>
+  </data>
+  <data name="Simple &amp; Easy" xml:space="preserve">
+    <value>Jednostavno i lako</value>
+  </data>
+  <data name="Single Container" xml:space="preserve">
+    <value>Jedan kontejner</value>
+  </data>
+  <data name="Smart Configuration Overrides" xml:space="preserve">
+    <value>Pametna zamjena postavki</value>
+  </data>
+  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+    <value>Pametni tamni način rada koji se prilagođava postavkama sustava korisnika.</value>
+  </data>
+  <data name="Standard OpenID" xml:space="preserve">
+    <value>Standardni OpenID</value>
+  </data>
+  <data name="Standard implementation. Switch providers without compilation." xml:space="preserve">
+    <value>Standardna implementacija. Prebacite pružatelje bez kompilacije.</value>
+  </data>
+  <data name="Start Shipping Value." xml:space="preserve">
+    <value>Počnite isporučivati vrijednost.</value>
+  </data>
+  <data name="Start a new project" xml:space="preserve">
+    <value>Pokreni novi projekt</value>
+  </data>
+  <data name="Start with a single &apos;docker run&apos; command." xml:space="preserve">
+    <value>Pokrenite s jednom &apos;docker run&apos; naredbom.</value>
+  </data>
+  <data name="Starts without any configuration" xml:space="preserve">
+    <value>Pokreće se bez ikakve konfiguracije</value>
+  </data>
+  <data name="Stop Coding Boilerplate." xml:space="preserve">
+    <value>Prestanite pisati boilerplate.</value>
+  </data>
+  <data name="Strict Lint Rules" xml:space="preserve">
+    <value>Stroga pravila linta</value>
+  </data>
+  <data name="Strict Unit Testing" xml:space="preserve">
+    <value>Strogo testiranje jedinica</value>
+  </data>
+  <data name="Strict linting rules and zero warnings by default." xml:space="preserve">
+    <value>Stroga pravila lintinga i nula upozorenja po zadanoj postavci.</value>
+  </data>
+  <data name="Strict linting rules with 0 warnings in the default project." xml:space="preserve">
+    <value>Stroga pravila lintinga s 0 upozorenja u zadanom projektu.</value>
+  </data>
+  <data name="Strongly Consistent Linting" xml:space="preserve">
+    <value>Jako dosljedno lintiranje</value>
+  </data>
+  <data name="Supports JetBrains Rider for easy code style fixes." xml:space="preserve">
+    <value>Podržava JetBrains Rider za jednostavne ispravke stilova koda.</value>
+  </data>
+  <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
+    <value>Podržava i varijable okruženja i postavke temeljene na bazi podataka, s automatskom prednošću varijabli okruženja za besprijekorno preuzimanje.</value>
+  </data>
+  <data name="Task Runner" xml:space="preserve">
+    <value>Izvršitelj zadataka</value>
+  </data>
+  <data name="Terminus integration available" xml:space="preserve">
+    <value>Terminus integracija dostupna</value>
+  </data>
+  <data name="Test slices with MockMvc" xml:space="preserve">
+    <value>Test slices s MockMvc-om</value>
+  </data>
+  <data name="TestCase with test client" xml:space="preserve">
+    <value>TestCase s test klijentom</value>
+  </data>
+  <data name="Testing module available" xml:space="preserve">
+    <value>Modul za testiranje dostupan</value>
+  </data>
+  <data name="The Philosophy" xml:space="preserve">
+    <value>Filozofija</value>
+  </data>
+  <data name="The definitive, battle-tested .NET enterprise foundation. From Auth to AI, we&apos;ve solved the hard parts so you don&apos;t have to." xml:space="preserve">
+    <value>Definitivna, u praksi ispitana .NET podloga za poduzeća. Od autentifikacije do umjetne inteligencije, riješili smo najteže dijelove kako vi to ne biste morali.</value>
+  </data>
+  <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
+    <value>Traka za navigaciju automatski se prilagođava na temelju korisničkih uloga i dopuštenja.</value>
+  </data>
+  <data name="The template is built for easy deployment. It includes full Docker support, so you can containerize your app and run it anywhere. You can also deploy it directly to IIS, Azure App Service, or any server that supports ASP.NET Core." xml:space="preserve">
+    <value>Predložak je izrađen za jednostavno razmještanje. Uključuje potpunu podršku za Docker, pa možete kontejnerizirati svoju aplikaciju i pokrenuti je bilo gdje. Možete ga i izravno razmjestiti na IIS, Azure App Service ili bilo koji poslužitelj koji podržava ASP.NET Core.</value>
+  </data>
+  <data name="TimeZoneInfo API available" xml:space="preserve">
+    <value>Dostupan TimeZoneInfo API</value>
+  </data>
+  <data name="Trusted by production-grade applications including AnduinOS, StatHub, and Warp. We don&apos;t just share this code; we run our entire business on it." xml:space="preserve">
+    <value>Pouzdan od aplikacija proizvodne razine, uključujući AnduinOS, StatHub i Warp. Ne dijelimo samo ovaj kod; na njemu pokrećemo svoj cijeli posao.</value>
+  </data>
+  <data name="Unified Env" xml:space="preserve">
+    <value>Ujednačeno okruženje</value>
+  </data>
+  <data name="Unified Identity" xml:space="preserve">
+    <value>Ujednačeni identitet</value>
+  </data>
+  <data name="Usage" xml:space="preserve">
+    <value>Korištenje</value>
+  </data>
+  <data name="View on GitHub" xml:space="preserve">
+    <value>Pogledaj na GitHubu</value>
+  </data>
+  <data name="WebApplicationFactory available" xml:space="preserve">
+    <value>WebApplicationFactory dostupan</value>
+  </data>
+  <data name="What do I need to get started?" xml:space="preserve">
+    <value>Što mi je potrebno da bih počeo?</value>
+  </data>
+  <data name="Why choose Aiursoft Template?" xml:space="preserve">
+    <value>Zašto odabrati Aiursoft Template?</value>
+  </data>
+  <data name="Win/Lin/Mac" xml:space="preserve">
+    <value>Win/Lin/Mac</value>
+  </data>
+  <data name="Yes, Aiursoft Template is completely free and open-source under the MIT License. You can use it for personal and commercial projects without any cost." xml:space="preserve">
+    <value>Da, Aiursoft Template je potpuno besplatan i otvorenog koda pod MIT licencom. Možete ga koristiti za osobne i komercijalne projekte bez ikakvih troškova.</value>
+  </data>
+  <data name="You can get community support via GitHub Discussions. Please visit our" xml:space="preserve">
+    <value>Možete dobiti podršku zajednice putem GitHub rasprava. Posjetite našu</value>
+  </data>
+  <data name="You&apos;ll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
+    <value>Trebat će vam .NET 10 SDK, npm i vaš omiljeni IDE, poput Visual Studia ili JetBrains Ridera. Cjeloviti vodič za postavljanje možete pronaći u našoj dokumentaciji.</value>
+  </data>
+  <data name="Your enterprise users don&apos;t need to register repeatedly." xml:space="preserve">
+    <value>Vaši poduzetnički korisnici ne moraju se ponovno registrirati.</value>
+  </data>
+  <data name="Yubikey &amp; TOTP" xml:space="preserve">
+    <value>Yubikey &amp; TOTP</value>
+  </data>
+  <data name="Zero Config (SQLite)" xml:space="preserve">
+    <value>Nulta konfiguracija (SQLite)</value>
+  </data>
+  <data name="Zero Configuration" xml:space="preserve">
+    <value>Nulta konfiguracija</value>
+  </data>
+  <data name="Zero Tolerance Lint" xml:space="preserve">
+    <value>Lint bez tolerancije</value>
+  </data>
+  <data name="for any inquiries or to report issues." xml:space="preserve">
+    <value>za bilo kakve upite ili prijavu problema.</value>
+  </data>
+  <data name="is Free Software" xml:space="preserve">
+    <value>je besplatni softver</value>
+  </data>
+  <data name="java.time API available" xml:space="preserve">
+    <value>java.time API dostupan</value>
+  </data>
+
+</root>

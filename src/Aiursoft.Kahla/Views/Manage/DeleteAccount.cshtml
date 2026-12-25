@@ -1,0 +1,39 @@
+@inject IOptions<AppSettings> AppSettings
+@using Aiursoft.Kahla.Configuration
+@using Microsoft.Extensions.Options
+@model UiStackLayoutViewModel
+
+
+@if (AppSettings.Value.LocalEnabled)
+{
+    <h1 class="h3 mb-3">@Localizer["Delete Account"]</h1>
+}
+else
+{
+    <h1 class="h3 mb-3">@Localizer["Delete Account Data"]</h1>
+}
+
+<div class="card border-danger">
+    <div class="card-header bg-danger text-white">
+        <h5 class="card-title mb-0 text-white"><i class="align-middle me-2" data-lucide="alert-triangle"></i> @Localizer["Danger Zone"]</h5>
+    </div>
+    <div class="card-body">
+        <h5 class="text-danger">@Localizer["Are you sure you want to delete your account?"]</h5>
+        <p>
+            @Localizer["This action will permanently erase all your data from our servers. This includes your profile, comments, likes, and favorites. This action cannot be undone."]
+        </p>
+        <form asp-action="DeleteAccountPost" method="post" id="delete-form">
+            <button type="submit" class="btn btn-danger" id="delete-btn" disabled>
+                <i class="align-middle me-1" data-lucide="trash-2"></i> 
+                <span id="btn-text">@Localizer["Yes, delete my account"]</span> 
+                (<span id="countdown">10</span>s)
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">@Localizer["Cancel"]</a>
+        </form>
+    </div>
+</div>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    <script src="~/scripts/delete-account.js" asp-append-version="true"></script>
+}

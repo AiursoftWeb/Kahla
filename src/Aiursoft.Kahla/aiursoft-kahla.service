@@ -1,0 +1,17 @@
+[Unit]
+Description=Aiursoft Kahla Web Application
+After=network.target
+
+[Service]
+WorkingDirectory=/usr/share/aiursoft-kahla
+ExecStart=/usr/bin/dotnet /usr/share/aiursoft-kahla/Aiursoft.Kahla.dll --urls http://*:5000
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=aiursoft-kahla
+User=www-data
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=HOME=/var/lib/aiursoft-kahla
+
+[Install]
+WantedBy=multi-user.target

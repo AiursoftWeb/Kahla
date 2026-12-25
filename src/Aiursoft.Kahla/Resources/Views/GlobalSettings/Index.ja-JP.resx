@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>設定済み</value>
+  </data>
+  <data name="Configured - enter a new value to replace" xml:space="preserve">
+    <value>設定済み - 置き換えるには新しい値を入力してください</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Enter secret" xml:space="preserve">
+    <value>シークレットを入力</value>
+  </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>グローバル設定</value>
+  </data>
+  <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
+    <value>グローバルアプリケーション設定を管理します。構成のオーバーライドは読み取り専用です。</value>
+  </data>
+  <data name="Not configured" xml:space="preserve">
+    <value>未設定</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="Reset to default" xml:space="preserve">
+    <value>デフォルトに戻す</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Setting" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="System Configuration" xml:space="preserve">
+    <value>システム設定</value>
+  </data>
+  <data name="This setting is overridden by configuration." xml:space="preserve">
+    <value>この設定は構成によって上書きされています。</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="View Current File" xml:space="preserve">
+    <value>現在のファイルを表示</value>
+  </data>
+
+</root>

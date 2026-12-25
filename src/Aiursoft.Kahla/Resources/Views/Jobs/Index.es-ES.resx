@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="Background Jobs" xml:space="preserve">
+    <value>Trabajos en segundo plano</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Cancelado</value>
+  </data>
+  <data name="Creates test jobs in different queues (15-30s sleep, 10% failure rate). Jobs in different queues run in parallel." xml:space="preserve">
+    <value>Crea trabajos de prueba en colas diferentes (pausa de 15-30 s, tasa de fallo del 10 %). Los trabajos en colas diferentes se ejecutan en paralelo.</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Fallido</value>
+  </data>
+  <data name="Finished At" xml:space="preserve">
+    <value>Finalizado a las</value>
+  </data>
+  <data name="Job Name" xml:space="preserve">
+    <value>Nombre del trabajo</value>
+  </data>
+  <data name="Last run" xml:space="preserve">
+    <value>Última ejecución</value>
+  </data>
+  <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
+    <value>Supervisar y gestionar las colas de trabajos en segundo plano y su estado de ejecución.</value>
+  </data>
+  <data name="Monitor and manage background job queues. Trigger any registered job manually or let the scheduler run it automatically." xml:space="preserve">
+    <value>Vigila y gestiona las colas de trabajos en segundo plano. Ejecuta manualmente cualquier trabajo registrado o deja que el programador lo ejecute automáticamente.</value>
+  </data>
+  <data name="Never executed" xml:space="preserve">
+    <value>Nunca ejecutado</value>
+  </data>
+  <data name="New Job A" xml:space="preserve">
+    <value>Nuevo trabajo A</value>
+  </data>
+  <data name="New Job B" xml:space="preserve">
+    <value>Nuevo trabajo B</value>
+  </data>
+  <data name="No background jobs are registered. Add jobs using services.AddBackgroundJob&lt;TJob&gt;() in Startup.cs." xml:space="preserve">
+    <value>No hay trabajos en segundo plano registrados. Añada trabajos usando services.AddBackgroundJob&lt;TJob&gt;() en Startup.cs.</value>
+  </data>
+  <data name="No jobs" xml:space="preserve">
+    <value>Sin trabajos</value>
+  </data>
+  <data name="No jobs have run in the last hour." xml:space="preserve">
+    <value>No se han ejecutado trabajos en la última hora.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>Procesando</value>
+  </data>
+  <data name="Queue" xml:space="preserve">
+    <value>Cola</value>
+  </data>
+  <data name="Queue Name" xml:space="preserve">
+    <value>Nombre de cola</value>
+  </data>
+  <data name="Queued At" xml:space="preserve">
+    <value>Colocado en cola el</value>
+  </data>
+  <data name="Recent Execution History" xml:space="preserve">
+    <value>Historial de ejecuciones recientes</value>
+  </data>
+  <data name="Registered Jobs" xml:space="preserve">
+    <value>Trabajos registrados</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Éxito</value>
+  </data>
+  <data name="Trigger Now" xml:space="preserve">
+    <value>Ejecutar ahora</value>
+  </data>
+  <data name="last hour" xml:space="preserve">
+    <value>última hora</value>
+  </data>
+
+</root>

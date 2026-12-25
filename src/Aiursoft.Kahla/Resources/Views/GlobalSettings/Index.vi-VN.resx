@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>Hành động</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Đã cấu hình</value>
+  </data>
+  <data name="Configured - enter a new value to replace" xml:space="preserve">
+    <value>Đã cấu hình - nhập giá trị mới để thay thế</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Vô hiệu hóa</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="Enter secret" xml:space="preserve">
+    <value>Nhập bí mật</value>
+  </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>Cài đặt toàn cục</value>
+  </data>
+  <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
+    <value>Quản lý các cài đặt ứng dụng toàn cục. Các ghi đè cấu hình là chỉ đọc.</value>
+  </data>
+  <data name="Not configured" xml:space="preserve">
+    <value>Chưa cấu hình</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Đặt lại</value>
+  </data>
+  <data name="Reset to default" xml:space="preserve">
+    <value>Đặt lại về mặc định</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="Setting" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="System Configuration" xml:space="preserve">
+    <value>Cấu hình hệ thống</value>
+  </data>
+  <data name="This setting is overridden by configuration." xml:space="preserve">
+    <value>Cài đặt này bị ghi đè bởi cấu hình.</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Giá trị</value>
+  </data>
+  <data name="View Current File" xml:space="preserve">
+    <value>Xem tệp hiện tại</value>
+  </data>
+
+</root>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Access Denied" xml:space="preserve">
+    <value>प्रवेश अस्वीकृत</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>प्रशासक</value>
+  </data>
+  <data name="Administration" xml:space="preserve">
+    <value>प्रशासन</value>
+  </data>
+  <data name="Aiursoft Template" xml:space="preserve">
+    <value>Aiursoft टेम्पलेट</value>
+  </data>
+  <data name="Anonymous" xml:space="preserve">
+    <value>अनाम</value>
+  </data>
+  <data name="Background Jobs" xml:space="preserve">
+    <value>बैकग्राउंड जॉब्स</value>
+  </data>
+  <data name="Bad Request" xml:space="preserve">
+    <value>खराब अनुरोध</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>अवतार बदलें</value>
+  </data>
+  <data name="Change Password" xml:space="preserve">
+    <value>पासवर्ड बदलें</value>
+  </data>
+  <data name="Change Profile" xml:space="preserve">
+    <value>प्रोफ़ाइल बदलें</value>
+  </data>
+  <data name="Click to login" xml:space="preserve">
+    <value>लॉगिन करने के लिए क्लिक करें</value>
+  </data>
+  <data name="Create Role" xml:space="preserve">
+    <value>भूमिका बनाएं</value>
+  </data>
+  <data name="Create User" xml:space="preserve">
+    <value>उपयोगकर्ता बनाएं</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>डैशबोर्ड</value>
+  </data>
+  <data name="Delete Account" xml:space="preserve">
+    <value>खाता हटाएं</value>
+  </data>
+  <data name="Delete Role" xml:space="preserve">
+    <value>रोल हटाएं</value>
+  </data>
+  <data name="Delete User" xml:space="preserve">
+    <value>उपयोगकर्ता हटाएं</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>निर्देशिका</value>
+  </data>
+  <data name="Edit Role" xml:space="preserve">
+    <value>भूमिका संपादित करें</value>
+  </data>
+  <data name="Edit User" xml:space="preserve">
+    <value>उपयोगकर्ता संपादित करें</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>त्रुटि</value>
+  </data>
+  <data name="Features" xml:space="preserve">
+    <value>विशेषताएँ</value>
+  </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>सार्वभौम सेटिंग्स</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>होम</value>
+  </data>
+  <data name="Index" xml:space="preserve">
+    <value>सूची</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>जानकारी</value>
+  </data>
+  <data name="Internal Server Error" xml:space="preserve">
+    <value>आंतरिक सर्वर त्रुटि</value>
+  </data>
+  <data name="Lockout" xml:space="preserve">
+    <value>लॉकआउट</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>लॉगिन</value>
+  </data>
+  <data name="Login to get access to all features." xml:space="preserve">
+    <value>सभी सुविधाओं तक पहुँच पाने के लिए लॉगिन करें।</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>प्रबंधित करें</value>
+  </data>
+  <data name="Not Found" xml:space="preserve">
+    <value>नहीं मिला</value>
+  </data>
+  <data name="Permission Details" xml:space="preserve">
+    <value>अनुमति विवरण</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>अनुमतियाँ</value>
+  </data>
+  <data name="Personal" xml:space="preserve">
+    <value>व्यक्तिगत</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>प्रोफ़ाइल</value>
+  </data>
+  <data name="Profile Settings" xml:space="preserve">
+    <value>प्रोफ़ाइल सेटिंग्स</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>पंजीकरण करें</value>
+  </data>
+  <data name="Role Details" xml:space="preserve">
+    <value>भूमिका विवरण</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>भूमिकाएँ</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>सेटिंग्स</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>साइन आउट</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>सिस्टम</value>
+  </data>
+  <data name="System Info" xml:space="preserve">
+    <value>सिस्टम जानकारी</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>टेम्पलेट</value>
+  </data>
+  <data name="Unauthorized" xml:space="preserve">
+    <value>अनधिकृत</value>
+  </data>
+  <data name="User Details" xml:space="preserve">
+    <value>उपयोगकर्ता विवरण</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>उपयोगकर्ता</value>
+  </data>
+
+</root>
