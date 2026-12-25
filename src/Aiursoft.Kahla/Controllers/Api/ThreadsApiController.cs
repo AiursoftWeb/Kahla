@@ -2,6 +2,7 @@ using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.Kahla.Entities;
+using Aiursoft.Kahla.SDK;
 using Aiursoft.Kahla.SDK.Models;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
@@ -28,6 +29,7 @@ public class ThreadsApiController(
     UserManager<User> userManager,
     KahlaApiMapper mapper,
     StorageService storageService,
+    ChatStorageCleanupService chatStorageCleanup,
     SoftInviteTokenService softInviteTokens,
     MessageStorageService messageStorage,
     KahlaRealtimeHub realtimeHub) : ControllerBase
@@ -324,6 +326,25 @@ public class ThreadsApiController(
                 return this.Protocol(Code.InvalidInput, "Thread name cannot be empty.");
             }
             thread.Name = trimmed;
+        }
+
+        if (request.IconFilePath != null)
+        {
+            var normalizedIcon = ChatStorageCleanupService.NormalizeScopedLogicalPath(request.IconFilePath);
+            if (normalizedIcon == null ||
+                (normalizedIcon != KahlaConsts.DefaultAvatarPath &&
+                 !normalizedIcon.StartsWith($"thread-icons/{threadId}/", StringComparison.Ordinal)))
+            {
+                return this.Protocol(Code.InvalidInput, "Thread icon path must belong to this thread's icon folder.");
+            }
+
+            if (normalizedIcon != KahlaConsts.DefaultAvatarPath &&
+                !System.IO.File.Exists(storageService.GetFilePhysicalPath(normalizedIcon, isVault: false)))
+            {
+                return this.Protocol(Code.NotFound, "Uploaded thread icon file was not found.");
+            }
+
+            thread.IconFilePath = normalizedIcon;
         }
 
         if (request.AllowDirectJoinWithoutInvitation.HasValue)
@@ -633,6 +654,7 @@ public class ThreadsApiController(
         {
             realtimeHub.RemoveThreadChannel(threadId);
             await messageStorage.DeleteThreadPartitionAsync(threadId);
+            chatStorageCleanup.DeleteThreadStorageDirectories(threadId);
         }
         else
         {
@@ -798,6 +820,7 @@ public class ThreadsApiController(
         await dbContext.SaveChangesAsync();
         realtimeHub.RemoveThreadChannel(threadId);
         await messageStorage.DeleteThreadPartitionAsync(threadId);
+        chatStorageCleanup.DeleteThreadStorageDirectories(threadId);
         return this.Protocol(Code.JobDone, "Thread dissolved.");
     }
 }

@@ -44,6 +44,8 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
 
     public string StorageDirectory => _storageDirectory;
 
+    public IReadOnlyCollection<int> GetExistingPartitionIds() => _existingPartitions.Keys.ToArray();
+
     private void DiscoverExistingPartitions()
     {
         const string prefix = DatabaseName + "_";
