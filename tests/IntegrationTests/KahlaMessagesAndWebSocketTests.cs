@@ -117,6 +117,23 @@ public class KahlaMessagesAndWebSocketTests : TestBase
         return parsed;
     }
 
+    private static async Task SoftInviteAndJoinAsync(UserSession inviter, UserSession invitee, int threadId)
+    {
+        var issued = await ReadProtocolAsync<CreateSoftInviteResponse>(
+            await inviter.Client.PostAsJsonAsync($"/api/threads/{threadId}/soft-invite", new CreateSoftInviteRequest
+            {
+                InvitedUserId = invitee.UserId
+            }));
+        Assert.AreEqual(Code.JobDone, issued.Code);
+
+        var accepted = await ReadProtocolAsync<ThreadDetailResponse>(
+            await invitee.Client.PostAsJsonAsync("/api/threads/soft-invite/complete", new SoftInviteTokenRequest
+            {
+                Token = issued.Token
+            }));
+        Assert.AreEqual(Code.ResultShown, accepted.Code);
+    }
+
     [TestMethod]
     public void Utf8RunePreviewEncodingNeverCorruptsMultiByteCharacters()
     {
@@ -157,8 +174,7 @@ public class KahlaMessagesAndWebSocketTests : TestBase
                 AllowMembersSendMessages = false
             }));
         Assert.AreEqual(Code.ResultShown, group.Code);
-        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
-            await alice.Client.PostAsync($"/api/threads/{group.Id}/invite/{bob.UserId}", null))).Code);
+        await SoftInviteAndJoinAsync(alice, bob, group.Id);
 
         // Reading empty thread must NOT allocate empty ArrayDb partition files on disk
         var emptyMessages = await ReadProtocolAsync<ThreadMessagesResponse>(
@@ -303,12 +319,9 @@ public class KahlaMessagesAndWebSocketTests : TestBase
         var groupB = await ReadProtocolAsync<ThreadDetailResponse>(
             await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Group B" }));
 
-        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
-            await alice.Client.PostAsync($"/api/threads/{groupA.Id}/invite/{bob.UserId}", null))).Code);
-        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
-            await alice.Client.PostAsync($"/api/threads/{groupA.Id}/invite/{charlie.UserId}", null))).Code);
-        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
-            await alice.Client.PostAsync($"/api/threads/{groupB.Id}/invite/{bob.UserId}", null))).Code);
+        await SoftInviteAndJoinAsync(alice, bob, groupA.Id);
+        await SoftInviteAndJoinAsync(alice, charlie, groupA.Id);
+        await SoftInviteAndJoinAsync(alice, bob, groupB.Id);
 
         using var aliceWs = await ConnectWebSocketAsync(alice);
         using var bobWs = await ConnectWebSocketAsync(bob);

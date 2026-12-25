@@ -70,3 +70,25 @@ public class ThreadPublicView
     public DateTime CreateTime { get; init; }
     public bool Joined { get; init; }
 }
+
+public class CreateSoftInviteResponse : AiurResponse
+{
+    public required string Token { get; init; }
+    public int ThreadId { get; init; }
+    public required string ThreadName { get; init; }
+    public required string ThreadIconUrl { get; init; }
+    public required string InviterId { get; init; }
+    public required string InvitedUserId { get; init; }
+    public DateTime ExpireTime { get; init; }
+}
+
+public class SoftInvitePreviewResponse : AiurResponse
+{
+    public int ThreadId { get; init; }
+    public required string ThreadName { get; init; }
+    public required string ThreadIconUrl { get; init; }
+    public int MemberCount { get; init; }
+    public required UserPublicView Inviter { get; init; }
+    public DateTime ExpireTime { get; init; }
+    public bool AlreadyJoined { get; init; }
+}

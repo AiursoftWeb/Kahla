@@ -54,6 +54,20 @@ public class PromoteMemberRequest
     public UserThreadRole Role { get; set; }
 }
 
+public class CreateSoftInviteRequest
+{
+    [Required]
+    [StringLength(64, MinimumLength = 1)]
+    public required string InvitedUserId { get; set; }
+}
+
+public class SoftInviteTokenRequest
+{
+    [Required]
+    [StringLength(4096, MinimumLength = 1)]
+    public required string Token { get; set; }
+}
+
 public class RegisterDeviceRequest
 {
     [Required]

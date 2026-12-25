@@ -356,6 +356,38 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
         }
     }
 
+    public async Task NotifyUserThreadUpdatedAsync(
+        string userId,
+        int threadId,
+        int totalCount,
+        string? lastMessagePreview,
+        DateTime? lastMessageTime,
+        string? lastMessageSenderId)
+    {
+        AsyncObservable<UserChannelEvent>? userChannel;
+        lock (_routingLock)
+        {
+            _userChannels.TryGetValue(userId, out userChannel);
+        }
+
+        if (userChannel == null)
+        {
+            return;
+        }
+
+        var json = SerializeFrame(new WsServerFrame
+        {
+            Type = WsFrameTypes.ThreadUpdated,
+            ThreadId = threadId,
+            TotalCount = totalCount,
+            LastMessagePreview = lastMessagePreview,
+            LastMessageTime = lastMessageTime,
+            SenderId = lastMessageSenderId,
+            AtMe = false
+        });
+        await userChannel.BroadcastAsync(new UserChannelEvent(threadId, json));
+    }
+
     public void DetachUserFromThread(string userId, int threadId)
     {
         lock (_routingLock)
