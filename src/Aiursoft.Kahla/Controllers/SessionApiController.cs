@@ -1,6 +1,11 @@
+using Aiursoft.AiurProtocol.Models;
+using Aiursoft.AiurProtocol.Server;
+using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.Kahla.Authorization;
 using Aiursoft.Kahla.Configuration;
 using Aiursoft.Kahla.Entities;
+using Aiursoft.Kahla.SDK.Models.AddressModels;
+using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.WebTools.Attributes;
@@ -15,6 +20,8 @@ namespace Aiursoft.Kahla.Controllers;
 [LimitPerMin]
 [Route("api/session")]
 [ApiController]
+[ApiExceptionHandler(PassthroughRemoteErrors = true, PassthroughAiurServerException = true)]
+[ApiModelStateChecker]
 public class SessionApiController(
     UserManager<User> userManager,
     StorageService storageService,
@@ -61,10 +68,55 @@ public class SessionApiController(
             userName = user.UserName,
             displayName = user.DisplayName,
             email = user.Email,
+            bio = user.Bio,
             avatarUrl,
             canAccessAdmin,
             authProvider = appSettings.Value.AuthProvider,
             projectName
         });
+    }
+
+    [HttpGet("preferences")]
+    public async Task<IActionResult> GetPreferences()
+    {
+        var user = await userManager.GetUserAsync(User);
+        if (user == null)
+        {
+            return Unauthorized();
+        }
+
+        return this.Protocol(new UserPreferencesView
+        {
+            Code = Code.ResultShown,
+            Message = "Successfully retrieved chat preferences.",
+            Bio = user.Bio,
+            ThemeId = user.ThemeId,
+            AllowHardInvitation = user.AllowHardInvitation,
+            AllowSearchByName = user.AllowSearchByName,
+            EnableEmailNotification = user.EnableEmailNotification,
+            EnableEnterToSendMessage = user.EnableEnterToSendMessage,
+            EnableHideMyOnlineStatus = user.EnableHideMyOnlineStatus
+        });
+    }
+
+    [HttpPut("preferences")]
+    public async Task<IActionResult> UpdatePreferences([FromBody] UpdateChatPreferencesRequest request)
+    {
+        var user = await userManager.GetUserAsync(User);
+        if (user == null)
+        {
+            return Unauthorized();
+        }
+
+        if (request.Bio != null) user.Bio = request.Bio.Trim();
+        if (request.ThemeId.HasValue) user.ThemeId = request.ThemeId.Value;
+        if (request.AllowHardInvitation.HasValue) user.AllowHardInvitation = request.AllowHardInvitation.Value;
+        if (request.AllowSearchByName.HasValue) user.AllowSearchByName = request.AllowSearchByName.Value;
+        if (request.EnableEmailNotification.HasValue) user.EnableEmailNotification = request.EnableEmailNotification.Value;
+        if (request.EnableEnterToSendMessage.HasValue) user.EnableEnterToSendMessage = request.EnableEnterToSendMessage.Value;
+        if (request.EnableHideMyOnlineStatus.HasValue) user.EnableHideMyOnlineStatus = request.EnableHideMyOnlineStatus.Value;
+
+        await userManager.UpdateAsync(user);
+        return this.Protocol(Code.JobDone, "Chat preferences updated.");
     }
 }

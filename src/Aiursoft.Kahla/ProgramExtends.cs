@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
+using Aiursoft.Kahla.Services.Push;
 using System.Diagnostics.CodeAnalysis;
 
 namespace Aiursoft.Kahla;
@@ -62,6 +63,9 @@ public static class ProgramExtends
         
         var settingsService = services.GetRequiredService<GlobalSettingsService>();
         await settingsService.SeedSettingsAsync();
+
+        var vapidKeyService = services.GetRequiredService<VapidKeyService>();
+        await vapidKeyService.EnsureKeysInitializedAsync();
 
         var shouldSeed = await ShouldSeedAsync(db);
         if (!shouldSeed)

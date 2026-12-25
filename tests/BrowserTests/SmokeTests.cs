@@ -60,8 +60,10 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync(email);
 
         await Page.Locator("a.kahla-nav-link[data-route='about']").ClickAsync();
+        await Expect(Page.Locator("#view-about")).ToBeVisibleAsync();
         await Expect(Page.Locator("#about-admin-btn")).ToBeHiddenAsync();
     }
 
