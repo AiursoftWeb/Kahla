@@ -10,6 +10,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Aiursoft.AiurProtocol.Server" Version="10.0.42" />
     <PackageReference Include="Aiursoft.ClickhouseLoggerProvider" Version="10.0.32" />
     <PackageReference Include="Aiursoft.DbTools.Switchable" Version="10.0.33" />
     <PackageReference Include="Aiursoft.Dotlang.Analyzers" Version="10.0.79">
@@ -33,6 +34,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Aiursoft.Kahla.InMemory\Aiursoft.Kahla.InMemory.csproj" />
     <ProjectReference Include="..\Aiursoft.Kahla.MySql\Aiursoft.Kahla.MySql.csproj" />
+    <ProjectReference Include="..\Aiursoft.Kahla.SDK\Aiursoft.Kahla.SDK.csproj" />
     <ProjectReference Include="..\Aiursoft.Kahla.Sqlite\Aiursoft.Kahla.Sqlite.csproj" />
   </ItemGroup>
   <Target Name="PrepareFrontendResources" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true'">

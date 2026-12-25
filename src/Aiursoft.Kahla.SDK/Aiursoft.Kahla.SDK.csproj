@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <Version>10.1.0</Version>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Aiursoft.Kahla.SDK</AssemblyName>
+    <RootNamespace>Aiursoft.Kahla.SDK</RootNamespace>
+    <IsTestProject>false</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Company>Aiursoft</Company>
+    <Product>Aiursoft.Kahla.SDK</Product>
+    <Description>Shared models and AiurProtocol contracts for Aiursoft Kahla.</Description>
+    <PackageId>Aiursoft.Kahla.SDK</PackageId>
+    <PackageTags>aiursoft kahla sdk</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/aiursoftweb/kahla</PackageProjectUrl>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/aiursoftweb/kahla.git</RepositoryUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aiursoft.AiurProtocol" Version="10.0.34" />
+  </ItemGroup>
+</Project>

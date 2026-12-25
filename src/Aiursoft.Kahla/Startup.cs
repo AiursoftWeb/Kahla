@@ -1,3 +1,4 @@
+using Aiursoft.AiurProtocol.Server;
 using Aiursoft.CSTools.Tools;
 using Aiursoft.Canon.TaskQueue;
 using Aiursoft.Canon.BackgroundJobs;
@@ -71,6 +72,7 @@ public class Startup : IWebStartup
 
         // Controllers and localization
         services.AddControllersWithViews()
+            .AddAiurProtocol()
             .AddNewtonsoftJson(options =>
             {
                 options.SerializerSettings.DateTimeZoneHandling = DateTimeZoneHandling.Utc;

@@ -10,6 +10,8 @@ public class SettingsMap
     public const string ProjectLogo = "ProjectLogo";
     public const string AllowUserAdjustNickname = "Allow_User_Adjust_Nickname";
     public const string Icp = "Icp";
+    public const string VapidPublicKey = "VapidPublicKey";
+    public const string VapidPrivateKey = "VapidPrivateKey";
     public const string DummyNumber = "DummyNumber";
     public const string DummyChoice = "DummyChoice";
 
@@ -71,6 +73,22 @@ public class SettingsMap
             Name = Localizer["ICP Number"],
             Description = Localizer["The ICP license number for China mainland users. Leave empty to hide."],
             Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = VapidPublicKey,
+            Name = Localizer["Web Push VAPID Public Key"],
+            Description = Localizer["Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = VapidPrivateKey,
+            Name = Localizer["Web Push VAPID Private Key"],
+            Description = Localizer["Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty."],
+            Type = SettingType.Secret,
             DefaultValue = ""
         },
         new GlobalSettingDefinition

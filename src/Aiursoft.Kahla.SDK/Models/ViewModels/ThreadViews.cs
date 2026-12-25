@@ -1,0 +1,65 @@
+using Aiursoft.AiurProtocol.Models;
+
+namespace Aiursoft.Kahla.SDK.Models.ViewModels;
+
+public class ThreadSummaryView
+{
+    public int Id { get; init; }
+    public required string Name { get; init; }
+    public required string IconFilePath { get; init; }
+    public required string IconUrl { get; init; }
+    public bool IsDirectMessage { get; init; }
+    public string? OwnerUserId { get; init; }
+    public UserThreadRole MyRole { get; init; }
+    public bool Muted { get; init; }
+    public bool Pinned { get; init; }
+    public bool Banned { get; init; }
+    public int ReadMessageIndex { get; init; }
+    public int MemberCount { get; init; }
+    public DateTime CreateTime { get; init; }
+    public UserPublicView? PeerUser { get; init; }
+}
+
+public class ThreadDetailResponse : AiurResponse
+{
+    public int Id { get; init; }
+    public required string Name { get; init; }
+    public required string IconFilePath { get; init; }
+    public required string IconUrl { get; init; }
+    public bool IsDirectMessage { get; init; }
+    public string? OwnerUserId { get; init; }
+    public bool AllowDirectJoinWithoutInvitation { get; init; }
+    public bool AllowSearchByName { get; init; }
+    public bool AllowMemberSoftInvitation { get; init; }
+    public bool AllowMembersSendMessages { get; init; }
+    public bool AllowMembersEnlistAllMembers { get; init; }
+    public UserThreadRole MyRole { get; init; }
+    public bool Muted { get; init; }
+    public bool Pinned { get; init; }
+    public bool Banned { get; init; }
+    public int ReadMessageIndex { get; init; }
+    public int MemberCount { get; init; }
+    public DateTime CreateTime { get; init; }
+    public UserPublicView? PeerUser { get; init; }
+}
+
+public class ThreadMemberView
+{
+    public required UserPublicView User { get; init; }
+    public UserThreadRole Role { get; init; }
+    public bool IsOwner { get; init; }
+    public bool Banned { get; init; }
+    public DateTime JoinTime { get; init; }
+}
+
+public class ThreadPublicView
+{
+    public int Id { get; init; }
+    public required string Name { get; init; }
+    public required string IconFilePath { get; init; }
+    public required string IconUrl { get; init; }
+    public bool AllowDirectJoinWithoutInvitation { get; init; }
+    public int MemberCount { get; init; }
+    public DateTime CreateTime { get; init; }
+    public bool Joined { get; init; }
+}
