@@ -34,7 +34,8 @@ public class AppShellControllerTests : TestBase
         appResponse.EnsureSuccessStatusCode();
         var appHtml = await appResponse.Content.ReadAsStringAsync();
         Assert.Contains("kahla-root", appHtml);
-        Assert.Contains("/app/app.js", appHtml);
+        Assert.Contains("<base href=\"/app\"", appHtml);
+        Assert.Contains("type=\"module\"", appHtml);
 
         var sessionResponse = await Http.GetAsync("/api/session/me");
         sessionResponse.EnsureSuccessStatusCode();

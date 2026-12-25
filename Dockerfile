@@ -15,6 +15,19 @@ RUN npm ci --registry "$NPM_REGISTRY" --prefix "${CSPROJ_PATH}wwwroot" --logleve
 COPY ${CSPROJ_PATH}wwwroot/build.mjs /src/${CSPROJ_PATH}wwwroot/build.mjs
 RUN npm run build --prefix "${CSPROJ_PATH}wwwroot"
 
+# ============
+# Prepare Angular Consumer Frontend Environment
+FROM --platform=$BUILDPLATFORM hub.aiursoft.com/node:24-alpine AS angular-env
+ARG FRONTEND_PATH="./src/Aiursoft.Kahla.Frontend/"
+ARG NPM_REGISTRY=https://registry.npmjs.org/
+WORKDIR /src
+COPY ${FRONTEND_PATH}package.json ${FRONTEND_PATH}package-lock.json ${FRONTEND_PATH}.npmrc* /src/${FRONTEND_PATH}
+RUN npm ci --include=dev --registry "$NPM_REGISTRY" --prefix "${FRONTEND_PATH}" --loglevel verbose
+COPY ${FRONTEND_PATH}angular.json ${FRONTEND_PATH}tsconfig.json ${FRONTEND_PATH}tsconfig.app.json /src/${FRONTEND_PATH}
+COPY ${FRONTEND_PATH}public /src/${FRONTEND_PATH}public
+COPY ${FRONTEND_PATH}src /src/${FRONTEND_PATH}src
+RUN npm run build --prefix "${FRONTEND_PATH}"
+
 # ============================
 # Prepare Building Environment
 FROM --platform=$BUILDPLATFORM hub.aiursoft.com/aiursoft/internalimages/dotnet AS build-env
@@ -25,8 +38,9 @@ ARG NUGET_SOURCE=https://api.nuget.org/v3/index.json
 
 WORKDIR /src
 COPY . .
-# Copy node_modules from npm-env
+# Copy node_modules from npm-env and compiled Angular SPA from angular-env
 COPY --from=npm-env /src/${CSPROJ_PATH}wwwroot/node_modules /src/${CSPROJ_PATH}wwwroot/node_modules
+COPY --from=angular-env /src/${CSPROJ_PATH}wwwroot/app /src/${CSPROJ_PATH}wwwroot/app
 
 # Build
 RUN if [ "$TARGETARCH" = "arm64" ]; then \

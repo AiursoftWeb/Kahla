@@ -1,0 +1,15 @@
+import { Routes } from '@angular/router';
+import { ConversationsPageComponent } from './features/conversations/conversations-page.component';
+import { ContactsPageComponent } from './features/contacts/contacts-page.component';
+import { SettingsPageComponent } from './features/settings/settings-page.component';
+import { AboutPageComponent } from './features/about/about-page.component';
+
+export const routes: Routes = [
+  { path: '', redirectTo: 'conversations', pathMatch: 'full' },
+  { path: 'conversations', component: ConversationsPageComponent },
+  { path: 'conversations/:threadId', component: ConversationsPageComponent },
+  { path: 'contacts', component: ContactsPageComponent },
+  { path: 'settings', component: SettingsPageComponent },
+  { path: 'about', component: AboutPageComponent },
+  { path: '**', redirectTo: 'conversations' }
+];

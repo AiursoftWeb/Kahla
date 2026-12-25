@@ -1,0 +1,333 @@
+import { Injectable } from '@angular/core';
+import { ChatMessageCommit, OutboxCommit, ThreadSummary } from '../models/api.models';
+
+const DB_NAME = 'kahla-offline-v1';
+const DB_VERSION = 1;
+
+const STORE_THREADS = 'threads';
+const STORE_MESSAGES = 'messages';
+const STORE_OUTBOX = 'outbox';
+const STORE_META = 'meta';
+
+/**
+ * Native browser IndexedDB persistence mirroring ArrayDb's [threadId, offset] layout
+ * plus a persistent offline outbox queue for instant offline thread switching and tunnel resilience.
+ */
+@Injectable({ providedIn: 'root' })
+export class KahlaIndexedDbService {
+  private dbPromise: Promise<IDBDatabase | null> | null = null;
+  private readonly memThreads = new Map<number, ThreadSummary>();
+  private readonly memMessages = new Map<number, Map<number, ChatMessageCommit>>();
+  private readonly memOutbox = new Map<string, OutboxCommit>();
+  private readonly memMeta = new Map<string, unknown>();
+
+  private open(): Promise<IDBDatabase | null> {
+    if (this.dbPromise) {
+      return this.dbPromise;
+    }
+
+    if (typeof indexedDB === 'undefined') {
+      this.dbPromise = Promise.resolve(null);
+      return this.dbPromise;
+    }
+
+    this.dbPromise = new Promise<IDBDatabase | null>((resolve) => {
+      try {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains(STORE_THREADS)) {
+            db.createObjectStore(STORE_THREADS, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(STORE_MESSAGES)) {
+            db.createObjectStore(STORE_MESSAGES, { keyPath: ['threadId', 'offset'] });
+          }
+          if (!db.objectStoreNames.contains(STORE_OUTBOX)) {
+            const outboxStore = db.createObjectStore(STORE_OUTBOX, { keyPath: 'id' });
+            outboxStore.createIndex('by_thread', 'threadId', { unique: false });
+          }
+          if (!db.objectStoreNames.contains(STORE_META)) {
+            db.createObjectStore(STORE_META, { keyPath: 'key' });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+
+    return this.dbPromise;
+  }
+
+  async getMeta<T>(key: string): Promise<T | null> {
+    const db = await this.open();
+    if (!db) {
+      return (this.memMeta.get(key) as T) ?? null;
+    }
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_META, 'readonly');
+      const req = tx.objectStore(STORE_META).get(key);
+      req.onsuccess = () => resolve((req.result?.value as T) ?? null);
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  async setMeta<T>(key: string, value: T): Promise<void> {
+    this.memMeta.set(key, value);
+    const db = await this.open();
+    if (!db) return;
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE_META, 'readwrite');
+      tx.objectStore(STORE_META).put({ key, value });
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  }
+
+  async getThreads(): Promise<ThreadSummary[]> {
+    const db = await this.open();
+    if (!db) {
+      return Array.from(this.memThreads.values());
+    }
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_THREADS, 'readonly');
+      const req = tx.objectStore(STORE_THREADS).getAll();
+      req.onsuccess = () => resolve((req.result as ThreadSummary[]) ?? []);
+      req.onerror = () => resolve([]);
+    });
+  }
+
+  async replaceThreads(threads: ThreadSummary[]): Promise<void> {
+    this.memThreads.clear();
+    for (const t of threads) {
+      this.memThreads.set(t.id, t);
+    }
+    const db = await this.open();
+    if (!db) return;
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE_THREADS, 'readwrite');
+      const store = tx.objectStore(STORE_THREADS);
+      store.clear();
+      for (const t of threads) {
+        store.put(t);
+      }
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  }
+
+  async putThread(thread: ThreadSummary): Promise<void> {
+    this.memThreads.set(thread.id, thread);
+    const db = await this.open();
+    if (!db) return;
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE_THREADS, 'readwrite');
+      tx.objectStore(STORE_THREADS).put(thread);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  }
+
+  async deleteThreadData(threadId: number): Promise<void> {
+    this.memThreads.delete(threadId);
+    this.memMessages.delete(threadId);
+    for (const [id, item] of this.memOutbox.entries()) {
+      if (item.threadId === threadId) {
+        this.memOutbox.delete(id);
+      }
+    }
+
+    const db = await this.open();
+    if (!db) return;
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction([STORE_THREADS, STORE_MESSAGES, STORE_OUTBOX], 'readwrite');
+      tx.objectStore(STORE_THREADS).delete(threadId);
+      tx.objectStore(STORE_MESSAGES).delete(IDBKeyRange.bound([threadId, 0], [threadId, Number.MAX_SAFE_INTEGER]));
+
+      const outboxIdx = tx.objectStore(STORE_OUTBOX).index('by_thread');
+      const cursorReq = outboxIdx.openKeyCursor(IDBKeyRange.only(threadId));
+      cursorReq.onsuccess = () => {
+        const cursor = cursorReq.result;
+        if (cursor) {
+          tx.objectStore(STORE_OUTBOX).delete(cursor.primaryKey);
+          cursor.continue();
+        }
+      };
+
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  }
+
+  async putMessagesBatch(commits: ChatMessageCommit[]): Promise<void> {
+    if (commits.length === 0) return;
+
+    for (const c of commits) {
+      let bucket = this.memMessages.get(c.threadId);
+      if (!bucket) {
+        bucket = new Map();
+        this.memMessages.set(c.threadId, bucket);
+      }
+      bucket.set(c.offset, c);
+    }
+
+    const db = await this.open();
+    if (!db) return;
+
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE_MESSAGES, 'readwrite');
+      const store = tx.objectStore(STORE_MESSAGES);
+      for (const c of commits) {
+        store.put(c);
+      }
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  }
+
+  async getThreadTail(threadId: number, limit = 80): Promise<ChatMessageCommit[]> {
+    const db = await this.open();
+    if (!db) {
+      const bucket = this.memMessages.get(threadId);
+      if (!bucket) return [];
+      return Array.from(bucket.values())
+        .sort((a, b) => a.offset - b.offset)
+        .slice(-limit);
+    }
+
+    return new Promise((resolve) => {
+      const results: ChatMessageCommit[] = [];
+      const tx = db.transaction(STORE_MESSAGES, 'readonly');
+      const range = IDBKeyRange.bound([threadId, 0], [threadId, Number.MAX_SAFE_INTEGER]);
+      const req = tx.objectStore(STORE_MESSAGES).openCursor(range, 'prev');
+      req.onsuccess = () => {
+        const cursor = req.result;
+        if (cursor && results.length < limit) {
+          results.push(cursor.value as ChatMessageCommit);
+          cursor.continue();
+        } else {
+          results.reverse();
+          resolve(results);
+        }
+      };
+      req.onerror = () => resolve([]);
+    });
+  }
+
+  async getThreadRange(threadId: number, startOffset: number, endOffsetInclusive: number): Promise<ChatMessageCommit[]> {
+    if (endOffsetInclusive < startOffset) return [];
+    const db = await this.open();
+    if (!db) {
+      const bucket = this.memMessages.get(threadId);
+      if (!bucket) return [];
+      return Array.from(bucket.values())
+        .filter((m) => m.offset >= startOffset && m.offset <= endOffsetInclusive)
+        .sort((a, b) => a.offset - b.offset);
+    }
+
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_MESSAGES, 'readonly');
+      const range = IDBKeyRange.bound([threadId, startOffset], [threadId, endOffsetInclusive]);
+      const req = tx.objectStore(STORE_MESSAGES).getAll(range);
+      req.onsuccess = () => resolve((req.result as ChatMessageCommit[]) ?? []);
+      req.onerror = () => resolve([]);
+    });
+  }
+
+  /**
+   * Returns the next offset to pull (highest cached offset + 1), or 0 if no messages are cached.
+   */
+  async getPulledOffset(threadId: number): Promise<number> {
+    const db = await this.open();
+    if (!db) {
+      const bucket = this.memMessages.get(threadId);
+      if (!bucket || bucket.size === 0) return 0;
+      let max = -1;
+      for (const offset of bucket.keys()) {
+        if (offset > max) max = offset;
+      }
+      return max + 1;
+    }
+
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_MESSAGES, 'readonly');
+      const range = IDBKeyRange.bound([threadId, 0], [threadId, Number.MAX_SAFE_INTEGER]);
+      const req = tx.objectStore(STORE_MESSAGES).openKeyCursor(range, 'prev');
+      req.onsuccess = () => {
+        const cursor = req.result;
+        if (!cursor) {
+          resolve(0);
+          return;
+        }
+        const key = cursor.key as [number, number];
+        resolve(key[1] + 1);
+      };
+      req.onerror = () => resolve(0);
+    });
+  }
+
+  async putOutboxItem(item: OutboxCommit): Promise<void> {
+    this.memOutbox.set(item.id, item);
+    const db = await this.open();
+    if (!db) return;
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE_OUTBOX, 'readwrite');
+      tx.objectStore(STORE_OUTBOX).put(item);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  }
+
+  async deleteOutboxItems(ids: string[]): Promise<void> {
+    if (ids.length === 0) return;
+    for (const id of ids) {
+      this.memOutbox.delete(id);
+    }
+    const db = await this.open();
+    if (!db) return;
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE_OUTBOX, 'readwrite');
+      const store = tx.objectStore(STORE_OUTBOX);
+      for (const id of ids) {
+        store.delete(id);
+      }
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  }
+
+  async getAllOutbox(): Promise<OutboxCommit[]> {
+    const db = await this.open();
+    if (!db) {
+      return Array.from(this.memOutbox.values()).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    }
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_OUTBOX, 'readonly');
+      const req = tx.objectStore(STORE_OUTBOX).getAll();
+      req.onsuccess = () => {
+        const list = ((req.result as OutboxCommit[]) ?? []).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+        resolve(list);
+      };
+      req.onerror = () => resolve([]);
+    });
+  }
+
+  async clearAll(): Promise<void> {
+    this.memThreads.clear();
+    this.memMessages.clear();
+    this.memOutbox.clear();
+    this.memMeta.clear();
+    const db = await this.open();
+    if (!db) return;
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction([STORE_THREADS, STORE_MESSAGES, STORE_OUTBOX, STORE_META], 'readwrite');
+      tx.objectStore(STORE_THREADS).clear();
+      tx.objectStore(STORE_MESSAGES).clear();
+      tx.objectStore(STORE_OUTBOX).clear();
+      tx.objectStore(STORE_META).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  }
+}

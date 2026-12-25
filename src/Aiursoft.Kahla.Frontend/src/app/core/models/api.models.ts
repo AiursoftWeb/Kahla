@@ -1,0 +1,254 @@
+export interface AiurResponse {
+  code: number;
+  message: string;
+}
+
+export interface AiurCollection<T> extends AiurResponse {
+  items: T[];
+}
+
+export interface AiurValue<T> extends AiurResponse {
+  value: T;
+}
+
+export interface SessionMe {
+  id: string;
+  userName: string;
+  displayName: string;
+  email: string;
+  bio: string | null;
+  avatarUrl: string;
+  canAccessAdmin: boolean;
+  authProvider: string;
+  projectName: string;
+}
+
+export interface UserPublicView {
+  id: string;
+  userName: string;
+  displayName: string;
+  bio: string | null;
+  avatarRelativePath: string;
+  avatarUrl: string;
+  creationTime: string;
+}
+
+export interface UserPreferences extends AiurResponse {
+  bio: string | null;
+  themeId: number;
+  allowHardInvitation: boolean;
+  allowSearchByName: boolean;
+  enableEmailNotification: boolean;
+  enableEnterToSendMessage: boolean;
+  enableHideMyOnlineStatus: boolean;
+}
+
+export type UserThreadRole = 0 | 1; // 0 = Member, 1 = Admin
+
+export interface ThreadSummary {
+  id: number;
+  name: string;
+  iconFilePath: string;
+  iconUrl: string;
+  isDirectMessage: boolean;
+  ownerUserId: string | null;
+  myRole: UserThreadRole;
+  muted: boolean;
+  pinned: boolean;
+  banned: boolean;
+  readMessageIndex: number;
+  totalMessageCount: number;
+  unreadCount: number;
+  lastMessagePreview: string | null;
+  lastMessageTime: string | null;
+  lastMessageSenderId: string | null;
+  memberCount: number;
+  createTime: string;
+  peerUser: UserPublicView | null;
+}
+
+export interface ThreadDetail extends AiurResponse {
+  id: number;
+  name: string;
+  iconFilePath: string;
+  iconUrl: string;
+  isDirectMessage: boolean;
+  ownerUserId: string | null;
+  allowDirectJoinWithoutInvitation: boolean;
+  allowSearchByName: boolean;
+  allowMemberSoftInvitation: boolean;
+  allowMembersSendMessages: boolean;
+  allowMembersEnlistAllMembers: boolean;
+  myRole: UserThreadRole;
+  muted: boolean;
+  pinned: boolean;
+  banned: boolean;
+  readMessageIndex: number;
+  totalMessageCount: number;
+  unreadCount: number;
+  memberCount: number;
+  createTime: string;
+  peerUser: UserPublicView | null;
+}
+
+export interface ThreadMember {
+  user: UserPublicView;
+  role: UserThreadRole;
+  isOwner: boolean;
+  banned: boolean;
+  joinTime: string;
+}
+
+export interface ThreadPublicView {
+  id: number;
+  name: string;
+  iconFilePath: string;
+  iconUrl: string;
+  allowDirectJoinWithoutInvitation: boolean;
+  memberCount: number;
+  createTime: string;
+  joined: boolean;
+}
+
+export interface ChatMessageCommit {
+  id: string;
+  offset: number;
+  threadId: number;
+  senderId: string;
+  senderDisplayName: string;
+  senderAvatarUrl: string;
+  content: string;
+  preview: string;
+  ats: string[];
+  flags: number;
+  sendTime: string;
+}
+
+export interface OutboxCommit {
+  id: string;
+  threadId: number;
+  content: string;
+  preview: string;
+  ats: string[];
+  flags: number;
+  createdAt: string;
+  status: 'pending' | 'sending' | 'failed';
+  errorMessage?: string;
+}
+
+export interface ThreadMessagesResponse extends AiurResponse {
+  threadId: number;
+  totalCount: number;
+  startOffset: number;
+  messages: ChatMessageCommit[];
+}
+
+export interface SendMessageResponse extends AiurResponse {
+  threadId: number;
+  startOffset: number;
+  totalCount: number;
+  messages: ChatMessageCommit[];
+}
+
+export interface PushMessageCommitInput {
+  id?: string;
+  content: string;
+  preview?: string;
+  ats?: string[];
+  flags?: number;
+}
+
+export interface WsClientFrame {
+  type: 'subscribe' | 'unsubscribe' | 'push' | 'mark_read' | 'ping';
+  threadId?: number;
+  start?: number;
+  take?: number;
+  readMessageIndex?: number;
+  commits?: PushMessageCommitInput[];
+}
+
+export interface WsServerFrame {
+  type: 'subscribed' | 'unsubscribed' | 'messages' | 'thread_updated' | 'read_updated' | 'pong' | 'error';
+  threadId?: number;
+  totalCount?: number;
+  startOffset?: number;
+  readMessageIndex?: number;
+  unreadCount?: number;
+  messages?: ChatMessageCommit[];
+  lastMessagePreview?: string;
+  lastMessageTime?: string;
+  senderId?: string;
+  atMe?: boolean;
+  errorCode?: string;
+  message?: string;
+}
+
+export interface ContactView {
+  user: UserPublicView;
+  addTime: string;
+}
+
+export interface BlockView {
+  user: UserPublicView;
+  addTime: string;
+}
+
+export interface SearchResponse extends AiurResponse {
+  users: UserPublicView[];
+  threads: ThreadPublicView[];
+}
+
+export interface CreateSoftInviteResponse extends AiurResponse {
+  token: string;
+  threadId: number;
+  threadName: string;
+  threadIconUrl: string;
+  inviterId: string;
+  invitedUserId: string;
+  expireTime: string;
+}
+
+export interface SoftInvitePreviewResponse extends AiurResponse {
+  threadId: number;
+  threadName: string;
+  threadIconUrl: string;
+  memberCount: number;
+  inviter: UserPublicView;
+  expireTime: string;
+  alreadyJoined: boolean;
+}
+
+export interface StorageUploadTokenResponse extends AiurResponse {
+  uploadUrl: string;
+  subfolder: string;
+  isVault: boolean;
+  maxSizeInMb: number;
+  expireTime: string;
+}
+
+export interface SignedAttachmentUrl {
+  path: string;
+  url: string;
+}
+
+export interface SignChatDownloadsResponse extends AiurResponse {
+  threadId: number;
+  expireTime: string;
+  items: SignedAttachmentUrl[];
+}
+
+export interface DeviceView {
+  id: number;
+  name: string;
+  ipAddress: string;
+  addTime: string;
+}
+
+export interface VapidPublicKeyResponse extends AiurResponse {
+  publicKey: string;
+}
+
+export interface FilesUploadResult {
+  path: string;
+  internetPath: string;
+}

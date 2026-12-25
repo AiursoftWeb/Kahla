@@ -1,0 +1,16 @@
+{
+  "name": "Aiursoft Kahla",
+  "short_name": "Kahla",
+  "start_url": "/app#/conversations",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
