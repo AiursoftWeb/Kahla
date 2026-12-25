@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>Radnje</value>
+  </data>
+  <data name="Background Jobs" xml:space="preserve">
+    <value>Pozadinski poslovi</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Otkazano</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Neuspješno</value>
+  </data>
+  <data name="Finished At" xml:space="preserve">
+    <value>Završeno u</value>
+  </data>
+  <data name="Job Name" xml:space="preserve">
+    <value>Naziv posla</value>
+  </data>
+  <data name="Last run" xml:space="preserve">
+    <value>Zadnje izvršavanje</value>
+  </data>
+  <data name="Monitor and manage background job queues. Trigger any registered job manually or let the scheduler run it automatically." xml:space="preserve">
+    <value>Pratite i upravljajte redovima pozadinskih poslova. Pokrenite bilo koji registrirani posao ručno ili dopustite planeru da ga pokrene automatski.</value>
+  </data>
+  <data name="Never executed" xml:space="preserve">
+    <value>Nikada izvršeno</value>
+  </data>
+  <data name="No background jobs are registered. Add jobs using services.AddBackgroundJob&lt;TJob&gt;() in Startup.cs." xml:space="preserve">
+    <value>Nema registriranih pozadinskih poslova. Dodajte poslove pomoću services.AddBackgroundJob&lt;TJob&gt;() u Startup.cs.</value>
+  </data>
+  <data name="No jobs have run in the last hour." xml:space="preserve">
+    <value>Nijedan posao nije pokrenut u posljednji sat.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Na čekanju</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>Obrada</value>
+  </data>
+  <data name="Queue" xml:space="preserve">
+    <value>Red čekanja</value>
+  </data>
+  <data name="Queued At" xml:space="preserve">
+    <value>Stavljeno u red u</value>
+  </data>
+  <data name="Recent Execution History" xml:space="preserve">
+    <value>Nedavna povijest izvršenja</value>
+  </data>
+  <data name="Registered Jobs" xml:space="preserve">
+    <value>Registrirani poslovi</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Uspjeh</value>
+  </data>
+  <data name="Trigger Now" xml:space="preserve">
+    <value>Pokreni odmah</value>
+  </data>
+  <data name="last hour" xml:space="preserve">
+    <value>zadnji sat</value>
+  </data>
+
+</root>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name=".NET Version" xml:space="preserve">
+    <value>.NET-Version</value>
+  </data>
+  <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
+    <value>Eine Übersicht über die Serverumgebung, den Prozess und den aktuellen Anforderungskontext der Anwendung.</value>
+  </data>
+  <data name="Applied / Defined" xml:space="preserve">
+    <value>Angewendet / Definiert</value>
+  </data>
+  <data name="Are you sure you want to restart the application? This action is irreversible and will terminate all active connections." xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie die Anwendung neu starten möchten? Diese Aktion ist unwiderruflich und beendet alle aktiven Verbindungen.</value>
+  </data>
+  <data name="CPU Architecture" xml:space="preserve">
+    <value>CPU-Architektur</value>
+  </data>
+  <data name="CPU Cores" xml:space="preserve">
+    <value>CPU-Kerne</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Confirm Application Restart" xml:space="preserve">
+    <value>Anwendungsneustart bestätigen</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="Danger Zone" xml:space="preserve">
+    <value>Gefahrenbereich</value>
+  </data>
+  <data name="Database Migrations" xml:space="preserve">
+    <value>Datenbankmigrationen</value>
+  </data>
+  <data name="Database Table Counts" xml:space="preserve">
+    <value>Anzahl der Datenbanktabellen</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Verzeichnis</value>
+  </data>
+  <data name="Docker Container" xml:space="preserve">
+    <value>Docker-Container</value>
+  </data>
+  <data name="Environment" xml:space="preserve">
+    <value>Umgebung</value>
+  </data>
+  <data name="GC Memory" xml:space="preserve">
+    <value>GC-Speicher</value>
+  </data>
+  <data name="GC Mode" xml:space="preserve">
+    <value>GC-Modus</value>
+  </data>
+  <data name="Handle Count" xml:space="preserve">
+    <value>Handle-Anzahl</value>
+  </data>
+  <data name="Header" xml:space="preserve">
+    <value>Header</value>
+  </data>
+  <data name="Host" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="Is HTTPS" xml:space="preserve">
+    <value>Ist HTTPS</value>
+  </data>
+  <data name="Local Port" xml:space="preserve">
+    <value>Lokaler Port</value>
+  </data>
+  <data name="Machine Name" xml:space="preserve">
+    <value>Rechnername</value>
+  </data>
+  <data name="Memory Usage" xml:space="preserve">
+    <value>Speicherverbrauch</value>
+  </data>
+  <data name="Method" xml:space="preserve">
+    <value>Methode</value>
+  </data>
+  <data name="Migration" xml:space="preserve">
+    <value>Migration</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Pfad</value>
+  </data>
+  <data name="Pending: {0}" xml:space="preserve">
+    <value>Ausstehend: {0}</value>
+  </data>
+  <data name="Process Architecture" xml:space="preserve">
+    <value>Prozessarchitektur</value>
+  </data>
+  <data name="Property" xml:space="preserve">
+    <value>Eigenschaft</value>
+  </data>
+  <data name="Protocol" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Reloading page..." xml:space="preserve">
+    <value>Seite wird neu geladen...</value>
+  </data>
+  <data name="Remote IP" xml:space="preserve">
+    <value>Entfernte IP-Adresse</value>
+  </data>
+  <data name="Remote Port" xml:space="preserve">
+    <value>Remote Port</value>
+  </data>
+  <data name="Request HTTP Headers" xml:space="preserve">
+    <value>HTTP-Header der Anfrage</value>
+  </data>
+  <data name="Request Properties" xml:space="preserve">
+    <value>Anfrageeigenschaften</value>
+  </data>
+  <data name="Request Restart" xml:space="preserve">
+    <value>Neustart anfordern</value>
+  </data>
+  <data name="Restart Application" xml:space="preserve">
+    <value>Anwendung neu starten</value>
+  </data>
+  <data name="Restarting..." xml:space="preserve">
+    <value>Wird neu gestartet...</value>
+  </data>
+  <data name="Rows" xml:space="preserve">
+    <value>Zeilen</value>
+  </data>
+  <data name="Scheme" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="Server &amp; Process Information" xml:space="preserve">
+    <value>Server- und Prozessinformationen</value>
+  </data>
+  <data name="Server Time" xml:space="preserve">
+    <value>Serverzeit</value>
+  </data>
+  <data name="Start Time" xml:space="preserve">
+    <value>Startzeit</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="System Information" xml:space="preserve">
+    <value>Systeminformationen</value>
+  </data>
+  <data name="Table" xml:space="preserve">
+    <value>Tabelle</value>
+  </data>
+  <data name="This will gracefully shut down the application. A process manager is expected to restart it." xml:space="preserve">
+    <value>Dadurch wird die Anwendung ordnungsgemäß heruntergefahren. Es wird erwartet, dass ein Prozess-Manager sie neu startet.</value>
+  </data>
+  <data name="Thread Count" xml:space="preserve">
+    <value>Thread-Anzahl</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Betriebszeit</value>
+  </data>
+  <data name="User Name" xml:space="preserve">
+    <value>Benutzername</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="Worker Process" xml:space="preserve">
+    <value>Worker-Prozess</value>
+  </data>
+  <data name="Yes, Restart Now" xml:space="preserve">
+    <value>Ja, jetzt neu starten</value>
+  </data>
+
+</root>

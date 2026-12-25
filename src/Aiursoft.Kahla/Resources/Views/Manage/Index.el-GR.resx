@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Account Management" xml:space="preserve">
+    <value>Διαχείριση Λογαριασμού</value>
+  </data>
+  <data name="Avatar settings" xml:space="preserve">
+    <value>Ρυθμίσεις Avatar</value>
+  </data>
+  <data name="Change your account settings" xml:space="preserve">
+    <value>Αλλαγή των ρυθμίσεων του λογαριασμού σας</value>
+  </data>
+  <data name="Change your avatar" xml:space="preserve">
+    <value>Αλλάξτε το avatar σας</value>
+  </data>
+  <data name="Change your password" xml:space="preserve">
+    <value>Αλλάξτε τον κωδικό πρόσβασής σας</value>
+  </data>
+  <data name="Change your profile" xml:space="preserve">
+    <value>Αλλαγή του προφίλ σας</value>
+  </data>
+  <data name="Danger Zone" xml:space="preserve">
+    <value>Ζώνη Κινδύνου</value>
+  </data>
+  <data name="Delete your account" xml:space="preserve">
+    <value>Διαγραφή του λογαριασμού σας</value>
+  </data>
+  <data name="Delete your account data" xml:space="preserve">
+    <value>Διαγραφή των δεδομένων του λογαριασμού σας</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Κωδικός πρόσβασης</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Προφίλ</value>
+  </data>
+  <data name="Success!" xml:space="preserve">
+    <value>Επιτυχία!</value>
+  </data>
+  <data name="You can&apos;t change your password because local authentication is disabled. Please edit your profile from the" xml:space="preserve">
+    <value>Δεν μπορείτε να αλλάξετε τον κωδικό πρόσβασής σας επειδή η τοπική πιστοποίηση είναι απενεργοποιημένη. Παρακαλούμε επεξεργαστείτε το προφίλ σας από τον</value>
+  </data>
+  <data name="You can&apos;t change your password because local authentication is disabled. Please edit your profile from the auth provider." xml:space="preserve">
+    <value>Δεν μπορείτε να αλλάξετε τον κωδικό πρόσβασής σας, επειδή η τοπική πιστοποίηση είναι απενεργοποιημένη. Παρακαλούμε επεξεργαστείτε το προφίλ σας από τον πάροχο ταυτοποίησης.</value>
+  </data>
+  <data name="auth provider" xml:space="preserve">
+    <value>πάροχο ταυτοποίησης</value>
+  </data>
+
+</root>

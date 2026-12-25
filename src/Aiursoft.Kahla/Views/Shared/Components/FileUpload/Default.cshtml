@@ -1,0 +1,65 @@
+@using Aiursoft.Kahla.Services.FileStorage
+@model Aiursoft.Kahla.Views.Shared.Components.FileUpload.FileUploadViewModel
+@inject IViewLocalizer Localizer
+@inject StorageService Storage
+@inject IHtmlGenerator HtmlGenerator
+@{
+    var fileInputId = $"file-input-{Model.UniqueId}";
+    var progressId = $"progress-{Model.UniqueId}";
+    var progressbarId = $"progressbar-{Model.UniqueId}";
+
+    var extensionAttributes = " ";
+    if (!string.IsNullOrWhiteSpace(Model.AllowedExtensions))
+    {
+        extensionAttributes += $"data-allowed-file-extensions=\"{Model.AllowedExtensions}\" ";
+    }
+    var defaultValue = Model.AspFor.Model as string;
+    if (!string.IsNullOrWhiteSpace(defaultValue))
+    {
+        extensionAttributes += $"data-default-file=\"{Storage.RelativePathToInternetUrl(defaultValue, Model.IsVault)}\" ";
+    }
+    if (Model.MaxSizeInMb > 0)
+    {
+        extensionAttributes += $"data-max-file-size=\"{Model.MaxSizeInMb}M\"";
+    }
+
+    // Use custom FieldName if provided, otherwise use AspFor.Name
+    var fieldName = Model.FieldName ?? Model.AspFor.Name;
+    
+    var hiddenInputTag = HtmlGenerator.GenerateTextBox(
+        ViewContext,
+        Model.AspFor.ModelExplorer,
+        fieldName,  // Use the override name if provided
+        Model.AspFor.Model,
+        format: null,
+        htmlAttributes: new { style = "width:0;height:0;padding:0;border:none;" });
+}
+
+<div data-file-upload data-size-in-mb="@Model.MaxSizeInMb" data-valid-extensions="@Model.AllowedExtensions" data-upload-url="@Model.UploadEndpoint">
+<input
+    form="fakeForm"
+    type="file"
+    id="@fileInputId"
+    class="dropify"
+    data-show-remove="false"
+    @Html.Raw(extensionAttributes) />
+<div id="@progressId" class="progress mb-3 mt-3 d-none">
+    <div id="@progressbarId" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"></div>
+</div>
+@hiddenInputTag
+
+<div data-upload-localization hidden>
+    <span data-key="default">@Localizer["Drag and drop a file here or click"].Value</span>
+    <span data-key="replace">@Localizer["Drag and drop or click to replace"].Value</span>
+    <span data-key="remove">@Localizer["Remove"].Value</span>
+    <span data-key="error">@Localizer["Ooops, something wrong happended."].Value</span>
+    <span data-key="fileSize">@Localizer["The file size is too big ({{ value }} max)."].Value</span>
+    <span data-key="minWidth">@Localizer["The image width is too small ({{ value }}px min)."].Value</span>
+    <span data-key="maxWidth">@Localizer["The image width is too big ({{ value }}px max)."].Value</span>
+    <span data-key="minHeight">@Localizer["The image height is too small ({{ value }}px min)."].Value</span>
+    <span data-key="maxHeight">@Localizer["The image height is too big ({{ value }}px max)."].Value</span>
+    <span data-key="imageFormat">@Localizer["The image format is not allowed ({{ value }} only)."].Value</span>
+    <span data-key="fileExtension">@Localizer["The file is not allowed ({{ value }} only)."].Value</span>
+</div>
+</div>
+<script type="module" src="~/scripts/file-upload.js" asp-append-version="true"></script>

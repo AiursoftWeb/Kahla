@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>Dukungan &quot;Fire-and-forget&quot; untuk tugas berjalan panjang (seperti email atau AI), dilengkapi antarmuka GUI untuk manajemen antrian, pemrosesan paralel, dan pembatalan.</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+    <value>Sistem Role-Based Access Control (RBAC) bawaan untuk manajemen izin yang terperinci.</value>
+  </data>
+  <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
+    <value>Solusi lengkap untuk autentikasi pengguna dan manajemen profil yang siap pakai.</value>
+  </data>
+  <data name="A complete solution for user authentication and profile management." xml:space="preserve">
+    <value>Solusi lengkap untuk otentikasi pengguna dan manajemen profil.</value>
+  </data>
+  <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
+    <value>Tata letak yang sepenuhnya responsif dan terlihat bagus di perangkat desktop maupun seluler.</value>
+  </data>
+  <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
+    <value>Sebuah fondasi yang modern, kaya fitur, dan sangat dapat diperluas untuk aplikasi web Anda berikutnya.</value>
+  </data>
+  <data name="AI Driven Translation" xml:space="preserve">
+    <value>Terjemahan Berbasis AI</value>
+  </data>
+  <data name="AI Readable" xml:space="preserve">
+    <value>Dapat Dibaca oleh AI</value>
+  </data>
+  <data name="AI-Powered Translations" xml:space="preserve">
+    <value>Terjemahan Berbasis AI</value>
+  </data>
+  <data name="Achieve more with Aiursoft Template" xml:space="preserve">
+    <value>Raih lebih banyak dengan Aiursoft Template</value>
+  </data>
+  <data name="Actuator health endpoints built-in" xml:space="preserve">
+    <value>Endpoint kesehatan Actuator sudah termasuk</value>
+  </data>
+  <data name="Admin site included" xml:space="preserve">
+    <value>Situs admin disertakan</value>
+  </data>
+  <data name="Aiursoft Template" xml:space="preserve">
+    <value>Aiursoft Template</value>
+  </data>
+  <data name="Aiursoft Template is our definitive choice for enterprise projects! It&apos;s built for developers and is lightweight yet powerful. We can skip all the boilerplate for authentication and user management." xml:space="preserve">
+    <value>Aiursoft Template adalah pilihan utama kami untuk proyek perusahaan! Template ini dibangun untuk pengembang, ringan namun bertenaga. Kami bisa melewati semua kode boilerplate untuk autentikasi dan manajemen pengguna.</value>
+  </data>
+  <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
+    <value>Semua dependensi terdaftar secara otomatis dan selalu tersedia melalui constructor injection.</value>
+  </data>
+  <data name="Anduin" xml:space="preserve">
+    <value>Anduin</value>
+  </data>
+  <data name="Anduin Xue" xml:space="preserve">
+    <value>Anduin Xue</value>
+  </data>
+  <data name="Artificial Intelligence Translation" xml:space="preserve">
+    <value>Terjemahan Kecerdasan Buatan</value>
+  </data>
+  <data name="Authentik &amp; Okta" xml:space="preserve">
+    <value>Authentik &amp; Okta</value>
+  </data>
+  <data name="Auto Deployment" xml:space="preserve">
+    <value>Penyebaran Otomatis</value>
+  </data>
+  <data name="Auto compression and privacy" xml:space="preserve">
+    <value>Kompresi otomatis dan privasi</value>
+  </data>
+  <data name="Automatic AI localization in 29 languages." xml:space="preserve">
+    <value>Lokalisasi AI otomatis dalam 29 bahasa.</value>
+  </data>
+  <data name="Automatic AI translation into 28 languages." xml:space="preserve">
+    <value>Terjemahan AI otomatis ke dalam 28 bahasa.</value>
+  </data>
+  <data name="Automatic Dark Mode" xml:space="preserve">
+    <value>Mode Gelap Otomatis</value>
+  </data>
+  <data name="Automatic Dependency Injection" xml:space="preserve">
+    <value>Injeksi Dependensi Otomatis</value>
+  </data>
+  <data name="Automatic Role Sync" xml:space="preserve">
+    <value>Sinkronisasi Peran Otomatis</value>
+  </data>
+  <data name="Automatic Time Zone Handling" xml:space="preserve">
+    <value>Penanganan Zona Waktu Otomatis</value>
+  </data>
+  <data name="Automatic UTC/Local conversion" xml:space="preserve">
+    <value>Konversi UTC/Lokal Otomatis</value>
+  </data>
+  <data name="Automatic, AI-driven translation into 28 languages for global reach." xml:space="preserve">
+    <value>Terjemahan otomatis berbasis AI ke dalam 28 bahasa untuk jangkauan global.</value>
+  </data>
+  <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
+    <value>Terjemahan otomatis, didorong oleh AI ke dalam 28 bahasa.</value>
+  </data>
+  <data name="Automatically deploy to Docker Swarm or Kubernetes clusters." xml:space="preserve">
+    <value>Secara otomatis men-deploy ke klaster Docker Swarm atau Kubernetes.</value>
+  </data>
+  <data name="Automatically sync OpenID roles. Unified Rule management." xml:space="preserve">
+    <value>Sinkronkan peran OpenID secara otomatis. Manajemen aturan terpadu.</value>
+  </data>
+  <data name="Background Job Processing" xml:space="preserve">
+    <value>Pemrosesan Tugas Latar Belakang</value>
+  </data>
+  <data name="Bare-metal frameworks provide the hammer and nails, while Aiursoft Template delivers a finished, ready-to-move-in home. We respect great frameworks like ASP.NET, Spring Boot or Django, but we know that in {0}, you shouldn&apos;t spend a week writing login systems, configuring CI/CD, or dealing with OIDC." xml:space="preserve">
+    <value>Framework bare-metal menyediakan palu dan paku, sedangkan Aiursoft Template menghadirkan rumah yang sudah jadi dan siap huni. Kami menghargai framework hebat seperti ASP.NET, Spring Boot, atau Django, tetapi kami tahu bahwa di {0}, Anda tidak seharusnya menghabiskan seminggu untuk menulis sistem login, mengatur CI/CD, atau berurusan dengan OIDC.</value>
+  </data>
+  <data name="Beginner Friendly" xml:space="preserve">
+    <value>Ramah Pemula</value>
+  </data>
+  <data name="Bilingual Tutorials" xml:space="preserve">
+    <value>Tutorial Berbahasa Ganda</value>
+  </data>
+  <data name="Build once, run anywhere. Fully containerized architecture." xml:space="preserve">
+    <value>Bangun sekali, jalankan di mana saja. Arsitektur yang sepenuhnya terkontainerisasi.</value>
+  </data>
+  <data name="Build your next big thing," xml:space="preserve">
+    <value>Bangun hal besar Anda berikutnya,</value>
+  </data>
+  <data name="Built for engineers who care about quality." xml:space="preserve">
+    <value>Dibuat untuk insinyur yang peduli pada kualitas.</value>
+  </data>
+  <data name="Built with Aiursoft Template" xml:space="preserve">
+    <value>Dibangun dengan Template Aiursoft</value>
+  </data>
+  <data name="Built with enterprise-grade yet easy-to-learn native C#." xml:space="preserve">
+    <value>Dibangun dengan C# native tingkat perusahaan namun mudah dipelajari.</value>
+  </data>
+  <data name="Built-in" xml:space="preserve">
+    <value>Bawaan</value>
+  </data>
+  <data name="Built-in Auth" xml:space="preserve">
+    <value>Otentikasi Bawaan</value>
+  </data>
+  <data name="Built-in Job Queue GUI" xml:space="preserve">
+    <value>GUI Antrian Pekerjaan Terintegrasi</value>
+  </data>
+  <data name="Built-in OAuth2/OIDC client support" xml:space="preserve">
+    <value>Dukungan klien OAuth2/OIDC bawaan</value>
+  </data>
+  <data name="Built-in OpenID Connect middleware" xml:space="preserve">
+    <value>Middleware OpenID Connect bawaan</value>
+  </data>
+  <data name="Built-in Policy-based authorization" xml:space="preserve">
+    <value>Otorisasi berbasis Kebijakan bawaan</value>
+  </data>
+  <data name="Built-in Roslyn Analyzers" xml:space="preserve">
+    <value>Analyzer Roslyn bawaan</value>
+  </data>
+  <data name="Built-in User Management" xml:space="preserve">
+    <value>Manajemen Pengguna Bawaan</value>
+  </data>
+  <data name="Built-in administration panel" xml:space="preserve">
+    <value>Panel administrasi bawaan</value>
+  </data>
+  <data name="Built-in method-level security" xml:space="preserve">
+    <value>Keamanan tingkat metode bawaan</value>
+  </data>
+  <data name="Built-in timezone configuration" xml:space="preserve">
+    <value>Konfigurasi zona waktu bawaan</value>
+  </data>
+  <data name="Built-in timezone support with USE_TZ" xml:space="preserve">
+    <value>Dukungan zona waktu bawaan dengan USE_TZ</value>
+  </data>
+  <data name="Checkstyle or similar needed" xml:space="preserve">
+    <value>Checkstyle atau yang serupa diperlukan</value>
+  </data>
+  <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
+    <value>Dilengkapi dukungan Docker untuk deployment yang sederhana dan konsisten.</value>
+  </data>
+  <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
+    <value>Dilengkapi dengan dukungan Docker penuh untuk penyebaran yang disederhanakan, konsisten, dan andal.</value>
+  </data>
+  <data name="Comes with strict unit tests, making test-driven development easy." xml:space="preserve">
+    <value>Dilengkapi pengujian unit yang ketat, sehingga pengembangan berbasis pengujian menjadi mudah.</value>
+  </data>
+  <data name="Comprehensive Documentation" xml:space="preserve">
+    <value>Dokumentasi Komprehensif</value>
+  </data>
+  <data name="Comprehensive usage tutorials in both English and Chinese." xml:space="preserve">
+    <value>Tutorial penggunaan komprehensif dalam bahasa Inggris dan Cina.</value>
+  </data>
+  <data name="Concise Docs" xml:space="preserve">
+    <value>Dokumen Ringkas</value>
+  </data>
+  <data name="Consistency Validation" xml:space="preserve">
+    <value>Validasi Konsistensi</value>
+  </data>
+  <data name="Coordinate Comfortably" xml:space="preserve">
+    <value>Berkoordinasi dengan Nyaman</value>
+  </data>
+  <data name="Core Routing &amp; DI" xml:space="preserve">
+    <value>Perutean Inti &amp; DI</value>
+  </data>
+  <data name="Coverage Report" xml:space="preserve">
+    <value>Laporan Cakupan</value>
+  </data>
+  <data name="Cross Platform" xml:space="preserve">
+    <value>Multi-Platform</value>
+  </data>
+  <data name="Custom dev required" xml:space="preserve">
+    <value>Pengembangan kustom diperlukan</value>
+  </data>
+  <data name="Custom development required" xml:space="preserve">
+    <value>Pengembangan khusus diperlukan</value>
+  </data>
+  <data name="Dashboard Website" xml:space="preserve">
+    <value>Situs Web Dashboard</value>
+  </data>
+  <data name="Dashboard for background and scheduled tasks" xml:space="preserve">
+    <value>Dasbor untuk tugas latar belakang dan terjadwal</value>
+  </data>
+  <data name="Dashboard for background tasks" xml:space="preserve">
+    <value>Dasbor untuk tugas latar belakang</value>
+  </data>
+  <data name="Day 1 Compliance &amp; Security." xml:space="preserve">
+    <value>Kepatuhan &amp; Keamanan Hari Pertama.</value>
+  </data>
+  <data name="Day 1 Ready" xml:space="preserve">
+    <value>Siap Hari Pertama</value>
+  </data>
+  <data name="Deep integration testing with Authentik. Compatible with Okta." xml:space="preserve">
+    <value>Pengujian integrasi mendalam dengan Authentik. Kompatibel dengan Okta.</value>
+  </data>
+  <data name="Deep integration with DotLang AI" xml:space="preserve">
+    <value>Integrasi mendalam dengan DotLang AI</value>
+  </data>
+  <data name="Default SQLite database, no configuration needed." xml:space="preserve">
+    <value>Database SQLite bawaan, tidak perlu konfigurasi</value>
+  </data>
+  <data name="Designed for everyone, from beginners to experts." xml:space="preserve">
+    <value>Dirancang untuk semua orang, dari pemula hingga ahli.</value>
+  </data>
+  <data name="Designed for the container era. Includes pre-configured CI/CD pipelines for GitLab. Push code, pass strictly linting, auto-test, and deploy to Docker Swarm or Kubernetes automatically." xml:space="preserve">
+    <value>Dirancang untuk era container. Termasuk pipeline CI/CD yang sudah dikonfigurasi sebelumnya untuk GitLab. Unggah kode, lulus pemeriksaan linting secara ketat, uji otomatis, dan deploi ke Docker Swarm atau Kubernetes secara otomatis.</value>
+  </data>
+  <data name="Dev &amp; Prod" xml:space="preserve">
+    <value>Dev &amp; Prod</value>
+  </data>
+  <data name="DevOps Native" xml:space="preserve">
+    <value>Native DevOps</value>
+  </data>
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+    <value>Kembangkan secara eksklusif dalam UTC sementara sistem secara otomatis mengonversi dan menampilkan tanggal dalam zona waktu lokal pengguna.</value>
+  </data>
+  <data name="Developer Experience" xml:space="preserve">
+    <value>Pengalaman Pengembang</value>
+  </data>
+  <data name="Discussions page" xml:space="preserve">
+    <value>Halaman Diskusi</value>
+  </data>
+  <data name="Docker Native" xml:space="preserve">
+    <value>Native Docker</value>
+  </data>
+  <data name="Dockerized for Deployment" xml:space="preserve">
+    <value>Terdockerisasi untuk Deployment</value>
+  </data>
+  <data name="Dockerized for Easy Deployment" xml:space="preserve">
+    <value>Terkontainerisasi Docker untuk Deployment yang Mudah</value>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>Dokumentasi</value>
+  </data>
+  <data name="Dynamic Navigation Bar" xml:space="preserve">
+    <value>Bilah Navigasi Dinamis</value>
+  </data>
+  <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
+    <value>Dengan mudah beralih antar penyedia basis data, termasuk SQLite, MySQL, SQL Server, dan basis data dalam memori untuk pengujian.</value>
+  </data>
+  <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
+    <value>Dengan mudah beralih di antara penyedia seperti SQLite, MySQL, SQL Server, dan database dalam memori untuk pengujian.</value>
+  </data>
+  <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
+    <value>Tulis tes integrasi dengan mudah menggunakan basis data di memori, sistem file sementara, mocking bawaan, dan simulasi permintaan HTTP dunia nyata.</value>
+  </data>
+  <data name="Enforced" xml:space="preserve">
+    <value>Diterapkan</value>
+  </data>
+  <data name="Enforced quality gate" xml:space="preserve">
+    <value>Gerbang Kualitas yang Diterapkan</value>
+  </data>
+  <data name="Enterprise C#" xml:space="preserve">
+    <value>Enterprise C#</value>
+  </data>
+  <data name="Enterprise Features" xml:space="preserve">
+    <value>Fitur Perusahaan</value>
+  </data>
+  <data name="Enterprise Ready" xml:space="preserve">
+    <value>Siap untuk Perusahaan</value>
+  </data>
+  <data name="Enterprise Security" xml:space="preserve">
+    <value>Keamanan Perusahaan</value>
+  </data>
+  <data name="Entity Framework Core included" xml:space="preserve">
+    <value>Entity Framework Core disertakan</value>
+  </data>
+  <data name="FAQ" xml:space="preserve">
+    <value>FAQ</value>
+  </data>
+  <data name="Feature tests available" xml:space="preserve">
+    <value>Uji fitur tersedia</value>
+  </data>
+  <data name="Features" xml:space="preserve">
+    <value>Fitur</value>
+  </data>
+  <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
+    <value>Menyediakan sistem manajemen file bawaan dengan kompresi avatar otomatis dan perlindungan privasi.</value>
+  </data>
+  <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
+    <value>Fitur sistem manajemen file bawaan dengan kompresi avatar otomatis.</value>
+  </data>
+  <data name="File Mgmt &amp; Optimization" xml:space="preserve">
+    <value>Pengelolaan &amp; Optimasi File</value>
+  </data>
+  <data name="Fine-grained RBAC" xml:space="preserve">
+    <value>RBAC Terperinci</value>
+  </data>
+  <data name="Flake8/Pylint setup needed" xml:space="preserve">
+    <value>Diperlukan pengaturan Flake8/Pylint</value>
+  </data>
+  <data name="Flexible API" xml:space="preserve">
+    <value>API Fleksibel</value>
+  </data>
+  <data name="Founder &amp; Architect at Aiursoft" xml:space="preserve">
+    <value>Pendiri &amp; Arsitek di Aiursoft</value>
+  </data>
+  <data name="Framework vs. Solution" xml:space="preserve">
+    <value>Framework vs. Solusi</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="Free Software" xml:space="preserve">
+    <value>Perangkat Lunak Bebas</value>
+  </data>
+  <data name="Free for Commercial Use" xml:space="preserve">
+    <value>Gratis untuk Penggunaan Komersial</value>
+  </data>
+  <data name="Frequently asked questions" xml:space="preserve">
+    <value>Pertanyaan yang Sering Diajukan</value>
+  </data>
+  <data name="From the Architect" xml:space="preserve">
+    <value>Dari Arsitek</value>
+  </data>
+  <data name="Full RBAC" xml:space="preserve">
+    <value>RBAC Lengkap</value>
+  </data>
+  <data name="Full Stack Open Source" xml:space="preserve">
+    <value>Full Stack Open Source</value>
+  </data>
+  <data name="Full stack open source. Completely free software, no paid features. Built entirely on open standards." xml:space="preserve">
+    <value>Full stack sumber terbuka. Perangkat lunak sepenuhnya gratis, tanpa fitur berbayar. Dibangun sepenuhnya berdasarkan standar terbuka.</value>
+  </data>
+  <data name="Fully Offline" xml:space="preserve">
+    <value>Sepenuhnya Offline</value>
+  </data>
+  <data name="Generic Dockerfile only" xml:space="preserve">
+    <value>Hanya Dockerfile Generik</value>
+  </data>
+  <data name="Generic configuration" xml:space="preserve">
+    <value>Konfigurasi umum</value>
+  </data>
+  <data name="GitLab CI" xml:space="preserve">
+    <value>GitLab CI</value>
+  </data>
+  <data name="GitLab CI/CD Native" xml:space="preserve">
+    <value>GitLab CI/CD Native</value>
+  </data>
+  <data name="Global Scale" xml:space="preserve">
+    <value>Skala Global</value>
+  </data>
+  <data name="Go global without extra effort." xml:space="preserve">
+    <value>Jangkau pasar global tanpa usaha ekstra.</value>
+  </data>
+  <data name="Go to dashboard" xml:space="preserve">
+    <value>Buka dasbor</value>
+  </data>
+  <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
+    <value>Kelola pekerjaan berulang seperti pembersihan dan sinkronisasi dengan antarmuka grafis komprehensif untuk memantau riwayat eksekusi dan log.</value>
+  </data>
+  <data name="Hands-on tutorials suitable for computer science interns." xml:space="preserve">
+    <value>Tutorial praktis yang sesuai untuk magang ilmu komputer.</value>
+  </data>
+  <data name="Handwritten based on Policies" xml:space="preserve">
+    <value>Ditulis manual berdasarkan Kebijakan</value>
+  </data>
+  <data name="Health Checks &amp; Probes" xml:space="preserve">
+    <value>Pemeriksaan Kesehatan &amp; Probe</value>
+  </data>
+  <data name="Health Checks middleware available" xml:space="preserve">
+    <value>Middleware Health Checks tersedia</value>
+  </data>
+  <data name="Health check package available" xml:space="preserve">
+    <value>Paket pemeriksaan kesehatan tersedia</value>
+  </data>
+  <data name="Hello World!" xml:space="preserve">
+    <value>Halo Dunia!</value>
+  </data>
+  <data name="Here are some of the answers you might be looking for." xml:space="preserve">
+    <value>Berikut adalah beberapa jawaban yang mungkin Anda cari.</value>
+  </data>
+  <data name="Here&apos;s what developers from our community have to say." xml:space="preserve">
+    <value>Inilah yang dikatakan para pengembang dari komunitas kami.</value>
+  </data>
+  <data name="High Quality" xml:space="preserve">
+    <value>Kualitas Tinggi</value>
+  </data>
+  <data name="Horizon + Task Scheduling" xml:space="preserve">
+    <value>Horizon + Penjadwalan Tugas</value>
+  </data>
+  <data name="Horizon included" xml:space="preserve">
+    <value>Horizon disertakan</value>
+  </data>
+  <data name="How can I get support?" xml:space="preserve">
+    <value>Bagaimana saya bisa mendapatkan dukungan?</value>
+  </data>
+  <data name="How do I deploy my application?" xml:space="preserve">
+    <value>Bagaimana cara saya menerapkan aplikasi saya?</value>
+  </data>
+  <data name="I built Aiursoft Template because I was tired of setting up the same Auth, Log, and CI/CD pipelines for every new enterprise project. This isn&apos;t just a template; it&apos;s the crystallized best practices from years of high-concurrency production environments. It allows my team to skip the boring setup and jump straight to business logic." xml:space="preserve">
+    <value>Saya membuat Aiursoft Template karena saya lelah mengatur pipeline Auth, Log, dan CI/CD yang sama untuk setiap proyek perusahaan baru. Ini bukan sekadar template; ini adalah praktik terbaik yang telah terkristalisasi dari bertahun-tahun lingkungan produksi berkonkurensi tinggi. Ini memungkinkan tim saya melewati pengaturan yang membosankan dan langsung fokus pada logika bisnis.</value>
+  </data>
+  <data name="IDE Support" xml:space="preserve">
+    <value>Dukungan IDE</value>
+  </data>
+  <data name="In-memory DB, temp FS, and HTTP simulation" xml:space="preserve">
+    <value>DB in-memori, FS sementara, dan simulasi HTTP</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>Termasuk</value>
+  </data>
+  <data name="Includes Tutorials" xml:space="preserve">
+    <value>Termasuk Tutorial</value>
+  </data>
+  <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
+    <value>Termasuk dokumentasi yang luas dan contoh praktis untuk memulai dengan cepat.</value>
+  </data>
+  <data name="Integrated File Management" xml:space="preserve">
+    <value>Manajemen File Terintegrasi</value>
+  </data>
+  <data name="Integration Testing Harness" xml:space="preserve">
+    <value>Kerangka Pengujian Integrasi</value>
+  </data>
+  <data name="Intern Friendly" xml:space="preserve">
+    <value>Ramah untuk Magang</value>
+  </data>
+  <data name="Interoperability" xml:space="preserve">
+    <value>Interoperabilitas</value>
+  </data>
+  <data name="Is it free to use Aiursoft Template?" xml:space="preserve">
+    <value>Apakah Aiursoft Template gratis digunakan?</value>
+  </data>
+  <data name="Job Queue &amp; Scheduling GUI" xml:space="preserve">
+    <value>Antarmuka GUI Antrian &amp; Penjadwalan Pekerjaan</value>
+  </data>
+  <data name="Join Discussions" xml:space="preserve">
+    <value>Bergabung dalam Diskusi</value>
+  </data>
+  <data name="Join our community and start building today!" xml:space="preserve">
+    <value>Bergabunglah dengan komunitas kami dan mulailah membangun hari ini!</value>
+  </data>
+  <data name="Join our growing community of developers building the next generation of web applications." xml:space="preserve">
+    <value>Bergabunglah dengan komunitas pengembang kami yang terus berkembang dalam membangun generasi berikutnya aplikasi web.</value>
+  </data>
+  <data name="K8s / Swarm Ready" xml:space="preserve">
+    <value>Siap untuk K8s / Swarm</value>
+  </data>
+  <data name="Lint Check" xml:space="preserve">
+    <value>Cek Lint</value>
+  </data>
+  <data name="MIT Licence" xml:space="preserve">
+    <value>Lisensi MIT</value>
+  </data>
+  <data name="MIT License" xml:space="preserve">
+    <value>MIT License</value>
+  </data>
+  <data name="Maintain High Code Quality" xml:space="preserve">
+    <value>Jaga Kualitas Kode yang Tinggi</value>
+  </data>
+  <data name="Management Dashboard" xml:space="preserve">
+    <value>Dasbor Manajemen</value>
+  </data>
+  <data name="Markdown To HTML" xml:space="preserve">
+    <value>Markdown ke HTML</value>
+  </data>
+  <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
+    <value>Model divalidasi di sisi klien dan server berdasarkan anotasi data.</value>
+  </data>
+  <data name="Multi-timezone Handling" xml:space="preserve">
+    <value>Penanganan Multi-Zona Waktu</value>
+  </data>
+  <data name="Multiple Database Provider Support" xml:space="preserve">
+    <value>Dukungan Beberapa Penyedia Basis Data</value>
+  </data>
+  <data name="Multiple Database Support" xml:space="preserve">
+    <value>Dukungan Banyak Basis Data</value>
+  </data>
+  <data name="Multiple Projects" xml:space="preserve">
+    <value>Banyak Proyek</value>
+  </data>
+  <data name="Music Tools" xml:space="preserve">
+    <value>Alat Musik</value>
+  </data>
+  <data name="Needs CASL or similar" xml:space="preserve">
+    <value>Memerlukan CASL atau sejenisnya</value>
+  </data>
+  <data name="Needs Celery + Flower" xml:space="preserve">
+    <value>Membutuhkan Celery + Flower</value>
+  </data>
+  <data name="Needs ESLint/Prettier setup" xml:space="preserve">
+    <value>Membutuhkan pengaturan ESLint/Prettier</value>
+  </data>
+  <data name="Needs Jetstream or Filament" xml:space="preserve">
+    <value>Memerlukan Jetstream atau Filament</value>
+  </data>
+  <data name="Needs Laravel Sail" xml:space="preserve">
+    <value>Memerlukan Laravel Sail</value>
+  </data>
+  <data name="Needs Medialibrary" xml:space="preserve">
+    <value>Membutuhkan Medialibrary</value>
+  </data>
+  <data name="Needs Passport or similar" xml:space="preserve">
+    <value>Membutuhkan Passport atau sejenisnya</value>
+  </data>
+  <data name="Needs Spatie or similar" xml:space="preserve">
+    <value>Membutuhkan Spatie atau sejenisnya</value>
+  </data>
+  <data name="Needs Spring Security config" xml:space="preserve">
+    <value>Membutuhkan konfigurasi Spring Security</value>
+  </data>
+  <data name="Needs TypeORM or similar" xml:space="preserve">
+    <value>Memerlukan TypeORM atau sejenisnya</value>
+  </data>
+  <data name="Needs complex authentication logic" xml:space="preserve">
+    <value>Membutuhkan logika autentikasi yang kompleks</value>
+  </data>
+  <data name="Needs config/plugins" xml:space="preserve">
+    <value>Membutuhkan konfigurasi/plugin</value>
+  </data>
+  <data name="Needs django-health-check package" xml:space="preserve">
+    <value>Memerlukan paket django-health-check</value>
+  </data>
+  <data name="Needs manual configuration" xml:space="preserve">
+    <value>Memerlukan konfigurasi manual</value>
+  </data>
+  <data name="Needs third-party plugins" xml:space="preserve">
+    <value>Membutuhkan plugin pihak ketiga</value>
+  </data>
+  <data name="No dependency on any cloud vendor. Run anywhere, any time." xml:space="preserve">
+    <value>Tidak ada ketergantungan pada penyedia cloud apa pun. Jalankan di mana saja, kapan saja.</value>
+  </data>
+  <data name="OIDC &amp; SSO" xml:space="preserve">
+    <value>OIDC &amp; SSO</value>
+  </data>
+  <data name="ORM &amp; Migrations" xml:space="preserve">
+    <value>ORM &amp; Migrasi</value>
+  </data>
+  <data name="Offline Capable" xml:space="preserve">
+    <value>Dapat Berjalan Secara Offline</value>
+  </data>
+  <data name="One Click Start" xml:space="preserve">
+    <value>Satu Klik Mulai</value>
+  </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>Sumber Terbuka</value>
+  </data>
+  <data name="OpenID Connect Integration" xml:space="preserve">
+    <value>Integrasi OpenID Connect</value>
+  </data>
+  <data name="Optimized Docker &amp; K8s config" xml:space="preserve">
+    <value>Konfigurasi Docker &amp; K8s yang Dioptimalkan</value>
+  </data>
+  <data name="Out-of-the-box" xml:space="preserve">
+    <value>Siap Pakai</value>
+  </data>
+  <data name="Permission discovery and sync" xml:space="preserve">
+    <value>Penemuan dan sinkronisasi izin</value>
+  </data>
+  <data name="Pint or similar needed" xml:space="preserve">
+    <value>Pint atau yang serupa diperlukan</value>
+  </data>
+  <data name="Pre-configured /healthz and readiness probes" xml:space="preserve">
+    <value>Probe /healthz dan kesiapan yang telah dikonfigurasi sebelumnya</value>
+  </data>
+  <data name="Pre-configured CI/CD pipelines specifically for GitLab." xml:space="preserve">
+    <value>Pipeline CI/CD yang sudah dikonfigurasi sebelumnya secara khusus untuk GitLab.</value>
+  </data>
+  <data name="Pre-configured and tested" xml:space="preserve">
+    <value>Prakonfigurasi dan teruji</value>
+  </data>
+  <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
+    <value>Pipeline yang telah dikonfigurasi sebelumnya untuk dev/prod</value>
+  </data>
+  <data name="Quality Gate" xml:space="preserve">
+    <value>Gate Kualitas</value>
+  </data>
+  <data name="Quick setup with H2 database" xml:space="preserve">
+    <value>Pengaturan cepat dengan basis data H2</value>
+  </data>
+  <data name="Quick setup with NuGet packages" xml:space="preserve">
+    <value>Pengaturan cepat dengan paket NuGet</value>
+  </data>
+  <data name="RBAC Authorization" xml:space="preserve">
+    <value>Otorisasi RBAC</value>
+  </data>
+  <data name="Read the document" xml:space="preserve">
+    <value>Baca dokumen</value>
+  </data>
+  <data name="Requires Laravel Socialite config" xml:space="preserve">
+    <value>Memerlukan konfigurasi Laravel Socialite</value>
+  </data>
+  <data name="Requires Spring Security configuration" xml:space="preserve">
+    <value>Memerlukan konfigurasi Spring Security</value>
+  </data>
+  <data name="Responsive Design" xml:space="preserve">
+    <value>Desain Responsif</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>Ulasan</value>
+  </data>
+  <data name="Robust Integration Testing" xml:space="preserve">
+    <value>Pengujian Integrasi yang Kuat</value>
+  </data>
+  <data name="Runs without any internet connection required." xml:space="preserve">
+    <value>Berjalan tanpa koneksi internet yang dibutuhkan.</value>
+  </data>
+  <data name="Scheduled Task Management" xml:space="preserve">
+    <value>Manajemen Tugas Terjadwal</value>
+  </data>
+  <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
+    <value>Terintegrasi dengan mulus bersama penyedia OpenID Connect apa pun, dengan sinkronisasi peran otomatis.</value>
+  </data>
+  <data name="Shift with confidence" xml:space="preserve">
+    <value>Berpindah dengan percaya diri</value>
+  </data>
+  <data name="Simple &amp; Easy" xml:space="preserve">
+    <value>Sederhana &amp; Mudah</value>
+  </data>
+  <data name="Single Container" xml:space="preserve">
+    <value>Container Tunggal</value>
+  </data>
+  <data name="Smart Configuration Overrides" xml:space="preserve">
+    <value>Penggantian Konfigurasi Cerdas</value>
+  </data>
+  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+    <value>Mode gelap cerdas yang menyesuaikan dengan pengaturan sistem pengguna.</value>
+  </data>
+  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+    <value>Mode gelap cerdas yang secara otomatis menyesuaikan dengan pengaturan sistem pengguna.</value>
+  </data>
+  <data name="Standard OpenID" xml:space="preserve">
+    <value>OpenID Standar</value>
+  </data>
+  <data name="Standard implementation. Switch providers without compilation." xml:space="preserve">
+    <value>Implementasi standar. Ganti penyedia tanpa kompilasi.</value>
+  </data>
+  <data name="Start Shipping Value." xml:space="preserve">
+    <value>Mulai Kirim Nilai</value>
+  </data>
+  <data name="Start a new project" xml:space="preserve">
+    <value>Mulai proyek baru</value>
+  </data>
+  <data name="Start with a single &apos;docker run&apos; command." xml:space="preserve">
+    <value>Mulai dengan satu perintah &apos;docker run&apos; saja.</value>
+  </data>
+  <data name="Starts without any configuration" xml:space="preserve">
+    <value>Dimulai tanpa konfigurasi apa pun</value>
+  </data>
+  <data name="Stop Coding Boilerplate." xml:space="preserve">
+    <value>Berhenti Menulis Boilerplate!</value>
+  </data>
+  <data name="Strict Lint Rules" xml:space="preserve">
+    <value>Aturan Lint yang Ketat</value>
+  </data>
+  <data name="Strict Unit Testing" xml:space="preserve">
+    <value>Pengujian Unit Ketat</value>
+  </data>
+  <data name="Strict linting rules and zero warnings by default." xml:space="preserve">
+    <value>Aturan linting yang ketat dan nol peringatan secara default.</value>
+  </data>
+  <data name="Strict linting rules with 0 warnings in the default project." xml:space="preserve">
+    <value>Aturan linting yang ketat dengan 0 peringatan dalam proyek default.</value>
+  </data>
+  <data name="Strongly Consistent Linting" xml:space="preserve">
+    <value>Pemeriksaan Kode yang Konsisten Secara Kuat</value>
+  </data>
+  <data name="Supports JetBrains Rider for easy code style fixes." xml:space="preserve">
+    <value>Mendukung JetBrains Rider untuk perbaikan gaya kode yang mudah.</value>
+  </data>
+  <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
+    <value>Mendukung baik variabel lingkungan maupun pengaturan berbasis basis data, dengan prioritas otomatis diberikan kepada variabel lingkungan untuk override yang mulus.</value>
+  </data>
+  <data name="Task Runner" xml:space="preserve">
+    <value>Task Runner</value>
+  </data>
+  <data name="Technical Lead" xml:space="preserve">
+    <value>Pemimpin Teknis</value>
+  </data>
+  <data name="Terminus integration available" xml:space="preserve">
+    <value>Integrasi Terminus tersedia</value>
+  </data>
+  <data name="Test slices with MockMvc" xml:space="preserve">
+    <value>Pengujian parsial (test slices) dengan MockMvc</value>
+  </data>
+  <data name="TestCase with test client" xml:space="preserve">
+    <value>TestCase dengan klien pengujian</value>
+  </data>
+  <data name="Testing module available" xml:space="preserve">
+    <value>Modul pengujian tersedia</value>
+  </data>
+  <data name="The Philosophy" xml:space="preserve">
+    <value>Filosofi</value>
+  </data>
+  <data name="The definitive, battle-tested .NET enterprise foundation. From Auth to AI, we&apos;ve solved the hard parts so you don&apos;t have to." xml:space="preserve">
+    <value>Fondasi enterprise .NET yang definitif dan teruji di produksi. Dari autentikasi hingga AI, kami telah menyelesaikan bagian-bagian sulit sehingga Anda tidak perlu melakukannya.</value>
+  </data>
+  <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
+    <value>Bilah navigasi secara otomatis menyesuaikan berdasarkan peran dan izin pengguna.</value>
+  </data>
+  <data name="The template is built for easy deployment. It includes full Docker support, so you can containerize your app and run it anywhere. You can also deploy it directly to IIS, Azure App Service, or any server that supports ASP.NET Core." xml:space="preserve">
+    <value>Template ini dibangun untuk kemudahan penerapan. Template ini mencakup dukungan Docker penuh, sehingga Anda dapat meng-container-kan aplikasi Anda dan menjalankannya di mana saja. Anda juga dapat menerapkannya langsung ke IIS, Azure App Service, atau server apa pun yang mendukung ASP.NET Core.</value>
+  </data>
+  <data name="This is a template project" xml:space="preserve">
+    <value>Ini adalah proyek templat</value>
+  </data>
+  <data name="This is a template project, where we start the voyager..." xml:space="preserve">
+    <value>Ini adalah proyek templat, tempat kami memulai perjalanan...</value>
+  </data>
+  <data name="TimeZoneInfo API available" xml:space="preserve">
+    <value>API TimeZoneInfo tersedia</value>
+  </data>
+  <data name="Timezone-aware fields" xml:space="preserve">
+    <value>Kolom yang mendukung zona waktu</value>
+  </data>
+  <data name="Trusted by production-grade applications including AnduinOS, StatHub, and Warp. We don&apos;t just share this code; we run our entire business on it." xml:space="preserve">
+    <value>Dipercaya oleh aplikasi produksi berkualitas tinggi termasuk AnduinOS, StatHub, dan Warp. Kami tidak hanya berbagi kode ini; kami menjalankan seluruh bisnis kami berdasarkan kode ini.</value>
+  </data>
+  <data name="Unified Env" xml:space="preserve">
+    <value>Lingkungan Seragam</value>
+  </data>
+  <data name="Unified Identity" xml:space="preserve">
+    <value>Identitas Terpadu</value>
+  </data>
+  <data name="Usage" xml:space="preserve">
+    <value>Penggunaan</value>
+  </data>
+  <data name="Use it as a foundation for your SaaS, a backend for your mobile app, a corporate website, or a personal blog. The possibilities are endless." xml:space="preserve">
+    <value>Gunakan sebagai fondasi untuk SaaS Anda, backend untuk aplikasi seluler Anda, situs web perusahaan, atau blog pribadi. Kemungkinannya tidak terbatas.</value>
+  </data>
+  <data name="View on GitHub" xml:space="preserve">
+    <value>Lihat di GitHub</value>
+  </data>
+  <data name="WebApplicationFactory available" xml:space="preserve">
+    <value>WebApplicationFactory tersedia</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Selamat datang</value>
+  </data>
+  <data name="What do I need to get started?" xml:space="preserve">
+    <value>Apa yang saya perlukan untuk memulai?</value>
+  </data>
+  <data name="What our developers say" xml:space="preserve">
+    <value>Apa Kata Developer Kami</value>
+  </data>
+  <data name="Why choose Aiursoft Template?" xml:space="preserve">
+    <value>Mengapa memilih Aiursoft Template?</value>
+  </data>
+  <data name="Why use the Aiursoft Template?" xml:space="preserve">
+    <value>Mengapa Menggunakan Template Aiursoft?</value>
+  </data>
+  <data name="Win/Lin/Mac" xml:space="preserve">
+    <value>Win/Lin/Mac</value>
+  </data>
+  <data name="Yes, Aiursoft Template is completely free and open-source under the MIT License. You can use it for personal and commercial projects without any cost." xml:space="preserve">
+    <value>Ya, Aiursoft Template sepenuhnya gratis dan open-source di bawah Lisensi MIT. Anda dapat menggunakannya untuk proyek pribadi dan komersial tanpa biaya apa pun.</value>
+  </data>
+  <data name="You can get community support via GitHub Discussions. Please visit our" xml:space="preserve">
+    <value>Anda bisa mendapatkan dukungan komunitas melalui GitHub Discussions. Silakan kunjungi</value>
+  </data>
+  <data name="You&apos;ll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
+    <value>Anda akan memerlukan .NET 10 SDK, npm, dan IDE favorit Anda, seperti Visual Studio atau JetBrains Rider. Anda dapat menemukan panduan penyiapan lengkap di dokumentasi kami.</value>
+  </data>
+  <data name="Your enterprise users don&apos;t need to register repeatedly." xml:space="preserve">
+    <value>Pengguna perusahaan Anda tidak perlu mendaftar berulang kali.</value>
+  </data>
+  <data name="Yubikey &amp; TOTP" xml:space="preserve">
+    <value>Yubikey &amp; TOTP</value>
+  </data>
+  <data name="Zero Config (SQLite)" xml:space="preserve">
+    <value>Konfigurasi Nol (SQLite)</value>
+  </data>
+  <data name="Zero Configuration" xml:space="preserve">
+    <value>Tanpa Konfigurasi</value>
+  </data>
+  <data name="Zero Tolerance Lint" xml:space="preserve">
+    <value>Lint Tanpa Toleransi</value>
+  </data>
+  <data name="faster" xml:space="preserve">
+    <value>lebih cepat</value>
+  </data>
+  <data name="for any inquiries or to report issues." xml:space="preserve">
+    <value>untuk pertanyaan apa pun atau untuk melaporkan masalah.</value>
+  </data>
+  <data name="is Free Software" xml:space="preserve">
+    <value>adalah Perangkat Lunak Bebas</value>
+  </data>
+  <data name="java.time API available" xml:space="preserve">
+    <value>API java.time tersedia</value>
+  </data>
+
+</root>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>कार्रवाई</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>कॉन्फ़िगर्ड</value>
+  </data>
+  <data name="Configured - enter a new value to replace" xml:space="preserve">
+    <value>संरचित - बदलने के लिए नया मान दर्ज करें</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>अक्षम</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>सक्षम</value>
+  </data>
+  <data name="Enter secret" xml:space="preserve">
+    <value>गुप्त मान दर्ज करें</value>
+  </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>ग्लोबल सेटिंग्स</value>
+  </data>
+  <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
+    <value>सभी अनुप्रयोग सेटिंग्स को प्रबंधित करें। कॉन्फ़िगरेशन ओवरराइड्स सिर्फ़ पढ़ने के लिए हैं।</value>
+  </data>
+  <data name="Not configured" xml:space="preserve">
+    <value>कॉन्फ़िगर नहीं किया गया</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>रीसेट</value>
+  </data>
+  <data name="Reset to default" xml:space="preserve">
+    <value>डिफ़ॉल्ट पर रीसेट करें</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>सहेजें</value>
+  </data>
+  <data name="Setting" xml:space="preserve">
+    <value>सेटिंग</value>
+  </data>
+  <data name="System Configuration" xml:space="preserve">
+    <value>सिस्टम कॉन्फ़िगरेशन</value>
+  </data>
+  <data name="This setting is overridden by configuration." xml:space="preserve">
+    <value>इस सेटिंग को कॉन्फ़िगरेशन द्वारा ओवरराइड किया गया है।</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>मान</value>
+  </data>
+  <data name="View Current File" xml:space="preserve">
+    <value>वर्तमान फ़ाइल देखें</value>
+  </data>
+
+</root>

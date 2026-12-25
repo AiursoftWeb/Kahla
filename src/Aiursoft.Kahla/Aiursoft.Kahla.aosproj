@@ -1,0 +1,42 @@
+<Project Sdk="Aiursoft.Apkg.Sdk">
+  <PropertyGroup>
+    <PackageName>aiursoft-kahla</PackageName>
+    <PackageVersion>1.0.5</PackageVersion>
+    <PackageAuthors>Anduin Xue &lt;anduin@aiursoft.com&gt;</PackageAuthors>
+    <PackageDescription>Aiursoft Kahla Web Application</PackageDescription>
+    <TargetDistro>anduinos</TargetDistro>
+    <TargetSuites>noble-webapps questing-webapps resolute-webapps</TargetSuites>
+    <TargetArchitectures>amd64 arm64</TargetArchitectures>
+    <Component>main</Component>
+    <DependencyCheckUrl>https://mirror.aiursoft.com/ubuntu</DependencyCheckUrl>
+    <DependencyCheckSuiteMap>noble-webapps=noble-updates questing-webapps=questing resolute-webapps=resolute</DependencyCheckSuiteMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PrebuildCommand Run="rm -rf bin/publish" />
+    <PrebuildCommand Run="npm ci --prefix wwwroot" />
+    <PrebuildCommand Run="dotnet publish Aiursoft.Kahla.csproj --configuration Release --no-self-contained -p:UseAppHost=false --runtime linux-x64 --output bin/publish/" Condition="'$(Arch)' == 'amd64'" />
+    <PrebuildCommand Run="dotnet publish Aiursoft.Kahla.csproj --configuration Release --no-self-contained -p:UseAppHost=false --runtime linux-arm64 --output bin/publish/" Condition="'$(Arch)' == 'arm64'" />
+    <PrebuildCommand Run="cp -r wwwroot/* bin/publish/wwwroot/" />
+    <PrebuildCommand Run="sed -i 's|DataSource=app.db|DataSource=/var/lib/aiursoft-kahla/app.db|g' bin/publish/appsettings.json" />
+    <PrebuildCommand Run="sed -i 's|/tmp/data|/var/lib/aiursoft-kahla/storage|g' bin/publish/appsettings.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Dependency Include="dotnet-runtime-10.0" />
+    <Dependency Include="aspnetcore-runtime-10.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <IncludeFolder Include="bin/publish/" Target="/usr/share/aiursoft-kahla" />
+    <ConfFile Include="bin/publish/appsettings.json" Target="/etc/aiursoft-kahla/appsettings.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PostInstallScript Include="postinst.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <SystemdUnit Include="aiursoft-kahla.service" AutoEnable="true" />
+  </ItemGroup>
+</Project>
