@@ -48,13 +48,10 @@ public class ExternalizedScriptsTests : BrowserTestBase
     [TestMethod]
     public async Task MarketingFooterLanguageSelectorAutoSubmits()
     {
-        var homeScript = Page.WaitForResponseAsync(r => new Uri(r.Url).AbsolutePath == "/scripts/home.js");
         var autoSubmitScript = Page.WaitForResponseAsync(r => new Uri(r.Url).AbsolutePath == "/scripts/auto-submit.js");
         await NavigateAsync("/");
-        foreach (var resp in await Task.WhenAll(homeScript, autoSubmitScript))
-        {
-            Assert.IsTrue(resp.Ok || resp.Status == 304, $"{resp.Url}: HTTP {resp.Status}");
-        }
+        var resp = await autoSubmitScript;
+        Assert.IsTrue(resp.Ok || resp.Status == 304, $"{resp.Url}: HTTP {resp.Status}");
 
         var cultureSelect = Page.Locator("footer select[name='culture'][data-auto-submit='true']");
         await Expect(cultureSelect).ToBeVisibleAsync();

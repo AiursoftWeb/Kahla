@@ -31,7 +31,7 @@ public class BasicTests : TestBase
             { "Password", password },
             { "ConfirmPassword", password }
         });
-        AssertRedirect(registerResponse, "/Dashboard/Index");
+        AssertRedirect(registerResponse, "/app");
 
         // Step 2: Log off the user and assert a successful redirect.
         var homePageResponse = await Http.GetAsync("/Manage/Index");
@@ -46,7 +46,7 @@ public class BasicTests : TestBase
             { "EmailOrUserName", email },
             { "Password", password }
         });
-        AssertRedirect(loginResponse, "/Dashboard/Index");
+        AssertRedirect(loginResponse, "/app");
 
         // Step 4: Verify the final login state by checking the home page content.
         var finalHomePageResponse = await Http.GetAsync("/dashboard/index");
@@ -215,7 +215,7 @@ await PostForm("/Account/LogOff", new Dictionary<string, string>(), includeToken
             { "EmailOrUserName", email },
             { "Password", newPassword }
         });
-        AssertRedirect(newLoginResponse, "/Dashboard/Index");
+        AssertRedirect(newLoginResponse, "/app");
     }
 
     [TestMethod]

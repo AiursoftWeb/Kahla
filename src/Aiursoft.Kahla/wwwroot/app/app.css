@@ -1,0 +1,212 @@
+:root {
+    --kahla-bg: #f5f7fb;
+    --kahla-surface: #ffffff;
+    --kahla-rail: #161b26;
+    --kahla-rail-text: #e2e8f0;
+    --kahla-rail-muted: #94a3b8;
+    --kahla-border: #e2e8f0;
+    --kahla-text: #0f172a;
+    --kahla-muted: #64748b;
+    --kahla-primary: #2563eb;
+    --kahla-primary-hover: #1d4ed8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--kahla-bg);
+    color: var(--kahla-text);
+}
+
+.kahla-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.kahla-rail {
+    width: 260px;
+    background: var(--kahla-rail);
+    color: var(--kahla-rail-text);
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    flex-shrink: 0;
+}
+
+.kahla-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kahla-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 1rem;
+    flex-grow: 1;
+}
+
+.kahla-nav-link {
+    color: var(--kahla-rail-muted);
+    text-decoration: none;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.kahla-nav-link:hover,
+.kahla-nav-link.is-active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.kahla-user-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1rem;
+}
+
+.kahla-user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.kahla-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #334155;
+}
+
+.kahla-user-meta {
+    min-width: 0;
+}
+
+.kahla-user-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kahla-user-email {
+    font-size: 0.75rem;
+    color: var(--kahla-rail-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kahla-user-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.kahla-inline-form {
+    margin: 0;
+}
+
+.kahla-main {
+    flex-grow: 1;
+    padding: 2rem;
+    max-width: 960px;
+}
+
+.kahla-view-header h1 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.65rem;
+}
+
+.kahla-subtitle {
+    margin: 0 0 1.5rem 0;
+    color: var(--kahla-muted);
+}
+
+.kahla-empty-card,
+.kahla-about-card {
+    background: var(--kahla-surface);
+    border: 1px solid var(--kahla-border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.kahla-meta-list {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 0.65rem 1rem;
+    margin: 0;
+}
+
+.kahla-meta-list dt {
+    color: var(--kahla-muted);
+    font-weight: 500;
+}
+
+.kahla-meta-list dd {
+    margin: 0;
+}
+
+.kahla-admin-entry {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--kahla-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.kahla-admin-hint {
+    margin: 0;
+    color: var(--kahla-muted);
+    font-size: 0.9rem;
+}
+
+.kahla-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.45rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.kahla-btn-primary {
+    background: var(--kahla-primary);
+    color: #ffffff;
+}
+
+.kahla-btn-primary:hover {
+    background: var(--kahla-primary-hover);
+}
+
+.kahla-btn-secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.kahla-btn-ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--kahla-rail-text);
+}

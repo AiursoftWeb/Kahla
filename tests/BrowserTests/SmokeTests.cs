@@ -13,6 +13,7 @@ public class SmokeTests : BrowserTestBase
     {
         await NavigateAsync("/");
         await Expect(Page.Locator("#main-slogan")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#EmailOrUserName")).ToBeVisibleAsync();
 
         const string assetRoot = "/node_modules/@aiursoft/uistack/dist/";
         var css = Page.WaitForResponseAsync(response => new Uri(response.Url).AbsolutePath == assetRoot + "css/app.css");
@@ -23,6 +24,45 @@ public class SmokeTests : BrowserTestBase
         {
             Assert.IsTrue(response.Ok || response.Status == 304, $"{response.Url}: HTTP {response.Status}");
         }
+    }
+
+    [TestMethod]
+    public async Task ConsumerShellAboutAdminButtonRespectsPermissions()
+    {
+        // Admin signs in directly on "/" and lands on /app#/conversations
+        await NavigateAsync("/");
+        await Page.Locator("#EmailOrUserName").FillAsync("admin@default.com");
+        await Page.Locator("#Password").FillAsync("Admin@123456!");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync("admin@default.com");
+
+        // Admin sees the Admin button on /app#/about and can jump to /Dashboard/Index
+        await Page.Locator("a.kahla-nav-link[data-route='about']").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/about$", RegexOptions.IgnoreCase));
+        var adminBtn = Page.Locator("#about-admin-btn");
+        await Expect(adminBtn).ToBeVisibleAsync();
+        await adminBtn.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/Dashboard/Index$", RegexOptions.IgnoreCase));
+
+        // Admin can jump back to /app from the ERP dashboard
+        await Page.Locator("a[href='/app']").First.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        // Sign out and register a regular consumer user who must NOT see Admin button
+        await Page.Locator("form[action='/Account/LogOff'] button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/$", RegexOptions.IgnoreCase));
+
+        var email = $"consumer-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(email);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await Page.Locator("a.kahla-nav-link[data-route='about']").ClickAsync();
+        await Expect(Page.Locator("#about-admin-btn")).ToBeHiddenAsync();
     }
 
     [TestMethod]
