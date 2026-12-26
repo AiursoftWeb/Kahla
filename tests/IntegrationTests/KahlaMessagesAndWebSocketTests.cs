@@ -526,4 +526,33 @@ public class KahlaMessagesAndWebSocketTests : TestBase
         Assert.AreEqual("Must survive graceful container restart!", persisted.Content);
         Assert.AreEqual(3, persisted.Flags);
     }
+
+    [TestMethod]
+    public async Task TestWebSocketRejectsOversizedTransportFrameWithMessageTooBig()
+    {
+        using var alice = await CreateUserSessionAsync("wsoversize");
+        using var aliceWs = await ConnectWebSocketAsync(alice);
+
+        var chunk = Encoding.UTF8.GetBytes(new string('a', 64 * 1024));
+        try
+        {
+            for (var i = 0; i < 5; i++)
+            {
+                await aliceWs.SendAsync(
+                    chunk,
+                    WebSocketMessageType.Text,
+                    endOfMessage: i == 4,
+                    CancellationToken.None);
+            }
+        }
+        catch (WebSocketException)
+        {
+            // Server may close the socket immediately upon crossing the 256 KB limit.
+        }
+
+        var readBuffer = new byte[1024];
+        var result = await aliceWs.ReceiveAsync(readBuffer, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.AreEqual(WebSocketMessageType.Close, result.MessageType);
+        Assert.AreEqual(WebSocketCloseStatus.MessageTooBig, result.CloseStatus);
+    }
 }
