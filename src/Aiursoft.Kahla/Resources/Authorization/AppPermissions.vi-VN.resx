@@ -27,6 +27,9 @@
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Cho phép gán hoặc gỡ bỏ vai trò cho bất kỳ người dùng nào.</value>
   </data>
+  <data name="Allows inspecting conversation metadata, updating group policies, and dissolving offending threads." xml:space="preserve">
+    <value>Cho phép kiểm tra siêu dữ liệu cuộc trò chuyện, cập nhật chính sách nhóm và giải tán các luồng hội thoại vi phạm.</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Cho phép sửa đổi tên vai trò và các quyền đã được gán.</value>
   </data>
@@ -57,6 +60,9 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Cho phép xem danh sách các vai trò và quyền đã được gán cho chúng.</value>
   </data>
+  <data name="Allows viewing user abuse reports and resolving or dismissing reported cases." xml:space="preserve">
+    <value>Cho phép xem báo cáo lạm dụng của người dùng và giải quyết hoặc bỏ qua các trường hợp đã báo cáo.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Gán Vai trò cho Người dùng</value>
   </data>
@@ -81,8 +87,14 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Cấp quyền khởi động lại phiên bản ứng dụng. Có thể gây ra gián đoạn về tính khả dụng nhưng tất cả cài đặt và bộ nhớ đệm sẽ được tải lại.</value>
   </data>
+  <data name="Manage Chat Threads" xml:space="preserve">
+    <value>Quản lý luồng trò chuyện</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Quản lý Cài đặt Toàn cục</value>
+  </data>
+  <data name="Moderate Reports" xml:space="preserve">
+    <value>Điều phối Báo cáo</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>Xem Quyền</value>

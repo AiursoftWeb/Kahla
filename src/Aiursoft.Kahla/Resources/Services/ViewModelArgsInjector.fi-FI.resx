@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Väärinkäytösten ilmoitukset</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Pääsy estetty</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -47,6 +50,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Muokkaa profiilia</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Keskusteluketjut</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Klikkaa kirjautuaksesi</value>
@@ -87,6 +93,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>Yleiset asetukset</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>Hallinto</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Koti</value>
   </data>
@@ -98,6 +107,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Sisäinen palvelinvirhe</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Lukitus</value>
@@ -111,8 +123,14 @@
   <data name="Manage" xml:space="preserve">
     <value>Hallinnoi</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>Moderaatio</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Ei löytynyt</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Avaa Kahla</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Oikeuksien tiedot</value>
@@ -131,6 +149,9 @@
   </data>
   <data name="Register" xml:space="preserve">
     <value>Rekisteröidy</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Raportit</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Roolin tiedot</value>
@@ -152,6 +173,12 @@
   </data>
   <data name="Template" xml:space="preserve">
     <value>Malli</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>Ketjun tiedot</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Keskustelut</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Luvaton</value>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Allow direct join without invitation" xml:space="preserve">
+    <value>Permitir unirse directamente sin invitación</value>
+  </data>
+  <data name="Allow members to create soft invites" xml:space="preserve">
+    <value>Permitir a los miembros crear invitaciones suaves</value>
+  </data>
+  <data name="Allow members to list all members" xml:space="preserve">
+    <value>Permitir a los miembros listar a todos los miembros</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Permitir a los miembros enviar mensajes</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Permitir búsqueda por nombre</value>
+  </data>
+  <data name="Avatar" xml:space="preserve">
+    <value>Avatar</value>
+  </data>
+  <data name="Back to Threads" xml:space="preserve">
+    <value>Volver a los hilos</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Confirm Thread Dissolution" xml:space="preserve">
+    <value>Confirmar la disolución del hilo</value>
+  </data>
+  <data name="Danger Zone" xml:space="preserve">
+    <value>Zona de peligro</value>
+  </data>
+  <data name="Direct Message Thread" xml:space="preserve">
+    <value>Hilo de mensaje directo</value>
+  </data>
+  <data name="Dissolve Thread" xml:space="preserve">
+    <value>Disolver hilo</value>
+  </data>
+  <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
+    <value>Disolver este hilo elimina permanentemente el registro del hilo, su partición de mensajes de ArrayDb y todos los adjuntos de chat de Vault almacenados.</value>
+  </data>
+  <data name="Group Policies" xml:space="preserve">
+    <value>Políticas del grupo</value>
+  </data>
+  <data name="Group Thread" xml:space="preserve">
+    <value>Hilo de grupo</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Unión</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Última actividad</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Miembro</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Miembros</value>
+  </data>
+  <data name="Members Roster" xml:space="preserve">
+    <value>Lista de miembros</value>
+  </data>
+  <data name="Metadata-only governance view (message contents are private)." xml:space="preserve">
+    <value>Vista de gobernanza solo con metadatos (el contenido de los mensajes es privado).</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Silenciado</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Propietario</value>
+  </data>
+  <data name="Permanently Dissolve" xml:space="preserve">
+    <value>Disolver permanentemente</value>
+  </data>
+  <data name="Related Reports" xml:space="preserve">
+    <value>Informes relacionados</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="Save Policies" xml:space="preserve">
+    <value>Guardar políticas</value>
+  </data>
+  <data name="Stored Messages" xml:space="preserve">
+    <value>Mensajes almacenados</value>
+  </data>
+  <data name="This action permanently removes" xml:space="preserve">
+    <value>Esta acción elimina permanentemente</value>
+  </data>
+  <data name="along with its ArrayDb messages and Vault attachments. This cannot be undone." xml:space="preserve">
+    <value>junto con sus mensajes de ArrayDb y sus adjuntos de Vault. Esta acción no se puede deshacer.</value>
+  </data>
+
+</root>

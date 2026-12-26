@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>迷惑報告</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>アクセスが拒否されました</value>
   </data>
   <data name="Account Settings" xml:space="preserve">
@@ -50,6 +53,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>プロフィール変更</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>チャットスレッド</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>ログインするにはクリック</value>
@@ -90,6 +96,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>グローバル設定</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>ガバナンス</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>ホーム</value>
   </data>
@@ -101,6 +110,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>内部サーバーエラー</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>ロックアウト</value>
@@ -114,8 +126,14 @@
   <data name="Manage" xml:space="preserve">
     <value>管理</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>モデレーション</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>見つかりません</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Kahlaを開く</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>権限の詳細</value>
@@ -134,6 +152,9 @@
   </data>
   <data name="Register" xml:space="preserve">
     <value>登録</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>レポート</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>ロール詳細</value>
@@ -155,6 +176,12 @@
   </data>
   <data name="Template" xml:space="preserve">
     <value>テンプレート</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>スレッドの詳細</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>スレッド</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>権限がありません</value>

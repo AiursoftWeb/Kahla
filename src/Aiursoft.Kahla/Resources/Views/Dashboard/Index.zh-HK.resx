@@ -18,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>「即發即忘」支援長時間執行的任務（例如電郵或人工智慧），具備用於佇列管理、平行處理及取消的圖形使用者介面。</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
@@ -42,6 +42,9 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>所有依賴項都會自動註冊，並可隨時透過構造函數注入使用。</value>
   </data>
+  <data name="ArrayDb Partitions" xml:space="preserve">
+    <value>ArrayDb 分區</value>
+  </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>自動深色模式</value>
   </data>
@@ -63,6 +66,9 @@
   <data name="Built-in User Management" xml:space="preserve">
     <value>內建用戶管理</value>
   </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>對話串</value>
+  </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>內建 Docker 支援，簡化並確保部署的一致性。</value>
   </data>
@@ -71,6 +77,9 @@
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>完整說明文件</value>
+  </data>
+  <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
+    <value>設定品牌、群組建立政策、附件限制，以及使用環境覆寫的執行時間設定。</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>一致性驗證</value>
@@ -102,6 +111,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>內置檔案管理系統，具備自動頭像壓縮功能。</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>全域設定</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>處理重複執行的工作，例如清理及同步，並透過全面的圖形介面監控執行歷史記錄及日誌。</value>
   </data>
@@ -111,8 +123,23 @@
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>包含詳盡的說明文件及實用範例，助您快速上手。</value>
   </data>
+  <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
+    <value>檢視排程清理任務、背景佇列、執行時診斷，並重新啟動伺服器執行個體。</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>整合式檔案管理</value>
+  </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>工作</value>
+  </data>
+  <data name="Jobs &amp; System" xml:space="preserve">
+    <value>工作排程與系統</value>
+  </data>
+  <data name="Kahla Administration" xml:space="preserve">
+    <value>Kahla 管理</value>
+  </data>
+  <data name="Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions." xml:space="preserve">
+    <value>管理本地或 OIDC 同步的帳戶、分配角色，並審計細粒度權限。</value>
   </data>
   <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
     <value>管理此 Kahla 伺服器的用戶、角色、權限、內容審核、全局設定、背景工作及系統健康狀態。</value>
@@ -120,14 +147,26 @@
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>模型會根據資料註解，在客戶端及伺服器端同時進行驗證。</value>
   </data>
+  <data name="Moderation &amp; Governance" xml:space="preserve">
+    <value>審核與治理</value>
+  </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>支援多個資料庫提供者</value>
   </data>
   <data name="Multiple Database Support" xml:space="preserve">
     <value>多種數據庫支援</value>
   </data>
+  <data name="Open Kahla Chat" xml:space="preserve">
+    <value>開啟 Kahla 聊天</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect 整合</value>
+  </data>
+  <data name="Pending Reports" xml:space="preserve">
+    <value>待處理報告</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>權限</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>基於角色的存取控制授權</value>
@@ -135,11 +174,20 @@
   <data name="Read the document" xml:space="preserve">
     <value>閱讀文件</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>報告</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>自適應設計</value>
   </data>
+  <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
+    <value>審閱投訴報告，並管理討論串元數據、群組政策及解散違規討論串。</value>
+  </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>穩健的整合測試</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>角色</value>
   </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>定時工作管理</value>
@@ -162,11 +210,23 @@
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>支援環境變數及資料庫支援的設定，並自動優先使用環境變數以實現無縫覆蓋。</value>
   </data>
+  <data name="System" xml:space="preserve">
+    <value>系統</value>
+  </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>導覽列會根據用戶角色和權限自動調整。</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>這是一個模板項目，我們在此展開探索之旅...</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>討論串</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>用戶</value>
+  </data>
+  <data name="Users &amp; Roles" xml:space="preserve">
+    <value>用戶與角色</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>歡迎</value>

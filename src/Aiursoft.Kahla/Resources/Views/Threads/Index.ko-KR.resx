@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>조치</value>
+  </data>
+  <data name="Admin Only" xml:space="preserve">
+    <value>관리자 전용</value>
+  </data>
+  <data name="All Threads" xml:space="preserve">
+    <value>모든 스레드</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>채팅 스레드</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>대시보드</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>직접</value>
+  </data>
+  <data name="Direct Messages" xml:space="preserve">
+    <value>직접 메시지</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>그룹</value>
+  </data>
+  <data name="Group Threads" xml:space="preserve">
+    <value>그룹 스레드</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>아이콘</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>최근 활동</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>멤버</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>메시지</value>
+  </data>
+  <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
+    <value>그룹 및 1:1 메시지 스레드의 메타데이터만 관리합니다. 개인 메시지 내용은 이곳에 절대 노출되지 않습니다.</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="No threads matched your filter." xml:space="preserve">
+    <value>필터와 일치하는 스레드가 없습니다.</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>소유자</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>페이지</value>
+  </data>
+  <data name="Policies" xml:space="preserve">
+    <value>정책</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>이전</value>
+  </data>
+  <data name="Public Join" xml:space="preserve">
+    <value>공개 참여</value>
+  </data>
+  <data name="Search by thread name or ID..." xml:space="preserve">
+    <value>스레드 이름 또는 ID로 검색...</value>
+  </data>
+  <data name="Searchable" xml:space="preserve">
+    <value>검색 가능</value>
+  </data>
+  <data name="Threads Directory" xml:space="preserve">
+    <value>스레드 디렉터리</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>유형</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>보기</value>
+  </data>
+
+</root>

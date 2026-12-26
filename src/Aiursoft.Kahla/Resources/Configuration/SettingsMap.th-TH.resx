@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>อนุญาตให้ผู้ใช้ปรับชื่อเล่น</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>อนุญาตให้ผู้ใช้สร้างกลุ่ม</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>อนุญาตให้ผู้ใช้ทั่วไปสร้างกลุ่มแชทใหม่ ผู้ดูแลระบบที่มีสิทธิ์จัดการเธรดสามารถสร้างกลุ่มได้เสมอ</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>อนุญาตให้ผู้ใช้ปรับชื่อเล่นของตนเองได้ในหน้าจัดการโปรไฟล์</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>ชื่อแบรนด์</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>ระยะเวลาการเก็บไฟล์แนบในแชท (วัน)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>ลบไฟล์แนบในแชทส่วนตัวและภาพขนาดย่อที่สร้างจากไฟล์แนบที่มีอายุเกินจำนวนวันดังกล่าว ตั้งค่าเป็น 0 เพื่อเก็บไฟล์แนบไว้ถาวร ข้อความ ภาพโปรไฟล์ และไอคอนกลุ่มจะไม่หมดอายุตามจำนวนวัน</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>ตัวเลือกจำลอง</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>เลขที่ ICP</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>ขนาดสูงสุดของไฟล์แนบในแชท (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>ขนาดไฟล์สูงสุดเป็นเมกะไบต์สำหรับไฟล์แนบในแชทส่วนตัว (จำกัดระหว่าง 1 ถึง 500 MB)</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>กุญแจส่วนตัวที่ใช้ในการลงนามการแจ้งเตือน Web Push ของเบราว์เซอร์ หากว่างเปล่าจะถูกสร้างอัตโนมัติเมื่อเริ่มต้นใช้งานครั้งแรก</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>โลโก้โครงการ</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>ชื่อโปรเจกต์</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>คีย์สาธารณะที่ใช้สำหรับการสมัครรับ Web Push ในเบราว์เซอร์ หากว่างไว้ ระบบจะสร้างให้อัตโนมัติเมื่อเริ่มใช้งานครั้งแรก</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>หมายเลขใบอนุญาต ICP สำหรับผู้ใช้ในแผ่นดินใหญ่จีน ปล่อยว่างไว้เพื่อซ่อน</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>ชื่อโปรเจกต์ที่แสดงในหน้าแสดงผล</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>คีย์ส่วนตัว VAPID สำหรับ Web Push</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>คีย์สาธารณะ VAPID สำหรับ Web Push</value>
   </data>
 
 </root>

@@ -27,6 +27,9 @@
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>อนุญาตให้กำหนดหรือลบบทบาทสำหรับผู้ใช้ใดๆ</value>
   </data>
+  <data name="Allows inspecting conversation metadata, updating group policies, and dissolving offending threads." xml:space="preserve">
+    <value>อนุญาตให้ตรวจสอบข้อมูลเมตาของบทสนทนา อัปเดตนโยบายของกลุ่ม และยกเลิกเธรดที่มีปัญหา</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>อนุญาตให้แก้ไขชื่อบทบาทและสิทธิ์ที่กำหนดให้</value>
   </data>
@@ -57,6 +60,9 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>อนุญาตให้ดูรายการบทบาทและสิทธิ์ที่กำหนดให้</value>
   </data>
+  <data name="Allows viewing user abuse reports and resolving or dismissing reported cases." xml:space="preserve">
+    <value>อนุญาตให้ดูรายงานการรายงานพฤติกรรมไม่เหมาะสมของผู้ใช้ และดำเนินการแก้ไขหรือยกเลิกรายงานที่ได้รับแจ้ง</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>กำหนดบทบาทให้ผู้ใช้</value>
   </data>
@@ -81,8 +87,14 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>ให้สิทธิ์ในการรีสตาร์ทอินสแตนซ์แอปพลิเคชัน อาจทำให้เกิดการขัดจังหวะในการให้บริการ แต่การตั้งค่าและแคชทั้งหมดจะถูกโหลดใหม่</value>
   </data>
+  <data name="Manage Chat Threads" xml:space="preserve">
+    <value>จัดการเธรดแชท</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>จัดการการตั้งค่าส่วนกลาง</value>
+  </data>
+  <data name="Moderate Reports" xml:space="preserve">
+    <value>ดำเนินการรายงาน</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>อ่านสิทธิ์</value>

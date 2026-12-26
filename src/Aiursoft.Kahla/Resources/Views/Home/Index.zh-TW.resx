@@ -54,6 +54,9 @@
   <data name="Admin site included" xml:space="preserve">
     <value>內建管理後台</value>
   </data>
+  <data name="Aiursoft Kahla" xml:space="preserve">
+    <value>Aiursoft Kahla</value>
+  </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
@@ -276,6 +279,9 @@
   <data name="Documentation" xml:space="preserve">
     <value>文件</value>
   </data>
+  <data name="Don&apos;t have an account?" xml:space="preserve">
+    <value>還沒有帳號嗎？</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>動態導覽列</value>
   </data>
@@ -288,11 +294,20 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>輕鬆撰寫整合測試，使用記憶體資料庫、暫存檔案系統、內建模擬以及真實世界的 HTTP 請求模擬。</value>
   </data>
+  <data name="Email or Username" xml:space="preserve">
+    <value>電子郵件或使用者名稱</value>
+  </data>
   <data name="Enforced" xml:space="preserve">
     <value>強制執行</value>
   </data>
   <data name="Enforced quality gate" xml:space="preserve">
     <value>強制品質閘道</value>
+  </data>
+  <data name="Enter your email or username" xml:space="preserve">
+    <value>請輸入您的電子郵件或使用者名稱</value>
+  </data>
+  <data name="Enter your password" xml:space="preserve">
+    <value>請輸入您的密碼</value>
   </data>
   <data name="Enterprise C#" xml:space="preserve">
     <value>企業級 C#</value>
@@ -311,6 +326,9 @@
   </data>
   <data name="FAQ" xml:space="preserve">
     <value>常見問題</value>
+  </data>
+  <data name="Fast, offline-first business messaging." xml:space="preserve">
+    <value>快速、離線優先的商業通訊。</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>提供功能測試</value>
@@ -483,6 +501,9 @@
   <data name="Lint Check" xml:space="preserve">
     <value>Lint 檢查</value>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>登入</value>
+  </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>MIT 授權</value>
   </data>
@@ -588,6 +609,9 @@
   <data name="Out-of-the-box" xml:space="preserve">
     <value>開箱即用</value>
   </data>
+  <data name="Password" xml:space="preserve">
+    <value>密碼</value>
+  </data>
   <data name="Permission discovery and sync" xml:space="preserve">
     <value>權限偵測與同步</value>
   </data>
@@ -647,6 +671,12 @@
   </data>
   <data name="Shift with confidence" xml:space="preserve">
     <value>自信移轉</value>
+  </data>
+  <data name="Sign in to your account to continue" xml:space="preserve">
+    <value>登入您的帳戶以繼續</value>
+  </data>
+  <data name="Sign up" xml:space="preserve">
+    <value>註冊</value>
   </data>
   <data name="Simple &amp; Easy" xml:space="preserve">
     <value>簡單且容易</value>
@@ -770,6 +800,9 @@
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>歡迎</value>
+  </data>
+  <data name="Welcome back!" xml:space="preserve">
+    <value>歡迎回來！</value>
   </data>
   <data name="What do I need to get started?" xml:space="preserve">
     <value>我需要準備什麼才能開始？</value>

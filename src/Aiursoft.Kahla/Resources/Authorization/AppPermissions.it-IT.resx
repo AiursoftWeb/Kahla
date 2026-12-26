@@ -27,6 +27,9 @@
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Consente di assegnare o rimuovere ruoli per qualsiasi utente.</value>
   </data>
+  <data name="Allows inspecting conversation metadata, updating group policies, and dissolving offending threads." xml:space="preserve">
+    <value>Consente di ispezionare i metadati delle conversazioni, aggiornare le politiche di gruppo e sciogliere i thread in violazione.</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Consente la modifica dei nomi dei ruoli e dei permessi assegnati.</value>
   </data>
@@ -57,6 +60,9 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Consente di visualizzare l&apos;elenco dei ruoli e le relative autorizzazioni assegnate.</value>
   </data>
+  <data name="Allows viewing user abuse reports and resolving or dismissing reported cases." xml:space="preserve">
+    <value>Consente la visualizzazione delle segnalazioni di abuso degli utenti e la risoluzione o il rigetto dei casi segnalati.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Assegna Ruoli agli Utenti</value>
   </data>
@@ -81,8 +87,14 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Concede il permesso di riavviare l&apos;istanza dell&apos;applicazione. Potrebbe causare interruzioni della disponibilità, ma tutte le impostazioni e la cache verranno ricaricate.</value>
   </data>
+  <data name="Manage Chat Threads" xml:space="preserve">
+    <value>Gestisci thread di chat</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Gestisci Impostazioni Globali</value>
+  </data>
+  <data name="Moderate Reports" xml:space="preserve">
+    <value>Moderazione Segnalazioni</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>Leggere Permessi</value>

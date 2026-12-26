@@ -18,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>長期実行タスク（メールやAIなど）に対する「ファイア・アンド・フォーゲット」サポート。キュー管理、並列処理、キャンセルに対応するGUIを備えています。</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
@@ -42,6 +42,9 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>すべての依存関係は自動的に登録され、コンストラクタインジェクションを通じて常に利用可能です。</value>
   </data>
+  <data name="ArrayDb Partitions" xml:space="preserve">
+    <value>ArrayDb パーティション</value>
+  </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>自動ダークモード</value>
   </data>
@@ -63,6 +66,9 @@
   <data name="Built-in User Management" xml:space="preserve">
     <value>組み込みユーザー管理</value>
   </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>チャットスレッド</value>
+  </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Docker対応を備えており、シンプルで一貫性のあるデプロイを実現します。</value>
   </data>
@@ -71,6 +77,9 @@
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>包括的なドキュメント</value>
+  </data>
+  <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
+    <value>ブランディング、グループ作成ポリシー、添付ファイルの制限、およびランタイム設定を環境上書き付きで設定します。</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>整合性検証</value>
@@ -102,6 +111,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>アバターの自動圧縮機能を備えた組み込みファイル管理システムを搭載しています。</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>グローバル設定</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>定期実行されるジョブ（クリーンアップや同期など）を、実行履歴およびログの監視が可能な包括的なGUIで管理します。</value>
   </data>
@@ -111,8 +123,23 @@
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>豊富なドキュメントと実用的なサンプルが含まれており、素早く使い始めることができます。</value>
   </data>
+  <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
+    <value>スケジュールされたクリーンアップタスク、バックグラウンドキュー、ランタイム診断を確認し、サーバーインスタンスを再起動します。</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>統合ファイル管理</value>
+  </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>ジョブ</value>
+  </data>
+  <data name="Jobs &amp; System" xml:space="preserve">
+    <value>ジョブとシステム</value>
+  </data>
+  <data name="Kahla Administration" xml:space="preserve">
+    <value>Kahla 管理</value>
+  </data>
+  <data name="Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions." xml:space="preserve">
+    <value>ローカルアカウントまたはOIDC同期アカウントを管理し、ロールを割り当て、細粒度の権限を監査します。</value>
   </data>
   <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
     <value>この Kahla サーバーのユーザー、ロール、権限、モデレーション、グローバル設定、バックグラウンドジョブ、およびシステムヘルスを管理します。</value>
@@ -120,14 +147,26 @@
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>モデルはデータ注釈に基づいて、クライアントおよびサーバーの両方で検証されます。</value>
   </data>
+  <data name="Moderation &amp; Governance" xml:space="preserve">
+    <value>モデレーションとガバナンス</value>
+  </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>複数のデータベースプロバイダーサポート</value>
   </data>
   <data name="Multiple Database Support" xml:space="preserve">
     <value>複数データベースサポート</value>
   </data>
+  <data name="Open Kahla Chat" xml:space="preserve">
+    <value>Kahla チャットを開く</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect連携</value>
+  </data>
+  <data name="Pending Reports" xml:space="preserve">
+    <value>保留中の報告</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>権限</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC認可</value>
@@ -135,11 +174,20 @@
   <data name="Read the document" xml:space="preserve">
     <value>ドキュメントを読む</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>レポート</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>レスポンシブデザイン</value>
   </data>
+  <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
+    <value>通報を確認し、スレッドのメタデータ、グループポリシー、違反スレッドの解散を管理します。</value>
+  </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>堅牢な統合テスト</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>ロール</value>
   </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>スケジュールタスク管理</value>
@@ -162,11 +210,23 @@
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>環境変数とデータベースバックエンド設定の両方をサポートしており、環境変数に自動的に優先順位が与えられ、スムーズな上書きが可能になります。</value>
   </data>
+  <data name="System" xml:space="preserve">
+    <value>システム</value>
+  </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>ナビゲーションバーはユーザーの役割と権限に基づいて自動的に調整されます。</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>これはテンプレートプロジェクトです。ここから航海が始まります...</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>スレッド</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Users &amp; Roles" xml:space="preserve">
+    <value>ユーザーとロール</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>ようこそ</value>

@@ -27,6 +27,9 @@
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Mahdollistaa roolien määrittämisen tai poistamisen mille tahansa käyttäjälle.</value>
   </data>
+  <data name="Allows inspecting conversation metadata, updating group policies, and dissolving offending threads." xml:space="preserve">
+    <value>Sallii keskustelujen metatietojen tarkastelemisen, ryhmäkäytäntöjen päivityksen ja rikkinäisten ketjujen purkamisen.</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Sallii roolien nimien ja niihin liitettyjen käyttöoikeuksien muokkaamisen.</value>
   </data>
@@ -57,6 +60,9 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Mahdollistaa rooliluettelon ja niihin liitettyjen käyttöoikeuksien tarkastelemisen.</value>
   </data>
+  <data name="Allows viewing user abuse reports and resolving or dismissing reported cases." xml:space="preserve">
+    <value>Sallii käyttäjien väärinkäyttöilmoitusten katselun sekä ilmoitettujen tapauksien ratkaisemisen tai hylkäämisen.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Anna roolit käyttäjille</value>
   </data>
@@ -81,8 +87,14 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Antaa luvan sovelluksen uudelleenkäynnistämiseen. Saattaa aiheuttaa käyttökatkoksia, mutta kaikki asetukset ja välimuisti ladataan uudelleen.</value>
   </data>
+  <data name="Manage Chat Threads" xml:space="preserve">
+    <value>Hallitse chat-kennoja</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Hallinnoi yleisiä asetuksia</value>
+  </data>
+  <data name="Moderate Reports" xml:space="preserve">
+    <value>Raporttien moderoiminen</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>Lue käyttöoikeudet</value>

@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Cho phép người dùng chỉnh sửa biệt danh</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>Cho phép người dùng tạo nhóm</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>Cho phép người dùng thông thường tạo các luồng trò chuyện nhóm mới. Quản trị viên có quyền quản lý luồng luôn có thể tạo nhóm.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Cho phép người dùng điều chỉnh biệt danh của họ trên trang quản lý hồ sơ.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Tên thương hiệu</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>Thời gian lưu trữ tệp đính kèm chat (ngày)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>Xóa các tệp đính kèm trong chat riêng tư và các hình thu nhỏ được tạo từ chúng có thời gian tồn tại lâu hơn số ngày này. Đặt thành 0 để giữ tệp đính kèm mãi mãi. Tin nhắn, ảnh đại diện và biểu tượng nhóm sẽ không bao giờ hết hạn theo thời gian.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Lựa chọn giả</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>Số đăng ký ICP</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>Kích thước tệp đính kèm trò chuyện tối đa (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>Kích thước tệp tối đa tính bằng megabyte cho tệp đính kèm trong chat riêng tư (được giới hạn trong khoảng từ 1 đến 500 MB).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Khóa riêng được sử dụng để ký các thông báo Web Push của trình duyệt. Được tạo tự động khi khởi động lần đầu nếu để trống.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo dự án</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Tên dự án</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Khóa công khai được sử dụng cho các đăng ký Web Push của trình duyệt. Được tạo tự động khi khởi động lần đầu tiên nếu để trống.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Số giấy phép ICP cho người dùng tại Trung Quốc đại lục. Để trống để ẩn.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Tên dự án được hiển thị trên giao diện người dùng</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Khóa riêng VAPID của Web Push</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Khóa công khai VAPID cho Web Push</value>
   </data>
 
 </root>

@@ -54,6 +54,9 @@
   <data name="Admin site included" xml:space="preserve">
     <value>Sitio de administración incluido</value>
   </data>
+  <data name="Aiursoft Kahla" xml:space="preserve">
+    <value>Aiursoft Kahla</value>
+  </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
@@ -276,6 +279,9 @@
   <data name="Documentation" xml:space="preserve">
     <value>Documentación</value>
   </data>
+  <data name="Don&apos;t have an account?" xml:space="preserve">
+    <value>¿No tienes una cuenta?</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Barra de Navegación Dinámica</value>
   </data>
@@ -288,11 +294,20 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Escribe pruebas de integración sin esfuerzo utilizando bases de datos en memoria, sistemas de archivos temporales, mocking integrado y simulación de solicitudes HTTP del mundo real.</value>
   </data>
+  <data name="Email or Username" xml:space="preserve">
+    <value>Correo electrónico o nombre de usuario</value>
+  </data>
   <data name="Enforced" xml:space="preserve">
     <value>Impuesta</value>
   </data>
   <data name="Enforced quality gate" xml:space="preserve">
     <value>Control de calidad obligatorio</value>
+  </data>
+  <data name="Enter your email or username" xml:space="preserve">
+    <value>Introduce su correo electrónico o nombre de usuario</value>
+  </data>
+  <data name="Enter your password" xml:space="preserve">
+    <value>Introduce tu contraseña</value>
   </data>
   <data name="Enterprise C#" xml:space="preserve">
     <value>C# empresarial</value>
@@ -311,6 +326,9 @@
   </data>
   <data name="FAQ" xml:space="preserve">
     <value>Preguntas frecuentes</value>
+  </data>
+  <data name="Fast, offline-first business messaging." xml:space="preserve">
+    <value>Mensajería empresarial rápida y con prioridad offline.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Pruebas de función disponibles</value>
@@ -483,6 +501,9 @@
   <data name="Lint Check" xml:space="preserve">
     <value>Comprobación de Lint</value>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>Licencia MIT</value>
   </data>
@@ -588,6 +609,9 @@
   <data name="Out-of-the-box" xml:space="preserve">
     <value>Listo para usar</value>
   </data>
+  <data name="Password" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
   <data name="Permission discovery and sync" xml:space="preserve">
     <value>Detección y sincronización de permisos</value>
   </data>
@@ -647,6 +671,12 @@
   </data>
   <data name="Shift with confidence" xml:space="preserve">
     <value>Desplázate con confianza</value>
+  </data>
+  <data name="Sign in to your account to continue" xml:space="preserve">
+    <value>Inicia sesión en tu cuenta para continuar</value>
+  </data>
+  <data name="Sign up" xml:space="preserve">
+    <value>Regístrate</value>
   </data>
   <data name="Simple &amp; Easy" xml:space="preserve">
     <value>Sencillo y fácil</value>
@@ -770,6 +800,9 @@
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Bienvenido</value>
+  </data>
+  <data name="Welcome back!" xml:space="preserve">
+    <value>¡Bienvenido de nuevo!</value>
   </data>
   <data name="What do I need to get started?" xml:space="preserve">
     <value>¿Qué necesito para empezar?</value>

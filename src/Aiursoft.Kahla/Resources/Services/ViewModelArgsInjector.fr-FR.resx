@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Signalements d&apos;abus</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Accès refusé</value>
   </data>
   <data name="Account Settings" xml:space="preserve">
@@ -50,6 +53,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Modifier le profil</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Threads de discussion</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Cliquez pour vous connecter</value>
@@ -90,6 +96,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>Paramètres globaux</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>Gouvernance</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Accueil</value>
   </data>
@@ -101,6 +110,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Erreur serveur interne</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Verrouillage</value>
@@ -114,8 +126,14 @@
   <data name="Manage" xml:space="preserve">
     <value>Gérer</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>Modération</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Non trouvé</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Ouvrir Kahla</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Détails des autorisations</value>
@@ -134,6 +152,9 @@
   </data>
   <data name="Register" xml:space="preserve">
     <value>S&apos;inscrire</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Signalements</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Détails du rôle</value>
@@ -155,6 +176,12 @@
   </data>
   <data name="Template" xml:space="preserve">
     <value>Modèle</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>Détails du fil</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Fils de discussion</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Non autorisé</value>

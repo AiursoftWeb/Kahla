@@ -81,6 +81,15 @@ public class ViewModelArgsInjector(
         _ = localizer["Register"];
     
         _ = localizer["Delete Account"];
+        _ = localizer["Abuse Reports"];
+        _ = localizer["Chat Threads"];
+        _ = localizer["Governance"];
+        _ = localizer["Kahla"];
+        _ = localizer["Moderation"];
+        _ = localizer["Open Kahla"];
+        _ = localizer["Reports"];
+        _ = localizer["Thread Details"];
+        _ = localizer["Threads"];
     }
 
     public void InjectSimple(

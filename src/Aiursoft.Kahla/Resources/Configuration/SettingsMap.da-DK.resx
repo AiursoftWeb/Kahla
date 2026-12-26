@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Tillad bruger at ændre kælenavn</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>Tillad brugere at oprette grupper</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>Tillad almindelige brugere at oprette nye gruppechat-tråde. Administratoren med tilladelse til trådadministrering kan altid oprette grupper.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Tillad brugere at ændre deres kælenavn på profiladministrationssiden.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Varenavn</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>Beholdelse af chatvedhæftninger (dage)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>Slet vedhæftede filer fra private chat samtaler og deraf afledte miniaturer, der er ældre end dette antal dage. Sæt til 0 for at beholde vedhæftede filer for evigt. Beskeder, avatarer og gruppeikoner udløber aldrig med alderen.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Dummyvalg</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>ICP-nummer</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>Maks. størrelse på chatvedhæftede filer (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>Maksimal filstørrelse i megabyte for vedhæftninger i private chats (begrænset til mellem 1 og 500 MB).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Privat nøgle, der bruges til at signere browser Web Push-notifikationer. Genereres automatisk ved første opstart, hvis den er tom.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projektlogo</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Projektnavn</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Offentlig nøgle, der bruges til browserens Web Push-abonnementer. Genereres automatisk ved første opstart, hvis den er tom.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP-licensenr. for brugere i Kina. Lad stå tomt for at skjule.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Navnet på projektet, der vises i brugergrænsefladen.</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Web Push VAPID privat nøgle</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Web Push VAPID offentlig nøgle</value>
   </data>
 
 </root>

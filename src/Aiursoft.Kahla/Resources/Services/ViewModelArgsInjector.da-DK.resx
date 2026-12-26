@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Mishandlingsrapporter</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Adgang nægtet</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -47,6 +50,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Rediger profil</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Chattråde</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Klik for at logge ind</value>
@@ -87,6 +93,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>Globale indstillinger</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>Styring</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Hjem</value>
   </data>
@@ -98,6 +107,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Intern serverfejl</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Låst ud</value>
@@ -111,8 +123,14 @@
   <data name="Manage" xml:space="preserve">
     <value>Administrer</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>Moderation</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Ikke fundet</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Åbn Kahla</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Tilladelsesdetaljer</value>
@@ -131,6 +149,9 @@
   </data>
   <data name="Register" xml:space="preserve">
     <value>Registrer</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Rapporter</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Rolledetaljer</value>
@@ -152,6 +173,12 @@
   </data>
   <data name="Template" xml:space="preserve">
     <value>Skabelon</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>Tråddetaljer</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Tråde</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Uautoriseret</value>

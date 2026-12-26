@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Allow direct join without invitation" xml:space="preserve">
+    <value>초대 없이 직접 참여 허용</value>
+  </data>
+  <data name="Allow members to create soft invites" xml:space="preserve">
+    <value>멤버가 소프트 초대장을 만들 수 있도록 허용</value>
+  </data>
+  <data name="Allow members to list all members" xml:space="preserve">
+    <value>멤버가 모든 멤버 목록을 볼 수 있도록 허용</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>멤버가 메시지를 보낼 수 있도록 허용</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>이름으로 검색 허용</value>
+  </data>
+  <data name="Avatar" xml:space="preserve">
+    <value>아바타</value>
+  </data>
+  <data name="Back to Threads" xml:space="preserve">
+    <value>스레드로 돌아가기</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="Confirm Thread Dissolution" xml:space="preserve">
+    <value>스레드 해체 확인</value>
+  </data>
+  <data name="Danger Zone" xml:space="preserve">
+    <value>위험 구역</value>
+  </data>
+  <data name="Direct Message Thread" xml:space="preserve">
+    <value>다이렉트 메시지 스레드</value>
+  </data>
+  <data name="Dissolve Thread" xml:space="preserve">
+    <value>스레드 해체</value>
+  </data>
+  <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
+    <value>이 스레드를 해체하면 스레드 기록, 해당 ArrayDb 메시지 파티션, 그리고 저장된 Vault 채팅 첨부 파일이 모두 영구적으로 삭제됩니다.</value>
+  </data>
+  <data name="Group Policies" xml:space="preserve">
+    <value>그룹 정책</value>
+  </data>
+  <data name="Group Thread" xml:space="preserve">
+    <value>그룹 스레드</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>가입일</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>마지막 활동</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>멤버</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>멤버</value>
+  </data>
+  <data name="Members Roster" xml:space="preserve">
+    <value>멤버 명단</value>
+  </data>
+  <data name="Metadata-only governance view (message contents are private)." xml:space="preserve">
+    <value>메타데이터만 관리되는 뷰(메시지 내용은 비공개입니다).</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>음소거됨</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>소유자</value>
+  </data>
+  <data name="Permanently Dissolve" xml:space="preserve">
+    <value>영구적으로 해체</value>
+  </data>
+  <data name="Related Reports" xml:space="preserve">
+    <value>관련 보고서</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>역할</value>
+  </data>
+  <data name="Save Policies" xml:space="preserve">
+    <value>정책 저장</value>
+  </data>
+  <data name="Stored Messages" xml:space="preserve">
+    <value>저장된 메시지</value>
+  </data>
+  <data name="This action permanently removes" xml:space="preserve">
+    <value>이 작업은 영구적으로 삭제합니다</value>
+  </data>
+  <data name="along with its ArrayDb messages and Vault attachments. This cannot be undone." xml:space="preserve">
+    <value>그 ArrayDb 메시지와 Vault 첨부 파일과 함께 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</value>
+  </data>
+
+</root>

@@ -54,6 +54,9 @@
   <data name="Admin site included" xml:space="preserve">
     <value>Bao gồm trang quản trị</value>
   </data>
+  <data name="Aiursoft Kahla" xml:space="preserve">
+    <value>Aiursoft Kahla</value>
+  </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
@@ -276,6 +279,9 @@
   <data name="Documentation" xml:space="preserve">
     <value>Tài liệu</value>
   </data>
+  <data name="Don&apos;t have an account?" xml:space="preserve">
+    <value>Chưa có tài khoản?</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Thanh Điều Hướng Động</value>
   </data>
@@ -288,11 +294,20 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Viết các bài kiểm thử tích hợp một cách dễ dàng bằng cách sử dụng cơ sở dữ liệu trong bộ nhớ, hệ thống tệp tạm thời, mô phỏng tích hợp sẵn và mô phỏng yêu cầu HTTP thực tế.</value>
   </data>
+  <data name="Email or Username" xml:space="preserve">
+    <value>Email hoặc Tên người dùng</value>
+  </data>
   <data name="Enforced" xml:space="preserve">
     <value>Bắt buộc</value>
   </data>
   <data name="Enforced quality gate" xml:space="preserve">
     <value>Cổng kiểm soát chất lượng bắt buộc</value>
+  </data>
+  <data name="Enter your email or username" xml:space="preserve">
+    <value>Nhập email hoặc tên người dùng của bạn</value>
+  </data>
+  <data name="Enter your password" xml:space="preserve">
+    <value>Nhập mật khẩu của bạn</value>
   </data>
   <data name="Enterprise C#" xml:space="preserve">
     <value>Enterprise C#</value>
@@ -311,6 +326,9 @@
   </data>
   <data name="FAQ" xml:space="preserve">
     <value>Câu hỏi thường gặp</value>
+  </data>
+  <data name="Fast, offline-first business messaging." xml:space="preserve">
+    <value>Trò chuyện doanh nghiệp nhanh, ưu tiên ngoại tuyến.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Kiểm tra tính năng có sẵn</value>
@@ -483,6 +501,9 @@
   <data name="Lint Check" xml:space="preserve">
     <value>Kiểm tra Lint</value>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>Giấy phép MIT</value>
   </data>
@@ -588,6 +609,9 @@
   <data name="Out-of-the-box" xml:space="preserve">
     <value>Sẵn sàng sử dụng ngay</value>
   </data>
+  <data name="Password" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
   <data name="Permission discovery and sync" xml:space="preserve">
     <value>Phát hiện và đồng bộ quyền</value>
   </data>
@@ -647,6 +671,12 @@
   </data>
   <data name="Shift with confidence" xml:space="preserve">
     <value>Chuyển đổi với sự tự tin</value>
+  </data>
+  <data name="Sign in to your account to continue" xml:space="preserve">
+    <value>Đăng nhập vào tài khoản của bạn để tiếp tục</value>
+  </data>
+  <data name="Sign up" xml:space="preserve">
+    <value>Đăng ký</value>
   </data>
   <data name="Simple &amp; Easy" xml:space="preserve">
     <value>Đơn giản &amp; Dễ dàng</value>
@@ -770,6 +800,9 @@
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Chào mừng</value>
+  </data>
+  <data name="Welcome back!" xml:space="preserve">
+    <value>Chào mừng bạn quay lại!</value>
   </data>
   <data name="What do I need to get started?" xml:space="preserve">
     <value>Tôi cần gì để bắt đầu?</value>

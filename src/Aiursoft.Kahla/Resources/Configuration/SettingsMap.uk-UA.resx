@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Дозволити користувачеві змінювати нікнейм</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>Дозволити користувачам створювати групи</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>Дозволити звичайним користувачам створювати нові групові чати. Адміністратори з дозволом на керування чатами завжди можуть створювати групи.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Дозволити користувачам змінювати свій нікнейм на сторінці керування профілем.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Назва бренду</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>Тривалість зберігання вкладень у чаті (днів)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>Видалити вкладення приватних чатів та похідні мініатюри, які старіші за вказану кількість днів. Встановіть 0, щоб зберігати вкладення назавжди. Повідомлення, аватари та іконки груп ніколи не видаляються за віком.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Фіктивний вибір</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>Номер ICP</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>Макс. розмір вкладення в чаті (МБ)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>Максимальний розмір файлу в мегабайтах для вкладень у приватних чатах (обмежено діапазоном від 1 до 500 МБ).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Приватний ключ, що використовується для підпису сповіщень Web Push у браузері. Автоматично генерується при першому запуску, якщо порожній.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Логотип проекту</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Назва проекту</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Публічний ключ, що використовується для підписок браузера на Web Push. Автоматично генерується при першому запуску, якщо порожній.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Номер ліцензії ICP для користувачів материкового Китаю. Залиште порожнім, щоб приховати.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Назва проекту, що відображається на фронтенді.</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Приватний ключ VAPID для Web Push</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Публічний ключ VAPID для Web Push</value>
   </data>
 
 </root>

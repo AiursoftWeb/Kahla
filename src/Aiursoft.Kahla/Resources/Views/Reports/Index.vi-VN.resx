@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Báo cáo lạm dụng</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Thao tác</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Bảng điều khiển</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Bỏ qua</value>
+  </data>
+  <data name="Dismissed" xml:space="preserve">
+    <value>Đã loại bỏ</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="No reports found for this filter." xml:space="preserve">
+    <value>Không tìm thấy báo cáo nào cho bộ lọc này.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Chờ xử lý</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>Lý do</value>
+  </data>
+  <data name="Reopen" xml:space="preserve">
+    <value>Mở lại</value>
+  </data>
+  <data name="Reported At" xml:space="preserve">
+    <value>Thời gian báo cáo</value>
+  </data>
+  <data name="Reporter" xml:space="preserve">
+    <value>Người báo cáo</value>
+  </data>
+  <data name="Reports Queue" xml:space="preserve">
+    <value>Hàng đợi báo cáo</value>
+  </data>
+  <data name="Resolve" xml:space="preserve">
+    <value>Giải quyết</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Đã giải quyết</value>
+  </data>
+  <data name="Review and resolve user-submitted abuse reports. Private message contents are not displayed here." xml:space="preserve">
+    <value>Xem xét và xử lý các báo cáo lạm dụng do người dùng gửi. Nội dung tin nhắn riêng tư không được hiển thị ở đây.</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Target User" xml:space="preserve">
+    <value>Người dùng bị báo cáo</value>
+  </data>
+  <data name="Thread" xml:space="preserve">
+    <value>Chủ đề</value>
+  </data>
+
+</root>

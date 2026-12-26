@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Μέγιστο μέγεθος αρχείου σε megabytes (MB) για συνημμένα ιδιωτικών συνομιλιών (περιορίζεται μεταξύ 1 και 500 MB).</value>
   </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Ιδιωτικό κλειδί που χρησιμοποιείται για την υπογραφή ειδοποιήσεων Web Push του περιηγητή. Δημιουργείται αυτόματα κατά την πρώτη εκκίνηση αν είναι κενό.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Λογότυπο Έργου</value>
   </data>

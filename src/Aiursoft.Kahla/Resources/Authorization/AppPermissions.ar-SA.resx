@@ -27,6 +27,9 @@
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>يسمح بتعيين أو إزالة الأدوار لأي مستخدم.</value>
   </data>
+  <data name="Allows inspecting conversation metadata, updating group policies, and dissolving offending threads." xml:space="preserve">
+    <value>يتيح فحص بيانات وصفية للمحادثات، وتحديث سياسات المجموعات، وحل الخيوط المخالفة.</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>يسمح بتعديل أسماء الأدوار والصلاحيات المخصصة لها.</value>
   </data>
@@ -57,6 +60,9 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>يسمح بعرض قائمة الأدوار والصلاحيات المخصصة لها.</value>
   </data>
+  <data name="Allows viewing user abuse reports and resolving or dismissing reported cases." xml:space="preserve">
+    <value>يتيح عرض تقارير إساءة استخدام المستخدمين ومعالجة أو رفض الحالات المبلّغ عنها.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>تعيين الأدوار للمستخدمين</value>
   </data>
@@ -81,8 +87,14 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>يمنح الإذن بإعادة تشغيل نسخة التطبيق. قد يتسبب ذلك في انقطاعات في التوفر ولكن سيتم إعادة تحميل جميع الإعدادات والذاكرة المؤقتة.</value>
   </data>
+  <data name="Manage Chat Threads" xml:space="preserve">
+    <value>إدارة خيوط المحادثة</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>إدارة الإعدادات العامة</value>
+  </data>
+  <data name="Moderate Reports" xml:space="preserve">
+    <value>إدارة التقارير</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>قراءة الصلاحيات</value>

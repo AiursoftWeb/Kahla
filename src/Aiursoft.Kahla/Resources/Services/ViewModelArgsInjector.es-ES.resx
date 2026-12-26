@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Informes de abuso</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Acceso denegado</value>
   </data>
   <data name="Account Settings" xml:space="preserve">
@@ -50,6 +53,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Cambiar perfil</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Hilos de chat</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Haga clic para iniciar sesión</value>
@@ -90,6 +96,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>Ajustes globales</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>Gobernanza</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Inicio</value>
   </data>
@@ -101,6 +110,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Error interno del servidor</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Bloqueo</value>
@@ -114,8 +126,14 @@
   <data name="Manage" xml:space="preserve">
     <value>Gestionar</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>Moderación</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>No encontrado</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Abrir Kahla</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Detalles de permisos</value>
@@ -134,6 +152,9 @@
   </data>
   <data name="Register" xml:space="preserve">
     <value>Registrarse</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Informes</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Detalles del Rol</value>
@@ -155,6 +176,12 @@
   </data>
   <data name="Template" xml:space="preserve">
     <value>Plantilla</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>Detalles del hilo</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Hilos</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>No autorizado</value>

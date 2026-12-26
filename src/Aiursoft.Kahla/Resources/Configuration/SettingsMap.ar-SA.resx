@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>تمكين المستخدم من تعديل الاسم المستعار</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>السماح للمستخدمين بإنشاء مجموعات</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>السماح للمستخدمين العاديين بإنشاء خيوط دردشة جماعية جديدة. يمكن للمشرفين الذين لديهم صلاحية إدارة الخيوط إنشاء مجموعات في جميع الأوقات.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>تمكين المستخدمين من تعديل اسمهم المستعار في صفحة إدارة الملف الشخصي.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>اسم العلامة التجارية</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>مدة الاحتفاظ بمرفقات الدردشة (بالأيام)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>احذف مرفقات الدردشات الخاصة والمصغرات المشتقة الأقدم من هذا العدد من الأيام. اضبطها على 0 للحفاظ على المرفقات إلى الأبد. الرسائل والصور الرمزية وأيقونات المجموعات لا تنتهي صلاحيتها أبدًا بسبب العمر.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>اختيار تجريبي</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>رقم ICP</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>حجم مرفق المحادثة الأقصى (ميجابايت)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>الحد الأقصى لحجم الملف بالميغابايت للمرفقات في المحادثات الخاصة (مقيد بين 1 و500 ميغابايت).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>المفتاح الخاص المستخدم لتوقيع إشعارات Web Push في المتصفح. يتم توليده تلقائيًا عند أول تشغيل إذا كان فارغًا.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>شعار المشروع</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>اسم المشروع</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>المفتاح العام المستخدم للاشتراكات في Web Push للمتصفح. يتم توليده تلقائيًا عند أول تشغيل إذا كان فارغًا.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>رقم ترخيص ICP للمستخدمين في الصين القارية. اتركه فارغًا لإخفائه.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>اسم المشروع المعروض في الواجهة الأمامية.</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>المفتاح الخاص لـ VAPID في Web Push</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>المفتاح العام لـ Web Push VAPID</value>
   </data>
 
 </root>
