@@ -159,7 +159,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             threadLock.Release();
             if (!_existingPartitions.ContainsKey(threadId))
             {
-                _threadLocks.TryRemove(threadId, out _);
+                _threadLocks.TryRemove(KeyValuePair.Create(threadId, threadLock));
             }
         }
     }
@@ -235,7 +235,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             threadLock.Release();
             if (!_existingPartitions.ContainsKey(threadId))
             {
-                _threadLocks.TryRemove(threadId, out _);
+                _threadLocks.TryRemove(KeyValuePair.Create(threadId, threadLock));
             }
         }
     }
