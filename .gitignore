@@ -20,3 +20,4 @@ app.db*
 .angular/
 .yarn/
 *.tsbuildinfo
+src/Aiursoft.Kahla/wwwroot/app/

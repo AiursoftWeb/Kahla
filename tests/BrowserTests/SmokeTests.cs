@@ -68,6 +68,105 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task ConsumerAngularChatRealtimeOfflineOutboxAndMediaFlow()
+    {
+        // 1. Register a fresh user and enter /app#/conversations
+        await NavigateAsync("/");
+        var email = $"tunnel-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(email);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync(email);
+        await Expect(Page.Locator("#kahla-conn-status")).ToHaveAttributeAsync("data-state", "connected");
+
+        // 2. Verify /app/-scoped Service Worker and manifest assets are served cleanly
+        var swResp = await Page.APIRequest.GetAsync("/app/sw.js");
+        Assert.IsTrue(swResp.Ok, $"/app/sw.js returned HTTP {swResp.Status}");
+        var manifestResp = await Page.APIRequest.GetAsync("/app/manifest.webmanifest");
+        Assert.IsTrue(manifestResp.Ok, $"/app/manifest.webmanifest returned HTTP {manifestResp.Status}");
+
+        // 3. Create a group and send an online message
+        await Page.Locator("#btn-new-group").ClickAsync();
+        await Page.Locator("#new-group-name-input").FillAsync("Offline Tunnel Squad");
+        await Page.Locator("#btn-create-group-submit").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations/\\d+$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Offline Tunnel Squad");
+
+        await Page.Locator("#chat-composer-input").FillAsync("Hello from online ArrayDb!");
+        await Page.Locator("#chat-send-btn").ClickAsync();
+        var msg0 = Page.Locator("[data-offset='0']");
+        await Expect(msg0).ToBeVisibleAsync();
+        await Expect(msg0).ToContainTextAsync("Hello from online ArrayDb!");
+
+        // 4. Reload and confirm IndexedDB + WS catch-up preserves history
+        await Page.ReloadAsync();
+        await Expect(Page.Locator("#kahla-conn-status")).ToHaveAttributeAsync("data-state", "connected");
+        await Expect(Page.Locator("[data-offset='0']")).ToContainTextAsync("Hello from online ArrayDb!");
+
+        // 5. Simulate high-speed rail tunnel: go offline, queue message, switch routes, switch back
+        await Page.Context.SetOfflineAsync(true);
+        try
+        {
+            await Expect(Page.Locator("#kahla-conn-status")).ToHaveAttributeAsync("data-state", "offline");
+            await Page.Locator("#chat-composer-input").FillAsync("Queued inside railway tunnel!");
+            await Page.Locator("#chat-send-btn").ClickAsync();
+
+            var pendingBubble = Page.Locator("[data-outbox-id][data-status='pending']");
+            await Expect(pendingBubble).ToBeVisibleAsync();
+            await Expect(pendingBubble).ToContainTextAsync("Queued inside railway tunnel!");
+
+            // Switch away to About and back to Conversations -> thread while STILL offline
+            await Page.Locator("a.kahla-nav-link[data-route='about']").ClickAsync();
+            await Expect(Page.Locator("#view-about")).ToBeVisibleAsync();
+            await Page.Locator("a.kahla-nav-link[data-route='conversations']").ClickAsync();
+            await Page.Locator(".thread-item", new() { HasTextString = "Offline Tunnel Squad" }).ClickAsync();
+
+            // Both confirmed history and pending outbox must render from IndexedDB while offline
+            await Expect(Page.Locator("[data-offset='0']")).ToContainTextAsync("Hello from online ArrayDb!");
+            await Expect(Page.Locator("[data-outbox-id][data-status='pending']")).ToContainTextAsync("Queued inside railway tunnel!");
+        }
+        finally
+        {
+            // 6. Exit tunnel: come back online and confirm automatic WS reconnect + outbox flush
+            await Page.Context.SetOfflineAsync(false);
+        }
+
+        await Expect(Page.Locator("#kahla-conn-status")).ToHaveAttributeAsync("data-state", "connected");
+        var msg1 = Page.Locator("[data-offset='1']");
+        await Expect(msg1).ToBeVisibleAsync();
+        await Expect(msg1).ToContainTextAsync("Queued inside railway tunnel!");
+        await Expect(Page.Locator("[data-outbox-id]")).ToHaveCountAsync(0);
+
+        // 7. Upload a private Vault PNG image and verify signed thumbnail loads cleanly
+        using var bitmap = new SKBitmap(32, 32);
+        bitmap.Erase(SKColors.DeepSkyBlue);
+        using var image = SKImage.FromBitmap(bitmap);
+        using var png = image.Encode(SKEncodedImageFormat.Png, 100);
+        await Page.Locator("#chat-file-input").SetInputFilesAsync(new FilePayload
+        {
+            Name = "tunnel-photo.png",
+            MimeType = "image/png",
+            Buffer = png.ToArray()
+        });
+
+        var uploadedImg = Page.Locator("[data-offset='2'] img.seg-image");
+        await Expect(uploadedImg).ToBeVisibleAsync();
+        await Expect(uploadedImg).ToHaveAttributeAsync("src", new Regex("/download-private/chat/\\d+/.*token=.*w=512"));
+        await Expect(uploadedImg).ToHaveJSPropertyAsync("complete", true);
+        Assert.IsTrue(await uploadedImg.EvaluateAsync<int>("img => img.naturalWidth") > 0,
+            "Uploaded private Vault chat image did not render.");
+
+        // 8. Verify mobile 390px viewport has zero horizontal overflow
+        await Page.SetViewportSizeAsync(390, 844);
+        var hasOverflow = await Page.EvaluateAsync<bool>(
+            "() => document.documentElement.scrollWidth > window.innerWidth");
+        Assert.IsFalse(hasOverflow, "Mobile 390px viewport should have zero horizontal overflow.");
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();

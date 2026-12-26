@@ -6,6 +6,8 @@
 **/obj
 **/node_modules
 **/.node_modules-keep
+**/.angular
+src/Aiursoft.Kahla/wwwroot/app
 
 # CI reports are not application inputs.
 **/TestResults

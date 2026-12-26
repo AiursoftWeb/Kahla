@@ -40,13 +40,18 @@
     <ProjectReference Include="..\Aiursoft.Kahla.Sqlite\Aiursoft.Kahla.Sqlite.csproj" />
   </ItemGroup>
   <Target Name="PrepareFrontendResources" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true'">
-    <!-- Docker supplies the slimmed assets from its Node build stage. -->
+    <!-- Docker supplies the slimmed assets from its Node build stages. -->
     <Exec Command="npm ci" WorkingDirectory="$(MSBuildProjectDirectory)/wwwroot" Condition="'$(SkipFrontendBuild)' != 'true'" />
     <Exec Command="npm run build" WorkingDirectory="$(MSBuildProjectDirectory)/wwwroot" Condition="'$(SkipFrontendBuild)' != 'true'" />
+    <Exec Command="npm ci --include=dev" WorkingDirectory="$(MSBuildProjectDirectory)/../Aiursoft.Kahla.Frontend" Condition="'$(SkipFrontendBuild)' != 'true'" />
+    <Exec Command="npm run build" WorkingDirectory="$(MSBuildProjectDirectory)/../Aiursoft.Kahla.Frontend" Condition="'$(SkipFrontendBuild)' != 'true'" />
     <Error Condition="!Exists('wwwroot/node_modules/@aiursoft/uistack/dist/css/app.css') Or !Exists('wwwroot/node_modules/@aiursoft/uistack/dist/js/app.js')" Text="The UIStack npm assets are missing. Prepare the frontend before skipping its build."></Error>
+    <Error Condition="!Exists('wwwroot/app/index.html')" Text="The Kahla Angular frontend assets are missing. Build src/Aiursoft.Kahla.Frontend before skipping its build."></Error>
     <ItemGroup>
       <Content Remove="wwwroot/node_modules/**/*" />
       <Content Include="wwwroot/node_modules/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+      <Content Remove="wwwroot/app/**/*" />
+      <Content Include="wwwroot/app/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>
   </Target>
 </Project>

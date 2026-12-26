@@ -1,0 +1,723 @@
+import { Injectable, computed, inject, signal } from '@angular/core';
+import {
+  ChatMessageCommit,
+  OutboxCommit,
+  SessionMe,
+  ThreadSummary,
+  UserPreferences,
+  WsServerFrame
+} from '../models/api.models';
+import {
+  MessageEnvelopeV2,
+  decodeMessageEnvelope,
+  encodeMessageEnvelope,
+  extractVaultPaths,
+  generateUuidV4,
+  urlBase64ToUint8Array
+} from '../protocol/message-protocol';
+import { KahlaIndexedDbService } from '../storage/kahla-idb';
+import { KahlaApiService } from './kahla-api.service';
+import { KahlaRealtimeService } from './kahla-realtime.service';
+
+interface SignedUrlEntry {
+  url: string;
+  expiresAtMs: number;
+}
+
+@Injectable({ providedIn: 'root' })
+export class KahlaStoreService {
+  private readonly api = inject(KahlaApiService);
+  private readonly idb = inject(KahlaIndexedDbService);
+  private readonly realtime = inject(KahlaRealtimeService);
+
+  readonly session = signal<SessionMe | null>(null);
+  readonly preferences = signal<UserPreferences | null>(null);
+  readonly threads = signal<ThreadSummary[]>([]);
+  readonly activeThreadId = signal<number | null>(null);
+  readonly activeMessages = signal<ChatMessageCommit[]>([]);
+  readonly activeOutbox = signal<OutboxCommit[]>([]);
+  readonly hasMoreHistory = signal<boolean>(false);
+  readonly loadingHistory = signal<boolean>(false);
+  readonly toastMessage = signal<string | null>(null);
+  readonly signedUrls = signal<Record<string, string>>({});
+  readonly darkTheme = signal<boolean>(false);
+  readonly connectionState = this.realtime.connectionState;
+
+  readonly activeThread = computed(() => {
+    const id = this.activeThreadId();
+    return id === null ? null : this.threads().find((t) => t.id === id) ?? null;
+  });
+
+  readonly totalUnreadCount = computed(() =>
+    this.threads().reduce((sum, t) => sum + (t.muted ? 0 : Math.max(0, t.unreadCount)), 0)
+  );
+
+  private readonly signedUrlCache = new Map<string, SignedUrlEntry>();
+  private readonly inFlightSigning = new Set<string>();
+  private allOutbox = new Map<string, OutboxCommit>();
+  private swRegistration: ServiceWorkerRegistration | null = null;
+  private initialized = false;
+  private toastTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    this.realtime.frames$.subscribe((frame) => {
+      void this.handleServerFrame(frame);
+    });
+    this.realtime.connected$.subscribe(() => {
+      void this.onSocketConnected();
+    });
+  }
+
+  async initialize(): Promise<void> {
+    if (this.initialized) return;
+    this.initialized = true;
+
+    // 1. Instant offline boot from IndexedDB (< 10ms)
+    const [cachedMe, cachedThreads, cachedOutbox, cachedTheme] = await Promise.all([
+      this.idb.getMeta<SessionMe>('session_me'),
+      this.idb.getThreads(),
+      this.idb.getAllOutbox(),
+      this.idb.getMeta<boolean>('dark_theme')
+    ]);
+
+    if (cachedMe) {
+      this.session.set(cachedMe);
+    }
+    if (cachedThreads.length > 0) {
+      this.threads.set(this.sortThreads(cachedThreads));
+    }
+    for (const item of cachedOutbox) {
+      this.allOutbox.set(item.id, item);
+    }
+    if (cachedTheme !== null) {
+      this.applyTheme(cachedTheme);
+    }
+
+    // 2. Register /app/-scoped Service Worker quietly
+    this.registerServiceWorker();
+
+    // 3. Refresh live session, preferences, and threads from network
+    await this.refreshSessionAndThreads();
+
+    // 4. Open single user-level multiplexed WebSocket
+    this.realtime.start();
+  }
+
+  async refreshSessionAndThreads(): Promise<void> {
+    try {
+      const previousId = this.session()?.id ?? null;
+      const me = await this.api.getMe();
+      if (previousId && previousId !== me.id) {
+        await this.resetLocalUserData();
+      }
+      this.session.set(me);
+      await this.idb.setMeta('session_me', me);
+    } catch {
+      // Stay on cached session while offline.
+    }
+
+    try {
+      const prefs = await this.api.getPreferences();
+      this.preferences.set(prefs);
+      if (prefs.themeId === 1) {
+        this.applyTheme(true);
+      } else if (prefs.themeId === 0) {
+        this.applyTheme(false);
+      }
+    } catch {
+      // Ignore while offline.
+    }
+
+    await this.refreshThreads();
+  }
+
+  async refreshThreads(): Promise<void> {
+    try {
+      const res = await this.api.getMyThreads();
+      const sorted = this.sortThreads(res.items ?? []);
+      this.threads.set(sorted);
+      await this.idb.replaceThreads(sorted);
+    } catch {
+      // Keep cached threads when offline.
+    }
+  }
+
+  async selectThread(threadId: number | null): Promise<void> {
+    this.activeThreadId.set(threadId);
+    if (threadId === null) {
+      this.activeMessages.set([]);
+      this.activeOutbox.set([]);
+      this.hasMoreHistory.set(false);
+      this.realtime.send({ type: 'unsubscribe' });
+      return;
+    }
+
+    // Step 1: 0ms offline-first read from IndexedDB
+    const localTail = await this.idb.getThreadTail(threadId, 80);
+    if (this.activeThreadId() !== threadId) return;
+
+    this.activeMessages.set(localTail);
+    this.syncActiveOutboxSignal(threadId);
+    this.hasMoreHistory.set(localTail.length > 0 && localTail[0].offset > 0);
+    void this.signMediaInCommits(threadId, localTail);
+
+    // Step 2: 1-RTT multiplexed WS subscribe + exact offset catch-up
+    const pulledOffset = await this.idb.getPulledOffset(threadId);
+    if (this.activeThreadId() !== threadId) return;
+
+    const sent = this.realtime.send({
+      type: 'subscribe',
+      threadId,
+      ...(pulledOffset > 0 ? { start: pulledOffset } : {}),
+      take: 80
+    });
+
+    // Fallback to REST catch-up if socket is still connecting
+    if (!sent && navigator.onLine !== false) {
+      try {
+        const res = pulledOffset > 0
+          ? await this.api.getMessagesRange(threadId, pulledOffset, 80)
+          : await this.api.getMessagesTail(threadId, 80);
+        if (res.messages.length > 0) {
+          await this.ingestConfirmedMessages(threadId, res.messages, res.totalCount);
+        }
+        await this.markThreadRead(threadId, res.totalCount);
+      } catch {
+        // Offline — local IndexedDB messages remain visible and usable.
+      }
+    }
+  }
+
+  async loadOlderMessages(): Promise<void> {
+    const threadId = this.activeThreadId();
+    if (threadId === null || this.loadingHistory()) return;
+
+    const current = this.activeMessages();
+    const earliestOffset = current.length > 0 ? current[0].offset : 0;
+    if (earliestOffset <= 0) {
+      this.hasMoreHistory.set(false);
+      return;
+    }
+
+    this.loadingHistory.set(true);
+    try {
+      const wantStart = Math.max(0, earliestOffset - 50);
+      const wantEnd = earliestOffset - 1;
+
+      // Try IndexedDB first (works completely offline!)
+      let older = await this.idb.getThreadRange(threadId, wantStart, wantEnd);
+      if (older.length < wantEnd - wantStart + 1 && navigator.onLine !== false) {
+        const res = await this.api.getMessagesRange(threadId, wantStart, wantEnd - wantStart + 1);
+        if (res.messages.length > 0) {
+          await this.idb.putMessagesBatch(res.messages);
+          older = res.messages;
+        }
+      }
+
+      if (this.activeThreadId() === threadId && older.length > 0) {
+        const merged = this.mergeSortedCommits(older, this.activeMessages());
+        this.activeMessages.set(merged);
+        this.hasMoreHistory.set(merged[0].offset > 0);
+        void this.signMediaInCommits(threadId, older);
+      } else {
+        this.hasMoreHistory.set(false);
+      }
+    } catch {
+      this.showToast('Unable to load earlier messages while offline.');
+    } finally {
+      this.loadingHistory.set(false);
+    }
+  }
+
+  /**
+   * Double-Pointer Optimistic Send:
+   * 1. Generates client UUID and persists immediately to IndexedDB outbox (survives refresh/tunnels).
+   * 2. Shows immediately in active thread UI.
+   * 3. Pushes over /api/ws when connected, or auto-flushes on reconnect.
+   */
+  async sendMessage(threadId: number, envelope: MessageEnvelopeV2, ats: string[] = []): Promise<void> {
+    const commitId = generateUuidV4();
+    const content = encodeMessageEnvelope(envelope);
+    const preview = envelope.preview || 'Message';
+
+    const outboxItem: OutboxCommit = {
+      id: commitId,
+      threadId,
+      content,
+      preview,
+      ats,
+      flags: 0,
+      createdAt: new Date().toISOString(),
+      status: this.connectionState() === 'connected' ? 'sending' : 'pending'
+    };
+
+    this.allOutbox.set(commitId, outboxItem);
+    await this.idb.putOutboxItem(outboxItem);
+    if (this.activeThreadId() === threadId) {
+      this.syncActiveOutboxSignal(threadId);
+    }
+
+    this.updateThreadSummaryPreview(threadId, preview, outboxItem.createdAt, this.session()?.id ?? null, 0);
+
+    await this.tryFlushOutboxForThread(threadId);
+  }
+
+  async retryOutboxItem(itemId: string): Promise<void> {
+    const item = this.allOutbox.get(itemId);
+    if (!item) return;
+    const updated: OutboxCommit = { ...item, status: 'pending', errorMessage: undefined };
+    this.allOutbox.set(itemId, updated);
+    await this.idb.putOutboxItem(updated);
+    if (this.activeThreadId() === item.threadId) {
+      this.syncActiveOutboxSignal(item.threadId);
+    }
+    await this.tryFlushOutboxForThread(item.threadId);
+  }
+
+  async discardOutboxItem(itemId: string): Promise<void> {
+    const item = this.allOutbox.get(itemId);
+    if (!item) return;
+    this.allOutbox.delete(itemId);
+    await this.idb.deleteOutboxItems([itemId]);
+    if (this.activeThreadId() === item.threadId) {
+      this.syncActiveOutboxSignal(item.threadId);
+    }
+  }
+
+  async markThreadRead(threadId: number, readIndex?: number): Promise<void> {
+    const thread = this.threads().find((t) => t.id === threadId);
+    const target = readIndex ?? thread?.totalMessageCount ?? 0;
+    if (target <= 0) return;
+
+    this.patchThreadSummary(threadId, (t) => ({
+      ...t,
+      readMessageIndex: Math.max(t.readMessageIndex, target),
+      unreadCount: Math.max(0, t.totalMessageCount - Math.max(t.readMessageIndex, target))
+    }));
+
+    const sent = this.realtime.send({
+      type: 'mark_read',
+      threadId,
+      readMessageIndex: target
+    });
+
+    if (!sent && navigator.onLine !== false) {
+      try {
+        await this.api.updateMyThreadState(threadId, { readMessageIndex: target });
+      } catch {
+        // Retry on next reconnect.
+      }
+    }
+  }
+
+  async removeThreadLocally(threadId: number): Promise<void> {
+    await this.idb.deleteThreadData(threadId);
+    for (const [id, item] of this.allOutbox.entries()) {
+      if (item.threadId === threadId) {
+        this.allOutbox.delete(id);
+      }
+    }
+    this.threads.set(this.threads().filter((t) => t.id !== threadId));
+    if (this.activeThreadId() === threadId) {
+      await this.selectThread(null);
+    }
+  }
+
+  async ensureSignedUrls(threadId: number, logicalPaths: string[]): Promise<void> {
+    const now = Date.now();
+    const toSign: string[] = [];
+    for (const p of logicalPaths) {
+      if (!p || !p.startsWith(`chat/${threadId}/`)) continue;
+      const cached = this.signedUrlCache.get(p);
+      if (cached && cached.expiresAtMs > now + 60_000) continue;
+      if (this.inFlightSigning.has(p)) continue;
+      toSign.push(p);
+    }
+
+    if (toSign.length === 0) return;
+    const batch = toSign.slice(0, 50);
+    for (const p of batch) this.inFlightSigning.add(p);
+
+    try {
+      const res = await this.api.signChatDownloads(threadId, batch);
+      const expiresAtMs = Date.now() + 50 * 60_000;
+      const updated = { ...this.signedUrls() };
+      for (const item of res.items) {
+        this.signedUrlCache.set(item.path, { url: item.url, expiresAtMs });
+        updated[item.path] = item.url;
+      }
+      this.signedUrls.set(updated);
+    } catch {
+      // Ignore while offline; will sign once reconnected.
+    } finally {
+      for (const p of batch) this.inFlightSigning.delete(p);
+    }
+  }
+
+  getSignedUrl(logicalPath: string): string | null {
+    return this.signedUrls()[logicalPath] ?? null;
+  }
+
+  applyTheme(dark: boolean): void {
+    this.darkTheme.set(dark);
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    }
+    void this.idb.setMeta('dark_theme', dark);
+  }
+
+  showToast(message: string): void {
+    this.toastMessage.set(message);
+    if (this.toastTimer) clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => {
+      this.toastMessage.set(null);
+    }, 3500);
+  }
+
+  async prepareSignOut(): Promise<void> {
+    this.realtime.stop();
+    await this.resetLocalUserData();
+    this.session.set(null);
+    this.preferences.set(null);
+  }
+
+  private async resetLocalUserData(): Promise<void> {
+    this.allOutbox.clear();
+    this.signedUrlCache.clear();
+    this.inFlightSigning.clear();
+    this.signedUrls.set({});
+    this.threads.set([]);
+    this.activeThreadId.set(null);
+    this.activeMessages.set([]);
+    this.activeOutbox.set([]);
+    this.hasMoreHistory.set(false);
+    try {
+      await this.idb.clearAll();
+    } catch {
+      // Ignore storage cleanup errors during sign-out.
+    }
+  }
+
+  async enableWebPush(): Promise<boolean> {
+    if (typeof window === 'undefined' || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+      this.showToast('Web Push is not supported in this browser.');
+      return false;
+    }
+
+    const permission = await Notification.requestPermission();
+    if (permission !== 'granted') {
+      this.showToast('Notification permission was denied.');
+      return false;
+    }
+
+    const registration =
+      this.swRegistration ??
+      (await navigator.serviceWorker.getRegistration('/app/')) ??
+      (await navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }));
+    this.swRegistration = registration;
+    const vapid = await this.api.getVapidPublicKey();
+    const subscription = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(vapid.publicKey)
+    });
+
+    const json = subscription.toJSON();
+    if (!json.endpoint || !json.keys?.['p256dh'] || !json.keys?.['auth']) {
+      this.showToast('Failed to extract browser push keys.');
+      return false;
+    }
+
+    await this.api.registerDevice({
+      name: `${navigator.platform || 'Web'} Browser`,
+      pushEndpoint: json.endpoint,
+      pushP256Dh: json.keys['p256dh'],
+      pushAuth: json.keys['auth']
+    });
+    this.showToast('Browser push notifications enabled.');
+    return true;
+  }
+
+  private registerServiceWorker(): void {
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker
+        .register('/app/sw.js', { scope: '/app/' })
+        .then((reg) => {
+          this.swRegistration = reg;
+        })
+        .catch(() => {
+          // Non-fatal in restricted or insecure contexts.
+        });
+    }
+  }
+
+  private async onSocketConnected(): Promise<void> {
+    // 1. Refresh thread list in background
+    void this.refreshThreads();
+
+    // 2. Re-subscribe active thread with exact pulledOffset to catch up missed tunnel messages
+    const activeId = this.activeThreadId();
+    if (activeId !== null) {
+      const pulledOffset = await this.idb.getPulledOffset(activeId);
+      this.realtime.send({
+        type: 'subscribe',
+        threadId: activeId,
+        ...(pulledOffset > 0 ? { start: pulledOffset } : {}),
+        take: 80
+      });
+    }
+
+    // 3. Flush queued outbox items for non-active threads immediately; active thread flushes right after 'subscribed' catch-up.
+    const threadIds = new Set<number>();
+    for (const item of this.allOutbox.values()) {
+      if (item.status !== 'failed' && item.threadId !== activeId) {
+        threadIds.add(item.threadId);
+      }
+    }
+    for (const tid of threadIds) {
+      await this.tryFlushOutboxForThread(tid);
+    }
+  }
+
+  private async tryFlushOutboxForThread(threadId: number): Promise<void> {
+    const pending = Array.from(this.allOutbox.values())
+      .filter((item) => item.threadId === threadId && item.status !== 'failed')
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+
+    if (pending.length === 0) return;
+
+    const commits = pending.map((item) => ({
+      id: item.id,
+      content: item.content,
+      preview: item.preview,
+      ats: item.ats,
+      flags: item.flags
+    }));
+
+    const sentOverWs = this.realtime.send({
+      type: 'push',
+      threadId,
+      commits
+    });
+
+    if (sentOverWs) {
+      for (const item of pending) {
+        if (item.status !== 'sending') {
+          const updated: OutboxCommit = { ...item, status: 'sending' };
+          this.allOutbox.set(item.id, updated);
+          await this.idb.putOutboxItem(updated);
+        }
+      }
+      if (this.activeThreadId() === threadId) {
+        this.syncActiveOutboxSignal(threadId);
+      }
+      return;
+    }
+
+    // If WS isn't open yet but browser is online, keep pending until WS connects (or fallback to REST if desired)
+    if (navigator.onLine === false) {
+      for (const item of pending) {
+        if (item.status !== 'pending') {
+          const updated: OutboxCommit = { ...item, status: 'pending' };
+          this.allOutbox.set(item.id, updated);
+          await this.idb.putOutboxItem(updated);
+        }
+      }
+      if (this.activeThreadId() === threadId) {
+        this.syncActiveOutboxSignal(threadId);
+      }
+    }
+  }
+
+  private async handleServerFrame(frame: WsServerFrame): Promise<void> {
+    switch (frame.type) {
+      case 'subscribed': {
+        if (frame.threadId == null) return;
+        const total = frame.totalCount ?? 0;
+        const incoming = frame.messages ?? [];
+        if (incoming.length > 0) {
+          await this.ingestConfirmedMessages(frame.threadId, incoming, total);
+        }
+        if (this.activeThreadId() === frame.threadId) {
+          const current = this.activeMessages();
+          this.hasMoreHistory.set(current.length > 0 && current[0].offset > 0);
+          if (total > 0) {
+            await this.markThreadRead(frame.threadId, total);
+          }
+          // Flush any offline/pending outbox commits for this thread AFTER catch-up reconciled half-open sends
+          await this.tryFlushOutboxForThread(frame.threadId);
+        }
+        break;
+      }
+
+      case 'messages': {
+        if (frame.threadId == null || !frame.messages || frame.messages.length === 0) return;
+        const total = frame.totalCount ?? (frame.messages[frame.messages.length - 1].offset + 1);
+        await this.ingestConfirmedMessages(frame.threadId, frame.messages, total);
+        if (this.activeThreadId() === frame.threadId) {
+          await this.markThreadRead(frame.threadId, total);
+        }
+        break;
+      }
+
+      case 'thread_updated': {
+        if (frame.threadId == null) return;
+        const existing = this.threads().find((t) => t.id === frame.threadId);
+        if (!existing) {
+          await this.refreshThreads();
+          return;
+        }
+        const newTotal = frame.totalCount ?? existing.totalMessageCount;
+        const isViewing = this.activeThreadId() === frame.threadId;
+        const unread = isViewing ? 0 : Math.max(0, newTotal - existing.readMessageIndex);
+        this.patchThreadSummary(frame.threadId, (t) => ({
+          ...t,
+          totalMessageCount: newTotal,
+          unreadCount: unread,
+          lastMessagePreview: frame.lastMessagePreview ?? t.lastMessagePreview,
+          lastMessageTime: frame.lastMessageTime ?? t.lastMessageTime,
+          lastMessageSenderId: frame.senderId ?? t.lastMessageSenderId
+        }));
+        break;
+      }
+
+      case 'read_updated': {
+        if (frame.threadId == null) return;
+        this.patchThreadSummary(frame.threadId, (t) => ({
+          ...t,
+          readMessageIndex: frame.readMessageIndex ?? t.readMessageIndex,
+          totalMessageCount: frame.totalCount ?? t.totalMessageCount,
+          unreadCount: frame.unreadCount ?? 0
+        }));
+        break;
+      }
+
+      case 'error': {
+        if (frame.message) {
+          this.showToast(frame.message);
+        }
+        if (frame.threadId != null) {
+          // Mark any currently 'sending' outbox items for this thread as failed so the user can retry or discard
+          for (const item of this.allOutbox.values()) {
+            if (item.threadId === frame.threadId && item.status === 'sending') {
+              const failed: OutboxCommit = {
+                ...item,
+                status: 'failed',
+                errorMessage: frame.message || 'Send failed'
+              };
+              this.allOutbox.set(item.id, failed);
+              await this.idb.putOutboxItem(failed);
+            }
+          }
+          if (this.activeThreadId() === frame.threadId) {
+            this.syncActiveOutboxSignal(frame.threadId);
+          }
+        }
+        break;
+      }
+
+      default:
+        break;
+    }
+  }
+
+  private async ingestConfirmedMessages(
+    threadId: number,
+    commits: ChatMessageCommit[],
+    totalCount: number
+  ): Promise<void> {
+    // Single-transaction IndexedDB batch write
+    await this.idb.putMessagesBatch(commits);
+
+    // Reconcile confirmed local outbox commits by matching client commit.id (Double Pointer Case A)
+    const confirmedOutboxIds: string[] = [];
+    for (const c of commits) {
+      if (this.allOutbox.has(c.id)) {
+        this.allOutbox.delete(c.id);
+        confirmedOutboxIds.push(c.id);
+      }
+    }
+    if (confirmedOutboxIds.length > 0) {
+      await this.idb.deleteOutboxItems(confirmedOutboxIds);
+    }
+
+    if (this.activeThreadId() === threadId) {
+      const merged = this.mergeSortedCommits(this.activeMessages(), commits);
+      this.activeMessages.set(merged);
+      this.syncActiveOutboxSignal(threadId);
+      void this.signMediaInCommits(threadId, commits);
+    }
+
+    const last = commits[commits.length - 1];
+    const isViewing = this.activeThreadId() === threadId;
+    this.patchThreadSummary(threadId, (t) => ({
+      ...t,
+      totalMessageCount: Math.max(t.totalMessageCount, totalCount),
+      readMessageIndex: isViewing ? Math.max(t.readMessageIndex, totalCount) : t.readMessageIndex,
+      unreadCount: isViewing ? 0 : Math.max(0, Math.max(t.totalMessageCount, totalCount) - t.readMessageIndex),
+      lastMessagePreview: last.preview,
+      lastMessageTime: last.sendTime,
+      lastMessageSenderId: last.senderId
+    }));
+  }
+
+  private async signMediaInCommits(threadId: number, commits: ChatMessageCommit[]): Promise<void> {
+    const paths: string[] = [];
+    for (const c of commits) {
+      const env = decodeMessageEnvelope(c.content, c.preview);
+      paths.push(...extractVaultPaths(env));
+    }
+    if (paths.length > 0) {
+      await this.ensureSignedUrls(threadId, paths);
+    }
+  }
+
+  private syncActiveOutboxSignal(threadId: number): void {
+    const items = Array.from(this.allOutbox.values())
+      .filter((i) => i.threadId === threadId)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    this.activeOutbox.set(items);
+  }
+
+  private mergeSortedCommits(a: ChatMessageCommit[], b: ChatMessageCommit[]): ChatMessageCommit[] {
+    const map = new Map<number, ChatMessageCommit>();
+    for (const m of a) map.set(m.offset, m);
+    for (const m of b) map.set(m.offset, m);
+    return Array.from(map.values()).sort((x, y) => x.offset - y.offset);
+  }
+
+  private updateThreadSummaryPreview(
+    threadId: number,
+    preview: string,
+    time: string,
+    senderId: string | null,
+    unreadDelta: number
+  ): void {
+    this.patchThreadSummary(threadId, (t) => ({
+      ...t,
+      lastMessagePreview: preview,
+      lastMessageTime: time,
+      lastMessageSenderId: senderId ?? t.lastMessageSenderId,
+      unreadCount: Math.max(0, t.unreadCount + unreadDelta)
+    }));
+  }
+
+  private patchThreadSummary(threadId: number, updater: (t: ThreadSummary) => ThreadSummary): void {
+    const current = this.threads();
+    const idx = current.findIndex((t) => t.id === threadId);
+    if (idx < 0) return;
+    const next = [...current];
+    const updated = updater(next[idx]);
+    next[idx] = updated;
+    this.threads.set(this.sortThreads(next));
+    void this.idb.putThread(updated);
+  }
+
+  private sortThreads(list: ThreadSummary[]): ThreadSummary[] {
+    return [...list].sort((a, b) => {
+      if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+      const ta = a.lastMessageTime || a.createTime;
+      const tb = b.lastMessageTime || b.createTime;
+      return tb.localeCompare(ta);
+    });
+  }
+}
