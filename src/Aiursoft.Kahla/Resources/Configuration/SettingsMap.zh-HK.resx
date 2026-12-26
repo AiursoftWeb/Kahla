@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>允許用戶更改暱稱</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>允許用戶建立群組</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>允許一般用戶建立新群組對話。擁有對話管理權限的管理員可隨時建立群組。</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>允許用戶在個人資料管理頁面調整其暱稱。</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>品牌名稱</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>聊天附件保留天數</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>刪除超過指定天數的私訊附件及衍生縮圖。設為 0 可永久保留附件。訊息、頭像及群組圖示不會因時間過長而過期。</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>測試選項</value>
@@ -48,6 +60,12 @@
   <data name="ICP Number" xml:space="preserve">
     <value>ICP編號</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>聊天附件大小上限（MB）</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>私訊附件的檔案大小上限（以 MB 為單位，限制在 1 至 500 MB 之間）。</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>用於簽署瀏覽器 Web Push 通知的私鑰。若為空值，系統將於首次啟動時自動生成。</value>
   </data>
@@ -56,6 +74,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>項目名稱</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>用於瀏覽器 Web Push 訂閱的公鑰。若為空，系統將於首次啟動時自動生成。</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>適用於中國內地用戶的ICP許可證編號。留空則隱藏。</value>
@@ -68,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>項目在前端顯示的名稱。</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Web Push VAPID 私鑰</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Web Push VAPID 公鑰</value>
   </data>
 
 </root>
