@@ -42,6 +42,9 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>所有依赖项都会自动注册，并始终可通过构造函数注入方式使用。</value>
   </data>
+  <data name="ArrayDb Partitions" xml:space="preserve">
+    <value>ArrayDb 分区</value>
+  </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>自动深色模式</value>
   </data>
@@ -63,6 +66,9 @@
   <data name="Built-in User Management" xml:space="preserve">
     <value>内置用户管理</value>
   </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>聊天线程</value>
+  </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>自带 Docker 支持，实现简化且一致的部署。</value>
   </data>
@@ -71,6 +77,9 @@
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>完整文档</value>
+  </data>
+  <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
+    <value>配置品牌标识、群组创建策略、附件大小限制以及运行时设置，并支持环境覆盖。</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>一致性验证</value>
@@ -102,6 +111,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>内置文件管理系统，支持头像自动压缩。</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>全局设置</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>轻松处理如清理和同步等重复性任务，并通过功能全面的图形界面监控执行历史和日志。</value>
   </data>
@@ -111,11 +123,32 @@
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>包含详尽的文档和实用示例，助您快速入门。</value>
   </data>
+  <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
+    <value>检查计划清理任务、后台队列、运行时诊断，并重启服务器实例。</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>集成文件管理</value>
   </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>任务</value>
+  </data>
+  <data name="Jobs &amp; System" xml:space="preserve">
+    <value>任务与系统</value>
+  </data>
+  <data name="Kahla Administration" xml:space="preserve">
+    <value>Kahla 管理</value>
+  </data>
+  <data name="Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions." xml:space="preserve">
+    <value>管理本地或 OIDC 同步的账户，分配角色，并审核细粒度权限。</value>
+  </data>
+  <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
+    <value>管理此 Kahla 服务器的用户、角色、权限、内容审核、全局设置、后台任务及系统健康状况。</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>模型会根据数据注解在客户端和服务器端进行验证。</value>
+  </data>
+  <data name="Moderation &amp; Governance" xml:space="preserve">
+    <value>管理与治理</value>
   </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>多数据库提供者支持</value>
@@ -123,8 +156,17 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>多数据库支持</value>
   </data>
+  <data name="Open Kahla Chat" xml:space="preserve">
+    <value>打开 Kahla 聊天</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect 集成</value>
+  </data>
+  <data name="Pending Reports" xml:space="preserve">
+    <value>待处理报告</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>权限</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>基于角色的访问控制 (RBAC) 授权</value>
@@ -132,11 +174,20 @@
   <data name="Read the document" xml:space="preserve">
     <value>阅读文档</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>举报</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>响应式设计</value>
   </data>
+  <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
+    <value>审核滥用报告，管理线程元数据、群组策略，并解散违规线程。</value>
+  </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>强大的集成测试</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>角色</value>
   </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>定时任务管理</value>
@@ -159,11 +210,23 @@
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>支持环境变量和数据库配置，环境变量具有自动优先级，可实现无缝覆盖。</value>
   </data>
+  <data name="System" xml:space="preserve">
+    <value>系统</value>
+  </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>导航栏会根据用户角色和权限自动调整。</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>这是一个模板项目，我们将从这里开启探索之旅...</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>线程</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Users &amp; Roles" xml:space="preserve">
+    <value>用户与角色</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>欢迎</value>

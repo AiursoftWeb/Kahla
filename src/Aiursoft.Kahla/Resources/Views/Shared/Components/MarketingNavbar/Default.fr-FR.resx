@@ -30,6 +30,12 @@
   <data name="GitHub" xml:space="preserve">
     <value>GitHub</value>
   </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Ouvrir Kahla</value>
+  </data>
+  <data name="Report an Issue" xml:space="preserve">
+    <value>Signaler un problème</value>
+  </data>
   <data name="Source Code" xml:space="preserve">
     <value>Code source</value>
   </data>

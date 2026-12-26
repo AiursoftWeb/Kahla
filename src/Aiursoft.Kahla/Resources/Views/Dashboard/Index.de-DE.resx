@@ -42,6 +42,9 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Alle Abhängigkeiten werden automatisch registriert und sind stets über Constructor Injection verfügbar.</value>
   </data>
+  <data name="ArrayDb Partitions" xml:space="preserve">
+    <value>ArrayDb-Partitionen</value>
+  </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Automatischer Dunkelmodus</value>
   </data>
@@ -63,6 +66,9 @@
   <data name="Built-in User Management" xml:space="preserve">
     <value>Integrierte Benutzerverwaltung</value>
   </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Chat-Threads</value>
+  </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Kommt mit Docker-Unterstützung für vereinfachte und konsistente Bereitstellungen.</value>
   </data>
@@ -71,6 +77,9 @@
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Umfassende Dokumentation</value>
+  </data>
+  <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
+    <value>Konfigurieren Sie Branding, Gruppenrichtlinien, Anhanglimits und Laufzeitparameter mit Umgebungsüberschreibungen.</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Konsistenzprüfung</value>
@@ -102,6 +111,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Verfügt über ein integriertes Dateiverwaltungssystem mit automatischer Avatar-Komprimierung.</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>Globale Einstellungen</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Verwalten Sie wiederkehrende Aufgaben wie Bereinigung und Synchronisation mit einer umfassenden GUI zur Überwachung des Ausführungsverlaufs und der Protokolle.</value>
   </data>
@@ -111,11 +123,32 @@
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Umfangreiche Dokumentation und praktische Beispiele für einen schnellen Einstieg.</value>
   </data>
+  <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
+    <value>Geplante Bereinigungsaufgaben, Hintergrundwarteschlangen und Laufzeitdiagnosen prüfen und die Serverinstanz neu starten.</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Integriertes Dateimanagement</value>
   </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>Jobs</value>
+  </data>
+  <data name="Jobs &amp; System" xml:space="preserve">
+    <value>Jobs &amp; System</value>
+  </data>
+  <data name="Kahla Administration" xml:space="preserve">
+    <value>Kahla-Verwaltung</value>
+  </data>
+  <data name="Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions." xml:space="preserve">
+    <value>Verwalten Sie lokale oder per OIDC synchronisierte Konten, weisen Sie Rollen zu und prüfen Sie granulare Berechtigungen.</value>
+  </data>
+  <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
+    <value>Verwalten Sie Benutzer, Rollen, Berechtigungen, Moderation, globale Einstellungen, Hintergrundjobs und Systemstatus für diesen Kahla-Server.</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Modelle werden sowohl auf Client- als auch auf Serverseite anhand von Datenannotationen validiert.</value>
+  </data>
+  <data name="Moderation &amp; Governance" xml:space="preserve">
+    <value>Moderation &amp; Governance</value>
   </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>Unterstützung mehrerer Datenbankanbieter</value>
@@ -123,8 +156,17 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Unterstützung mehrerer Datenbanken</value>
   </data>
+  <data name="Open Kahla Chat" xml:space="preserve">
+    <value>Kahla-Chat öffnen</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect-Integration</value>
+  </data>
+  <data name="Pending Reports" xml:space="preserve">
+    <value>Ausstehende Meldungen</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>Berechtigungen</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC-Autorisierung</value>
@@ -132,11 +174,20 @@
   <data name="Read the document" xml:space="preserve">
     <value>Dokumentation lesen</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Meldungen</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Responsives Design</value>
   </data>
+  <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
+    <value>Melden Sie Missbrauchsfälle und verwalten Sie Thread-Metadaten, Gruppenrichtlinien sowie die Auflösung regelwidriger Threads.</value>
+  </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Robuste Integrationstests</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Rollen</value>
   </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Geplante Aufgabenverwaltung</value>
@@ -159,11 +210,23 @@
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Unterstützt sowohl Umgebungsvariablen als auch datenbankbasierte Einstellungen, wobei Umgebungsvariablen automatisch Vorrang erhalten, um nahtlose Überschreibungen zu ermöglichen.</value>
   </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Die Navigationsleiste passt sich automatisch basierend auf Benutzerrollen und Berechtigungen an.</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Dies ist ein Template-Projekt, in dem wir die Reise beginnen...</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Benutzer</value>
+  </data>
+  <data name="Users &amp; Roles" xml:space="preserve">
+    <value>Benutzer &amp; Rollen</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Willkommen</value>

@@ -27,6 +27,9 @@
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Permite atribuir ou remover funções para qualquer usuário.</value>
   </data>
+  <data name="Allows inspecting conversation metadata, updating group policies, and dissolving offending threads." xml:space="preserve">
+    <value>Permite inspecionar metadados de conversas, atualizar políticas de grupo e dissolver threads problemáticas.</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Permite a modificação dos nomes das funções e de suas permissões atribuídas.</value>
   </data>
@@ -57,6 +60,9 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Permite visualizar a lista de funções e suas permissões atribuídas.</value>
   </data>
+  <data name="Allows viewing user abuse reports and resolving or dismissing reported cases." xml:space="preserve">
+    <value>Permite visualizar relatórios de abuso de usuários e resolver ou descartar casos reportados.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Atribuir Funções a Usuários</value>
   </data>
@@ -81,8 +87,14 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Concede permissão para reiniciar a instância do aplicativo. Pode causar interrupções na disponibilidade, mas todas as configurações e o cache serão recarregados.</value>
   </data>
+  <data name="Manage Chat Threads" xml:space="preserve">
+    <value>Gerenciar Conversas</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Gerenciar Configurações Globais</value>
+  </data>
+  <data name="Moderate Reports" xml:space="preserve">
+    <value>Moderar Relatórios</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>Ler Permissões</value>

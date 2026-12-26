@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>उपयोगकर्ता को उपनाम समायोजित करने की अनुमति दें</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>उपयोगकर्ताओं को समूह बनाने की अनुमति दें</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>सामान्य उपयोगकर्ताओं को नई समूह चैट थ्रेड बनाने की अनुमति दें। थ्रेड प्रबंधन अनुमतियों वाले प्रशासक हमेशा समूह बना सकते हैं।</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>प्रोफ़ाइल प्रबंधन पृष्ठ पर उपयोगकर्ताओं को अपना निकनेम समायोजित करने की अनुमति दें।</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>ब्रांड नाम</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>चैट अटैचमेंट रीटेनशन (दिन)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>इससे अधिक दिनों से पुराने निजी चैट अटैचमेंट्स और व्युत्पन्न थंबनेल्स को हटाएं। अटैचमेंट्स को हमेशा के लिए रखने के लिए 0 सेट करें। संदेश, अवतार और समूह आइकन कभी उम्र के कारण समाप्त नहीं होते हैं।</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>डमी चयन</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>ICP संख्या</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>अधिकतम चैट संलग्नक आकार (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>निजी चैट संलग्नकों के लिए मेगाबाइट में अधिकतम फ़ाइल आकार (1 और 500 MB के बीच सीमित)।</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>ब्राउज़र Web Push सूचनाओं को हस्ताक्षरित करने के लिए उपयोग की जाने वाली निजी कुंजी। यदि खाली है, तो पहले प्रारंभ पर स्वतः उत्पन्न होती है।</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>प्रोजेक्ट लोगो</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>प्रोजेक्ट नाम</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>ब्राउज़र Web Push सब्सक्रिप्शन के लिए उपयोग किया जाने वाला पब्लिक की। यदि खाली है, तो प्रथम स्टार्टअप पर स्वतः उत्पन्न किया जाता है।</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>चीन मुख्यभूमि के उपयोगकर्ताओं के लिए ICP लाइसेंस संख्या। छिपाने के लिए खाली छोड़ दें।</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>फ्रंटएंड में प्रदर्शित प्रोजेक्ट का नाम।</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>वेब पुश VAPID निजी कुंजी</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>वेब पुश VAPID पब्लिक की</value>
   </data>
 
 </root>

@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Consenti all&apos;utente di modificare il soprannome</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>Consenti agli utenti di creare gruppi</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>Consenti agli utenti regolari di creare nuove chat di gruppo. Gli amministratori con il permesso di gestione delle chat possono sempre creare gruppi.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Consenti agli utenti di modificare il proprio nickname nella pagina di gestione del profilo.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Nome del marchio</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>Conservazione allegati chat (giorni)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>Elimina gli allegati delle chat private e le miniature derivate più vecchi di questo numero di giorni. Imposta su 0 per conservare gli allegati per sempre. Messaggi, avatar e icone di gruppo non scadono mai in base all&apos;età.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Scelta Fittizia</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>Numero ICP</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>Dimensione massima allegato chat (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>Dimensione massima del file in megabyte per gli allegati delle chat private (limitata tra 1 e 500 MB).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Chiave privata utilizzata per firmare le notifiche Web Push del browser. Generata automaticamente al primo avvio se vuota.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo del Progetto</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Nome progetto</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Chiave pubblica utilizzata per le iscrizioni Web Push del browser. Generata automaticamente al primo avvio se vuota.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Il numero di licenza ICP per gli utenti della Cina continentale. Lasciare vuoto per nascondere.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Il nome del progetto visualizzato nel frontend.</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Chiave privata VAPID per Web Push</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Chiave pubblica VAPID di Web Push</value>
   </data>
 
 </root>

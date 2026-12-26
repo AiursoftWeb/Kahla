@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Prijevod: Prijave zloupotrebe</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Pristup odbijen</value>
   </data>
   <data name="Administration" xml:space="preserve">
@@ -38,6 +41,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Promjena profila</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Razgovorne niti</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Kliknite za prijavu</value>
@@ -78,6 +84,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>Globalne postavke</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>Upravljanje</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Početna</value>
   </data>
@@ -89,6 +98,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Interna pogreška poslužitelja</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Blokada</value>
@@ -102,8 +114,14 @@
   <data name="Manage" xml:space="preserve">
     <value>Upravljanje</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>Moderacija</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Nije pronađeno</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Otvori Kahlu</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Detalji dopuštenja</value>
@@ -123,6 +141,9 @@
   <data name="Register" xml:space="preserve">
     <value>Registracija</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Prijava</value>
+  </data>
   <data name="Role Details" xml:space="preserve">
     <value>Detalji uloge</value>
   </data>
@@ -140,6 +161,12 @@
   </data>
   <data name="System Info" xml:space="preserve">
     <value>Informacije o sustavu</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>Detalji niti</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Niti</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Neovlašteno</value>

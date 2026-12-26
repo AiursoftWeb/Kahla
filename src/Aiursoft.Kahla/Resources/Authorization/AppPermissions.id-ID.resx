@@ -27,6 +27,9 @@
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Memungkinkan menetapkan atau mencabut peran untuk pengguna mana pun.</value>
   </data>
+  <data name="Allows inspecting conversation metadata, updating group policies, and dissolving offending threads." xml:space="preserve">
+    <value>Memungkinkan pemeriksaan metadata percakapan, pembaruan kebijakan grup, dan pembubaran utas yang bermasalah.</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Memungkinkan modifikasi nama peran dan izin yang ditetapkan padanya.</value>
   </data>
@@ -57,6 +60,9 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Memungkinkan melihat daftar peran dan izin yang ditetapkan.</value>
   </data>
+  <data name="Allows viewing user abuse reports and resolving or dismissing reported cases." xml:space="preserve">
+    <value>Mengizinkan peninjauan laporan penyalahgunaan pengguna serta penyelesaian atau penolakan kasus yang dilaporkan.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Tetapkan Peran ke Pengguna</value>
   </data>
@@ -81,8 +87,14 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Memberikan izin untuk memulai ulang instance aplikasi. Dapat menyebabkan gangguan ketersediaan, tetapi semua pengaturan dan cache akan dimuat ulang.</value>
   </data>
+  <data name="Manage Chat Threads" xml:space="preserve">
+    <value>Kelola Benang Obrolan</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Kelola Pengaturan Global</value>
+  </data>
+  <data name="Moderate Reports" xml:space="preserve">
+    <value>Moderasi Laporan</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>Baca Izin</value>

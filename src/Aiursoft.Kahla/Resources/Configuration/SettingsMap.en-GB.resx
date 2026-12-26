@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Allow User Adjust Nickname</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>Allow Users to Create Groups</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Allow users to adjust their nickname in the profile management page.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Brand Name</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>Chat Attachment Retention (Days)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Dummy Choice</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>ICP Number</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>Max Chat Attachment Size (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Project Logo</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Project Name</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>The ICP license number for China mainland users. Leave empty to hide.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>The name of the project displayed in the frontend.</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Web Push VAPID Private Key</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Web Push VAPID Public Key</value>
   </data>
 
 </root>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Allow direct join without invitation" xml:space="preserve">
+    <value>允许无需邀请直接加入</value>
+  </data>
+  <data name="Allow members to create soft invites" xml:space="preserve">
+    <value>允许成员创建软邀请</value>
+  </data>
+  <data name="Allow members to list all members" xml:space="preserve">
+    <value>允许成员列出所有成员</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>允许成员发送消息</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>允许按名称搜索</value>
+  </data>
+  <data name="Avatar" xml:space="preserve">
+    <value>头像</value>
+  </data>
+  <data name="Back to Threads" xml:space="preserve">
+    <value>返回线程列表</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Confirm Thread Dissolution" xml:space="preserve">
+    <value>确认解散线程</value>
+  </data>
+  <data name="Danger Zone" xml:space="preserve">
+    <value>危险区域</value>
+  </data>
+  <data name="Direct Message Thread" xml:space="preserve">
+    <value>私信会话</value>
+  </data>
+  <data name="Dissolve Thread" xml:space="preserve">
+    <value>解散线程</value>
+  </data>
+  <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
+    <value>解散此线程将永久删除该线程记录、其 ArrayDb 消息分区以及所有已存储的 Vault 聊天附件。</value>
+  </data>
+  <data name="Group Policies" xml:space="preserve">
+    <value>群组策略</value>
+  </data>
+  <data name="Group Thread" xml:space="preserve">
+    <value>群聊</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>加入时间</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>最近活动</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>成员</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>成员</value>
+  </data>
+  <data name="Members Roster" xml:space="preserve">
+    <value>成员列表</value>
+  </data>
+  <data name="Metadata-only governance view (message contents are private)." xml:space="preserve">
+    <value>仅元数据管理视图（消息内容保密）。</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>已禁言</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>所有者</value>
+  </data>
+  <data name="Permanently Dissolve" xml:space="preserve">
+    <value>永久解散</value>
+  </data>
+  <data name="Related Reports" xml:space="preserve">
+    <value>相关报告</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="Save Policies" xml:space="preserve">
+    <value>保存策略</value>
+  </data>
+  <data name="Stored Messages" xml:space="preserve">
+    <value>已存储消息</value>
+  </data>
+  <data name="This action permanently removes" xml:space="preserve">
+    <value>此操作将永久删除</value>
+  </data>
+  <data name="along with its ArrayDb messages and Vault attachments. This cannot be undone." xml:space="preserve">
+    <value>以及其 ArrayDb 消息和 Vault 附件。此操作无法撤销。</value>
+  </data>
+
+</root>

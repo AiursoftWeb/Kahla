@@ -18,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
     <value>品牌主頁的連結。</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">

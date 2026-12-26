@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Dozvoli korisniku promjenu nadimka</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>Dozvoli korisnicima da stvaraju grupe</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>Dopusti običnim korisnicima da stvaraju nove grupe za grupni chat. Administratori s dopuštenjem za upravljanje temama uvijek mogu stvarati grupe.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Dozvoli korisnicima da prilagode svoje nadimke na stranici za upravljanje profilom.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Naziv brenda</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>Zadržavanje privitaka u chatu (dani)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>Izbrišite privitke iz privatnih razgovora i izvedene minijature starije od navedenog broja dana. Postavite na 0 da biste privitke zadržali trajno. Poruke, avatar i ikone grupa nikada ne istječu zbog starosti.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Lažni izbor</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>ICP broj</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>Maksimalna veličina privitka u chatu (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>Maksimalna veličina datoteke u megabajtima za privitke u privatnim chatovima (ograničeno između 1 i 500 MB).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Privatni ključ koji se koristi za potpisivanje Web Push obavijesti preglednika. Automatski se generira pri prvom pokretanju ako je prazan.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logotip projekta</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Naziv projekta</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Javni ključ korišten za pretplate preglednika na Web Push. Automatski se generira pri prvom pokretanju ako je prazan.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP broj licence za korisnike u kontinentalnoj Kini. Ostavite prazno za sakrivanje.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Naziv projekta prikazan u korisničkom sučelju.</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Tajni VAPID ključ za Web Push</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Javni VAPID ključ za Web Push</value>
   </data>
 
 </root>

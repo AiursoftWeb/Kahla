@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Gebruiker toestaan om bijnaam aan te passen</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>Gebruikers toestaan groepen aan te maken</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>Sta gewone gebruikers toe om nieuwe groepschatthreads te maken. Beheerders met het recht om threads te beheren kunnen altijd groepen maken.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Gebruikers toestaan om hun bijnaam aan te passen op de pagina voor profielbeheer.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Merknaam</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>Ophouding chatbijlagen (dagen)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>Verwijder privéchat-bijlagen en afgeleide miniatuurweergaven die ouder zijn dan dit aantal dagen. Stel in op 0 om bijlagen voor altijd te bewaren. Berichten, avatars en groepsicoontjes verlopen nooit op basis van leeftijd.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Dummykeuze</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>ICP-nummer</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>Max. chat bijlagegrootte (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>Maximale bestandsgrootte in megabytes voor bijlagen in privéchat (beperkt tot tussen 1 en 500 MB).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Privésleutel die wordt gebruikt om browser Web Push-meldingen te ondertekenen. Wordt automatisch gegenereerd bij de eerste opstart als leeg.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projectlogo</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Projectnaam</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Openbare sleutel die wordt gebruikt voor browser Web Push-abonnementen. Wordt automatisch gegenereerd bij de eerste start als leeg.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Het ICP-licentienummer voor gebruikers uit het Chinese vasteland. Leeg laten om te verbergen.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>De naam van het project dat wordt weergegeven in de frontend.</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Web Push VAPID privé-sleutel</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Web Push VAPID openbare sleutel</value>
   </data>
 
 </root>

@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Raporturi de abuz</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Acces respins</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -47,6 +50,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Modifică Profilul</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Thread-uri de chat</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Apasă pentru a te autentifica</value>
@@ -87,6 +93,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>Setări globale</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>Guvernanță</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Acasă</value>
   </data>
@@ -98,6 +107,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Eroare internă a serverului</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Blocare</value>
@@ -111,8 +123,14 @@
   <data name="Manage" xml:space="preserve">
     <value>Gestionează</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>Moderare</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Nu a fost găsit</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Deschide Kahla</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Detalii permisiuni</value>
@@ -131,6 +149,9 @@
   </data>
   <data name="Register" xml:space="preserve">
     <value>Înregistrare</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Raporturi</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Detalii Rol</value>
@@ -152,6 +173,12 @@
   </data>
   <data name="Template" xml:space="preserve">
     <value>Șablon</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>Detalii fir</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Fire de discuție</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Neautorizat</value>

@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>รายงานการร้องเรียน</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>การเข้าถึงถูกปฏิเสธ</value>
   </data>
   <data name="Account Settings" xml:space="preserve">
@@ -50,6 +53,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>เปลี่ยนโปรไฟล์</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>เธรดแชท</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>คลิกเพื่อเข้าสู่ระบบ</value>
@@ -90,6 +96,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>การตั้งค่าทั่วไป</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>การกำกับดูแล</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>หน้าแรก</value>
   </data>
@@ -101,6 +110,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>ข้อผิดพลาดของเซิร์ฟเวอร์ภายใน</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>บล็อกการเข้าถึง</value>
@@ -114,8 +126,14 @@
   <data name="Manage" xml:space="preserve">
     <value>จัดการ</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>การกลั่นกรอง</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>ไม่พบ</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>เปิด Kahla</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>รายละเอียดสิทธิ์การใช้งาน</value>
@@ -134,6 +152,9 @@
   </data>
   <data name="Register" xml:space="preserve">
     <value>สมัครสมาชิก</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>รายงาน</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>รายละเอียดบทบาท</value>
@@ -155,6 +176,12 @@
   </data>
   <data name="Template" xml:space="preserve">
     <value>แม่แบบ</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>รายละเอียดเธรด</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>เธรด</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>ไม่ได้รับอนุญาต</value>

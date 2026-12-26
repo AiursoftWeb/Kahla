@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Αναφορές Κακοποίησης</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Πρόσβαση απαγορευμένη</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -47,6 +50,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Αλλαγή Προφίλ</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Συνομιλίες</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Κάντε κλικ για σύνδεση</value>
@@ -87,6 +93,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>Καθολικές Ρυθμίσεις</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>Διακυβέρνηση</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Αρχική</value>
   </data>
@@ -98,6 +107,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Εσωτερικό Σφάλμα Διακομιστή</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Μπλοκάρισμα</value>
@@ -111,8 +123,14 @@
   <data name="Manage" xml:space="preserve">
     <value>Διαχείριση</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>Διαχείριση</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Δεν βρέθηκε</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Ανοίξτε το Kahla</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Λεπτομέρειες Εξουσιοδότησης</value>
@@ -131,6 +149,9 @@
   </data>
   <data name="Register" xml:space="preserve">
     <value>Εγγραφή</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Αναφορές</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Λεπτομέρειες Ρόλου</value>
@@ -152,6 +173,12 @@
   </data>
   <data name="Template" xml:space="preserve">
     <value>Πρότυπο</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>Λεπτομέρειες Σημείου Συζήτησης</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Συζητήσεις</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Μη Εξουσιοδοτημένος</value>

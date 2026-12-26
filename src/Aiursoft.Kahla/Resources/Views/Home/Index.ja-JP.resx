@@ -54,6 +54,9 @@
   <data name="Admin site included" xml:space="preserve">
     <value>管理サイトが含まれています</value>
   </data>
+  <data name="Aiursoft Kahla" xml:space="preserve">
+    <value>Aiursoft Kahla</value>
+  </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
@@ -276,6 +279,9 @@
   <data name="Documentation" xml:space="preserve">
     <value>ドキュメント</value>
   </data>
+  <data name="Don&apos;t have an account?" xml:space="preserve">
+    <value>アカウントをお持ちでないですか？</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>動的ナビゲーションバー</value>
   </data>
@@ -288,11 +294,20 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>インメモリデータベース、一時ファイルシステム、組み込みモック、そして現実のHTTPリクエストシミュレーションを使用して、簡単に統合テストを書くことができます。</value>
   </data>
+  <data name="Email or Username" xml:space="preserve">
+    <value>メールアドレスまたはユーザー名</value>
+  </data>
   <data name="Enforced" xml:space="preserve">
     <value>強制された</value>
   </data>
   <data name="Enforced quality gate" xml:space="preserve">
     <value>強制された品質ゲート</value>
+  </data>
+  <data name="Enter your email or username" xml:space="preserve">
+    <value>メールアドレスまたはユーザー名を入力してください</value>
+  </data>
+  <data name="Enter your password" xml:space="preserve">
+    <value>パスワードを入力してください</value>
   </data>
   <data name="Enterprise C#" xml:space="preserve">
     <value>エンタープライズ C#</value>
@@ -311,6 +326,9 @@
   </data>
   <data name="FAQ" xml:space="preserve">
     <value>よくある質問</value>
+  </data>
+  <data name="Fast, offline-first business messaging." xml:space="preserve">
+    <value>高速・オフラインファーストのビジネスメッセージング。</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>機能テスト利用可能</value>
@@ -483,6 +501,9 @@
   <data name="Lint Check" xml:space="preserve">
     <value>Lintチェック</value>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>MITライセンス</value>
   </data>
@@ -588,6 +609,9 @@
   <data name="Out-of-the-box" xml:space="preserve">
     <value>すぐに使える</value>
   </data>
+  <data name="Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
   <data name="Permission discovery and sync" xml:space="preserve">
     <value>権限の検出と同期</value>
   </data>
@@ -647,6 +671,12 @@
   </data>
   <data name="Shift with confidence" xml:space="preserve">
     <value>自信を持って移行</value>
+  </data>
+  <data name="Sign in to your account to continue" xml:space="preserve">
+    <value>続行するにはアカウントにサインインしてください</value>
+  </data>
+  <data name="Sign up" xml:space="preserve">
+    <value>新規登録</value>
   </data>
   <data name="Simple &amp; Easy" xml:space="preserve">
     <value>シンプルで簡単</value>
@@ -770,6 +800,9 @@
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>ようこそ</value>
+  </data>
+  <data name="Welcome back!" xml:space="preserve">
+    <value>おかえりなさい！</value>
   </data>
   <data name="What do I need to get started?" xml:space="preserve">
     <value>始めるには何が必要ですか？</value>

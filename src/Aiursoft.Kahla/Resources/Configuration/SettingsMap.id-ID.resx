@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Izinkan Pengguna Mengatur Nama Panggilan</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>Izinkan Pengguna Membuat Grup</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>Izinkan pengguna biasa untuk membuat utas obrolan grup baru. Administrator dengan izin manajemen utas selalu dapat membuat grup.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Izinkan pengguna menyesuaikan nama panggilan mereka di halaman pengelolaan profil.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Nama Merek</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>Retensi Lampiran Chat (Hari)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>Hapus lampiran chat pribadi dan thumbnail turunan yang lebih lama dari jumlah hari ini. Atur ke 0 untuk menyimpan lampiran selamanya. Pesan, avatar, dan ikon grup tidak pernah kedaluwarsa berdasarkan usia.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Pilihan Contoh</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>Nomor ICP</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>Ukuran Lampiran Chat Maks (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>Ukuran maksimum file dalam megabyte untuk lampiran chat pribadi (dibatasi antara 1 dan 500 MB).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Kunci privat yang digunakan untuk menandatangani notifikasi Web Push browser. Dibuat secara otomatis saat pertama kali dijalankan jika kosong.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo Proyek</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Nama Proyek</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Kunci publik yang digunakan untuk langganan Web Push browser. Dibuat secara otomatis saat pertama kali dimulai jika kosong.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Nomor izin ICP untuk pengguna daratan Tiongkok. Biarkan kosong untuk menyembunyikan.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Nama proyek yang ditampilkan di antarmuka pengguna depan</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Kunci Privat VAPID Web Push</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Kunci Publik VAPID Web Push</value>
   </data>
 
 </root>

@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Suistimal Bildirimleri</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Erişim Reddedildi</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -47,6 +50,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Profil Değiştir</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Sohbet Konuları</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Giriş yapmak için tıklayın</value>
@@ -87,6 +93,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>Genel Ayarlar</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>Yönetim</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Ana Sayfa</value>
   </data>
@@ -98,6 +107,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>İç Sunucu Hatası</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Kilitlendi</value>
@@ -111,8 +123,14 @@
   <data name="Manage" xml:space="preserve">
     <value>Yönet</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>Moderasyon</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Bulunamadı</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Kahla&apos;yı Aç</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>İzin Detayları</value>
@@ -131,6 +149,9 @@
   </data>
   <data name="Register" xml:space="preserve">
     <value>Kayıt Ol</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Raporlar</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Rol Detayları</value>
@@ -152,6 +173,12 @@
   </data>
   <data name="Template" xml:space="preserve">
     <value>Şablon</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>Konu Detayları</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Konular</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Yetkisiz</value>

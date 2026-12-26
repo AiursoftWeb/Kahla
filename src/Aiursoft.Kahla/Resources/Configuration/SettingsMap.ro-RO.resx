@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Permite utilizatorului să-și ajusteze nickname-ul</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>Permite utilizatorilor să creeze grupuri</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>Permite utilizatorilor obișnuiți să creeze fire de chat de grup noi. Administratorii cu permisiunea de gestionare a firelor pot crea întotdeauna grupuri.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Permite utilizatorilor să-și ajusteze nickname-ul în pagina de gestionare a profilului.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Numele mărcii</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>Retenerea atașamentelor de chat (Zile)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>Șterge atașamentele din chatul privat și miniaturile derivate mai vechi de atât de multe zile. Setează la 0 pentru a păstra atașamentele pentru totdeauna. Mesajele, avatarurile și icoanele grupurilor nu expiră niciodată în funcție de vârstă.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Alegere Dummy</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>Număr ICP</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>Dimensiunea maximă a atașamentelor în chat (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>Dimensiunea maximă a fișierului în megaocteți pentru atașamentele din chatul privat (limitată între 1 și 500 MB).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Cheia privată folosită pentru semnarea notificărilor Web Push ale browserului. Generată automat la prima pornire dacă este goală.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo Proiect</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Numele proiectului</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Cheia publică utilizată pentru abonamentele Web Push ale browserului. Generată automat la prima pornire dacă este goală.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Numărul de înregistrare ICP pentru utilizatorii din China continentală. Lăsați gol pentru a ascunde.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Numele proiectului afișat în interfața frontend</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Cheia privată VAPID pentru Web Push</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Cheia publică VAPID pentru Web Push</value>
   </data>
 
 </root>

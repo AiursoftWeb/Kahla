@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>사용자 닉네임 조정 허용</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>사용자가 그룹을 생성할 수 있도록 허용</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>일반 사용자가 새로운 그룹 채팅 스레드를 생성할 수 있도록 허용합니다. 스레드 관리 권한이 있는 관리자는 항상 그룹을 생성할 수 있습니다.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>프로필 관리 페이지에서 사용자가 닉네임을 수정할 수 있도록 허용합니다.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>브랜드 이름</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>채팅 첨부 파일 보관 기간 (일)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>이 기간(일) 이상 지난 개인 채팅 첨부 파일 및 파생된 섬네일을 삭제합니다. 0으로 설정하면 첨부 파일을 영구적으로 유지합니다. 메시지, 아바타, 그룹 아이콘은 기간에 따라 만료되지 않습니다.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>임의 선택</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>ICP 번호</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>채팅 첨부 파일 최대 크기 (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>개인 채팅 첨부 파일의 최대 파일 크기(메가바이트, 1~500 MB 범위 내로 제한됨).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>브라우저 Web Push 알림 서명에 사용되는 개인 키입니다. 비어 있으면 첫 시작 시 자동으로 생성됩니다.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>프로젝트 로고</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>프로젝트 이름</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>브라우저 Web Push 구독에 사용되는 공개 키. 비어 있으면 첫 시작 시 자동으로 생성됩니다.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>중국 대륙 사용자를 위한 ICP 라이선스 번호. 비워두면 숨깁니다.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>프론트엔드에 표시되는 프로젝트 이름</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>웹 푸시 VAPID 비공개 키</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>웹 푸시 VAPID 공개 키</value>
   </data>
 
 </root>

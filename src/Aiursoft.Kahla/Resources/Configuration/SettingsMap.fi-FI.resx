@@ -30,6 +30,12 @@
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Salli käyttäjän muokata nimimerkkiä</value>
   </data>
+  <data name="Allow Users to Create Groups" xml:space="preserve">
+    <value>Salli käyttäjien luoda ryhmiä</value>
+  </data>
+  <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
+    <value>Salli tavallisille käyttäjille luoda uusia ryhmäkeskusteluketjuja. Ylläpitäjät, joilla on ketjujen hallintaoikeus, voivat aina luoda ryhmiä.</value>
+  </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Salli käyttäjien muuttaa nimimerkkiään profiilin hallintasivulla.</value>
   </data>
@@ -38,6 +44,12 @@
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Brändin nimi</value>
+  </data>
+  <data name="Chat Attachment Retention (Days)" xml:space="preserve">
+    <value>Keskusteluliitteiden säilytys (päivää)</value>
+  </data>
+  <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
+    <value>Poista yksityisissä keskusteluissa olevat liitteet ja niistä johdetut esikatselukuvat, jotka ovat vanhemmat kuin tämä päivien määrä. Aseta arvo 0, jos liitteet halutaan säilyttää pysyvästi. Viestit, profiilikuvat ja ryhmäsymbolit eivät vanhene iän perusteella.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Väliaikainen valinta</value>
@@ -48,11 +60,23 @@
   <data name="ICP Number" xml:space="preserve">
     <value>ICP-numero</value>
   </data>
+  <data name="Max Chat Attachment Size (MB)" xml:space="preserve">
+    <value>Suurin liitetiedoston koko (MB)</value>
+  </data>
+  <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
+    <value>Suurin tiedostokoko megabYTEissa yksityisille keskusteluliitteille (rajoitettu välille 1–500 Mt).</value>
+  </data>
+  <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Salainen avain, jota käytetään selaimen Web Push -ilmoitusten allekirjoittamiseen. Luodaan automaattisesti ensimmäisellä käynnistyksellä, jos kenttä on tyhjä.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projektin logo</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Projektin nimi</value>
+  </data>
+  <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
+    <value>Julkinen avain, jota käytetään selaimen Web Push -tilauksiin. Generoidaan automaattisesti ensimmäisellä käynnistyskerralla, jos kenttä on tyhjä.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP-lisenssinumero Manner-Kiinan käyttäjille. Jätä tyhjäksi piilottaaksesi.</value>
@@ -65,6 +89,12 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Projektin nimi, joka näytetään käyttöliittymässä.</value>
+  </data>
+  <data name="Web Push VAPID Private Key" xml:space="preserve">
+    <value>Web Push VAPID -yksityisavain</value>
+  </data>
+  <data name="Web Push VAPID Public Key" xml:space="preserve">
+    <value>Web Push -VAPID-julkinen avain</value>
   </data>
 
 </root>

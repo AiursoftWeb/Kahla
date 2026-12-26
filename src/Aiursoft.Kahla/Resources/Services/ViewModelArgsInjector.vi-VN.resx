@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Báo cáo lạm dụng</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Truy cập bị từ chối</value>
   </data>
   <data name="Account Settings" xml:space="preserve">
@@ -50,6 +53,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Thay đổi Hồ sơ</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Chủ đề trò chuyện</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Nhấp để đăng nhập</value>
@@ -90,6 +96,9 @@
   <data name="Global Settings" xml:space="preserve">
     <value>Cài đặt chung</value>
   </data>
+  <data name="Governance" xml:space="preserve">
+    <value>Quản trị</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Trang Chủ</value>
   </data>
@@ -101,6 +110,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Lỗi máy chủ nội bộ</value>
+  </data>
+  <data name="Kahla" xml:space="preserve">
+    <value>Kahla</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Khóa tài khoản</value>
@@ -114,8 +126,14 @@
   <data name="Manage" xml:space="preserve">
     <value>Quản lý</value>
   </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>Điều chế</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Không tìm thấy</value>
+  </data>
+  <data name="Open Kahla" xml:space="preserve">
+    <value>Mở Kahla</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Chi tiết quyền hạn</value>
@@ -134,6 +152,9 @@
   </data>
   <data name="Register" xml:space="preserve">
     <value>Đăng ký</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Báo cáo</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Chi tiết Vai trò</value>
@@ -155,6 +176,12 @@
   </data>
   <data name="Template" xml:space="preserve">
     <value>Mẫu</value>
+  </data>
+  <data name="Thread Details" xml:space="preserve">
+    <value>Chi tiết luồng</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Chủ đề</value>
   </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Không được ủy quyền</value>
