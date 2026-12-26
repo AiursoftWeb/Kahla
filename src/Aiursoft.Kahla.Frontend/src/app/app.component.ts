@@ -956,7 +956,12 @@ export class AppComponent implements OnInit, OnDestroy {
     if (/^\/conversations\/\d+/.test(url)) {
       return 'chat';
     }
-    if (url.startsWith('/theme') || url.startsWith('/settings') || url.startsWith('/about')) {
+    if (
+      url.startsWith('/theme') ||
+      url.startsWith('/settings') ||
+      url.startsWith('/about') ||
+      url.startsWith('/share')
+    ) {
       return 'detail';
     }
     if (url.startsWith('/contacts')) {

@@ -9,3 +9,13 @@ public class SignChatDownloadsRequest
     [MaxLength(50)]
     public List<string> Paths { get; set; } = [];
 }
+
+public class CopyChatAttachmentRequest
+{
+    [Range(1, int.MaxValue)]
+    public int SourceThreadId { get; set; }
+
+    [Required]
+    [StringLength(512, MinimumLength = 1)]
+    public required string SourcePath { get; set; }
+}

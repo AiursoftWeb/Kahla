@@ -40,6 +40,14 @@ public class VapidKeyService(
         return await globalSettingsService.GetSettingValueAsync(SettingsMap.VapidPublicKey);
     }
 
+    public async Task<(string PublicKey, string PrivateKey)> GetKeyPairAsync()
+    {
+        await EnsureKeysInitializedAsync();
+        var pub = await globalSettingsService.GetSettingValueAsync(SettingsMap.VapidPublicKey);
+        var priv = await globalSettingsService.GetSettingValueAsync(SettingsMap.VapidPrivateKey);
+        return (pub, priv);
+    }
+
     public static (string PublicKey, string PrivateKey) GenerateKeyPair()
     {
         using var ecdsa = ECDsa.Create(ECCurve.NamedCurves.nistP256);

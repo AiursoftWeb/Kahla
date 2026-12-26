@@ -22,7 +22,8 @@ namespace Aiursoft.Kahla.Controllers.Api;
 public class DevicesApiController(
     TemplateDbContext dbContext,
     UserManager<User> userManager,
-    VapidKeyService vapidKeyService) : ControllerBase
+    VapidKeyService vapidKeyService,
+    WebPushSenderService webPushSender) : ControllerBase
 {
     [HttpGet("vapid-public-key")]
     public async Task<IActionResult> GetVapidPublicKey()
@@ -63,6 +64,11 @@ public class DevicesApiController(
     [HttpPost]
     public async Task<IActionResult> Register([FromBody] RegisterDeviceRequest request)
     {
+        if (!WebPushSenderService.IsAllowedEndpoint(request.PushEndpoint))
+        {
+            return this.Protocol(Code.InvalidInput, "Push endpoint must be a valid public HTTPS URL.");
+        }
+
         var currentUserId = userManager.GetUserId(User)!;
         var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
         if (ipAddress.Length > 64)
@@ -119,5 +125,64 @@ public class DevicesApiController(
         dbContext.Devices.Remove(device);
         await dbContext.SaveChangesAsync();
         return this.Protocol(Code.JobDone, "Device removed.");
+    }
+
+    [HttpPost("test-push")]
+    public async Task<IActionResult> TestPush(CancellationToken cancellationToken)
+    {
+        var currentUserId = userManager.GetUserId(User)!;
+        var devices = await dbContext.Devices
+            .Where(d => d.OwnerId == currentUserId)
+            .ToListAsync(cancellationToken);
+
+        if (devices.Count == 0)
+        {
+            return this.Protocol(new TestPushResponse
+            {
+                Code = Code.ResultShown,
+                Message = "No registered push devices found.",
+                Attempted = 0,
+                Delivered = 0,
+                Pruned = 0
+            });
+        }
+
+        var (publicKey, privateKey) = await vapidKeyService.GetKeyPairAsync();
+        var payload = System.Text.Json.JsonSerializer.Serialize(new
+        {
+            title = "Kahla",
+            body = "Test Web Push notification delivered from server.",
+            threadId = (int?)null
+        });
+
+        var delivered = 0;
+        var deadDevices = new List<Device>();
+        foreach (var device in devices)
+        {
+            var outcome = await webPushSender.SendAsync(device, payload, publicKey, privateKey, cancellationToken);
+            if (outcome == WebPushSendOutcome.Delivered)
+            {
+                delivered++;
+            }
+            else if (outcome == WebPushSendOutcome.Gone)
+            {
+                deadDevices.Add(device);
+            }
+        }
+
+        if (deadDevices.Count > 0)
+        {
+            dbContext.Devices.RemoveRange(deadDevices);
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        return this.Protocol(new TestPushResponse
+        {
+            Code = Code.JobDone,
+            Message = $"Delivered {delivered} of {devices.Count} push notification(s).",
+            Attempted = devices.Count,
+            Delivered = delivered,
+            Pruned = deadDevices.Count
+        });
     }
 }

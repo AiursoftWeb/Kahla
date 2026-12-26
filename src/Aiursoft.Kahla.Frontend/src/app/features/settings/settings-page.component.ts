@@ -455,6 +455,18 @@ export class SettingsPageComponent implements OnInit {
   }
 
   async sendTestNotification(): Promise<void> {
+    if (!this.isOffline() && this.devices().length > 0) {
+      try {
+        const res = await this.api.sendTestPush();
+        const prunedNote = res.pruned > 0 ? ` (${res.pruned} expired removed)` : '';
+        this.store.showToast(`Push sent: ${res.delivered}/${res.attempted} delivered${prunedNote}.`);
+        setTimeout(() => void this.loadDevices(), 200);
+        return;
+      } catch {
+        this.store.showToast('Server test push failed.');
+        return;
+      }
+    }
     await this.store.sendTestLocalNotification();
   }
 

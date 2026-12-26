@@ -252,6 +252,17 @@ export interface VapidPublicKeyResponse extends AiurResponse {
   publicKey: string;
 }
 
+export interface TestPushResponse extends AiurResponse {
+  attempted: number;
+  delivered: number;
+  pruned: number;
+}
+
+export interface CopyChatAttachmentResponse extends AiurResponse {
+  targetThreadId: number;
+  path: string;
+}
+
 export interface FilesUploadResult {
   path: string;
   internetPath: string;

@@ -23,3 +23,9 @@ public class SignChatDownloadsResponse : AiurResponse
     public DateTime ExpireTime { get; init; }
     public List<SignedAttachmentUrl> Items { get; init; } = [];
 }
+
+public class CopyChatAttachmentResponse : AiurResponse
+{
+    public int TargetThreadId { get; init; }
+    public required string Path { get; init; }
+}

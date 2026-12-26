@@ -270,4 +270,121 @@ public class StorageApiController(
             Items = items
         });
     }
+
+    [HttpPost("threads/{threadId:int}/copy-from")]
+    public async Task<IActionResult> CopyChatAttachment(
+        [FromRoute] int threadId,
+        [FromBody] CopyChatAttachmentRequest request)
+    {
+        var currentUserId = userManager.GetUserId(User)!;
+
+        // 1. Validate source path and caller membership in source thread
+        var normalizedSource = ChatStorageCleanupService.NormalizeScopedLogicalPath(request.SourcePath);
+        if (normalizedSource == null)
+        {
+            return this.Protocol(Code.InvalidInput, "Source attachment path contains invalid segments.");
+        }
+
+        var requiredSourcePrefix = $"chat/{request.SourceThreadId}/";
+        if (!normalizedSource.StartsWith(requiredSourcePrefix, StringComparison.Ordinal))
+        {
+            return this.Protocol(Code.Unauthorized, "Source attachment path does not belong to the specified source thread.");
+        }
+
+        var sourceExists = await dbContext.ChatThreads.AsNoTracking().AnyAsync(t => t.Id == request.SourceThreadId);
+        if (!sourceExists)
+        {
+            return this.Protocol(Code.NotFound, "Source thread not found.");
+        }
+
+        var isSourceMember = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .AnyAsync(r => r.ThreadId == request.SourceThreadId && r.UserId == currentUserId);
+        if (!isSourceMember)
+        {
+            return this.Protocol(Code.Unauthorized, "You are not a member of the source thread.");
+        }
+
+        // 2. Validate caller permission to post attachments into target thread
+        var targetThread = await dbContext.ChatThreads
+            .AsNoTracking()
+            .FirstOrDefaultAsync(t => t.Id == threadId);
+        if (targetThread == null)
+        {
+            return this.Protocol(Code.NotFound, "Target thread not found.");
+        }
+
+        var targetRelation = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
+        if (targetRelation == null)
+        {
+            return this.Protocol(Code.Unauthorized, "You are not a member of the target thread.");
+        }
+
+        if (targetRelation.Banned)
+        {
+            return this.Protocol(Code.Unauthorized, "You are muted in the target thread.");
+        }
+
+        var isAdminOrOwner = targetRelation.UserThreadRole == UserThreadRole.Admin || targetThread.OwnerUserId == currentUserId;
+        if (!targetThread.AllowMembersSendMessages && !isAdminOrOwner)
+        {
+            return this.Protocol(Code.Unauthorized, "Only thread administrators can send attachments in the target thread.");
+        }
+
+        if (targetThread.IsDirectMessage)
+        {
+            var peerId = await dbContext.UserThreadRelations
+                .AsNoTracking()
+                .Where(r => r.ThreadId == threadId && r.UserId != currentUserId)
+                .Select(r => r.UserId)
+                .FirstOrDefaultAsync();
+            if (peerId != null)
+            {
+                var isBlocked = await dbContext.BlockRecords.AnyAsync(b =>
+                    (b.CreatorId == currentUserId && b.TargetId == peerId) ||
+                    (b.CreatorId == peerId && b.TargetId == currentUserId));
+                if (isBlocked)
+                {
+                    return this.Protocol(Code.Unauthorized, "Cannot forward attachments to a blocked user.");
+                }
+            }
+        }
+
+        // 3. Verify physical file exists and fits target thread attachment cap
+        var sourcePhysical = storageService.GetFilePhysicalPath(normalizedSource, isVault: true);
+        if (!System.IO.File.Exists(sourcePhysical))
+        {
+            return this.Protocol(Code.NotFound, "Source attachment file was not found.");
+        }
+
+        var configuredMax = await globalSettingsService.GetIntSettingAsync(SettingsMap.MaxChatAttachmentSizeMb);
+        var effectiveCapMb = configuredMax > 0 ? Math.Clamp(configuredMax, 1, 500) : ChatFileMaxSizeInMb;
+        var fileLength = new FileInfo(sourcePhysical).Length;
+        if (fileLength > effectiveCapMb * 1024L * 1024L)
+        {
+            return this.Protocol(Code.InvalidInput, $"Attachment exceeds the maximum allowed size of {effectiveCapMb} MB.");
+        }
+
+        // 4. Copy into target thread's isolated Vault namespace
+        var safeFileName = Path.GetFileName(normalizedSource);
+        var destLogicalPath = $"chat/{threadId}/{DateTime.UtcNow:yyyy/MM/dd}/{Guid.NewGuid():N}_{safeFileName}";
+        var destPhysical = storageService.GetFilePhysicalPath(destLogicalPath, isVault: true);
+        var destDir = Path.GetDirectoryName(destPhysical);
+        if (!string.IsNullOrEmpty(destDir))
+        {
+            Directory.CreateDirectory(destDir);
+        }
+
+        System.IO.File.Copy(sourcePhysical, destPhysical, overwrite: false);
+
+        return this.Protocol(new CopyChatAttachmentResponse
+        {
+            Code = Code.JobDone,
+            Message = "Attachment copied to target thread vault.",
+            TargetThreadId = threadId,
+            Path = destLogicalPath
+        });
+    }
 }
