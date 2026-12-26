@@ -45,6 +45,15 @@ Created via `POST /api/threads/group` with five administrator-controlled toggles
 - `AllowMembersSendMessages`: disabling turns the group into an admin-only broadcast channel.
 - `AllowMembersEnlistAllMembers`: disabling restricts regular members to seeing only themselves and the owner.
 
+### Group Default 9-Grid Collage Avatar
+
+When a group thread uses the default icon (`IconFilePath == KahlaConsts.DefaultAvatarPath`), the API exposes `HasCustomIcon = false` and up to 9 thumbnail URLs (`?w=64&square=true`) via `MemberAvatarUrls` on `ThreadSummaryView` and `ThreadDetailResponse`:
+
+- **1 member (solo group)**: returns the owner's avatar.
+- **2 members**: returns the other member's avatar for each viewer.
+- **3–9+ members**: returns up to 9 member avatars ordered deterministically (owner first, then join time, then user ID), rendered by the frontend `<kahla-thread-avatar>` as a centered 2×2 (3–4 members) or 3×3 (5–9 members) rounded-square collage.
+- **Privacy rule**: if `AllowMembersEnlistAllMembers` is `false` and the caller is neither the owner nor an admin, or if the caller has not joined the thread (`ThreadPublicView`, `SoftInvitePreviewResponse`), member avatars are withheld and the default icon is shown instead. Uploading a custom group icon sets `HasCustomIcon = true` and hides the collage until reset to default.
+
 ### Stateless Soft Invite (Anti-Spam Group Invitations)
 
 Users can **never** be forcibly dragged into a group thread without consent:

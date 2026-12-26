@@ -1,5 +1,7 @@
+using System.Net;
 using System.Text.RegularExpressions;
 using Microsoft.Playwright;
+using Newtonsoft.Json;
 using SkiaSharp;
 using static Microsoft.Playwright.Assertions;
 
@@ -212,6 +214,128 @@ public class SmokeTests : BrowserTestBase
         await NavigateAsync("/GlobalSettings/Index");
         await Expect(Page.Locator("text=AllowUserCreateGroup")).ToBeVisibleAsync();
         await Expect(Page.Locator("text=MaxChatAttachmentSizeMb")).ToBeVisibleAsync();
+    }
+
+    [TestMethod]
+    public async Task GroupDefaultNineGridAvatarRendersAndRespectsPrivacy()
+    {
+        static byte[] MakePng(SKColor color)
+        {
+            using var bitmap = new SKBitmap(24, 24);
+            bitmap.Erase(color);
+            using var image = SKImage.FromBitmap(bitmap);
+            using var data = image.Encode(SKEncodedImageFormat.Png, 100);
+            return data.ToArray();
+        }
+
+        async Task<(HttpClient Client, string Email)> RegisterWithAvatarAsync(string prefix, SKColor color)
+        {
+            var handler = new HttpClientHandler
+            {
+                CookieContainer = new CookieContainer(),
+                AllowAutoRedirect = false
+            };
+            var client = new HttpClient(handler) { BaseAddress = Http.BaseAddress };
+            var regPage = await client.GetStringAsync("/Account/Register");
+            var tokenMatch = Regex.Match(regPage, @"<input name=""__RequestVerificationToken"" type=""hidden"" value=""([^""]+)"" />");
+            Assert.IsTrue(tokenMatch.Success, "Missing CSRF token on /Account/Register");
+
+            var email = $"{prefix}-{Guid.NewGuid():N}"[..20] + "@aiursoft.com";
+            const string password = "Test-Password-123";
+            var regResp = await client.PostAsync("/Account/Register", new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["Email"] = email,
+                ["Password"] = password,
+                ["ConfirmPassword"] = password,
+                ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
+            }));
+            Assert.AreEqual(HttpStatusCode.Found, regResp.StatusCode);
+
+            var grantResp = await client.PostAsync("/api/storage/avatar/upload-token", null);
+            grantResp.EnsureSuccessStatusCode();
+            var grantJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await grantResp.Content.ReadAsStringAsync())!;
+            var uploadUrl = (grantJson["UploadUrl"] ?? grantJson["uploadUrl"])!.ToString()!;
+
+            using var form = new MultipartFormDataContent();
+            form.Add(new ByteArrayContent(MakePng(color)), "file", $"{prefix}.png");
+            var upResp = await client.PostAsync(uploadUrl, form);
+            upResp.EnsureSuccessStatusCode();
+            var upJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await upResp.Content.ReadAsStringAsync())!;
+            var avatarPath = (upJson["Path"] ?? upJson["path"])!.ToString()!;
+
+            var prefResp = await client.PutAsJsonAsync("/api/session/preferences", new { avatarRelativePath = avatarPath });
+            prefResp.EnsureSuccessStatusCode();
+            return (client, email);
+        }
+
+        var (ownerClient, ownerEmail) = await RegisterWithAvatarAsync("gridown", SKColors.RoyalBlue);
+        var (member1Client, member1Email) = await RegisterWithAvatarAsync("gridm1", SKColors.DeepPink);
+        var (member2Client, _) = await RegisterWithAvatarAsync("gridm2", SKColors.ForestGreen);
+        using (ownerClient)
+        using (member1Client)
+        using (member2Client)
+        {
+            var createResp = await ownerClient.PostAsJsonAsync("/api/threads/group", new
+            {
+                name = "Nine Grid Squad",
+                allowDirectJoinWithoutInvitation = true,
+                allowSearchByName = true,
+                allowMemberSoftInvitation = true,
+                allowMembersSendMessages = true,
+                allowMembersEnlistAllMembers = true
+            });
+            createResp.EnsureSuccessStatusCode();
+            var createJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await createResp.Content.ReadAsStringAsync())!;
+            var threadId = Convert.ToInt32(createJson["Id"] ?? createJson["id"]);
+
+            (await member1Client.PostAsync($"/api/threads/{threadId}/join", null)).EnsureSuccessStatusCode();
+            (await member2Client.PostAsync($"/api/threads/{threadId}/join", null)).EnsureSuccessStatusCode();
+
+            // Owner sees 3-tile grid in conversation list and thread drawer
+            await NavigateAsync("/");
+            await Page.Locator("#EmailOrUserName").FillAsync(ownerEmail);
+            await Page.Locator("#Password").FillAsync("Test-Password-123");
+            await Page.Locator("button[type=submit]").ClickAsync();
+            await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+            var threadRow = Page.Locator($".thread-item[data-thread-id='{threadId}']");
+            var listGrid = threadRow.Locator(".avatar-grid[data-grid-count='3']");
+            await Expect(listGrid).ToBeVisibleAsync();
+            var tiles = listGrid.Locator("img.avatar-grid-tile");
+            await Expect(tiles).ToHaveCountAsync(3);
+            for (var i = 0; i < 3; i++)
+            {
+                var tile = tiles.Nth(i);
+                await Expect(tile).ToHaveJSPropertyAsync("complete", true);
+                Assert.IsTrue(await tile.EvaluateAsync<int>("img => img.naturalWidth") > 0, $"Grid tile {i} failed to load.");
+            }
+
+            await threadRow.ClickAsync();
+            await Page.Locator("#btn-thread-menu").ClickAsync();
+            await Page.Locator("#btn-thread-info").ClickAsync();
+            await Expect(Page.Locator("kahla-thread-drawer .avatar-grid[data-grid-count='3']")).ToBeVisibleAsync();
+
+            // Hide member list -> regular member sees default single avatar instead of 9-grid
+            var hideResp = await ownerClient.PutAsJsonAsync($"/api/threads/{threadId}", new
+            {
+                allowMembersEnlistAllMembers = false
+            });
+            hideResp.EnsureSuccessStatusCode();
+
+            await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
+            await Page.Locator("form[action='/Account/LogOff'] button[type=submit]").ClickAsync();
+            await Expect(Page).ToHaveURLAsync(new Regex("/$", RegexOptions.IgnoreCase));
+
+            await Page.Locator("#EmailOrUserName").FillAsync(member1Email);
+            await Page.Locator("#Password").FillAsync("Test-Password-123");
+            await Page.Locator("button[type=submit]").ClickAsync();
+            await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+            var memberRow = Page.Locator($".thread-item[data-thread-id='{threadId}']");
+            await Expect(memberRow).ToBeVisibleAsync();
+            await Expect(memberRow.Locator(".avatar-grid")).ToHaveCountAsync(0);
+            await Expect(memberRow.Locator("img.avatar-single")).ToBeVisibleAsync();
+        }
     }
 
     [TestMethod]

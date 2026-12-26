@@ -1,5 +1,7 @@
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.Kahla.Entities;
+using Aiursoft.Kahla.SDK;
+using Aiursoft.Kahla.SDK.Models;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.Kahla.Services.Messages;
@@ -25,13 +27,70 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
         CreationTime = user.CreationTime
     };
 
+    private string ToAvatarThumbUrl(string relativePath, HttpContext httpContext) =>
+        $"{storageService.RelativePathToInternetUrl(relativePath, httpContext)}?w=64&square=true";
+
+    public static bool HasCustomGroupIcon(ChatThread thread) =>
+        !thread.IsDirectMessage &&
+        !string.Equals(thread.IconFilePath, KahlaConsts.DefaultAvatarPath, StringComparison.Ordinal);
+
+    public IReadOnlyList<string> BuildGroupAvatarUrls(
+        ChatThread thread,
+        UserThreadRelation myRelation,
+        IEnumerable<(string UserId, DateTime JoinTime, string AvatarRelativePath)> members,
+        HttpContext httpContext)
+    {
+        if (thread.IsDirectMessage || HasCustomGroupIcon(thread))
+        {
+            return [];
+        }
+
+        var isAdminOrOwner = myRelation.UserThreadRole == UserThreadRole.Admin || thread.OwnerUserId == myRelation.UserId;
+        if (!thread.AllowMembersEnlistAllMembers && !isAdminOrOwner)
+        {
+            return [];
+        }
+
+        var ordered = members
+            .OrderByDescending(m => m.UserId == thread.OwnerUserId)
+            .ThenBy(m => m.JoinTime)
+            .ThenBy(m => m.UserId, StringComparer.Ordinal)
+            .Take(10)
+            .ToList();
+
+        if (ordered.Count == 0)
+        {
+            return [];
+        }
+
+        if (ordered.Count == 1)
+        {
+            return [ToAvatarThumbUrl(ordered[0].AvatarRelativePath, httpContext)];
+        }
+
+        if (ordered.Count == 2)
+        {
+            var target = ordered.FirstOrDefault(m => m.UserId != myRelation.UserId);
+            var avatarPath = string.IsNullOrEmpty(target.UserId)
+                ? ordered[0].AvatarRelativePath
+                : target.AvatarRelativePath;
+            return [ToAvatarThumbUrl(avatarPath, httpContext)];
+        }
+
+        return ordered
+            .Take(9)
+            .Select(m => ToAvatarThumbUrl(m.AvatarRelativePath, httpContext))
+            .ToList();
+    }
+
     public ThreadSummaryView ToThreadSummary(
         ChatThread thread,
         UserThreadRelation myRelation,
         int memberCount,
         User? peerUser,
         HttpContext httpContext,
-        ThreadHeadInfo? head = null)
+        ThreadHeadInfo? head = null,
+        IReadOnlyList<string>? memberAvatarUrls = null)
     {
         var peerView = peerUser != null ? ToPublicUser(peerUser, httpContext) : null;
         var iconPath = thread.IsDirectMessage && peerUser != null
@@ -48,6 +107,8 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
             Name = name,
             IconFilePath = iconPath,
             IconUrl = $"{storageService.RelativePathToInternetUrl(iconPath, httpContext)}?w=128&square=true",
+            HasCustomIcon = HasCustomGroupIcon(thread),
+            MemberAvatarUrls = memberAvatarUrls ?? [],
             IsDirectMessage = thread.IsDirectMessage,
             OwnerUserId = thread.OwnerUserId,
             MyRole = myRelation.UserThreadRole,
@@ -73,7 +134,8 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
         User? peerUser,
         HttpContext httpContext,
         string message,
-        ThreadHeadInfo? head = null)
+        ThreadHeadInfo? head = null,
+        IReadOnlyList<string>? memberAvatarUrls = null)
     {
         var peerView = peerUser != null ? ToPublicUser(peerUser, httpContext) : null;
         var iconPath = thread.IsDirectMessage && peerUser != null
@@ -92,6 +154,8 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
             Name = name,
             IconFilePath = iconPath,
             IconUrl = $"{storageService.RelativePathToInternetUrl(iconPath, httpContext)}?w=128&square=true",
+            HasCustomIcon = HasCustomGroupIcon(thread),
+            MemberAvatarUrls = memberAvatarUrls ?? [],
             IsDirectMessage = thread.IsDirectMessage,
             OwnerUserId = thread.OwnerUserId,
             AllowDirectJoinWithoutInvitation = thread.AllowDirectJoinWithoutInvitation,

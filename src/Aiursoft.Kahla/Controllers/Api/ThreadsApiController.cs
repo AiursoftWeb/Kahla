@@ -72,12 +72,36 @@ public class ThreadsApiController(
                 .GroupBy(r => r.ThreadId)
                 .ToDictionaryAsync(g => g.Key, g => g.First().User);
 
+        var collageGroupIds = relations
+            .Where(r =>
+                !r.Thread.IsDirectMessage &&
+                string.Equals(r.Thread.IconFilePath, KahlaConsts.DefaultAvatarPath, StringComparison.Ordinal) &&
+                (r.Thread.AllowMembersEnlistAllMembers ||
+                 r.UserThreadRole == UserThreadRole.Admin ||
+                 r.Thread.OwnerUserId == currentUserId))
+            .Select(r => r.ThreadId)
+            .ToList();
+        var groupMemberAvatars = collageGroupIds.Count == 0
+            ? new Dictionary<int, List<(string UserId, DateTime JoinTime, string AvatarRelativePath)>>()
+            : (await dbContext.UserThreadRelations
+                .AsNoTracking()
+                .Where(r => collageGroupIds.Contains(r.ThreadId))
+                .Select(r => new { r.ThreadId, r.UserId, r.JoinTime, r.User.AvatarRelativePath })
+                .ToListAsync())
+                .GroupBy(x => x.ThreadId)
+                .ToDictionary(
+                    g => g.Key,
+                    g => g.Select(x => (x.UserId, x.JoinTime, x.AvatarRelativePath)).ToList());
+
         var items = relations.Select(r =>
         {
             var count = memberCounts.GetValueOrDefault(r.ThreadId, 1);
             dmPeers.TryGetValue(r.ThreadId, out var peer);
             var head = messageStorage.GetThreadHead(r.ThreadId);
-            return mapper.ToThreadSummary(r.Thread, r, count, peer, HttpContext, head);
+            var memberAvatars = groupMemberAvatars.TryGetValue(r.ThreadId, out var memberRows)
+                ? mapper.BuildGroupAvatarUrls(r.Thread, r, memberRows, HttpContext)
+                : [];
+            return mapper.ToThreadSummary(r.Thread, r, count, peer, HttpContext, head, memberAvatars);
         })
         .OrderByDescending(t => t.Pinned)
         .ThenByDescending(t => t.LastMessageTime ?? t.CreateTime)
@@ -224,8 +248,20 @@ public class ThreadsApiController(
         dbContext.UserThreadRelations.Add(ownerRelation);
         await dbContext.SaveChangesAsync();
 
+        var ownerAvatar = await dbContext.Users
+            .AsNoTracking()
+            .Where(u => u.Id == currentUserId)
+            .Select(u => u.AvatarRelativePath)
+            .FirstOrDefaultAsync() ?? Entities.User.DefaultAvatarPath;
+        var memberAvatars = mapper.BuildGroupAvatarUrls(
+            thread,
+            ownerRelation,
+            [(currentUserId, ownerRelation.JoinTime, ownerAvatar)],
+            HttpContext);
+
         return this.Protocol(mapper.ToThreadDetail(
-            thread, ownerRelation, memberCount: 1, peerUser: null, HttpContext, "Group thread created."));
+            thread, ownerRelation, memberCount: 1, peerUser: null, HttpContext, "Group thread created.",
+            memberAvatarUrls: memberAvatars));
     }
 
     [HttpGet("{threadId:int}")]
@@ -251,9 +287,15 @@ public class ThreadsApiController(
         var peer = thread.IsDirectMessage
             ? thread.Members.FirstOrDefault(m => m.UserId != currentUserId)?.User
             : null;
+        var memberAvatars = mapper.BuildGroupAvatarUrls(
+            thread,
+            myRelation,
+            thread.Members.Select(m => (m.UserId, m.JoinTime, m.User.AvatarRelativePath)),
+            HttpContext);
         return this.Protocol(mapper.ToThreadDetail(
             thread, myRelation, thread.Members.Count, peer, HttpContext, "Thread details retrieved.",
-            messageStorage.GetThreadHead(thread.Id)));
+            messageStorage.GetThreadHead(thread.Id),
+            memberAvatars));
     }
 
     [HttpGet("{threadId:int}/members")]
@@ -310,6 +352,7 @@ public class ThreadsApiController(
         var currentUserId = userManager.GetUserId(User)!;
         var thread = await dbContext.ChatThreads
             .Include(t => t.Members)
+            .ThenInclude(m => m.User)
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
@@ -368,9 +411,15 @@ public class ThreadsApiController(
             thread.AllowMembersEnlistAllMembers = request.AllowMembersEnlistAllMembers.Value;
 
         await dbContext.SaveChangesAsync();
+        var memberAvatars = mapper.BuildGroupAvatarUrls(
+            thread,
+            myRelation,
+            thread.Members.Select(m => (m.UserId, m.JoinTime, m.User.AvatarRelativePath)),
+            HttpContext);
         return this.Protocol(mapper.ToThreadDetail(
             thread, myRelation, thread.Members.Count, peerUser: null, HttpContext, "Thread updated.",
-            messageStorage.GetThreadHead(thread.Id)));
+            messageStorage.GetThreadHead(thread.Id),
+            memberAvatars));
     }
 
     [HttpPut("{threadId:int}/me")]
@@ -401,6 +450,7 @@ public class ThreadsApiController(
         var currentUserId = userManager.GetUserId(User)!;
         var thread = await dbContext.ChatThreads
             .Include(t => t.Members)
+            .ThenInclude(m => m.User)
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
@@ -558,6 +608,19 @@ public class ThreadsApiController(
             head.LastMessage?.SendTime,
             head.LastMessage?.SenderId);
 
+        var myAvatar = await dbContext.Users
+            .AsNoTracking()
+            .Where(u => u.Id == currentUserId)
+            .Select(u => u.AvatarRelativePath)
+            .FirstOrDefaultAsync() ?? Entities.User.DefaultAvatarPath;
+        var memberAvatars = mapper.BuildGroupAvatarUrls(
+            thread,
+            newRelation,
+            thread.Members
+                .Select(m => (m.UserId, m.JoinTime, m.User.AvatarRelativePath))
+                .Append((currentUserId, newRelation.JoinTime, myAvatar)),
+            HttpContext);
+
         return this.Protocol(mapper.ToThreadDetail(
             thread,
             newRelation,
@@ -565,7 +628,8 @@ public class ThreadsApiController(
             peerUser: null,
             HttpContext,
             "Successfully accepted soft invitation and joined thread.",
-            head));
+            head,
+            memberAvatars));
     }
 
     private async Task<(Code Code, string Message, ChatThread? Thread, User? Inviter, DateTime ExpireTimeUtc)> ValidateSoftInviteAsync(

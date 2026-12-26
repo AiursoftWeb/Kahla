@@ -8,6 +8,8 @@ public class ThreadSummaryView
     public required string Name { get; init; }
     public required string IconFilePath { get; init; }
     public required string IconUrl { get; init; }
+    public bool HasCustomIcon { get; init; }
+    public IReadOnlyList<string> MemberAvatarUrls { get; init; } = [];
     public bool IsDirectMessage { get; init; }
     public string? OwnerUserId { get; init; }
     public UserThreadRole MyRole { get; init; }
@@ -31,6 +33,8 @@ public class ThreadDetailResponse : AiurResponse
     public required string Name { get; init; }
     public required string IconFilePath { get; init; }
     public required string IconUrl { get; init; }
+    public bool HasCustomIcon { get; init; }
+    public IReadOnlyList<string> MemberAvatarUrls { get; init; } = [];
     public bool IsDirectMessage { get; init; }
     public string? OwnerUserId { get; init; }
     public bool AllowDirectJoinWithoutInvitation { get; init; }

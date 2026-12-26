@@ -50,6 +50,8 @@ export interface ThreadSummary {
   name: string;
   iconFilePath: string;
   iconUrl: string;
+  hasCustomIcon?: boolean;
+  memberAvatarUrls?: string[];
   isDirectMessage: boolean;
   ownerUserId: string | null;
   myRole: UserThreadRole;
@@ -72,6 +74,8 @@ export interface ThreadDetail extends AiurResponse {
   name: string;
   iconFilePath: string;
   iconUrl: string;
+  hasCustomIcon?: boolean;
+  memberAvatarUrls?: string[];
   isDirectMessage: boolean;
   ownerUserId: string | null;
   allowDirectJoinWithoutInvitation: boolean;

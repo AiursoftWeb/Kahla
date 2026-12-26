@@ -9,11 +9,12 @@ import {
 import { MessageEnvelopeV2 } from '../../core/protocol/message-protocol';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
+import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component';
 
 @Component({
   selector: 'kahla-thread-drawer',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, KahlaThreadAvatarComponent],
   template: `
     <aside class="drawer" aria-label="Conversation info">
       <div class="drawer-header">
@@ -36,23 +37,42 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
         <div class="drawer-body">
           <div class="menu-group hero-group">
             <div class="menu-row thread-hero">
-              <img [src]="d.iconUrl" [alt]="d.name" class="hero-avatar" />
+              <kahla-thread-avatar
+                [iconUrl]="d.iconUrl"
+                [name]="d.name"
+                [isDirectMessage]="d.isDirectMessage"
+                [hasCustomIcon]="!!d.hasCustomIcon"
+                [memberAvatarUrls]="d.memberAvatarUrls ?? []"
+                [size]="56"
+              />
               <div class="menu-row-body">
                 <div class="hero-name">{{ d.name }}</div>
                 <div class="menu-row-sub">
                   {{ d.isDirectMessage ? 'Direct Message' : d.memberCount + ' members' }}
                 </div>
                 @if (canManage(d)) {
-                  <label class="btn btn-sm" style="margin-top: 6px; width: fit-content;">
-                    {{ uploadingIcon() ? 'Uploading...' : 'Change Icon' }}
-                    <input
-                      type="file"
-                      accept="image/*"
-                      hidden
-                      [disabled]="uploadingIcon()"
-                      (change)="onIconSelected($event, d.id)"
-                    />
-                  </label>
+                  <div class="inline-row" style="margin-top: 6px; flex-wrap: wrap;">
+                    <label class="btn btn-sm">
+                      {{ uploadingIcon() ? 'Uploading...' : 'Change Icon' }}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        hidden
+                        [disabled]="uploadingIcon()"
+                        (change)="onIconSelected($event, d.id)"
+                      />
+                    </label>
+                    @if (d.hasCustomIcon) {
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-ghost"
+                        [disabled]="uploadingIcon()"
+                        (click)="resetIconToDefault(d.id)"
+                      >
+                        Reset to Grid
+                      </button>
+                    }
+                  </div>
                 }
               </div>
             </div>
@@ -473,6 +493,20 @@ export class ThreadDrawerComponent implements OnChanges {
       this.store.showToast('Group icon updated.');
     } catch {
       this.store.showToast('Failed to update group icon.');
+    } finally {
+      this.uploadingIcon.set(false);
+    }
+  }
+
+  async resetIconToDefault(threadId: number): Promise<void> {
+    this.uploadingIcon.set(true);
+    try {
+      const updated = await this.api.updateThread(threadId, { iconFilePath: 'avatar/default-avatar.jpg' });
+      this.detail.set(updated);
+      await this.store.refreshThreads();
+      this.store.showToast('Group icon reset to member grid.');
+    } catch {
+      this.store.showToast('Failed to reset group icon.');
     } finally {
       this.uploadingIcon.set(false);
     }
