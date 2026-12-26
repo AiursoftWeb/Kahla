@@ -16,8 +16,15 @@ import {
   urlBase64ToUint8Array
 } from '../protocol/message-protocol';
 import { KahlaIndexedDbService } from '../storage/kahla-idb';
+import { normalizeThemeId, resolveKahlaTheme } from '../theme/kahla-themes';
+import { mapDeviceName } from '../utils/kahla-utils';
 import { KahlaApiService } from './kahla-api.service';
 import { KahlaRealtimeService } from './kahla-realtime.service';
+
+export interface BeforeInstallPromptEvent extends Event {
+  prompt(): Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
 
 interface SignedUrlEntry {
   url: string;
@@ -40,7 +47,12 @@ export class KahlaStoreService {
   readonly loadingHistory = signal<boolean>(false);
   readonly toastMessage = signal<string | null>(null);
   readonly signedUrls = signal<Record<string, string>>({});
+  readonly themeId = signal<number>(0);
   readonly darkTheme = signal<boolean>(false);
+  readonly atMeThreads = signal<Record<number, boolean>>({});
+  readonly lastReadCutoff = signal<Record<number, number>>({});
+  readonly newGroupModalOpen = signal<boolean>(false);
+  readonly pwaInstallPrompt = signal<BeforeInstallPromptEvent | null>(null);
   readonly connectionState = this.realtime.connectionState;
 
   readonly activeThread = computed(() => {
@@ -58,6 +70,12 @@ export class KahlaStoreService {
   private swRegistration: ServiceWorkerRegistration | null = null;
   private initialized = false;
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
+  private mediaQuery: MediaQueryList | null = null;
+  private readonly onMediaChange = (): void => {
+    if (this.themeId() % 3 === 0) {
+      this.applyThemeId(this.themeId(), false);
+    }
+  };
 
   constructor() {
     this.realtime.frames$.subscribe((frame) => {
@@ -73,11 +91,11 @@ export class KahlaStoreService {
     this.initialized = true;
 
     // 1. Instant offline boot from IndexedDB (< 10ms)
-    const [cachedMe, cachedThreads, cachedOutbox, cachedTheme] = await Promise.all([
+    const [cachedMe, cachedThreads, cachedOutbox, cachedThemeId] = await Promise.all([
       this.idb.getMeta<SessionMe>('session_me'),
       this.idb.getThreads(),
       this.idb.getAllOutbox(),
-      this.idb.getMeta<boolean>('dark_theme')
+      this.idb.getMeta<number>('theme_id')
     ]);
 
     if (cachedMe) {
@@ -89,9 +107,22 @@ export class KahlaStoreService {
     for (const item of cachedOutbox) {
       this.allOutbox.set(item.id, item);
     }
-    if (cachedTheme !== null) {
-      this.applyTheme(cachedTheme);
+
+    let initialTheme = 0;
+    try {
+      const localRaw = localStorage.getItem('kahla_theme_id');
+      if (localRaw !== null) {
+        initialTheme = normalizeThemeId(localRaw);
+      } else if (cachedThemeId !== null) {
+        initialTheme = normalizeThemeId(cachedThemeId);
+      }
+    } catch {
+      if (cachedThemeId !== null) {
+        initialTheme = normalizeThemeId(cachedThemeId);
+      }
     }
+    this.applyThemeId(initialTheme, false);
+    this.syncDocumentBadge();
 
     // 2. Register /app/-scoped Service Worker quietly
     this.registerServiceWorker();
@@ -119,11 +150,7 @@ export class KahlaStoreService {
     try {
       const prefs = await this.api.getPreferences();
       this.preferences.set(prefs);
-      if (prefs.themeId === 1) {
-        this.applyTheme(true);
-      } else if (prefs.themeId === 0) {
-        this.applyTheme(false);
-      }
+      this.applyThemeId(normalizeThemeId(prefs.themeId), true);
     } catch {
       // Ignore while offline.
     }
@@ -136,6 +163,7 @@ export class KahlaStoreService {
       const res = await this.api.getMyThreads();
       const sorted = this.sortThreads(res.items ?? []);
       this.threads.set(sorted);
+      this.syncDocumentBadge();
       await this.idb.replaceThreads(sorted);
     } catch {
       // Keep cached threads when offline.
@@ -151,6 +179,20 @@ export class KahlaStoreService {
       this.realtime.send({ type: 'unsubscribe' });
       return;
     }
+
+    // Snapshot unread cutoff for the classic "LAST READ" divider before marking read
+    const existing = this.threads().find((t) => t.id === threadId);
+    if (existing && existing.unreadCount > 0 && existing.readMessageIndex > 0) {
+      this.lastReadCutoff.update((map) => ({ ...map, [threadId]: existing.readMessageIndex }));
+    } else {
+      this.lastReadCutoff.update((map) => {
+        if (!(threadId in map)) return map;
+        const copy = { ...map };
+        delete copy[threadId];
+        return copy;
+      });
+    }
+    this.clearAtMe(threadId);
 
     // Step 1: 0ms offline-first read from IndexedDB
     const localTail = await this.idb.getThreadTail(threadId, 80);
@@ -289,11 +331,13 @@ export class KahlaStoreService {
     const target = readIndex ?? thread?.totalMessageCount ?? 0;
     if (target <= 0) return;
 
+    this.clearAtMe(threadId);
     this.patchThreadSummary(threadId, (t) => ({
       ...t,
       readMessageIndex: Math.max(t.readMessageIndex, target),
       unreadCount: Math.max(0, t.totalMessageCount - Math.max(t.readMessageIndex, target))
     }));
+    this.syncDocumentBadge();
 
     const sent = this.realtime.send({
       type: 'mark_read',
@@ -359,11 +403,75 @@ export class KahlaStoreService {
   }
 
   applyTheme(dark: boolean): void {
-    this.darkTheme.set(dark);
+    this.applyThemeId(dark ? 2 : 1, true);
+  }
+
+  applyThemeId(rawThemeId: number, persistRemote = false): void {
+    const id = normalizeThemeId(rawThemeId);
+    const prefersDark =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const resolved = resolveKahlaTheme(id, prefersDark);
+
+    this.themeId.set(resolved.themeId);
+    this.darkTheme.set(resolved.isDark);
+
     if (typeof document !== 'undefined') {
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      const root = document.documentElement;
+      root.className = resolved.className;
+      root.setAttribute('data-theme', resolved.isDark ? 'dark' : 'light');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', resolved.themeColor);
+      }
     }
-    void this.idb.setMeta('dark_theme', dark);
+
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      if (resolved.mode === 0) {
+        if (!this.mediaQuery) {
+          this.mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+          this.mediaQuery.addEventListener('change', this.onMediaChange);
+        }
+      } else if (this.mediaQuery) {
+        this.mediaQuery.removeEventListener('change', this.onMediaChange);
+        this.mediaQuery = null;
+      }
+    }
+
+    try {
+      localStorage.setItem('kahla_theme_id', String(resolved.themeId));
+    } catch {
+      // Ignore storage restrictions.
+    }
+    void this.idb.setMeta('theme_id', resolved.themeId);
+
+    if (persistRemote) {
+      const currentPrefs = this.preferences();
+      if (currentPrefs) {
+        this.preferences.set({ ...currentPrefs, themeId: resolved.themeId });
+      }
+    }
+  }
+
+  syncDocumentBadge(): void {
+    if (typeof document === 'undefined') return;
+    const unread = this.totalUnreadCount();
+    const project = this.session()?.projectName || 'Aiursoft Kahla';
+    document.title = unread > 0 ? `(${unread > 99 ? '99+' : unread}) ${project}` : project;
+    const icon = document.getElementById('kahla-favicon') as HTMLLinkElement | null;
+    if (icon) {
+      icon.href = unread > 0 ? '/favicon_notify.ico' : '/favicon.ico';
+    }
+  }
+
+  private clearAtMe(threadId: number): void {
+    this.atMeThreads.update((map) => {
+      if (!map[threadId]) return map;
+      const copy = { ...map };
+      delete copy[threadId];
+      return copy;
+    });
   }
 
   showToast(message: string): void {
@@ -428,13 +536,47 @@ export class KahlaStoreService {
     }
 
     await this.api.registerDevice({
-      name: `${navigator.platform || 'Web'} Browser`,
+      name: mapDeviceName(navigator.userAgent),
       pushEndpoint: json.endpoint,
       pushP256Dh: json.keys['p256dh'],
       pushAuth: json.keys['auth']
     });
     this.showToast('Browser push notifications enabled.');
     return true;
+  }
+
+  async sendTestLocalNotification(): Promise<void> {
+    if (typeof window === 'undefined' || !('Notification' in window)) {
+      this.showToast('Notifications are not supported in this browser.');
+      return;
+    }
+    let permission = Notification.permission;
+    if (permission === 'default') {
+      permission = await Notification.requestPermission();
+    }
+    if (permission !== 'granted') {
+      this.showToast('Notification permission was denied.');
+      return;
+    }
+    try {
+      const reg = this.swRegistration ?? (await navigator.serviceWorker?.getRegistration('/app/'));
+      if (reg && 'showNotification' in reg) {
+        await reg.showNotification('Kahla Test Notification', {
+          body: 'Push notifications are working on this device.',
+          icon: '/app/icons/192x192.png',
+          badge: '/favicon.ico',
+          tag: 'kahla-test'
+        });
+      } else {
+        new Notification('Kahla Test Notification', {
+          body: 'Push notifications are working on this device.',
+          icon: '/app/icons/192x192.png'
+        });
+      }
+      this.showToast('Test notification sent.');
+    } catch {
+      this.showToast('Unable to display test notification.');
+    }
   }
 
   private registerServiceWorker(): void {
@@ -569,6 +711,9 @@ export class KahlaStoreService {
         const newTotal = frame.totalCount ?? existing.totalMessageCount;
         const isViewing = this.activeThreadId() === frame.threadId;
         const unread = isViewing ? 0 : Math.max(0, newTotal - existing.readMessageIndex);
+        if (!isViewing && frame.atMe) {
+          this.atMeThreads.update((map) => ({ ...map, [frame.threadId!]: true }));
+        }
         this.patchThreadSummary(frame.threadId, (t) => ({
           ...t,
           totalMessageCount: newTotal,
@@ -577,6 +722,7 @@ export class KahlaStoreService {
           lastMessageTime: frame.lastMessageTime ?? t.lastMessageTime,
           lastMessageSenderId: frame.senderId ?? t.lastMessageSenderId
         }));
+        this.syncDocumentBadge();
         break;
       }
 
@@ -588,6 +734,7 @@ export class KahlaStoreService {
           totalMessageCount: frame.totalCount ?? t.totalMessageCount,
           unreadCount: frame.unreadCount ?? 0
         }));
+        this.syncDocumentBadge();
         break;
       }
 

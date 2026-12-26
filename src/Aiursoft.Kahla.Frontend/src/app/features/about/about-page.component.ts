@@ -5,8 +5,14 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
   selector: 'kahla-about-page',
   standalone: true,
   template: `
-    <div id="view-about" class="page-scroll">
-      <div class="page-container">
+    <div id="view-about" class="page-wrap">
+      <header class="kahla-topbar">
+        <span style="width: 34px;"></span>
+        <span class="kahla-topbar-title">About Kahla</span>
+        <span style="width: 34px;"></span>
+      </header>
+      <div class="page-scroll">
+        <div class="page-container">
         <div class="card hero-card">
           <div class="hero-top">
             <img src="/logo.svg" alt="Kahla logo" class="hero-logo" />
@@ -59,13 +65,25 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
               Admin Dashboard
             </a>
           </div>
-        }
+          }
+        </div>
       </div>
     </div>
   `,
   styles: [`
     :host {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .page-wrap {
+      display: flex;
+      flex-direction: column;
       flex: 1;
       min-height: 0;
       height: 100%;

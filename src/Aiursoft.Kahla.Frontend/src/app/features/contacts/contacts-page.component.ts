@@ -16,8 +16,14 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
   standalone: true,
   imports: [FormsModule],
   template: `
-    <div id="view-contacts" class="page-scroll">
-      <div class="page-container">
+    <div id="view-contacts" class="page-wrap">
+      <header class="kahla-topbar">
+        <span style="width: 34px;"></span>
+        <span class="kahla-topbar-title">Contacts</span>
+        <span style="width: 34px;"></span>
+      </header>
+      <div class="page-scroll">
+        <div class="page-container">
         <div class="card">
           <h2 class="section-title">Discover People &amp; Public Groups</h2>
           <form class="inline-form" (submit)="runSearch($event)">
@@ -179,12 +185,24 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
             </div>
           }
         </div>
+        </div>
       </div>
     </div>
   `,
   styles: [`
     :host {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .page-wrap {
+      display: flex;
+      flex-direction: column;
       flex: 1;
       min-height: 0;
       height: 100%;

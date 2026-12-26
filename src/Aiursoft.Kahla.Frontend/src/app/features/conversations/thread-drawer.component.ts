@@ -218,16 +218,30 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
     }
 
     .drawer-header {
+      height: 48px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 14px;
+      background: var(--header-bg);
+      color: #ffffff;
+      box-shadow: var(--shadow-header);
+    }
+
+    .drawer-header .btn-ghost {
+      color: #ffffff;
+    }
+
+    .drawer-header .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .drawer-title {
       margin: 0;
-      font-size: 15px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
     }
 
     .drawer-body {
