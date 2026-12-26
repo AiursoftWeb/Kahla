@@ -26,4 +26,8 @@ public static class AppPermissionNames
     public const string CanRebootThisApp = nameof(CanRebootThisApp);
     public const string CanViewBackgroundJobs = nameof(CanViewBackgroundJobs);
     public const string CanManageGlobalSettings = nameof(CanManageGlobalSettings);
+
+    // Kahla Governance
+    public const string CanModerateReports = nameof(CanModerateReports);
+    public const string CanManageThreads = nameof(CanManageThreads);
 }

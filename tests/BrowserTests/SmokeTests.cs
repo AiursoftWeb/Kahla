@@ -167,6 +167,32 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task OwnerErpModerationAndThreadsGovernanceFlow()
+    {
+        await NavigateAsync("/");
+        await Page.Locator("#EmailOrUserName").FillAsync("admin@default.com");
+        await Page.Locator("#Password").FillAsync("Admin@123456!");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await NavigateAsync("/Dashboard/Index");
+        await Expect(Page.Locator("h1.display-4")).ToBeVisibleAsync();
+        await Expect(Page.Locator("text=Moderation & Governance")).ToBeVisibleAsync();
+        await Expect(Page.Locator("text=ArrayDb Partitions")).ToBeVisibleAsync();
+
+        await Page.Locator("a.btn[href^='/Reports']").First.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/Reports(?:/Index)?$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("h3:has-text('Abuse Reports')")).ToBeVisibleAsync();
+
+        await NavigateAsync("/Threads/Index");
+        await Expect(Page.Locator("h3:has-text('Chat Threads')")).ToBeVisibleAsync();
+
+        await NavigateAsync("/GlobalSettings/Index");
+        await Expect(Page.Locator("text=AllowUserCreateGroup")).ToBeVisibleAsync();
+        await Expect(Page.Locator("text=MaxChatAttachmentSizeMb")).ToBeVisibleAsync();
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();

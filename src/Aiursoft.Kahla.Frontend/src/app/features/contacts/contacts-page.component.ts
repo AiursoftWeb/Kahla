@@ -183,6 +183,14 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
     </div>
   `,
   styles: [`
+    :host {
+      display: block;
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
     .section-title {
       margin: 0 0 10px;
       font-size: 16.5px;

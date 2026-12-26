@@ -64,6 +64,14 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
     </div>
   `,
   styles: [`
+    :host {
+      display: block;
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
     .hero-card {
       display: flex;
       flex-direction: column;

@@ -1,0 +1,200 @@
+@using Aiursoft.Kahla.Services.FileStorage
+@using Aiursoft.WebTools
+@model Aiursoft.Kahla.Models.ThreadsViewModels.DetailsViewModel
+@inject StorageService StorageService
+
+<div class="row mb-2 mb-xl-3 align-items-center">
+    <div class="col-auto d-flex align-items-center gap-3">
+        <img src="@StorageService.RelativePathToInternetUrl(Model.Thread.IconFilePath)?w=96&square=true" alt="@Model.Thread.Name" class="rounded-circle" width="48" height="48" />
+        <div>
+            <h3 class="mb-0">@Model.Thread.Name <span class="text-muted fw-normal">#@Model.Thread.Id</span></h3>
+            <div class="text-muted small">
+                @if (Model.Thread.IsDirectMessage)
+                {
+                    @Localizer["Direct Message Thread"]
+                }
+                else
+                {
+                    @Localizer["Group Thread"]
+                }
+                &middot; @Localizer["Metadata-only governance view (message contents are private)."]
+            </div>
+        </div>
+    </div>
+    <div class="col-auto ms-auto mt-n1">
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="align-middle" data-lucide="arrow-left"></i> @Localizer["Back to Threads"]
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-6 col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["Members"]</div>
+                <div class="h3 mb-0 mt-1">@Model.Members.Count</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["Stored Messages"]</div>
+                <div class="h3 mb-0 mt-1">@Model.MessageCount</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["Related Reports"]</div>
+                <div class="h3 mb-0 mt-1">@Model.RelatedReportsCount</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["Last Activity"]</div>
+                <div class="mt-2">
+                    @if (Model.LastMessageTime.HasValue)
+                    {
+                        <label data-utc-time="@Model.LastMessageTime.Value.ToHtmlDateTime()" class="text-monospace mb-0"></label>
+                    }
+                    else
+                    {
+                        <label data-utc-time="@Model.Thread.CreateTime.ToHtmlDateTime()" class="text-monospace mb-0 text-muted"></label>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-lg-7">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="card-title mb-0">@Localizer["Members Roster"]</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Avatar"]</th>
+                            <th>@Localizer["Member"]</th>
+                            <th>@Localizer["Role"]</th>
+                            <th>@Localizer["Joined"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var member in Model.Members)
+                        {
+                            <tr>
+                                <td>
+                                    <img src="@StorageService.RelativePathToInternetUrl(member.AvatarRelativePath)?w=72&square=true" alt="@member.DisplayName" class="rounded-circle" width="32" height="32" />
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">@member.DisplayName</div>
+                                    <div class="small text-muted">@member.Email</div>
+                                </td>
+                                <td>
+                                    @if (member.IsOwner)
+                                    {
+                                        <span class="badge bg-primary">@Localizer["Owner"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-light text-dark border">@member.Role</span>
+                                    }
+                                    @if (member.Banned)
+                                    {
+                                        <span class="badge bg-danger ms-1">@Localizer["Muted"]</span>
+                                    }
+                                </td>
+                                <td>
+                                    <label data-utc-time="@member.JoinTime.ToHtmlDateTime()" class="text-monospace mb-0"></label>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-5 d-flex flex-column gap-3">
+        @if (!Model.Thread.IsDirectMessage)
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">@Localizer["Group Policies"]</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="UpdatePolicies" method="post">
+                        <input type="hidden" name="id" value="@Model.Thread.Id" />
+
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="policy-direct-join" name="allowDirectJoinWithoutInvitation" value="true" checked="@Model.Thread.AllowDirectJoinWithoutInvitation" />
+                            <label class="form-check-label" for="policy-direct-join">@Localizer["Allow direct join without invitation"]</label>
+                        </div>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="policy-search" name="allowSearchByName" value="true" checked="@Model.Thread.AllowSearchByName" />
+                            <label class="form-check-label" for="policy-search">@Localizer["Allow search by name"]</label>
+                        </div>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="policy-soft-invite" name="allowMemberSoftInvitation" value="true" checked="@Model.Thread.AllowMemberSoftInvitation" />
+                            <label class="form-check-label" for="policy-soft-invite">@Localizer["Allow members to create soft invites"]</label>
+                        </div>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="policy-send" name="allowMembersSendMessages" value="true" checked="@Model.Thread.AllowMembersSendMessages" />
+                            <label class="form-check-label" for="policy-send">@Localizer["Allow members to send messages"]</label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="policy-enlist" name="allowMembersEnlistAllMembers" value="true" checked="@Model.Thread.AllowMembersEnlistAllMembers" />
+                            <label class="form-check-label" for="policy-enlist">@Localizer["Allow members to list all members"]</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-sm">@Localizer["Save Policies"]</button>
+                    </form>
+                </div>
+            </div>
+        }
+
+        <div class="card border-danger">
+            <div class="card-header">
+                <h5 class="card-title mb-0 text-danger">@Localizer["Danger Zone"]</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-3">
+                    @Localizer["Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments."]
+                </p>
+                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#dissolveThreadModal">
+                    <i class="align-middle" data-lucide="trash-2"></i> @Localizer["Dissolve Thread"]
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="dissolveThreadModal" tabindex="-1" aria-labelledby="dissolveThreadModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dissolveThreadModalLabel">@Localizer["Confirm Thread Dissolution"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+            </div>
+            <div class="modal-body">
+                @Localizer["This action permanently removes"] <strong>@Model.Thread.Name (#@Model.Thread.Id)</strong> @Localizer["along with its ArrayDb messages and Vault attachments. This cannot be undone."]
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                <form asp-action="Dissolve" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@Model.Thread.Id" />
+                    <button type="submit" class="btn btn-danger">@Localizer["Permanently Dissolve"]</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

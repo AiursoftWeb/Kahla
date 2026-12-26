@@ -1,10 +1,12 @@
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
+using Aiursoft.Kahla.Configuration;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
+using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -23,7 +25,8 @@ namespace Aiursoft.Kahla.Controllers.Api;
 public class StorageApiController(
     TemplateDbContext dbContext,
     UserManager<User> userManager,
-    StorageService storageService) : ControllerBase
+    StorageService storageService,
+    GlobalSettingsService globalSettingsService) : ControllerBase
 {
     private const int AvatarMaxSizeInMb = 5;
     private const int ThreadIconMaxSizeInMb = 5;
@@ -179,6 +182,10 @@ public class StorageApiController(
             default:
                 return this.Protocol(Code.InvalidInput, $"Unsupported attachment kind '{kind}'.");
         }
+
+        var configuredMax = await globalSettingsService.GetIntSettingAsync(SettingsMap.MaxChatAttachmentSizeMb);
+        var effectiveCap = configuredMax > 0 ? Math.Clamp(configuredMax, 1, 500) : ChatFileMaxSizeInMb;
+        maxSizeInMb = Math.Min(maxSizeInMb, effectiveCap);
 
         var subfolder = $"chat/{threadId}/{DateTime.UtcNow:yyyy/MM/dd}";
         var uploadUrl = storageService.GetUploadUrl(

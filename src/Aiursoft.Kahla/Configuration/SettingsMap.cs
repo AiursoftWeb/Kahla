@@ -12,6 +12,8 @@ public class SettingsMap
     public const string Icp = "Icp";
     public const string VapidPublicKey = "VapidPublicKey";
     public const string VapidPrivateKey = "VapidPrivateKey";
+    public const string AllowUserCreateGroup = "AllowUserCreateGroup";
+    public const string MaxChatAttachmentSizeMb = "MaxChatAttachmentSizeMb";
     public const string DummyNumber = "DummyNumber";
     public const string DummyChoice = "DummyChoice";
 
@@ -90,6 +92,22 @@ public class SettingsMap
             Description = Localizer["Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty."],
             Type = SettingType.Secret,
             DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = AllowUserCreateGroup,
+            Name = Localizer["Allow Users to Create Groups"],
+            Description = Localizer["Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups."],
+            Type = SettingType.Bool,
+            DefaultValue = "True"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = MaxChatAttachmentSizeMb,
+            Name = Localizer["Max Chat Attachment Size (MB)"],
+            Description = Localizer["Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)."],
+            Type = SettingType.Number,
+            DefaultValue = "100"
         },
         new GlobalSettingDefinition
         {

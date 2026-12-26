@@ -43,7 +43,9 @@ public class SessionApiController(
         AppPermissionNames.CanViewSystemContext,
         AppPermissionNames.CanRebootThisApp,
         AppPermissionNames.CanViewBackgroundJobs,
-        AppPermissionNames.CanManageGlobalSettings
+        AppPermissionNames.CanManageGlobalSettings,
+        AppPermissionNames.CanModerateReports,
+        AppPermissionNames.CanManageThreads
     ];
 
     [HttpGet("me")]

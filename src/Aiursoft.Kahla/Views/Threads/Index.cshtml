@@ -1,0 +1,151 @@
+@using Aiursoft.Kahla.Services.FileStorage
+@using Aiursoft.WebTools
+@model Aiursoft.Kahla.Models.ThreadsViewModels.IndexViewModel
+@inject StorageService StorageService
+
+<style>
+    .clickable-row {
+        cursor: pointer;
+    }
+</style>
+
+<div class="row mb-2 mb-xl-3 align-items-center">
+    <div class="col-auto">
+        <h3>@Localizer["Chat Threads"]</h3>
+        <p class="text-muted mb-0">@Localizer["Metadata-only governance for group and direct message threads. Private message contents are never exposed here."]</p>
+    </div>
+    <div class="col-auto ms-auto mt-n1">
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="align-middle" data-lucide="arrow-left"></i> @Localizer["Dashboard"]
+        </a>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-2 align-items-center">
+            <div class="col-12 col-md-6">
+                <input type="text" name="query" value="@Model.Query" class="form-control" placeholder="@Localizer["Search by thread name or ID..."]" />
+            </div>
+            <div class="col-8 col-md-4">
+                <select name="kind" class="form-select">
+                    <option value="all" selected="@(Model.Kind == "all")">@Localizer["All Threads"] (@Model.TotalCount)</option>
+                    <option value="group" selected="@(Model.Kind == "group")">@Localizer["Group Threads"] (@Model.GroupCount)</option>
+                    <option value="direct" selected="@(Model.Kind == "direct")">@Localizer["Direct Messages"] (@Model.DirectCount)</option>
+                </select>
+            </div>
+            <div class="col-4 col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">@Localizer["Filter"]</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">@Localizer["Threads Directory"]</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Icon"]</th>
+                    <th>@Localizer["ID"]</th>
+                    <th>@Localizer["Name"]</th>
+                    <th>@Localizer["Type"]</th>
+                    <th>@Localizer["Owner"]</th>
+                    <th>@Localizer["Members"]</th>
+                    <th>@Localizer["Messages"]</th>
+                    <th>@Localizer["Last Activity"]</th>
+                    <th>@Localizer["Policies"]</th>
+                    <th class="text-end">@Localizer["Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Threads.Count == 0)
+                {
+                    <tr>
+                        <td colspan="10" class="text-center text-muted py-4">@Localizer["No threads matched your filter."]</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var thread in Model.Threads)
+                    {
+                        <tr class="clickable-row" data-href="@Url.Action("Details", new { id = thread.Id })">
+                            <td>
+                                <img src="@StorageService.RelativePathToInternetUrl(thread.IconFilePath)?w=72&square=true" alt="@thread.Name" class="rounded-circle" width="36" height="36" />
+                            </td>
+                            <td>#@thread.Id</td>
+                            <td class="fw-semibold">@thread.Name</td>
+                            <td>
+                                @if (thread.IsDirectMessage)
+                                {
+                                    <span class="badge bg-info text-dark">@Localizer["Direct"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-primary">@Localizer["Group"]</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(thread.OwnerDisplayName))
+                                {
+                                    <div>@thread.OwnerDisplayName</div>
+                                    <div class="small text-muted">@thread.OwnerEmail</div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                            <td>@thread.MemberCount</td>
+                            <td>@thread.MessageCount</td>
+                            <td>
+                                @if (thread.LastMessageTime.HasValue)
+                                {
+                                    <label data-utc-time="@thread.LastMessageTime.Value.ToHtmlDateTime()" class="text-monospace mb-0"></label>
+                                }
+                                else
+                                {
+                                    <label data-utc-time="@thread.CreateTime.ToHtmlDateTime()" class="text-monospace mb-0 text-muted"></label>
+                                }
+                            </td>
+                            <td class="small">
+                                @if (!thread.IsDirectMessage)
+                                {
+                                    @if (thread.AllowSearchByName)
+                                    {
+                                        <span class="badge bg-light text-dark border me-1">@Localizer["Searchable"]</span>
+                                    }
+                                    @if (thread.AllowDirectJoinWithoutInvitation)
+                                    {
+                                        <span class="badge bg-light text-dark border me-1">@Localizer["Public Join"]</span>
+                                    }
+                                    @if (!thread.AllowMembersSendMessages)
+                                    {
+                                        <span class="badge bg-warning text-dark me-1">@Localizer["Admin Only"]</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@thread.Id" class="btn btn-sm btn-outline-primary">
+                                    <i class="align-middle" data-lucide="eye"></i> @Localizer["View"]
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    <script src="~/scripts/clickable-row.js" asp-append-version="true"></script>
+}
