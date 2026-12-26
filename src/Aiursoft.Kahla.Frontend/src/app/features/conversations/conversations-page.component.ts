@@ -24,11 +24,12 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
 import { COMMON_EMOJI_GROUPS, extractDroppedFiles } from '../../core/utils/kahla-utils';
 import { MessageBubbleComponent } from './message-bubble.component';
 import { ThreadDrawerComponent } from './thread-drawer.component';
+import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component';
 
 @Component({
   selector: 'kahla-conversations-page',
   standalone: true,
-  imports: [FormsModule, RouterLink, MessageBubbleComponent, ThreadDrawerComponent],
+  imports: [FormsModule, RouterLink, MessageBubbleComponent, ThreadDrawerComponent, KahlaThreadAvatarComponent],
   template: `
     <div
       id="view-conversations"
@@ -130,7 +131,16 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
 
             @if (store.activeMessages().length === 0 && store.activeOutbox().length === 0) {
               <div class="empty-state chat-empty">
-                <img [src]="active.iconUrl" [alt]="active.name" class="empty-thread-icon" />
+                <div class="empty-thread-icon">
+                  <kahla-thread-avatar
+                    [iconUrl]="active.iconUrl"
+                    [name]="active.name"
+                    [isDirectMessage]="active.isDirectMessage"
+                    [hasCustomIcon]="!!active.hasCustomIcon"
+                    [memberAvatarUrls]="active.memberAvatarUrls ?? []"
+                    [size]="72"
+                  />
+                </div>
                 <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">
                   Start talking with {{ active.name }}
                 </div>
@@ -519,12 +529,10 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
     }
 
     .empty-thread-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: var(--shadow-md);
+      display: inline-flex;
       margin-bottom: 6px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
     }
 
     .divider-row {

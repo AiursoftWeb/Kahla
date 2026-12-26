@@ -5,13 +5,14 @@ import { Subscription, filter } from 'rxjs';
 import { ThreadSummary } from './core/models/api.models';
 import { KahlaApiService } from './core/services/kahla-api.service';
 import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kahla-store.service';
+import { KahlaThreadAvatarComponent } from './shared/thread-avatar.component';
 
 type LeftTab = 'kahla' | 'contacts' | 'me';
 
 @Component({
   selector: 'kahla-root',
   standalone: true,
-  imports: [FormsModule, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [FormsModule, RouterOutlet, RouterLink, RouterLinkActive, KahlaThreadAvatarComponent],
   template: `
     <div class="shell" [attr.data-mobile-view]="mobileView()">
       <span id="kahla-user-email" class="sr-only">{{ store.session()?.email || '' }}</span>
@@ -94,7 +95,14 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
                     (click)="openThread(thread.id)"
                   >
                     <div class="thread-avatar-wrap">
-                      <img [src]="thread.iconUrl" [alt]="thread.name" class="thread-avatar" />
+                      <kahla-thread-avatar
+                        [iconUrl]="thread.iconUrl"
+                        [name]="thread.name"
+                        [isDirectMessage]="thread.isDirectMessage"
+                        [hasCustomIcon]="!!thread.hasCustomIcon"
+                        [memberAvatarUrls]="thread.memberAvatarUrls ?? []"
+                        [size]="48"
+                      />
                       @if (thread.unreadCount > 0) {
                         <span class="avatar-unread-badge" [class.muted]="thread.muted">
                           {{ thread.unreadCount > 99 ? '99+' : thread.unreadCount }}

@@ -1,11 +1,13 @@
 using System.Net;
 using System.Text.RegularExpressions;
 using Aiursoft.AiurProtocol.Models;
+using Aiursoft.Kahla.SDK;
 using Aiursoft.Kahla.SDK.Models;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
 using Newtonsoft.Json;
+using SkiaSharp;
 
 namespace Aiursoft.Kahla.Tests.IntegrationTests;
 
@@ -480,5 +482,166 @@ public class KahlaDomainApiTests : TestBase
                 Token = daveInvite.Token
             }));
         Assert.AreEqual(Code.Unauthorized, daveRevoked.Code);
+    }
+
+    [TestMethod]
+    public async Task GroupDefaultAvatarReturnsMemberCollageRespectingPrivacyAndCustomIcon()
+    {
+        static byte[] MakePng(SKColor color)
+        {
+            using var bitmap = new SKBitmap(16, 16);
+            bitmap.Erase(color);
+            using var image = SKImage.FromBitmap(bitmap);
+            using var data = image.Encode(SKEncodedImageFormat.Png, 100);
+            return data.ToArray();
+        }
+
+        static async Task<string> UploadAvatarAsync(UserSession session, string fileName, SKColor color)
+        {
+            var grant = await ReadProtocolAsync<StorageUploadTokenResponse>(
+                await session.Client.PostAsync("/api/storage/avatar/upload-token", null));
+            Assert.AreEqual(Code.ResultShown, grant.Code);
+
+            using var form = new MultipartFormDataContent();
+            form.Add(new ByteArrayContent(MakePng(color)), "file", fileName);
+            var uploadResp = await session.Client.PostAsync(grant.UploadUrl, form);
+            uploadResp.EnsureSuccessStatusCode();
+            var uploaded = JsonConvert.DeserializeObject<Dictionary<string, object?>>(
+                await uploadResp.Content.ReadAsStringAsync())!;
+            var path = (uploaded.GetValueOrDefault("Path") ?? uploaded.GetValueOrDefault("path"))!.ToString()!;
+
+            var prefResp = await ReadProtocolAsync<AiurResponse>(
+                await session.Client.PutAsJsonAsync("/api/session/preferences", new UpdateChatPreferencesRequest
+                {
+                    AvatarRelativePath = path
+                }));
+            Assert.AreEqual(Code.JobDone, prefResp.Code);
+            return path;
+        }
+
+        var sessions = new List<UserSession>();
+        try
+        {
+            var owner = await CreateUserSessionAsync("gowner");
+            sessions.Add(owner);
+            var ownerAvatar = await UploadAvatarAsync(owner, "owner.png", SKColors.RoyalBlue);
+
+            // 1-member group returns owner's avatar
+            var group = await ReadProtocolAsync<ThreadDetailResponse>(
+                await owner.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest
+                {
+                    Name = "Nine Grid Test Group",
+                    AllowDirectJoinWithoutInvitation = true,
+                    AllowSearchByName = true,
+                    AllowMemberSoftInvitation = true,
+                    AllowMembersSendMessages = true,
+                    AllowMembersEnlistAllMembers = true
+                }));
+            Assert.AreEqual(Code.ResultShown, group.Code);
+            Assert.IsFalse(group.HasCustomIcon);
+            Assert.HasCount(1, group.MemberAvatarUrls);
+            StringAssert.Contains(group.MemberAvatarUrls[0], ownerAvatar);
+            StringAssert.EndsWith(group.MemberAvatarUrls[0], "?w=64&square=true");
+
+            // 2-member group returns the OTHER member's avatar for each viewer
+            var m1 = await CreateUserSessionAsync("gm1");
+            sessions.Add(m1);
+            var m1Avatar = await UploadAvatarAsync(m1, "m1.png", SKColors.DeepPink);
+            Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+                await m1.Client.PostAsync($"/api/threads/{group.Id}/join", null))).Code);
+
+            var ownerTwo = await ReadProtocolAsync<ThreadDetailResponse>(
+                await owner.Client.GetAsync($"/api/threads/{group.Id}"));
+            var m1Two = await ReadProtocolAsync<ThreadDetailResponse>(
+                await m1.Client.GetAsync($"/api/threads/{group.Id}"));
+            Assert.HasCount(1, ownerTwo.MemberAvatarUrls);
+            StringAssert.Contains(ownerTwo.MemberAvatarUrls[0], m1Avatar);
+            Assert.HasCount(1, m1Two.MemberAvatarUrls);
+            StringAssert.Contains(m1Two.MemberAvatarUrls[0], ownerAvatar);
+
+            // Add 2 more members -> 4 avatars in GET /api/threads
+            for (var i = 2; i <= 3; i++)
+            {
+                var member = await CreateUserSessionAsync($"gm{i}");
+                sessions.Add(member);
+                await UploadAvatarAsync(member, $"m{i}.png", SKColors.SeaGreen);
+                Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+                    await member.Client.PostAsync($"/api/threads/{group.Id}/join", null))).Code);
+            }
+
+            var listFour = await ReadProtocolAsync<AiurCollection<ThreadSummaryView>>(
+                await owner.Client.GetAsync("/api/threads"));
+            var summaryFour = listFour.Items!.Single(t => t.Id == group.Id);
+            Assert.IsFalse(summaryFour.HasCustomIcon);
+            Assert.HasCount(4, summaryFour.MemberAvatarUrls);
+            Assert.IsTrue(summaryFour.MemberAvatarUrls.All(u => u.EndsWith("?w=64&square=true", StringComparison.Ordinal)));
+
+            // Add 6 more members -> total 10 members, capped at 9 avatar URLs
+            for (var i = 4; i <= 9; i++)
+            {
+                var member = await CreateUserSessionAsync($"gm{i}");
+                sessions.Add(member);
+                Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+                    await member.Client.PostAsync($"/api/threads/{group.Id}/join", null))).Code);
+            }
+
+            var listTen = await ReadProtocolAsync<AiurCollection<ThreadSummaryView>>(
+                await owner.Client.GetAsync("/api/threads"));
+            Assert.HasCount(9, listTen.Items!.Single(t => t.Id == group.Id).MemberAvatarUrls);
+
+            // Privacy rule: disabling AllowMembersEnlistAllMembers hides collage from non-admin members
+            var hidden = await ReadProtocolAsync<ThreadDetailResponse>(
+                await owner.Client.PutAsJsonAsync($"/api/threads/{group.Id}", new UpdateThreadRequest
+                {
+                    AllowMembersEnlistAllMembers = false
+                }));
+            Assert.AreEqual(Code.ResultShown, hidden.Code);
+            Assert.HasCount(9, hidden.MemberAvatarUrls);
+
+            var m1HiddenList = await ReadProtocolAsync<AiurCollection<ThreadSummaryView>>(
+                await m1.Client.GetAsync("/api/threads"));
+            Assert.IsEmpty(m1HiddenList.Items!.Single(t => t.Id == group.Id).MemberAvatarUrls);
+            var m1HiddenDetail = await ReadProtocolAsync<ThreadDetailResponse>(
+                await m1.Client.GetAsync($"/api/threads/{group.Id}"));
+            Assert.IsEmpty(m1HiddenDetail.MemberAvatarUrls);
+
+            // Custom icon overrides collage; resetting to default icon restores collage
+            var iconGrant = await ReadProtocolAsync<StorageUploadTokenResponse>(
+                await owner.Client.PostAsync($"/api/storage/threads/{group.Id}/icon-upload-token", null));
+            string customIconPath;
+            using (var iconForm = new MultipartFormDataContent())
+            {
+                iconForm.Add(new ByteArrayContent(MakePng(SKColors.Orange)), "file", "custom-group.png");
+                var iconResp = await owner.Client.PostAsync(iconGrant.UploadUrl, iconForm);
+                iconResp.EnsureSuccessStatusCode();
+                var iconJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(
+                    await iconResp.Content.ReadAsStringAsync())!;
+                customIconPath = (iconJson.GetValueOrDefault("Path") ?? iconJson.GetValueOrDefault("path"))!.ToString()!;
+            }
+
+            var withCustom = await ReadProtocolAsync<ThreadDetailResponse>(
+                await owner.Client.PutAsJsonAsync($"/api/threads/{group.Id}", new UpdateThreadRequest
+                {
+                    AllowMembersEnlistAllMembers = true,
+                    IconFilePath = customIconPath
+                }));
+            Assert.IsTrue(withCustom.HasCustomIcon);
+            Assert.IsEmpty(withCustom.MemberAvatarUrls);
+
+            var resetDefault = await ReadProtocolAsync<ThreadDetailResponse>(
+                await owner.Client.PutAsJsonAsync($"/api/threads/{group.Id}", new UpdateThreadRequest
+                {
+                    IconFilePath = KahlaConsts.DefaultAvatarPath
+                }));
+            Assert.IsFalse(resetDefault.HasCustomIcon);
+            Assert.HasCount(9, resetDefault.MemberAvatarUrls);
+        }
+        finally
+        {
+            foreach (var s in sessions)
+            {
+                s.Dispose();
+            }
+        }
     }
 }
