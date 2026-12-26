@@ -1,6 +1,8 @@
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
+using Aiursoft.Kahla.Authorization;
+using Aiursoft.Kahla.Configuration;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK;
 using Aiursoft.Kahla.SDK.Models;
@@ -32,7 +34,8 @@ public class ThreadsApiController(
     ChatStorageCleanupService chatStorageCleanup,
     SoftInviteTokenService softInviteTokens,
     MessageStorageService messageStorage,
-    KahlaRealtimeHub realtimeHub) : ControllerBase
+    KahlaRealtimeHub realtimeHub,
+    GlobalSettingsService globalSettingsService) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> Mine()
@@ -185,6 +188,12 @@ public class ThreadsApiController(
     public async Task<IActionResult> CreateGroup([FromBody] CreateGroupThreadRequest request)
     {
         var currentUserId = userManager.GetUserId(User)!;
+        var allowCreateGroup = await globalSettingsService.GetBoolSettingAsync(SettingsMap.AllowUserCreateGroup);
+        if (!allowCreateGroup && !User.HasClaim(AppPermissions.Type, AppPermissionNames.CanManageThreads))
+        {
+            return this.Protocol(Code.Unauthorized, "Creating new group threads is currently disabled by the server administrator.");
+        }
+
         var trimmedName = request.Name.Trim();
         if (string.IsNullOrWhiteSpace(trimmedName))
         {

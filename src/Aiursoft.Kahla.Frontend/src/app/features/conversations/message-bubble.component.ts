@@ -99,7 +99,10 @@ interface TextChunk {
 
               @case ('voice') {
                 <div class="media-card">
-                  <div class="media-label">&#127908; {{ seg.content.fileName || 'Voice message' }}</div>
+                  <div class="media-label" style="display: inline-flex; align-items: center; gap: 6px;">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                    <span>{{ seg.content.fileName || 'Voice message' }}</span>
+                  </div>
                   @if (resolveSignedUrl(seg.content.file); as audioUrl) {
                     <audio controls preload="metadata" [src]="audioUrl" class="seg-audio"></audio>
                   } @else {
@@ -120,7 +123,9 @@ interface TextChunk {
 
               @case ('file') {
                 <div class="file-card">
-                  <div class="file-icon" aria-hidden="true">&#128196;</div>
+                  <div class="file-icon" aria-hidden="true" style="display: inline-flex; align-items: center;">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </div>
                   <div class="file-info">
                     <div class="file-name truncate">{{ seg.content.fileName || seg.content.alt || 'Attachment' }}</div>
                     @if (seg.content.size) {
@@ -223,6 +228,7 @@ interface TextChunk {
     .bubble-col {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       max-width: min(74%, 560px);
       min-width: 0;
     }
@@ -277,6 +283,7 @@ interface TextChunk {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      width: fit-content;
       max-width: 100%;
     }
 
@@ -338,14 +345,17 @@ interface TextChunk {
       padding: 0;
       border: none;
       background: transparent;
-      display: block;
+      display: inline-block;
+      width: fit-content;
       max-width: 100%;
     }
 
     .seg-image {
       display: block;
-      max-width: min(320px, 100%);
-      max-height: 280px;
+      max-width: min(440px, 100%);
+      max-height: 320px;
+      width: 100%;
+      height: auto;
       border-radius: 10px;
       object-fit: cover;
     }

@@ -1,0 +1,144 @@
+@using Aiursoft.Kahla.SDK.Models
+@using Aiursoft.WebTools
+@model Aiursoft.Kahla.Models.ReportsViewModels.IndexViewModel
+
+<div class="row mb-2 mb-xl-3 align-items-center">
+    <div class="col-auto">
+        <h3>@Localizer["Abuse Reports"]</h3>
+        <p class="text-muted mb-0">@Localizer["Review and resolve user-submitted abuse reports. Private message contents are not displayed here."]</p>
+    </div>
+    <div class="col-auto ms-auto mt-n1">
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="align-middle" data-lucide="arrow-left"></i> @Localizer["Dashboard"]
+        </a>
+    </div>
+</div>
+
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item">
+        <a asp-action="Index" asp-route-filter="pending" class="nav-link @(Model.Filter == "pending" ? "active" : "")">
+            @Localizer["Pending"] <span class="badge bg-light text-dark ms-1">@Model.PendingCount</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a asp-action="Index" asp-route-filter="resolved" class="nav-link @(Model.Filter == "resolved" ? "active" : "")">
+            @Localizer["Resolved"] <span class="badge bg-light text-dark ms-1">@Model.ResolvedCount</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a asp-action="Index" asp-route-filter="dismissed" class="nav-link @(Model.Filter == "dismissed" ? "active" : "")">
+            @Localizer["Dismissed"] <span class="badge bg-light text-dark ms-1">@Model.DismissedCount</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a asp-action="Index" asp-route-filter="all" class="nav-link @(Model.Filter == "all" ? "active" : "")">
+            @Localizer["All"] <span class="badge bg-light text-dark ms-1">@Model.TotalCount</span>
+        </a>
+    </li>
+</ul>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">@Localizer["Reports Queue"]</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["ID"]</th>
+                    <th>@Localizer["Reporter"]</th>
+                    <th>@Localizer["Target User"]</th>
+                    <th>@Localizer["Thread"]</th>
+                    <th>@Localizer["Reason"]</th>
+                    <th>@Localizer["Status"]</th>
+                    <th>@Localizer["Reported At"]</th>
+                    <th class="text-end">@Localizer["Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Reports.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">@Localizer["No reports found for this filter."]</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var report in Model.Reports)
+                    {
+                        <tr>
+                            <td>#@report.Id</td>
+                            <td>
+                                <div>@report.TriggerDisplayName</div>
+                                <div class="small text-muted">@report.TriggerEmail</div>
+                            </td>
+                            <td>
+                                <div>@report.TargetDisplayName</div>
+                                <div class="small text-muted">@report.TargetEmail</div>
+                            </td>
+                            <td>
+                                @if (report.TargetThreadId.HasValue)
+                                {
+                                    <a asp-controller="Threads" asp-action="Details" asp-route-id="@report.TargetThreadId.Value">
+                                        @(report.TargetThreadName ?? $"#{report.TargetThreadId.Value}")
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                            <td class="text-break" style="max-width: 280px;">@report.Reason</td>
+                            <td>
+                                @switch (report.Status)
+                                {
+                                    case ReportStatus.Pending:
+                                        <span class="badge bg-warning text-dark">@Localizer["Pending"]</span>
+                                        break;
+                                    case ReportStatus.Resolved:
+                                        <span class="badge bg-success">@Localizer["Resolved"]</span>
+                                        break;
+                                    case ReportStatus.Dismissed:
+                                        <span class="badge bg-secondary">@Localizer["Dismissed"]</span>
+                                        break;
+                                }
+                            </td>
+                            <td>
+                                <label data-utc-time="@report.ReportTime.ToHtmlDateTime()" class="text-monospace mb-0"></label>
+                            </td>
+                            <td class="text-end text-nowrap">
+                                @if (report.Status != ReportStatus.Resolved)
+                                {
+                                    <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@report.Id" />
+                                        <input type="hidden" name="status" value="@ReportStatus.Resolved" />
+                                        <input type="hidden" name="filter" value="@Model.Filter" />
+                                        <button type="submit" class="btn btn-sm btn-outline-success">@Localizer["Resolve"]</button>
+                                    </form>
+                                }
+                                @if (report.Status != ReportStatus.Dismissed)
+                                {
+                                    <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@report.Id" />
+                                        <input type="hidden" name="status" value="@ReportStatus.Dismissed" />
+                                        <input type="hidden" name="filter" value="@Model.Filter" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">@Localizer["Dismiss"]</button>
+                                    </form>
+                                }
+                                @if (report.Status != ReportStatus.Pending)
+                                {
+                                    <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@report.Id" />
+                                        <input type="hidden" name="status" value="@ReportStatus.Pending" />
+                                        <input type="hidden" name="filter" value="@Model.Filter" />
+                                        <button type="submit" class="btn btn-sm btn-outline-warning">@Localizer["Reopen"]</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

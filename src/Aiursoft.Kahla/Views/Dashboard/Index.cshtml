@@ -1,8 +1,10 @@
+@model Aiursoft.Kahla.Models.DashboardViewModels.IndexViewModel
+
 <div class="container-fluid p-4">
     <div class="row mb-3 align-items-center">
         <div class="col-auto">
             <h1 class="display-4 h2 mb-1">@Localizer["Kahla Administration"]</h1>
-            <p class="text-muted mb-0">@Localizer["Manage users, roles, permissions, global settings, background jobs, and system health for this Kahla server."]</p>
+            <p class="text-muted mb-0">@Localizer["Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server."]</p>
         </div>
 
         <div class="col-auto ms-auto text-end">
@@ -12,13 +14,76 @@
         </div>
     </div>
 
+    @if (Model.ShowAdminMetrics)
+    {
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">@Localizer["Users"]</div>
+                        <div class="h2 mb-0 mt-1">@Model.TotalUsers</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">@Localizer["Chat Threads"]</div>
+                        <div class="h2 mb-0 mt-1">@Model.TotalThreads</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">@Localizer["Pending Reports"]</div>
+                        <div class="h2 mb-0 mt-1">@Model.PendingReports</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">@Localizer["ArrayDb Partitions"]</div>
+                        <div class="h2 mb-0 mt-1">@Model.ActiveArrayDbPartitions</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
     <div class="row g-3">
-        <div class="col-12 col-md-6 col-xl-4">
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@Localizer["Moderation & Governance"]</h5>
+                    <p class="text-muted">@Localizer["Review abuse reports and govern thread metadata, group policies, and dissolving offending threads."]</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        @if (!Model.ShowAdminMetrics || Model.CanModerateReports)
+                        {
+                            <a asp-controller="Reports" asp-action="Index" class="btn btn-outline-primary btn-sm">
+                                @Localizer["Reports"]
+                                @if (Model.ShowAdminMetrics && Model.PendingReports > 0)
+                                {
+                                    <span class="badge bg-danger ms-1">@Model.PendingReports</span>
+                                }
+                            </a>
+                        }
+                        @if (!Model.ShowAdminMetrics || Model.CanManageThreads)
+                        {
+                            <a asp-controller="Threads" asp-action="Index" class="btn btn-outline-secondary btn-sm">@Localizer["Threads"]</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body">
                     <h5 class="card-title">@Localizer["Users & Roles"]</h5>
                     <p class="text-muted">@Localizer["Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions."]</p>
-                    <div class="d-flex gap-2">
+                    <div class="d-flex flex-wrap gap-2">
                         <a asp-controller="Users" asp-action="Index" class="btn btn-outline-primary btn-sm">@Localizer["Users"]</a>
                         <a asp-controller="Roles" asp-action="Index" class="btn btn-outline-secondary btn-sm">@Localizer["Roles"]</a>
                         <a asp-controller="Permissions" asp-action="Index" class="btn btn-outline-secondary btn-sm">@Localizer["Permissions"]</a>
@@ -27,22 +92,22 @@
             </div>
         </div>
 
-        <div class="col-12 col-md-6 col-xl-4">
+        <div class="col-12 col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body">
                     <h5 class="card-title">@Localizer["Global Settings"]</h5>
-                    <p class="text-muted">@Localizer["Configure branding, nickname policies, and runtime server settings with environment override support."]</p>
+                    <p class="text-muted">@Localizer["Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides."]</p>
                     <a asp-controller="GlobalSettings" asp-action="Index" class="btn btn-outline-primary btn-sm">@Localizer["Global Settings"]</a>
                 </div>
             </div>
         </div>
 
-        <div class="col-12 col-md-6 col-xl-4">
+        <div class="col-12 col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body">
                     <h5 class="card-title">@Localizer["Jobs & System"]</h5>
                     <p class="text-muted">@Localizer["Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance."]</p>
-                    <div class="d-flex gap-2">
+                    <div class="d-flex flex-wrap gap-2">
                         <a asp-controller="Jobs" asp-action="Index" class="btn btn-outline-primary btn-sm">@Localizer["Jobs"]</a>
                         <a asp-controller="System" asp-action="Index" class="btn btn-outline-secondary btn-sm">@Localizer["System"]</a>
                     </div>

@@ -1,6 +1,4 @@
-# Aiursoft Kahla - A sample project
-
-<a name="kahla---a-sample-project"></a>
+# Aiursoft Kahla
 
 [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/aiursoftweb/kahla/blob/master/LICENSE)
 [![Pipeline stat](https://badge-proxy.aiursoft.com/aiursoft/kahla/badges/master/pipeline.svg)](https://gitlab.aiursoft.com/aiursoft/kahla/-/pipelines)
@@ -10,21 +8,24 @@
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fkahla.aiursoft.com)](https://kahla.aiursoft.com)
 [![Docker](https://img.shields.io/docker/pulls/aiursoft/kahla.svg)](https://hub.docker.com/r/aiursoft/kahla)
 
-Kahla is a sample project.
+Kahla is a self-hosted, offline-first business messaging platform built on Aiursoft Template, ArrayDb, AiurObserver, AiurProtocol, and Angular 22.
 
 ![screenshot](./screenshot.png)
 
-Default user name is `admin@default.com` and default password is `Admin@123456!`.
+Default user name is `admin@default.com` and default password is `Admin@123456!`. Change the password before exposing the application.
 
 ## Overview
 
 ### What is Kahla?
 
-Kahla is a sample project.
+Aiursoft Kahla delivers both a fast consumer chat experience and an administrative ERP server console from a single container and domain:
 
-## Try
-
-Try a running Kahla [here](https://kahla.aiursoft.com).
+- **Dual single-domain experience**: Consumers sign in at `/` and use the zoneless Angular 22 SPA under `/app` (`/app#/conversations`, `/app#/contacts`, `/app#/settings`, `/app#/about`). Administrators receive an `Admin Dashboard` button on `/app#/about` leading to the Template/UiStack ERP portal at `/Dashboard/Index`.
+- **O(1) partitioned storage & offline-first sync**: Server-side messages are stored in per-thread `Aiursoft.ArrayDb.Partitions` buckets (`MessagesDbFiles`) with bounded LRU handles and graceful shutdown flushing. The browser mirrors `[threadId, offset]` in native IndexedDB alongside a persistent `outbox` queue so thread switching, history browsing, and composing work instantaneously even across offline tunnels.
+- **Single multiplexed WebSocket**: Each browser tab keeps one user-level `/api/ws` connection powered by `Aiursoft.AiurObserver.WebSocket.Server`, catching up missed offsets in one round trip and reconciling optimistic outbox commits upon reconnect.
+- **Rich messaging protocol (`message-protocol-v2`)**: Supports `text` (with auto-links), `image` (batched 60-minute signed Vault thumbnails and lightbox), `voice`, `video`, `file`, `contact-card`, and `thread-invitation` segments, plus `replyTo` quote jumping.
+- **Consent-based group Soft Invites & private Vault media**: Group invitations use stateless time-limited DataProtection tokens (`soft-invite` / `inspect` / `complete`) while 1-on-1 direct messages stay deduplicated. Avatars and group icons live in public Workspace storage; chat attachments stay isolated inside private Vault storage under `chat/{threadId}/` with inline audio/video HTTP 206 seeking and scheduled orphan cleanup (`OrphanChatStorageCleanupJob`).
+- **Zero-config Web Push & flexible auth**: Automatically generates P-256 VAPID keys into `GlobalSettings` on first startup and inherits Template's switchable `Local` or `OIDC` authentication and `Sqlite` / `MySql` databases.
 
 ## Install with Docker
 
@@ -54,15 +55,15 @@ Runtime data under `/var/lib/aiursoft-kahla/` is user data and intentionally nev
 
 Requirements about how to run
 
-1. Install [.NET 10 SDK](http://dot.net/) and [Node.js](https://nodejs.org/).
-2. The .NET build automatically runs `npm ci` and `npm run build` to prepare the frontend assets. Node.js and npm must be available when building from source.
+1. Install [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and [Node.js](https://nodejs.org/).
+2. The .NET build automatically runs `npm ci` and `npm run build` in `src/Aiursoft.Kahla/wwwroot` (UiStack ERP assets) and `npm ci --include=dev` and `npm run build` in `src/Aiursoft.Kahla.Frontend` (Angular 22 consumer SPA outputting to `wwwroot/app`). Node.js and npm must be available when building from source.
 3. Execute `dotnet run --project src/Aiursoft.Kahla/Aiursoft.Kahla.csproj -- --urls http://localhost:5000` to run the app.
 4. Use your browser to view [http://localhost:5000](http://localhost:5000).
 
 ## Run in Microsoft Visual Studio
 
-1. Open the `.sln` file in the project path.
-2. Press `F5` to run the app.
+1. Install the requirements described above; the build prepares both frontend asset bundles automatically.
+2. Open `Aiursoft.Kahla.sln`, select `Aiursoft.Kahla` as the startup project, and press `F5`.
 
 ## Run in Docker
 
@@ -83,7 +84,7 @@ The docker image has the following context:
 
 | Properties  | Value                           |
 |-------------|---------------------------------|
-| Image       | aiursoft/kahla               |
+| Image       | aiursoft/kahla                  |
 | Ports       | 5000                            |
 | Binary path | /app                            |
 | Data path   | /data                           |
@@ -91,75 +92,19 @@ The docker image has the following context:
 
 ## Usage
 
-Sign in with the initial local account to explore user and role management, files, settings and the shared application UI. Use the configuration below to choose local accounts or OIDC for your deployment.
+Sign in at `/` using local accounts (or the configured OIDC provider) to enter the Kahla consumer chat application at `/app`. Create groups, search users and public groups in **Contacts**, paste or send stateless Soft Invite tokens, upload private Vault media attachments, and enable browser Web Push notifications in **Settings**.
 
-### Projects using Aiursoft Kahla
+### Administration & permissions
 
-* [Stathub](https://github.com/aiursoftweb/stathub)
-* [MarkToHtml](https://github.com/aiursoftweb/marktohtml)
-* [MusicTools](https://github.com/aiursoftweb/musictools)
-* [AnduinOS Home](https://github.com/aiursoftweb/AnduinOS-Home)
-* [Manhours](https://github.com/aiursoftweb/manhours)
-* [Tracer](https://github.com/aiursoftweb/tracer)
-* [Warp](https://github.com/aiursoftweb/warp)
-* [AiurDrive](https://github.com/aiursoftweb/aiurdrive)
-* [EmployeeCenter](https://github.com/aiursoftweb/employeecenter)
-* [Git Mirror Server](https://github.com/aiursoftweb/gitmirrorserver)
-* [CppRunner](https://github.com/aiursoftweb/cpprunner)
-* [Ollama Gateway](https://github.com/aiursoftweb/ollamagateway)
-* [Polls](https://github.com/aiursoftweb/polls)
-* [WeChatExam](https://github.com/aiursoftweb/wechatexam)
-* [MusicExam](https://github.com/aiursoftweb/musicexam)
-* [CorpHome](https://github.com/aiursoftweb/corphome)
-* [Events Recorder](https://github.com/aiursoftweb/eventsrecorder)
-* [Translate](https://github.com/aiursoftweb/translate)
-* [Apkg](https://github.com/aiursoftweb/apkg)
-* [Nupkg](https://github.com/aiursoftweb/nupkg)
-* [Nopkg](https://github.com/aiursoftweb/nopkg)
-* [HowToCook Viewer](https://github.com/aiursoftweb/howtocookviewer)
-* [Kanban](https://github.com/aiursoftweb/kanban)
-* [MoongladeV2](https://github.com/aiursoftweb/moongladev2)
-* [DocsViewer](https://github.com/aiursoftweb/docsviewer)
-* [S360](https://github.com/aiursoftweb/s360)
-* [AlertCenter](https://github.com/aiursoftweb/alertcenter)
-* [DMS](https://github.com/aiursoftweb/dms)
-* [ESRP Sign](https://github.com/aiursoftweb/esrpsign)
-* [LicenseServer](https://github.com/aiursoftweb/licenseserver)
-* [LightHappier](https://github.com/aiursoftweb/lighthappier)
-* [ChessServer](https://github.com/aiursoftweb/chessserver)
+Users granted any administrative or governance permission claim see an **Admin Dashboard** button in `/app#/about` linking directly to `/Dashboard/Index`. The ERP portal separates moderation and system administration from private conversations:
 
-### README structure
-
-Derived application READMEs select applicable level-two sections from this README, keeping their exact names and order:
-
-1. `Overview`
-2. `CLI & SDK`
-3. `Try`
-4. `Install with Docker`
-5. `Run manually`
-6. `Run in Microsoft Visual Studio`
-7. `Run in Docker`
-8. `Usage`
-9. `Configuration`
-10. `Documentation`
-11. `How to contribute`
-12. `License`
-
-Omit sections that do not apply. Keep the project name, badges and short description above the sections. Place product features in `Overview`, client installation and SDK availability in `CLI & SDK`, task examples and permission requirements in `Usage`, and reference links in `Documentation`. Product-specific topics use level-three or deeper headings within these sections; they do not introduce new level-two sections. Keep existing link anchors working when reorganizing topics.
-
-Document only available packages and tested commands. Source-only clients must include build instructions rather than a tool installation command. Keep each application's commands, permissions, dependencies and deployment details accurate; the shared structure does not make product behavior identical. README content remains project-specific rather than being copied wholesale by NugetNinja.
-
-### Client availability
-
-<a name="cli--sdk"></a>
-
-Kahla itself does not publish a CLI tool or a standalone SDK. Applications that provide clients document their actual installation commands, authentication and first request here.
-
-The standard heading formula for Kahla-derived ASP.NET Core applications is:
-
-`AOW {CCSA:Optional} {T:Optional}I RRR U {ANYTHING:Optional} CS {D:Optional}HL`
-
-Use `Aiursoft <project name>` as the title, followed by `Overview` and its `What is <project name>?` subsection. When clients exist, select `CLI`, `SDK`, and `Android app` under `CLI & SDK` in that order. `Try` requires a real demo; `Documentation` is optional. Keep product-specific subsections under `Usage`. Keep full configuration and its comments in `Configuration`, followed by `Shared settings`. An applicable `apt package filesystem layout` remains under the installation section. Preserve existing content and link anchors when reorganizing the README.
+- **`CanModerateReports` (`/Reports`)**: Review user-submitted abuse reports by status (`Pending`, `Resolved`, `Dismissed`), follow links to the reported thread metadata, and resolve, dismiss, or reopen cases.
+- **`CanManageThreads` (`/Threads`)**: Metadata-only governance across group and direct message threads (member counts, message counts, and timestamps — private message bodies and previews are never displayed). Administrators can update group policy flags or permanently dissolve a thread (removing its relational row, ArrayDb partition, and Vault attachment directory).
+- **`GlobalSettings` chat controls (`/GlobalSettings`)**:
+  - `AllowUserCreateGroup` (default `True`): When `False`, only users with `CanManageThreads` can create new group threads.
+  - `MaxChatAttachmentSizeMb` (default `100`, clamped to `1`–`500`): Caps upload grant sizes for private chat attachments.
+  - `VapidPublicKey` / `VapidPrivateKey`: Auto-generated P-256 keys on first startup for zero-config Web Push (private key encrypted at rest via ASP.NET Core DataProtection).
+- **Orphan media cleanup**: `OrphanChatStorageCleanupJob` runs periodically to remove unreferenced chat attachment directories left outside active thread records.
 
 ## Configuration
 
@@ -212,7 +157,7 @@ The Docker image copies this file to `/data/appsettings.json` on its first start
 
     // File extensions allowed to open after content-signature validation. Empty means no extra audio, video, or SVG.
     // Supported values are mp3, mp4, ogg, svg, wav, and webm. This does not grant upload permission.
-    "SafeInlineMediaExtensions": ["svg"],
+    "SafeInlineMediaExtensions": ["svg", "mp3", "mp4", "ogg", "wav", "webm"],
 
     // SVG opens only when svg is enabled above and its Workspace path starts with an entry in this list.
     // Example: [ "markdown-images" ]. Empty means every SVG downloads.
@@ -281,7 +226,11 @@ The Docker image copies this file to `/data/appsettings.json` on its first start
     // Mainland China ICP license number. Empty hides it.
     // "Icp": "",
     // Application name shown in the web interface.
-    // "ProjectName": "Aiursoft Kahla"
+    // "ProjectName": "Aiursoft Kahla",
+    // True: allow regular users to create new group threads. False: only thread managers can create groups.
+    // "AllowUserCreateGroup": "True",
+    // Maximum size in MB for private chat attachments (clamped between 1 and 500 MB).
+    // "MaxChatAttachmentSizeMb": "100"
   },
   "Logging": {
     "LogLevel": {
@@ -310,16 +259,21 @@ The Docker image copies this file to `/data/appsettings.json` on its first start
 
 ### Shared settings
 
-- `ConnectionStrings` selects the database provider and connection. Prepare the external database before choosing MySQL; keep the SQLite file persistent when using SQLite.
-- `Storage` configures local application files. Keep the storage directory persistent and use the documented hostname and upload policies for shared downloads.
-- `AppSettings` controls authentication and account synchronization. Choose local accounts or configure the OIDC authority, client and `/signin-oidc` callback; use environment variables for credentials.
-- Uncommented `GlobalSettings` entries override the database-backed administration settings. Leave entries commented to use the stored values or application defaults.
-- `Logging:LogLevel` controls application and framework verbosity. Configure the optional ClickHouse exporter only when its server and credentials are ready.
-- `AllowedHosts` is the ASP.NET Core Host-header allowlist, not a CORS setting.
+- `ConnectionStrings:AllowCache` caches EF Core query results in-process. Choose `Sqlite` for a local file or `MySql` for a prepared external database; change `DefaultConnection` with the provider. Migrations are applied at startup.
+- `Storage:Path` is writable local file storage for Workspace and Vault. Kahla also persists ArrayDb message partitions under `<Storage:Path>/MessagesDbFiles` — mount `/data` persistently to keep both relational attachments and chat history across restarts. `PublicOrigin` is an optional second hostname routed to this same application's downloads, not an object-storage endpoint. Dedicated inline viewing requires its own DNS, TLS and reverse-proxy route; arbitrary inline content must use a cookie-free dedicated origin. Media/SVG allowlists constrain inline rendering (`mp3`, `mp4`, `ogg`, `svg`, `wav`, `webm`), not upload permission. Upload token policy changes apply to newly issued tokens.
+- `AppSettings:AuthProvider` selects `Local` accounts or `OIDC`. OIDC requires a reachable authority, client settings and the HTTPS `/signin-oidc` callback. Configure role, username, display-name, email and immutable `sub` claims; synchronized OIDC roles and `DefaultRole` govern local membership. `PersistsSignIn` controls persistent cookies. Local registration and password requirements follow `AppSettings:Local`.
+- Uncommented `GlobalSettings` values override the database-backed administration UI; commented entries leave its values or built-in defaults in use. Web Push VAPID keys are generated automatically on first startup when empty and can also be overridden via `GlobalSettings__VapidPublicKey` and `GlobalSettings__VapidPrivateKey`.
+- `Logging:LogLevel` controls application/framework verbosity. `Logging:Clickhouse` is optional application-log export and requires a prepared reachable database when enabled.
+- `AllowedHosts` is the ASP.NET Core Host-header allowlist, not CORS. Use the intended public hostnames for a deployment.
 
 ## Documentation
 
-The [application configuration](src/Aiursoft.Kahla/appsettings.json) documents the available settings. The [shared file manifest](ninja.yaml) identifies files maintained across derived applications.
+- [Design & architecture](docs/design.md)
+- [Message protocol v2](docs/message-protocol-v2.md)
+- [Message synchronization algorithm](docs/message-synchronization-algorithm.md)
+- [Application configuration](src/Aiursoft.Kahla/appsettings.json)
+- [Shared SDK contracts (source-only)](src/Aiursoft.Kahla.SDK/Aiursoft.Kahla.SDK.csproj)
+- [Shared file manifest](ninja.yaml)
 
 ## How to contribute
 
@@ -329,11 +283,11 @@ Run the Playwright tests with `dotnet test tests/Aiursoft.Kahla.Tests.csproj --f
 
 The common browser fixture captures console warnings, console errors, unhandled JavaScript exceptions, HTTP errors and failed requests across all pages in each test context. Warnings are logged without failing the test; unexpected errors and critical same-origin request failures fail an otherwise passing test after trace and screenshot capture. An existing test failure remains the primary failure. These checks cover only the pages and actions exercised by the tests.
 
-Application-owned static resources are copied to the test output and the default avatar is initialized in the browser fixture. The application's existing frontend build supplies the npm assets. No production or shared CI configuration changes are required.
+Application-owned static resources are copied to the test output and the default avatar is initialized in the browser fixture. The application's existing frontend build supplies both npm asset bundles. No production or shared CI configuration changes are required.
 
 There are many ways to contribute to the project: logging bugs, submitting pull requests, reporting issues, and creating suggestions.
 
-Even if you with push rights on the repository, you should create a personal fork and create feature branches there when you need them. This keeps the main repository clean and your workflow cruft out of sight.
+Even if you have push rights on the repository, you should create a personal fork and create feature branches there when you need them. This keeps the main repository clean and your workflow cruft out of sight.
 
 We're also interested in your feedback on the future of this project. You can submit a suggestion or feature request through the issue tracker. To make this process more effective, we're asking that these include more information to help define them more clearly.
 
