@@ -371,12 +371,12 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
     }
 
     .drawer-header {
-      height: 45px;
+      height: calc(45px + env(safe-area-inset-top, 0px));
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 10px;
+      padding: env(safe-area-inset-top, 0px) 10px 0;
       background: var(--header-bg);
       color: #ffffff;
       box-shadow: var(--shadow-header);
@@ -393,7 +393,9 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding-bottom: 24px;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     }
 
     .hero-group {
@@ -548,11 +550,20 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
     @media (max-width: 960px) {
       .drawer {
         position: fixed;
-        top: 0;
+        top: var(--app-offset-top, 0px);
         right: 0;
-        bottom: 0;
+        height: var(--app-height, 100dvh);
         z-index: 900;
         box-shadow: var(--shadow-md);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .drawer {
+        left: 0;
+        width: 100%;
+        border-left: none;
+        box-shadow: none;
       }
     }
   `]

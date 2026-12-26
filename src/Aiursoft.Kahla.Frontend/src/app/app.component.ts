@@ -394,7 +394,7 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
 
     .conn-banner {
       position: absolute;
-      top: 45px;
+      top: calc(45px + env(safe-area-inset-top, 0px));
       left: 0;
       right: 0;
       height: 26px;
@@ -436,12 +436,14 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
       min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 45px 0 54px;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: calc(45px + env(safe-area-inset-top, 0px)) 0 calc(54px + env(safe-area-inset-bottom, 0px));
       background: var(--bg-app);
     }
 
     .left-scroll.has-conn-banner {
-      padding-top: 71px;
+      padding-top: calc(71px + env(safe-area-inset-top, 0px));
     }
 
     .left-search-row {
@@ -845,7 +847,7 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
 
     .toast {
       position: fixed;
-      top: 54px;
+      top: calc(54px + env(safe-area-inset-top, 0px));
       right: 20px;
       max-width: min(360px, calc(100vw - 32px));
       padding: 10px 16px;
@@ -860,7 +862,16 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
 
     @media (max-width: 768px) {
       .shell {
+        position: fixed;
+        top: var(--app-offset-top, 0px);
+        left: 0;
+        right: 0;
+        height: var(--app-height, 100dvh);
         flex-direction: column;
+      }
+
+      .search-input {
+        font-size: 16px;
       }
 
       .left-pane {
@@ -897,7 +908,7 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
       }
 
       .shell[data-mobile-view='tab'] .left-pane {
-        height: 54px;
+        height: calc(54px + env(safe-area-inset-bottom, 0px));
         flex-shrink: 0;
       }
 
@@ -908,7 +919,7 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
       }
 
       .toast {
-        top: 52px;
+        top: calc(52px + env(safe-area-inset-top, 0px));
         right: 12px;
       }
     }
@@ -932,6 +943,10 @@ export class AppComponent implements OnInit, OnDestroy {
   newGroupMembersList = true;
 
   private navSub?: Subscription;
+  private viewportRafId: number | null = null;
+  private readonly onViewportEvent = (): void => {
+    this.scheduleViewportSync();
+  };
 
   readonly filteredThreads = computed(() => {
     const q = this.filterText().trim().toLowerCase();
@@ -987,11 +1002,54 @@ export class AppComponent implements OnInit, OnDestroy {
       .subscribe((e) => {
         this.syncRouteState(e.urlAfterRedirects || e.url);
       });
+    this.syncViewportNow();
+    if (typeof window !== 'undefined') {
+      window.visualViewport?.addEventListener('resize', this.onViewportEvent);
+      window.visualViewport?.addEventListener('scroll', this.onViewportEvent);
+      window.addEventListener('resize', this.onViewportEvent);
+    }
     void this.store.initialize();
   }
 
   ngOnDestroy(): void {
     this.navSub?.unsubscribe();
+    if (typeof window !== 'undefined') {
+      window.visualViewport?.removeEventListener('resize', this.onViewportEvent);
+      window.visualViewport?.removeEventListener('scroll', this.onViewportEvent);
+      window.removeEventListener('resize', this.onViewportEvent);
+      if (this.viewportRafId !== null) {
+        window.cancelAnimationFrame(this.viewportRafId);
+        this.viewportRafId = null;
+      }
+    }
+  }
+
+  private scheduleViewportSync(): void {
+    if (typeof window === 'undefined' || this.viewportRafId !== null) {
+      return;
+    }
+    this.viewportRafId = window.requestAnimationFrame(() => {
+      this.viewportRafId = null;
+      this.syncViewportNow();
+    });
+  }
+
+  private syncViewportNow(): void {
+    if (typeof window === 'undefined' || typeof document === 'undefined') {
+      return;
+    }
+    const vv = window.visualViewport;
+    const height = Math.max(200, Math.round(vv ? vv.height : window.innerHeight));
+    const offsetTop = vv ? Math.max(0, Math.round(vv.offsetTop)) : 0;
+    const keyboardOpen = vv ? (window.innerHeight - vv.height) > 100 : false;
+    const root = document.documentElement;
+    root.style.setProperty('--app-height', `${height}px`);
+    root.style.setProperty('--app-offset-top', `${offsetTop}px`);
+    root.setAttribute('data-keyboard-open', keyboardOpen ? 'true' : 'false');
+    if ((!keyboardOpen || offsetTop > 0) && window.scrollY !== 0) {
+      window.scrollTo(0, 0);
+    }
+    this.store.viewportHeight.set(height);
   }
 
   private syncRouteState(url: string): void {

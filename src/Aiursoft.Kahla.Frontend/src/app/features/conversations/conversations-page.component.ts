@@ -236,6 +236,8 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 [isLastInGroup]="isLastInGroup(i)"
                 [isGroupChat]="!active.isDirectMessage"
                 [highlighted]="highlightedOffset() === msg.offset"
+                [mobileActionsOpen]="selectedMessageOffset() === msg.offset"
+                (toggleMobileActions)="toggleMessageActions($event)"
                 (replyToMessage)="setReply($event)"
                 (forwardMessage)="openForwardModal($event)"
                 (jumpToOffset)="scrollToOffset($event)"
@@ -257,23 +259,6 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
             }
           </div>
 
-          @if (showScrollDown()) {
-            <button
-              id="btn-scroll-bottom"
-              type="button"
-              class="scroll-fab"
-              [class.emphasis]="hasNewBelow()"
-              aria-label="Scroll to latest message"
-              title="Jump to latest"
-              (click)="scrollToBottom(true)"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-              @if (hasNewBelow()) {
-                <span class="fab-dot"></span>
-              }
-            </button>
-          }
-
           @if (dragActive()) {
             <div class="drop-overlay">
               <div class="drop-box">
@@ -285,6 +270,22 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
           }
 
           <footer class="composer-wrap kahla-bottombar-stack">
+            @if (showScrollDown()) {
+              <button
+                id="btn-scroll-bottom"
+                type="button"
+                class="scroll-fab"
+                [class.emphasis]="hasNewBelow()"
+                aria-label="Scroll to latest message"
+                title="Jump to latest"
+                (click)="scrollToBottom(true)"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                @if (hasNewBelow()) {
+                  <span class="fab-dot"></span>
+                }
+              </button>
+            }
             @if (mentionOpen() && mentionSuggestions().length > 0) {
               <div class="popup-menu floating-popover mention-popover" role="listbox" aria-label="Mention member">
                 @for (m of mentionSuggestions(); track m.user.id; let idx = $index) {
@@ -401,6 +402,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                     class="composer-input"
                     [class.with-send]="showSendButton()"
                     rows="1"
+                    [attr.enterkeyhint]="enterToSendEnabled() ? 'send' : 'enter'"
                     [ngModel]="draftText()"
                     placeholder="Write a message..."
                     (ngModelChange)="onDraftChanged($event)"
@@ -428,6 +430,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 <button
                   type="button"
                   class="composer-icon-btn"
+                  [class.mobile-auto-hide]="draftText().trim().length > 0"
                   title="Record voice message"
                   aria-label="Record voice message"
                   (click)="startVoiceRecording(active.id)"
@@ -438,6 +441,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 <button
                   type="button"
                   class="composer-icon-btn"
+                  [class.mobile-auto-hide]="draftText().trim().length > 0"
                   title="Attach image, video, or file"
                   aria-label="Attach media"
                   [class.active]="mediaPanelOpen()"
@@ -598,7 +602,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
 
     .chat-search-bar {
       position: absolute;
-      top: 45px;
+      top: calc(45px + env(safe-area-inset-top, 0px));
       left: 0;
       right: 0;
       z-index: 38;
@@ -753,13 +757,15 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       background: var(--bg-surface-hover);
     }
 
-    /* Message list scrolls cleanly beneath floating 45px top & 54px bottom bars */
+    /* Message list scrolls cleanly beneath floating 45px top bar and above flex composer */
     .message-list {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 60px 20px 72px;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: calc(45px + env(safe-area-inset-top, 0px) + 14px) 20px 14px;
       display: flex;
       flex-direction: column;
     }
@@ -824,8 +830,8 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
 
     .scroll-fab {
       position: absolute;
-      right: 20px;
-      bottom: 68px;
+      right: 16px;
+      bottom: calc(100% + 12px);
       width: 40px;
       height: 40px;
       border-radius: 50%;
@@ -867,7 +873,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
 
     .drop-overlay {
       position: absolute;
-      inset: 45px 0 54px 0;
+      inset: calc(45px + env(safe-area-inset-top, 0px)) 0 0 0;
       background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(4px);
       display: flex;
@@ -889,19 +895,18 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       gap: 8px;
     }
 
-    /* Floating 54px frosted composer bar matching classic Kahla bottom bar */
+    /* Flex-flow frosted composer bar so message list never hides behind growing drafts or soft keyboards */
     .kahla-bottombar-stack {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      position: relative;
+      flex-shrink: 0;
+      width: 100%;
       min-height: 54px;
       background: var(--bg-toolbar);
       border-top: 1px solid var(--border-subtle);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       box-shadow: var(--shadow-toolbar);
-      padding: 9px 10px calc(9px + env(safe-area-inset-bottom, 0));
+      padding: 8px max(10px, env(safe-area-inset-right, 0px)) calc(8px + var(--composer-safe-bottom, env(safe-area-inset-bottom, 0px))) max(10px, env(safe-area-inset-left, 0px));
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1055,7 +1060,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
 
     .composer-bar {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       gap: 6px;
       min-height: 36px;
     }
@@ -1084,14 +1089,15 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       flex: 1;
       min-width: 0;
       display: flex;
-      align-items: stretch;
+      align-items: flex-end;
+      gap: 6px;
     }
 
     .composer-input {
       flex: 1;
       min-width: 0;
-      height: 35px;
-      min-height: 35px;
+      height: 36px;
+      min-height: 36px;
       max-height: 120px;
       padding: 7px 12px;
       border-radius: 6px;
@@ -1099,7 +1105,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       background: var(--input-bg);
       color: var(--text-primary);
       font-size: 14px;
-      line-height: 21px;
+      line-height: 22px;
       resize: none;
       outline: none;
       overflow-y: hidden;
@@ -1108,7 +1114,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
     }
 
     .composer-input.with-send {
-      border-radius: 6px 0 0 6px;
+      border-radius: 6px;
     }
 
     .composer-input::placeholder {
@@ -1120,10 +1126,10 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
     }
 
     .send-btn-attached {
-      height: 35px;
+      height: 36px;
       padding: 0 16px;
       border: none;
-      border-radius: 0 6px 6px 0;
+      border-radius: 6px;
       background: var(--primary-3);
       color: var(--text-bubble-out);
       font-weight: 600;
@@ -1317,11 +1323,11 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       }
 
       .message-list {
-        padding: 58px 10px 68px;
+        padding: calc(45px + env(safe-area-inset-top, 0px) + 10px) 10px 10px;
       }
 
       .kahla-bottombar-stack {
-        padding: 9px 8px calc(9px + env(safe-area-inset-bottom, 0));
+        padding: 8px max(8px, env(safe-area-inset-right, 0px)) calc(8px + var(--composer-safe-bottom, env(safe-area-inset-bottom, 0px))) max(8px, env(safe-area-inset-left, 0px));
       }
 
       .composer-bar {
@@ -1329,12 +1335,22 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       }
 
       .composer-icon-btn {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 36px;
+      }
+
+      .composer-icon-btn.mobile-auto-hide {
+        display: none;
+      }
+
+      .composer-input,
+      .chat-search-input {
+        font-size: 16px;
+        line-height: 22px;
       }
 
       .send-btn-attached {
-        padding: 0 12px;
+        padding: 0 14px;
       }
     }
   `]
@@ -1375,6 +1391,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   readonly uploadingFile = signal(false);
   readonly replyingTo = signal<MessageReplyTo | null>(null);
   readonly highlightedOffset = signal<number | null>(null);
+  readonly selectedMessageOffset = signal<number | null>(null);
   readonly lightboxUrl = signal<string | null>(null);
   readonly forwardCommit = signal<ChatMessageCommit | null>(null);
   readonly shareContactCard = signal<UserPublicView | null>(null);
@@ -1413,6 +1430,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   private routeSub?: Subscription;
   private lastMessageCount = 0;
   private lastThreadId: number | null = null;
+  private lastViewportHeight = 0;
   private stickToBottom = true;
 
   readonly enterToSendEnabled = computed(
@@ -1452,8 +1470,12 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
         this.stickToBottom = true;
         this.hasNewBelow.set(false);
         this.showScrollDown.set(false);
+        this.selectedMessageOffset.set(null);
         this.closeSearchBar();
-        queueMicrotask(() => this.scrollToBottom(false));
+        queueMicrotask(() => {
+          this.resizeComposerInput();
+          this.scrollToBottom(false);
+        });
         return;
       }
 
@@ -1469,12 +1491,24 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
         this.lastMessageCount = count;
       }
     });
+
+    effect(() => {
+      const h = this.store.viewportHeight();
+      const prev = this.lastViewportHeight;
+      this.lastViewportHeight = h;
+      if (h > 0 && prev > 0 && h < prev && this.stickToBottom) {
+        queueMicrotask(() => this.scrollToBottom(false));
+      }
+    });
   }
 
   @HostListener('document:click')
   onDocumentClick(): void {
     if (this.headerMenuOpen()) {
       this.headerMenuOpen.set(false);
+    }
+    if (this.selectedMessageOffset() !== null) {
+      this.selectedMessageOffset.set(null);
     }
   }
 
@@ -1603,6 +1637,11 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     this.mediaPanelOpen.set(false);
     this.mentionOpen.set(false);
     this.headerMenuOpen.set(false);
+    this.selectedMessageOffset.set(null);
+  }
+
+  toggleMessageActions(offset: number): void {
+    this.selectedMessageOffset.update((cur) => (cur === offset ? null : offset));
   }
 
   onThreadRemoved(): void {
@@ -1664,6 +1703,9 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     if (this.stickToBottom) {
       this.hasNewBelow.set(false);
     }
+    if (this.selectedMessageOffset() !== null) {
+      this.selectedMessageOffset.set(null);
+    }
   }
 
   scrollToBottom(smooth: boolean): void {
@@ -1704,11 +1746,13 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   }
 
   setReply(reply: MessageReplyTo): void {
+    this.selectedMessageOffset.set(null);
     this.replyingTo.set(reply);
     this.composerInput?.nativeElement.focus();
   }
 
   openForwardModal(commit: ChatMessageCommit): void {
+    this.selectedMessageOffset.set(null);
     this.shareContactCard.set(null);
     this.forwardCommit.set(commit);
     this.forwardFilter.set('');
@@ -1783,9 +1827,19 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     }
   }
 
+  private resizeComposerInput(): void {
+    const el = this.composerInput?.nativeElement;
+    if (!el) return;
+    el.style.height = 'auto';
+    const nextHeight = Math.min(120, Math.max(36, el.scrollHeight));
+    el.style.height = `${nextHeight}px`;
+    el.style.overflowY = el.scrollHeight > 120 ? 'auto' : 'hidden';
+  }
+
   onDraftChanged(val: string): void {
     const next = val ?? '';
     this.draftText.set(next);
+    queueMicrotask(() => this.resizeComposerInput());
     const tid = this.store.activeThreadId();
     if (tid !== null && next.trim().length > 0) {
       this.store.sendTyping(tid);
@@ -1808,6 +1862,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     this.draftText.set(replaced);
     this.pendingMentions.set(member.user.id, member.user.displayName);
     this.mentionOpen.set(false);
+    queueMicrotask(() => this.resizeComposerInput());
     this.composerInput?.nativeElement.focus();
   }
 
@@ -1816,6 +1871,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     const prefix = current && !current.endsWith(' ') ? ' ' : '';
     this.draftText.set(`${current}${prefix}@${displayName} `);
     this.pendingMentions.set(userId, displayName);
+    queueMicrotask(() => this.resizeComposerInput());
     this.composerInput?.nativeElement.focus();
   }
 
@@ -1829,6 +1885,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
 
   appendEmoji(emoji: string): void {
     this.draftText.update((cur) => `${cur}${emoji}`);
+    queueMicrotask(() => this.resizeComposerInput());
     this.composerInput?.nativeElement.focus();
   }
 
@@ -1849,6 +1906,10 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   }
 
   onComposerKeydown(event: KeyboardEvent, threadId: number): void {
+    if (event.isComposing || event.keyCode === 229) {
+      return;
+    }
+
     if (this.mentionOpen() && this.mentionSuggestions().length > 0) {
       const len = this.mentionSuggestions().length;
       if (event.key === 'ArrowDown') {
@@ -1895,6 +1956,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     this.pendingMentions.clear();
     this.closeFloatingPopovers();
     this.stickToBottom = true;
+    queueMicrotask(() => this.resizeComposerInput());
 
     const envelope = buildTextEnvelope(text, reply);
     await this.store.sendMessage(threadId, envelope, ats);

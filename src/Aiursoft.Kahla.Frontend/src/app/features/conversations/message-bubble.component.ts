@@ -23,6 +23,7 @@ interface TextChunk {
       [class.mine]="isMine()"
       [class.grouped]="grouped()"
       [class.highlighted]="highlighted()"
+      [class.mobile-actions-open]="mobileActionsOpen()"
       [attr.data-offset]="commit()?.offset ?? null"
       [attr.data-outbox-id]="outbox()?.id ?? null"
       [attr.data-status]="outbox()?.status ?? 'confirmed'"
@@ -60,6 +61,7 @@ interface TextChunk {
             [class.failed-shake]="outbox()?.status === 'failed'"
             [class.grouped]="grouped()"
             [class.single-emoji]="singleEmoji()"
+            (click)="onBubbleTap($event)"
           >
             @if (isGroupChat() && !isMine() && !grouped() && !singleEmoji()) {
               <div class="group-sender-name">{{ senderName() }}</div>
@@ -760,9 +762,27 @@ interface TextChunk {
       .bubble-card:not(.grouped):not(.single-emoji)::after {
         top: 12px;
       }
+    }
 
+    @media (max-width: 768px), (hover: none) {
       .side-action-row {
         display: none;
+      }
+
+      .bubble-row.mobile-actions-open .side-action-row {
+        display: inline-flex;
+        gap: 4px;
+      }
+
+      .bubble-row.mobile-actions-open .side-reply-btn {
+        opacity: 1;
+        pointer-events: auto;
+        width: 30px;
+        height: 30px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-sm);
+        color: var(--text-primary);
       }
     }
   `]
@@ -776,7 +796,9 @@ export class MessageBubbleComponent {
   readonly isLastInGroup = input<boolean>(true);
   readonly isGroupChat = input<boolean>(false);
   readonly highlighted = input<boolean>(false);
+  readonly mobileActionsOpen = input<boolean>(false);
 
+  readonly toggleMobileActions = output<number>();
   readonly replyToMessage = output<MessageReplyTo>();
   readonly forwardMessage = output<ChatMessageCommit>();
   readonly jumpToOffset = output<number>();
@@ -874,6 +896,17 @@ export class MessageBubbleComponent {
     if (!this.isMine() && this.senderId()) {
       this.avatarMenuOpen.update((v) => !v);
     }
+  }
+
+  onBubbleTap(event: Event): void {
+    const c = this.commit();
+    if (!c) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a, button, audio, video, input, textarea')) {
+      return;
+    }
+    event.stopPropagation();
+    this.toggleMobileActions.emit(c.offset);
   }
 
   onMentionClick(): void {
