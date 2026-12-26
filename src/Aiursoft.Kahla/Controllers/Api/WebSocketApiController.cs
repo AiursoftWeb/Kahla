@@ -23,6 +23,7 @@ public class WebSocketApiController(
     ILogger<WebSocketApiController> logger) : ControllerBase
 {
     private const int MaxInboundFrameChars = 64 * 1024;
+    private const int MaxInboundFrameBytes = 256 * 1024;
 
     [HttpGet]
     public async Task Connect()
@@ -55,7 +56,7 @@ public class WebSocketApiController(
             }
 
             using var inboundSubscription = socket.Subscribe(rawFrame => HandleClientFrameAsync(session, rawFrame, HttpContext));
-            await socket.Listen(HttpContext.RequestAborted);
+            await socket.Listen(MaxInboundFrameBytes, HttpContext.RequestAborted);
         }
         finally
         {
