@@ -9,16 +9,58 @@ public sealed record MessageHeadSnapshot(string Preview, DateTime SendTime, stri
 
 public sealed record ThreadHeadInfo(int TotalCount, MessageHeadSnapshot? LastMessage);
 
+public sealed record AppendCommitOutcome(int Offset, MessageInDatabaseEntity Entity, bool WasDeduplicated);
+
+public sealed record AppendBatchResult(
+    int StartOffset,
+    int TotalCount,
+    List<AppendCommitOutcome> Outcomes,
+    int NewlyAppendedCount,
+    int DeduplicatedCount);
+
 public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDisposable
 {
     public const string DatabaseName = "kahla";
     public const int MaxReadTake = 200;
     public const int MaxHeadCacheEntries = 4096;
+    public const int MaxRecentIdsPerThread = 128;
+    public const int MaxIdempotencyThreads = 2048;
+
+    private readonly record struct IdempotencyKey(Guid MessageId, string SenderId);
+
+    private sealed class ThreadIdempotencyRing(int capacity)
+    {
+        private readonly Dictionary<IdempotencyKey, int> _map = new(capacity);
+        private readonly Queue<IdempotencyKey> _order = new(capacity);
+
+        public bool TryGetOffset(Guid messageId, string senderId, out int offset) =>
+            _map.TryGetValue(new IdempotencyKey(messageId, senderId), out offset);
+
+        public void Record(Guid messageId, string senderId, int offset)
+        {
+            var key = new IdempotencyKey(messageId, senderId);
+            if (_map.ContainsKey(key))
+            {
+                _map[key] = offset;
+                return;
+            }
+
+            while (_order.Count >= capacity)
+            {
+                var oldest = _order.Dequeue();
+                _map.Remove(oldest);
+            }
+
+            _order.Enqueue(key);
+            _map[key] = offset;
+        }
+    }
 
     private readonly string _storageDirectory;
     private readonly PartitionedObjectBucket<MessageInDatabaseEntity, int> _bucket;
     private readonly ConcurrentDictionary<int, byte> _existingPartitions = new();
     private readonly ConcurrentDictionary<int, ThreadHeadInfo> _headCache = new();
+    private readonly ConcurrentDictionary<int, ThreadIdempotencyRing> _recentIds = new();
     private readonly ConcurrentDictionary<int, SemaphoreSlim> _threadLocks = new();
     private readonly ILogger<MessageStorageService> _logger;
     private int _disposed;
@@ -127,6 +169,137 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
 
     public int GetCount(int threadId) => GetThreadHead(threadId).TotalCount;
 
+    private ThreadIdempotencyRing GetOrWarmIdempotencyRingLocked(int threadId)
+    {
+        if (_recentIds.TryGetValue(threadId, out var existing))
+        {
+            return existing;
+        }
+
+        if (_recentIds.Count >= MaxIdempotencyThreads)
+        {
+            var removed = 0;
+            foreach (var key in _recentIds.Keys)
+            {
+                if (key == threadId)
+                {
+                    continue;
+                }
+
+                if (_recentIds.TryRemove(key, out _) && ++removed >= 256)
+                {
+                    break;
+                }
+            }
+        }
+
+        var ring = new ThreadIdempotencyRing(MaxRecentIdsPerThread);
+        if (_existingPartitions.ContainsKey(threadId))
+        {
+            var total = _bucket.Count(threadId);
+            if (total > 0)
+            {
+                var warmStart = Math.Max(0, total - MaxRecentIdsPerThread);
+                var warmTake = total - warmStart;
+                var tailItems = _bucket.ReadBulk(threadId, warmStart, warmTake);
+                for (var i = 0; i < tailItems.Length; i++)
+                {
+                    var item = tailItems[i];
+                    ring.Record(item.MessageId, item.GetSenderId(), warmStart + i);
+                }
+            }
+        }
+
+        _recentIds[threadId] = ring;
+        return ring;
+    }
+
+    public async Task<AppendBatchResult> AppendIdempotentAsync(
+        int threadId,
+        string senderId,
+        MessageInDatabaseEntity[] entities,
+        CancellationToken cancellationToken = default)
+    {
+        if (entities.Length == 0)
+        {
+            var current = GetCount(threadId);
+            return new AppendBatchResult(current, current, [], 0, 0);
+        }
+
+        var threadLock = GetThreadLock(threadId);
+        await threadLock.WaitAsync(cancellationToken);
+        try
+        {
+            var ring = GetOrWarmIdempotencyRingLocked(threadId);
+            var baseOffset = _existingPartitions.ContainsKey(threadId) ? _bucket.Count(threadId) : 0;
+            var toAppend = new List<MessageInDatabaseEntity>(entities.Length);
+            var batchSeen = new Dictionary<Guid, (int Offset, MessageInDatabaseEntity Entity)>();
+            var outcomes = new List<AppendCommitOutcome>(entities.Length);
+            var nextOffset = baseOffset;
+
+            foreach (var entity in entities)
+            {
+                if (ring.TryGetOffset(entity.MessageId, senderId, out var existingOffset) &&
+                    existingOffset >= 0 &&
+                    existingOffset < baseOffset)
+                {
+                    var existingEntity = _bucket.Read(threadId, existingOffset);
+                    if (existingEntity.MessageId == entity.MessageId && existingEntity.GetSenderId() == senderId)
+                    {
+                        outcomes.Add(new AppendCommitOutcome(existingOffset, existingEntity, WasDeduplicated: true));
+                        continue;
+                    }
+                }
+
+                if (batchSeen.TryGetValue(entity.MessageId, out var inBatch))
+                {
+                    outcomes.Add(new AppendCommitOutcome(inBatch.Offset, inBatch.Entity, WasDeduplicated: true));
+                    continue;
+                }
+
+                var assignedOffset = nextOffset++;
+                toAppend.Add(entity);
+                batchSeen[entity.MessageId] = (assignedOffset, entity);
+                outcomes.Add(new AppendCommitOutcome(assignedOffset, entity, WasDeduplicated: false));
+            }
+
+            if (toAppend.Count > 0)
+            {
+                _bucket.Add(toAppend.ToArray());
+                _existingPartitions[threadId] = 1;
+
+                foreach (var outcome in outcomes)
+                {
+                    if (!outcome.WasDeduplicated)
+                    {
+                        ring.Record(outcome.Entity.MessageId, senderId, outcome.Offset);
+                    }
+                }
+
+                var last = toAppend[^1];
+                SetHeadCache(threadId, new ThreadHeadInfo(
+                    nextOffset,
+                    new MessageHeadSnapshot(last.GetPreview(), last.GetSendTimeUtc(), last.GetSenderId())));
+            }
+
+            var startOffset = outcomes.Count > 0 ? outcomes.Min(o => o.Offset) : nextOffset;
+            return new AppendBatchResult(
+                startOffset,
+                nextOffset,
+                outcomes,
+                toAppend.Count,
+                outcomes.Count - toAppend.Count);
+        }
+        finally
+        {
+            threadLock.Release();
+            if (!_existingPartitions.ContainsKey(threadId))
+            {
+                _threadLocks.TryRemove(KeyValuePair.Create(threadId, threadLock));
+            }
+        }
+    }
+
     public async Task<(int StartOffset, int TotalCount)> AppendAsync(
         int threadId,
         MessageInDatabaseEntity[] entities,
@@ -145,6 +318,15 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             var startOffset = _existingPartitions.ContainsKey(threadId) ? _bucket.Count(threadId) : 0;
             _bucket.Add(entities);
             _existingPartitions[threadId] = 1;
+
+            if (_recentIds.TryGetValue(threadId, out var ring))
+            {
+                for (var i = 0; i < entities.Length; i++)
+                {
+                    var item = entities[i];
+                    ring.Record(item.MessageId, item.GetSenderId(), startOffset + i);
+                }
+            }
 
             var totalCount = startOffset + entities.Length;
             var last = entities[^1];
@@ -216,6 +398,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
         try
         {
             _headCache.TryRemove(threadId, out _);
+            _recentIds.TryRemove(threadId, out _);
             if (!_existingPartitions.TryRemove(threadId, out _))
             {
                 return;

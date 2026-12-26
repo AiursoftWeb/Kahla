@@ -75,8 +75,12 @@ export class KahlaStoreService {
   );
 
   private static readonly MAX_LIVE_MESSAGES_WINDOW = 300;
+  private static readonly MAX_PUSH_BATCH_COMMITS = 50;
+  private static readonly MAX_PUSH_BATCH_CHARS = 48 * 1024;
   private readonly signedUrlCache = new Map<string, SignedUrlEntry>();
   private readonly inFlightSigning = new Set<string>();
+  private readonly persistedOutboxIds = new Set<string>();
+  private awaitingCatchUpThreadId: number | null = null;
   private allOutbox = new Map<string, OutboxCommit>();
   private swRegistration: ServiceWorkerRegistration | null = null;
   private initialized = false;
@@ -96,6 +100,9 @@ export class KahlaStoreService {
     });
     this.realtime.connected$.subscribe(() => {
       void this.onSocketConnected();
+    });
+    this.realtime.disconnected$.subscribe(() => {
+      this.onSocketDisconnected();
     });
   }
 
@@ -118,7 +125,14 @@ export class KahlaStoreService {
       this.threads.set(this.sortThreads(cachedThreads));
     }
     for (const item of cachedOutbox) {
-      this.allOutbox.set(item.id, item);
+      if (item.status === 'sending') {
+        const normalized: OutboxCommit = { ...item, status: 'pending' };
+        this.allOutbox.set(normalized.id, normalized);
+        void this.idb.putOutboxItem(normalized);
+      } else {
+        this.allOutbox.set(item.id, item);
+      }
+      this.persistedOutboxIds.add(item.id);
     }
 
     let initialTheme = 0;
@@ -191,6 +205,7 @@ export class KahlaStoreService {
   }
 
   async selectThread(threadId: number | null): Promise<void> {
+    this.awaitingCatchUpThreadId = null;
     this.activeThreadId.set(threadId);
     if (threadId === null) {
       this.activeMessages.set([]);
@@ -233,6 +248,9 @@ export class KahlaStoreService {
       ...(pulledOffset > 0 ? { start: pulledOffset } : {}),
       take: 80
     });
+    if (sent) {
+      this.awaitingCatchUpThreadId = threadId;
+    }
 
     // Fallback to REST catch-up if socket is still connecting
     if (!sent && navigator.onLine !== false) {
@@ -293,9 +311,9 @@ export class KahlaStoreService {
 
   /**
    * Double-Pointer Optimistic Send:
-   * 1. Generates client UUID and persists immediately to IndexedDB outbox (survives refresh/tunnels).
+   * 1. Generates client UUID and persists immediately to IndexedDB outbox as 'pending' (survives refresh/tunnels).
    * 2. Shows immediately in active thread UI.
-   * 3. Pushes over /api/ws when connected, or auto-flushes on reconnect.
+   * 3. Advances the in-memory LastPushed frontier synchronously by transitioning only 'pending' items to 'sending'.
    */
   async sendMessage(threadId: number, envelope: MessageEnvelopeV2, ats: string[] = []): Promise<void> {
     const commitId = generateUuidV4();
@@ -310,18 +328,22 @@ export class KahlaStoreService {
       ats,
       flags: 0,
       createdAt: new Date().toISOString(),
-      status: this.connectionState() === 'connected' ? 'sending' : 'pending'
+      status: 'pending'
     };
 
     this.allOutbox.set(commitId, outboxItem);
-    await this.idb.putOutboxItem(outboxItem);
     if (this.activeThreadId() === threadId) {
       this.syncActiveOutboxSignal(threadId);
     }
-
     this.updateThreadSummaryPreview(threadId, preview, outboxItem.createdAt, this.session()?.id ?? null, 0);
 
-    await this.tryFlushOutboxForThread(threadId);
+    await this.idb.putOutboxItem(outboxItem);
+    if (!this.allOutbox.has(commitId)) {
+      return;
+    }
+    this.persistedOutboxIds.add(commitId);
+
+    this.tryFlushOutboxForThread(threadId);
   }
 
   async retryOutboxItem(itemId: string): Promise<void> {
@@ -329,17 +351,22 @@ export class KahlaStoreService {
     if (!item) return;
     const updated: OutboxCommit = { ...item, status: 'pending', errorMessage: undefined };
     this.allOutbox.set(itemId, updated);
-    await this.idb.putOutboxItem(updated);
     if (this.activeThreadId() === item.threadId) {
       this.syncActiveOutboxSignal(item.threadId);
     }
-    await this.tryFlushOutboxForThread(item.threadId);
+    await this.idb.putOutboxItem(updated);
+    if (!this.allOutbox.has(itemId)) {
+      return;
+    }
+    this.persistedOutboxIds.add(itemId);
+    this.tryFlushOutboxForThread(item.threadId);
   }
 
   async discardOutboxItem(itemId: string): Promise<void> {
     const item = this.allOutbox.get(itemId);
     if (!item) return;
     this.allOutbox.delete(itemId);
+    this.persistedOutboxIds.delete(itemId);
     await this.idb.deleteOutboxItems([itemId]);
     if (this.activeThreadId() === item.threadId) {
       this.syncActiveOutboxSignal(item.threadId);
@@ -376,9 +403,13 @@ export class KahlaStoreService {
 
   async removeThreadLocally(threadId: number): Promise<void> {
     await this.idb.deleteThreadData(threadId);
+    if (this.awaitingCatchUpThreadId === threadId) {
+      this.awaitingCatchUpThreadId = null;
+    }
     for (const [id, item] of this.allOutbox.entries()) {
       if (item.threadId === threadId) {
         this.allOutbox.delete(id);
+        this.persistedOutboxIds.delete(id);
       }
     }
     this.threads.set(this.threads().filter((t) => t.id !== threadId));
@@ -667,6 +698,8 @@ export class KahlaStoreService {
 
   private async resetLocalUserData(): Promise<void> {
     this.allOutbox.clear();
+    this.persistedOutboxIds.clear();
+    this.awaitingCatchUpThreadId = null;
     this.signedUrlCache.clear();
     this.inFlightSigning.clear();
     this.lastTypingSentAt.clear();
@@ -776,81 +809,119 @@ export class KahlaStoreService {
     }
   }
 
+  private onSocketDisconnected(): void {
+    this.awaitingCatchUpThreadId = null;
+    this.resetInFlightOutboxToPending();
+  }
+
+  private resetInFlightOutboxToPending(): void {
+    const activeId = this.activeThreadId();
+    let activeChanged = false;
+    for (const [id, item] of this.allOutbox.entries()) {
+      if (item.status === 'sending') {
+        this.allOutbox.set(id, { ...item, status: 'pending' });
+        if (item.threadId === activeId) {
+          activeChanged = true;
+        }
+      }
+    }
+    if (activeChanged && activeId !== null) {
+      this.syncActiveOutboxSignal(activeId);
+    }
+  }
+
   private async onSocketConnected(): Promise<void> {
+    this.resetInFlightOutboxToPending();
+
     // 1. Refresh thread list in background
     void this.refreshThreads();
 
     // 2. Re-subscribe active thread with exact pulledOffset to catch up missed tunnel messages
     const activeId = this.activeThreadId();
     if (activeId !== null) {
+      this.awaitingCatchUpThreadId = activeId;
       const pulledOffset = await this.idb.getPulledOffset(activeId);
-      this.realtime.send({
-        type: 'subscribe',
-        threadId: activeId,
-        ...(pulledOffset > 0 ? { start: pulledOffset } : {}),
-        take: 80
-      });
+      if (this.activeThreadId() === activeId && this.connectionState() === 'connected') {
+        const sent = this.realtime.send({
+          type: 'subscribe',
+          threadId: activeId,
+          ...(pulledOffset > 0 ? { start: pulledOffset } : {}),
+          take: 80
+        });
+        if (!sent && this.awaitingCatchUpThreadId === activeId) {
+          this.awaitingCatchUpThreadId = null;
+        }
+      } else if (this.awaitingCatchUpThreadId === activeId) {
+        this.awaitingCatchUpThreadId = null;
+      }
     }
 
     // 3. Flush queued outbox items for non-active threads immediately; active thread flushes right after 'subscribed' catch-up.
     const threadIds = new Set<number>();
     for (const item of this.allOutbox.values()) {
-      if (item.status !== 'failed' && item.threadId !== activeId) {
+      if (item.status === 'pending' && this.persistedOutboxIds.has(item.id) && item.threadId !== activeId) {
         threadIds.add(item.threadId);
       }
     }
     for (const tid of threadIds) {
-      await this.tryFlushOutboxForThread(tid);
+      this.tryFlushOutboxForThread(tid);
     }
   }
 
-  private async tryFlushOutboxForThread(threadId: number): Promise<void> {
+  private tryFlushOutboxForThread(threadId: number): void {
+    if (this.awaitingCatchUpThreadId === threadId) {
+      return;
+    }
+
     const pending = Array.from(this.allOutbox.values())
-      .filter((item) => item.threadId === threadId && item.status !== 'failed')
+      .filter((item) => item.threadId === threadId && item.status === 'pending' && this.persistedOutboxIds.has(item.id))
       .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 
     if (pending.length === 0) return;
 
-    const commits = pending.map((item) => ({
-      id: item.id,
-      content: item.content,
-      preview: item.preview,
-      ats: item.ats,
-      flags: item.flags
-    }));
+    let transitioned = false;
+    let index = 0;
 
-    const sentOverWs = this.realtime.send({
-      type: 'push',
-      threadId,
-      commits
-    });
-
-    if (sentOverWs) {
-      for (const item of pending) {
-        if (item.status !== 'sending') {
-          const updated: OutboxCommit = { ...item, status: 'sending' };
-          this.allOutbox.set(item.id, updated);
-          await this.idb.putOutboxItem(updated);
+    while (index < pending.length) {
+      const chunk: OutboxCommit[] = [];
+      let chunkChars = 0;
+      while (index < pending.length && chunk.length < KahlaStoreService.MAX_PUSH_BATCH_COMMITS) {
+        const candidate = pending[index];
+        const estChars = candidate.content.length + candidate.preview.length + 256;
+        if (chunk.length > 0 && chunkChars + estChars > KahlaStoreService.MAX_PUSH_BATCH_CHARS) {
+          break;
         }
+        chunk.push(candidate);
+        chunkChars += estChars;
+        index++;
       }
-      if (this.activeThreadId() === threadId) {
-        this.syncActiveOutboxSignal(threadId);
+
+      const commits = chunk.map((item) => ({
+        id: item.id,
+        content: item.content,
+        preview: item.preview,
+        ats: item.ats,
+        flags: item.flags
+      }));
+
+      const sentOverWs = this.realtime.send({
+        type: 'push',
+        threadId,
+        commits
+      });
+
+      if (!sentOverWs) {
+        break;
       }
-      return;
+
+      for (const item of chunk) {
+        this.allOutbox.set(item.id, { ...item, status: 'sending' });
+        transitioned = true;
+      }
     }
 
-    // If WS isn't open yet but browser is online, keep pending until WS connects (or fallback to REST if desired)
-    if (navigator.onLine === false) {
-      for (const item of pending) {
-        if (item.status !== 'pending') {
-          const updated: OutboxCommit = { ...item, status: 'pending' };
-          this.allOutbox.set(item.id, updated);
-          await this.idb.putOutboxItem(updated);
-        }
-      }
-      if (this.activeThreadId() === threadId) {
-        this.syncActiveOutboxSignal(threadId);
-      }
+    if (transitioned && this.activeThreadId() === threadId) {
+      this.syncActiveOutboxSignal(threadId);
     }
   }
 
@@ -858,6 +929,9 @@ export class KahlaStoreService {
     switch (frame.type) {
       case 'subscribed': {
         if (frame.threadId == null) return;
+        if (this.awaitingCatchUpThreadId === frame.threadId) {
+          this.awaitingCatchUpThreadId = null;
+        }
         const total = frame.totalCount ?? 0;
         const incoming = frame.messages ?? [];
         if (incoming.length > 0) {
@@ -870,7 +944,7 @@ export class KahlaStoreService {
             await this.markThreadRead(frame.threadId, total);
           }
           // Flush any offline/pending outbox commits for this thread AFTER catch-up reconciled half-open sends
-          await this.tryFlushOutboxForThread(frame.threadId);
+          this.tryFlushOutboxForThread(frame.threadId);
         }
         break;
       }
@@ -954,6 +1028,9 @@ export class KahlaStoreService {
           this.showToast(frame.message);
         }
         if (frame.threadId != null) {
+          if (this.awaitingCatchUpThreadId === frame.threadId) {
+            this.awaitingCatchUpThreadId = null;
+          }
           // Mark any currently 'sending' outbox items for this thread as failed so the user can retry or discard
           for (const item of this.allOutbox.values()) {
             if (item.threadId === frame.threadId && item.status === 'sending') {
@@ -991,6 +1068,7 @@ export class KahlaStoreService {
     for (const c of commits) {
       if (this.allOutbox.has(c.id)) {
         this.allOutbox.delete(c.id);
+        this.persistedOutboxIds.delete(c.id);
         confirmedOutboxIds.push(c.id);
       }
     }

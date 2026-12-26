@@ -19,6 +19,7 @@ export class KahlaRealtimeService implements OnDestroy {
   readonly connectionState = signal<ConnectionState>('offline');
   readonly frames$ = new Subject<WsServerFrame>();
   readonly connected$ = new Subject<void>();
+  readonly disconnected$ = new Subject<void>();
 
   private readonly handleOnline = () => {
     this.reconnectAttempt = 0;
@@ -53,6 +54,7 @@ export class KahlaRealtimeService implements OnDestroy {
   stop(): void {
     this.stopped = true;
     this.clearTimers();
+    const hadSocket = this.ws !== null;
     if (this.ws) {
       try {
         this.ws.close();
@@ -62,6 +64,9 @@ export class KahlaRealtimeService implements OnDestroy {
       this.ws = null;
     }
     this.connectionState.set('offline');
+    if (hadSocket) {
+      this.disconnected$.next();
+    }
   }
 
   send(frame: WsClientFrame): boolean {
@@ -121,11 +126,11 @@ export class KahlaRealtimeService implements OnDestroy {
       };
 
       socket.onclose = () => {
-        if (this.ws === socket) {
-          this.ws = null;
-        }
+        if (this.ws !== socket) return;
+        this.ws = null;
         this.clearTimers();
         this.connectionState.set('offline');
+        this.disconnected$.next();
         if (!this.stopped) {
           this.scheduleReconnect();
         }

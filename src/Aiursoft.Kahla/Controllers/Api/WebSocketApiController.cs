@@ -302,9 +302,11 @@ public class WebSocketApiController(
             return;
         }
 
-        // If the pushing socket is viewing a different thread (e.g., background outbox flush),
-        // still return the server-confirmed commit offsets directly to the sender socket.
-        if (session.ActiveThreadId != threadId)
+        // Reconcile the pushing socket directly when:
+        // - no new commits were appended (pure duplicate retry), so no room broadcast occurred;
+        // - the socket is viewing a different thread (background outbox flush);
+        // - a mixed batch contained deduplicated commits alongside newly broadcast ones.
+        if (result.NewlyAppendedCount == 0 || session.ActiveThreadId != threadId)
         {
             session.SendFrame(new WsServerFrame
             {
@@ -313,6 +315,17 @@ public class WebSocketApiController(
                 StartOffset = result.StartOffset,
                 TotalCount = result.TotalCount,
                 Messages = result.Messages
+            });
+        }
+        else if (result.DeduplicatedMessages.Count > 0)
+        {
+            session.SendFrame(new WsServerFrame
+            {
+                Type = WsFrameTypes.Messages,
+                ThreadId = threadId,
+                StartOffset = result.DeduplicatedMessages[0].Offset,
+                TotalCount = result.TotalCount,
+                Messages = result.DeduplicatedMessages
             });
         }
     }
