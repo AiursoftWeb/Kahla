@@ -235,7 +235,12 @@ export class KahlaIndexedDbService {
     });
   }
 
-  async searchThreadMessages(threadId: number, query: string, limit = 50): Promise<ChatMessageCommit[]> {
+  async searchThreadMessages(
+    threadId: number,
+    query: string,
+    limit = 50,
+    maxScanned = 2000
+  ): Promise<ChatMessageCommit[]> {
     const q = query.trim().toLowerCase();
     if (!q) return [];
 
@@ -274,8 +279,10 @@ export class KahlaIndexedDbService {
       const bucket = this.memMessages.get(threadId);
       if (!bucket) return [];
       const hits: ChatMessageCommit[] = [];
+      let scanned = 0;
       const sorted = Array.from(bucket.values()).sort((a, b) => b.offset - a.offset);
       for (const m of sorted) {
+        if (scanned++ >= maxScanned) break;
         if (matches(m)) {
           hits.push(m);
           if (hits.length >= limit) break;
@@ -286,12 +293,14 @@ export class KahlaIndexedDbService {
 
     return new Promise((resolve) => {
       const results: ChatMessageCommit[] = [];
+      let scanned = 0;
       const tx = db.transaction(STORE_MESSAGES, 'readonly');
       const range = IDBKeyRange.bound([threadId, 0], [threadId, Number.MAX_SAFE_INTEGER]);
       const req = tx.objectStore(STORE_MESSAGES).openCursor(range, 'prev');
       req.onsuccess = () => {
         const cursor = req.result;
-        if (cursor && results.length < limit) {
+        if (cursor && results.length < limit && scanned < maxScanned) {
+          scanned++;
           const item = cursor.value as ChatMessageCommit;
           if (matches(item)) {
             results.push(item);

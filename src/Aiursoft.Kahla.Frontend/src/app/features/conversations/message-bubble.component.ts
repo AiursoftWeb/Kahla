@@ -95,7 +95,9 @@ interface TextChunk {
                 }
 
                 @case ('image') {
-                  @if (resolveSignedUrl(seg.content.file); as imgUrl) {
+                  @if (isMediaExpired(seg.content.file)) {
+                    <div class="media-placeholder">Expired · Removed after retention period</div>
+                  } @else if (resolveSignedUrl(seg.content.file); as imgUrl) {
                     <button
                       type="button"
                       class="image-btn"
@@ -119,7 +121,9 @@ interface TextChunk {
                       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
                       <span>{{ seg.content.fileName || 'Voice message' }}</span>
                     </div>
-                    @if (resolveSignedUrl(seg.content.file); as audioUrl) {
+                    @if (isMediaExpired(seg.content.file)) {
+                      <div class="media-placeholder">Expired · Removed after retention period</div>
+                    } @else if (resolveSignedUrl(seg.content.file); as audioUrl) {
                       <audio controls preload="metadata" [src]="audioUrl" class="seg-audio"></audio>
                     } @else {
                       <div class="media-placeholder">Audio unavailable offline</div>
@@ -129,7 +133,9 @@ interface TextChunk {
 
                 @case ('video') {
                   <div class="media-card">
-                    @if (resolveSignedUrl(seg.content.file); as videoUrl) {
+                    @if (isMediaExpired(seg.content.file)) {
+                      <div class="media-placeholder">Expired · Removed after retention period</div>
+                    } @else if (resolveSignedUrl(seg.content.file); as videoUrl) {
                       <video controls preload="metadata" [src]="videoUrl" class="seg-video"></video>
                     } @else {
                       <div class="media-placeholder">Video unavailable offline ({{ seg.content.fileName || 'video' }})</div>
@@ -148,7 +154,9 @@ interface TextChunk {
                         <div class="file-size">{{ formatFileSize(seg.content.size) }}</div>
                       }
                     </div>
-                    @if (resolveSignedUrl(seg.content.file); as fileUrl) {
+                    @if (isMediaExpired(seg.content.file)) {
+                      <span class="file-size">Expired</span>
+                    } @else if (resolveSignedUrl(seg.content.file); as fileUrl) {
                       <a
                         [href]="fileUrl"
                         target="_blank"
@@ -880,6 +888,10 @@ export class MessageBubbleComponent {
 
   resolveSignedUrl(logicalPath: string): string | null {
     return this.store.getSignedUrl(logicalPath);
+  }
+
+  isMediaExpired(logicalPath: string): boolean {
+    return this.store.isMediaExpired(logicalPath);
   }
 
   appendWidthParam(url: string, width: number): string {

@@ -248,6 +248,18 @@ public class StorageApiController(
                 continue;
             }
 
+            var physicalPath = storageService.GetFilePhysicalPath(normalized, isVault: true);
+            if (!System.IO.File.Exists(physicalPath))
+            {
+                items.Add(new SignedAttachmentUrl
+                {
+                    Path = normalized,
+                    Url = string.Empty,
+                    Expired = true
+                });
+                continue;
+            }
+
             var signedUrl = storageService.RelativePathToInternetUrl(normalized, HttpContext, isVault: true);
             if (string.IsNullOrEmpty(signedUrl))
             {

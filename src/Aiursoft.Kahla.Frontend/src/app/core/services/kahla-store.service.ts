@@ -53,6 +53,7 @@ export class KahlaStoreService {
   readonly loadingHistory = signal<boolean>(false);
   readonly toastMessage = signal<string | null>(null);
   readonly signedUrls = signal<Record<string, string>>({});
+  readonly expiredMediaPaths = signal<Record<string, boolean>>({});
   readonly themeId = signal<number>(0);
   readonly darkTheme = signal<boolean>(false);
   readonly atMeThreads = signal<Record<number, boolean>>({});
@@ -72,6 +73,7 @@ export class KahlaStoreService {
     this.threads().reduce((sum, t) => sum + (t.muted ? 0 : Math.max(0, t.unreadCount)), 0)
   );
 
+  private static readonly MAX_LIVE_MESSAGES_WINDOW = 300;
   private readonly signedUrlCache = new Map<string, SignedUrlEntry>();
   private readonly inFlightSigning = new Set<string>();
   private allOutbox = new Map<string, OutboxCommit>();
@@ -386,6 +388,29 @@ export class KahlaStoreService {
 
   async ensureSignedUrls(threadId: number, logicalPaths: string[]): Promise<void> {
     const now = Date.now();
+    if (this.signedUrlCache.size > 400) {
+      let pruned = false;
+      const currentUrls = { ...this.signedUrls() };
+      const currentExpired = { ...this.expiredMediaPaths() };
+      for (const [key, entry] of this.signedUrlCache.entries()) {
+        if (entry.expiresAtMs <= now) {
+          this.signedUrlCache.delete(key);
+          if (key in currentUrls) {
+            delete currentUrls[key];
+            pruned = true;
+          }
+          if (key in currentExpired) {
+            delete currentExpired[key];
+            pruned = true;
+          }
+        }
+      }
+      if (pruned) {
+        this.signedUrls.set(currentUrls);
+        this.expiredMediaPaths.set(currentExpired);
+      }
+    }
+
     const toSign: string[] = [];
     for (const p of logicalPaths) {
       if (!p || !p.startsWith(`chat/${threadId}/`)) continue;
@@ -402,12 +427,31 @@ export class KahlaStoreService {
     try {
       const res = await this.api.signChatDownloads(threadId, batch);
       const expiresAtMs = Date.now() + 50 * 60_000;
+      const expiredCacheUntil = Date.now() + 10 * 60_000;
       const updated = { ...this.signedUrls() };
+      const expiredMap = { ...this.expiredMediaPaths() };
+      let expiredChanged = false;
       for (const item of res.items) {
-        this.signedUrlCache.set(item.path, { url: item.url, expiresAtMs });
-        updated[item.path] = item.url;
+        if (item.expired || !item.url) {
+          this.signedUrlCache.set(item.path, { url: '', expiresAtMs: expiredCacheUntil });
+          delete updated[item.path];
+          if (!expiredMap[item.path]) {
+            expiredMap[item.path] = true;
+            expiredChanged = true;
+          }
+        } else {
+          this.signedUrlCache.set(item.path, { url: item.url, expiresAtMs });
+          updated[item.path] = item.url;
+          if (item.path in expiredMap) {
+            delete expiredMap[item.path];
+            expiredChanged = true;
+          }
+        }
       }
       this.signedUrls.set(updated);
+      if (expiredChanged) {
+        this.expiredMediaPaths.set(expiredMap);
+      }
     } catch {
       // Ignore while offline; will sign once reconnected.
     } finally {
@@ -417,6 +461,10 @@ export class KahlaStoreService {
 
   getSignedUrl(logicalPath: string): string | null {
     return this.signedUrls()[logicalPath] ?? null;
+  }
+
+  isMediaExpired(logicalPath: string): boolean {
+    return Boolean(this.expiredMediaPaths()[logicalPath]);
   }
 
   isPeerOnline(thread: ThreadSummary | null | undefined): boolean {
@@ -626,6 +674,7 @@ export class KahlaStoreService {
       this.typingCleanupTimer = null;
     }
     this.signedUrls.set({});
+    this.expiredMediaPaths.set({});
     this.peerPresence.set({});
     this.typingByThread.set({});
     this.threads.set([]);
@@ -949,7 +998,13 @@ export class KahlaStoreService {
     }
 
     if (this.activeThreadId() === threadId) {
-      const merged = this.mergeSortedCommits(this.activeMessages(), commits);
+      const existing = this.activeMessages();
+      let merged = this.mergeSortedCommits(existing, commits);
+      const lastExistingOffset = existing.length > 0 ? existing[existing.length - 1].offset : -1;
+      if (merged.length > KahlaStoreService.MAX_LIVE_MESSAGES_WINDOW && commits[0].offset >= lastExistingOffset) {
+        merged = merged.slice(-KahlaStoreService.MAX_LIVE_MESSAGES_WINDOW);
+        this.hasMoreHistory.set(true);
+      }
       this.activeMessages.set(merged);
       this.syncActiveOutboxSignal(threadId);
       void this.signMediaInCommits(threadId, commits);

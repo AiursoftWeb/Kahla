@@ -84,15 +84,24 @@ public class ThreadsApiController(
             .ToList();
         var groupMemberAvatars = collageGroupIds.Count == 0
             ? new Dictionary<int, List<(string UserId, DateTime JoinTime, string AvatarRelativePath)>>()
-            : (await dbContext.UserThreadRelations
+            : (await dbContext.ChatThreads
                 .AsNoTracking()
-                .Where(r => collageGroupIds.Contains(r.ThreadId))
-                .Select(r => new { r.ThreadId, r.UserId, r.JoinTime, r.User.AvatarRelativePath })
+                .Where(t => collageGroupIds.Contains(t.Id))
+                .Select(t => new
+                {
+                    t.Id,
+                    Members = t.Members
+                        .OrderByDescending(m => m.UserId == t.OwnerUserId)
+                        .ThenBy(m => m.JoinTime)
+                        .ThenBy(m => m.UserId)
+                        .Take(9)
+                        .Select(m => new { m.UserId, m.JoinTime, m.User.AvatarRelativePath })
+                        .ToList()
+                })
                 .ToListAsync())
-                .GroupBy(x => x.ThreadId)
                 .ToDictionary(
-                    g => g.Key,
-                    g => g.Select(x => (x.UserId, x.JoinTime, x.AvatarRelativePath)).ToList());
+                    x => x.Id,
+                    x => x.Members.Select(m => (m.UserId, m.JoinTime, m.AvatarRelativePath)).ToList());
 
         var items = relations.Select(r =>
         {

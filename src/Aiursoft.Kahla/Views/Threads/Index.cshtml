@@ -100,7 +100,7 @@
                                 }
                             </td>
                             <td>@thread.MemberCount</td>
-                            <td>@thread.MessageCount</td>
+                            <td>@(thread.MessageCount?.ToString() ?? "—")</td>
                             <td>
                                 @if (thread.LastMessageTime.HasValue)
                                 {
@@ -143,6 +143,22 @@
             </tbody>
         </table>
     </div>
+    @if (Model.TotalPages > 1)
+    {
+        <div class="card-footer d-flex align-items-center justify-content-between">
+            <span class="text-muted small">@Localizer["Page"] @Model.CurrentPage / @Model.TotalPages (@Model.FilteredCount)</span>
+            <nav aria-label="Threads pagination">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item @(Model.CurrentPage <= 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-query="@Model.Query" asp-route-kind="@Model.Kind" asp-route-page="@(Model.CurrentPage - 1)">@Localizer["Previous"]</a>
+                    </li>
+                    <li class="page-item @(Model.CurrentPage >= Model.TotalPages ? "disabled" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-query="@Model.Query" asp-route-kind="@Model.Kind" asp-route-page="@(Model.CurrentPage + 1)">@Localizer["Next"]</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    }
 </div>
 
 @* ReSharper disable once Razor.SectionNotResolved *@

@@ -237,6 +237,7 @@ export interface StorageUploadTokenResponse extends AiurResponse {
 export interface SignedAttachmentUrl {
   path: string;
   url: string;
+  expired?: boolean;
 }
 
 export interface SignChatDownloadsResponse extends AiurResponse {

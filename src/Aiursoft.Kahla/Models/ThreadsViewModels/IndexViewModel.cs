@@ -11,7 +11,7 @@ public class ThreadItemViewModel
     public string? OwnerDisplayName { get; init; }
     public string? OwnerEmail { get; init; }
     public int MemberCount { get; init; }
-    public int MessageCount { get; init; }
+    public int? MessageCount { get; init; }
     public DateTime? LastMessageTime { get; init; }
     public bool AllowDirectJoinWithoutInvitation { get; init; }
     public bool AllowSearchByName { get; init; }
@@ -33,5 +33,8 @@ public class IndexViewModel : UiStackLayoutViewModel
     public int TotalCount { get; init; }
     public int GroupCount { get; init; }
     public int DirectCount { get; init; }
+    public int FilteredCount { get; init; }
+    public int CurrentPage { get; init; } = 1;
+    public int TotalPages { get; init; } = 1;
     public List<ThreadItemViewModel> Threads { get; init; } = [];
 }

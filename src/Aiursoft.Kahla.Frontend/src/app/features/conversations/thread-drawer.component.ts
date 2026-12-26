@@ -1,6 +1,7 @@
 import { Component, OnChanges, SimpleChanges, computed, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
+  ChatMessageCommit,
   CreateSoftInviteResponse,
   ThreadDetail,
   ThreadMember,
@@ -66,7 +67,9 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
             <div class="media-grid">
               @for (item of mediaGalleryItems(); track item.key) {
                 @if (item.kind === 'image') {
-                  @if (resolveSignedUrl(item.file); as imgUrl) {
+                  @if (isMediaExpired(item.file)) {
+                    <div class="media-thumb-placeholder">Expired</div>
+                  } @else if (resolveSignedUrl(item.file); as imgUrl) {
                     <button
                       type="button"
                       class="media-thumb-btn"
@@ -79,7 +82,9 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                     <div class="media-thumb-placeholder">Loading...</div>
                   }
                 } @else {
-                  @if (resolveSignedUrl(item.file); as videoUrl) {
+                  @if (isMediaExpired(item.file)) {
+                    <div class="media-thumb-placeholder">Expired</div>
+                  } @else if (resolveSignedUrl(item.file); as videoUrl) {
                     <video [src]="videoUrl" controls preload="metadata" class="media-thumb-video"></video>
                   } @else {
                     <div class="media-thumb-placeholder">Video</div>
@@ -107,7 +112,9 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                     <div class="menu-row-title truncate">{{ item.fileName }}</div>
                     <div class="menu-row-sub">{{ item.kind === 'voice' ? 'Voice' : formatFileSize(item.size) }}</div>
                   </div>
-                  @if (resolveSignedUrl(item.file); as dlUrl) {
+                  @if (isMediaExpired(item.file)) {
+                    <span class="muted small">Expired</span>
+                  } @else if (resolveSignedUrl(item.file); as dlUrl) {
                     <a [href]="dlUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm" [attr.download]="item.fileName">
                       Open
                     </a>
@@ -563,11 +570,21 @@ export class ThreadDrawerComponent implements OnChanges {
   readonly drawerTab = signal<'info' | 'media'>('info');
   readonly loading = signal(false);
 
+  private readonly envelopeCache = new WeakMap<ChatMessageCommit, MessageEnvelopeV2>();
+
+  private getEnvelope(msg: ChatMessageCommit): MessageEnvelopeV2 {
+    const cached = this.envelopeCache.get(msg);
+    if (cached) return cached;
+    const decoded = decodeMessageEnvelope(msg.content, msg.preview);
+    this.envelopeCache.set(msg, decoded);
+    return decoded;
+  }
+
   readonly mediaGalleryItems = computed(() => {
     if (this.store.activeThreadId() !== this.threadId()) return [];
     const items: { key: string; kind: 'image' | 'video'; file: string; fileName: string }[] = [];
     for (const msg of this.store.activeMessages()) {
-      const env = decodeMessageEnvelope(msg.content, msg.preview);
+      const env = this.getEnvelope(msg);
       env.segments.forEach((seg, idx) => {
         if (seg.type === 'image' || seg.type === 'video') {
           items.push({
@@ -586,7 +603,7 @@ export class ThreadDrawerComponent implements OnChanges {
     if (this.store.activeThreadId() !== this.threadId()) return [];
     const items: { key: string; kind: 'file' | 'voice'; file: string; fileName: string; size?: number }[] = [];
     for (const msg of this.store.activeMessages()) {
-      const env = decodeMessageEnvelope(msg.content, msg.preview);
+      const env = this.getEnvelope(msg);
       env.segments.forEach((seg, idx) => {
         if (seg.type === 'file' || seg.type === 'voice') {
           items.push({
@@ -604,6 +621,10 @@ export class ThreadDrawerComponent implements OnChanges {
 
   resolveSignedUrl(path: string): string | null {
     return this.store.getSignedUrl(path);
+  }
+
+  isMediaExpired(path: string): boolean {
+    return this.store.isMediaExpired(path);
   }
 
   appendWidthParam(url: string, width: number): string {

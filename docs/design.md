@@ -100,9 +100,13 @@ Kahla reuses Template's built-in `StorageService` and `FilesController` (kept st
 - **Web Push & PWA Sharing**:
   - `manifest.webmanifest` declares `share_target` targeting `GET /app/share-target` (redirecting authenticated shares into `/app#/share?...`).
   - `WebPushSenderService` implements pure .NET 10 RFC 8291 (`aes128gcm`) payload encryption and RFC 8292 (ES256 VAPID) signing with strict HTTPS/non-private-IP SSRF validation, dispatching offline non-muted notifications and pruning `404`/`410` subscriptions (`POST /api/devices/test-push`).
-- **Cleanup**:
-  - Dissolving a thread immediately removes its ArrayDb partition, Vault `chat/{threadId}` folder, and Workspace `thread-icons/{threadId}` folder.
-  - Scheduled `OrphanAvatarCleanupJob` and `OrphanChatStorageCleanupJob` periodically reclaim unreferenced avatars, replaced thread icons, and orphaned chat folders/partitions with a 7-hour upload grace period.
+- **Cleanup & Retention**:
+  - Messages in ArrayDb are **never** expired by age; only chat files/media expire.
+  - `ChatAttachmentRetentionDays` (default `120` days; `0` keeps attachments forever; configurable in `/GlobalSettings` or via `GlobalSettings__ChatAttachmentRetentionDays`) removes expired `Vault/chat/{threadId}/{yyyy}/{MM}/{dd}` directories and their `Compressed`/`ClearExif` derived caches.
+  - `POST /api/storage/threads/{threadId}/sign-download` returns `expired: true` (empty `url`) when a Vault attachment no longer exists on disk so clients render a graceful expired placeholder without HTTP 404 noise.
+  - User avatars (`Workspace/avatar`) and group icons (`Workspace/thread-icons`) never expire by age and are only removed (along with their `Compressed`/`ClearExif` caches) when replaced or orphaned.
+  - Dissolving a thread immediately removes its ArrayDb partition, Vault `chat/{threadId}` folder, Workspace `thread-icons/{threadId}` folder, and matching `Compressed`/`ClearExif` caches.
+  - Scheduled `OrphanAvatarCleanupJob` and `OrphanChatStorageCleanupJob` periodically reclaim expired chat attachments, unreferenced avatars, replaced thread icons, stale derived image caches, and orphaned chat folders/partitions with a 7-hour upload grace period.
 
 ## 7. Anti-Abuse
 

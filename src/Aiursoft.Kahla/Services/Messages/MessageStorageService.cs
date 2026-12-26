@@ -13,6 +13,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
 {
     public const string DatabaseName = "kahla";
     public const int MaxReadTake = 200;
+    public const int MaxHeadCacheEntries = 4096;
 
     private readonly string _storageDirectory;
     private readonly PartitionedObjectBucket<MessageInDatabaseEntity, int> _bucket;
@@ -69,6 +70,33 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
     private SemaphoreSlim GetThreadLock(int threadId) =>
         _threadLocks.GetOrAdd(threadId, _ => new SemaphoreSlim(1, 1));
 
+    private void SetHeadCache(int threadId, ThreadHeadInfo info)
+    {
+        if (_headCache.Count >= MaxHeadCacheEntries && !_headCache.ContainsKey(threadId))
+        {
+            var removed = 0;
+            foreach (var key in _headCache.Keys)
+            {
+                if (_headCache.TryRemove(key, out _) && ++removed >= 512)
+                {
+                    break;
+                }
+            }
+        }
+
+        _headCache[threadId] = info;
+    }
+
+    public ThreadHeadInfo? TryGetCachedThreadHead(int threadId)
+    {
+        if (!_existingPartitions.ContainsKey(threadId))
+        {
+            return new ThreadHeadInfo(0, null);
+        }
+
+        return _headCache.TryGetValue(threadId, out var cached) ? cached : null;
+    }
+
     public ThreadHeadInfo GetThreadHead(int threadId)
     {
         if (!_existingPartitions.ContainsKey(threadId))
@@ -85,7 +113,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
         if (count <= 0)
         {
             var empty = new ThreadHeadInfo(0, null);
-            _headCache[threadId] = empty;
+            SetHeadCache(threadId, empty);
             return empty;
         }
 
@@ -93,7 +121,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
         var info = new ThreadHeadInfo(
             count,
             new MessageHeadSnapshot(last.GetPreview(), last.GetSendTimeUtc(), last.GetSenderId()));
-        _headCache[threadId] = info;
+        SetHeadCache(threadId, info);
         return info;
     }
 
@@ -120,15 +148,19 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
 
             var totalCount = startOffset + entities.Length;
             var last = entities[^1];
-            _headCache[threadId] = new ThreadHeadInfo(
+            SetHeadCache(threadId, new ThreadHeadInfo(
                 totalCount,
-                new MessageHeadSnapshot(last.GetPreview(), last.GetSendTimeUtc(), last.GetSenderId()));
+                new MessageHeadSnapshot(last.GetPreview(), last.GetSendTimeUtc(), last.GetSenderId())));
 
             return (startOffset, totalCount);
         }
         finally
         {
             threadLock.Release();
+            if (!_existingPartitions.ContainsKey(threadId))
+            {
+                _threadLocks.TryRemove(threadId, out _);
+            }
         }
     }
 
@@ -201,6 +233,10 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
         finally
         {
             threadLock.Release();
+            if (!_existingPartitions.ContainsKey(threadId))
+            {
+                _threadLocks.TryRemove(threadId, out _);
+            }
         }
     }
 
