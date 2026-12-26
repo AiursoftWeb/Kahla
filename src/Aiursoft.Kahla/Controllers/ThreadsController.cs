@@ -21,6 +21,8 @@ public class ThreadsController(
     KahlaRealtimeHub realtimeHub,
     ChatStorageCleanupService chatStorageCleanup) : Controller
 {
+    public const int PageSize = 50;
+
     [RenderInNavBar(
         NavGroupName = "Moderation",
         NavGroupOrder = 10,
@@ -29,7 +31,7 @@ public class ThreadsController(
         CascadedLinksOrder = 1,
         LinkText = "Threads",
         LinkOrder = 2)]
-    public async Task<IActionResult> Index(string? query = null, string kind = "all")
+    public async Task<IActionResult> Index(string? query = null, string kind = "all", int page = 1)
     {
         var normalizedKind = kind.Trim().ToLowerInvariant() switch
         {
@@ -68,8 +70,14 @@ public class ThreadsController(
             }
         }
 
+        var filteredCount = await threadsQuery.CountAsync();
+        var totalPages = Math.Max(1, (int)Math.Ceiling(filteredCount / (double)PageSize));
+        var currentPage = Math.Clamp(page, 1, totalPages);
+
         var threads = await threadsQuery
             .OrderByDescending(t => t.CreateTime)
+            .Skip((currentPage - 1) * PageSize)
+            .Take(PageSize)
             .ToListAsync();
 
         var threadIds = threads.Select(t => t.Id).ToList();
@@ -82,10 +90,10 @@ public class ThreadsController(
                 .Select(g => new { ThreadId = g.Key, Count = g.Count() })
                 .ToDictionaryAsync(x => x.ThreadId, x => x.Count);
 
-        // Metadata-only governance: read message count and last timestamp, never message contents or previews.
+        // Metadata-only governance: read cached ArrayDb head only so listing never evicts hot partitions or touches cold files.
         var items = threads.Select(t =>
         {
-            var head = messageStorage.GetThreadHead(t.Id);
+            var head = messageStorage.TryGetCachedThreadHead(t.Id);
             return new ThreadItemViewModel
             {
                 Id = t.Id,
@@ -95,8 +103,8 @@ public class ThreadsController(
                 OwnerDisplayName = t.OwnerUser?.DisplayName,
                 OwnerEmail = t.OwnerUser?.Email,
                 MemberCount = memberCounts.GetValueOrDefault(t.Id, 0),
-                MessageCount = head.TotalCount,
-                LastMessageTime = head.LastMessage?.SendTime,
+                MessageCount = head?.TotalCount,
+                LastMessageTime = head?.LastMessage?.SendTime,
                 AllowDirectJoinWithoutInvitation = t.AllowDirectJoinWithoutInvitation,
                 AllowSearchByName = t.AllowSearchByName,
                 AllowMemberSoftInvitation = t.AllowMemberSoftInvitation,
@@ -113,6 +121,9 @@ public class ThreadsController(
             TotalCount = groupCount + directCount,
             GroupCount = groupCount,
             DirectCount = directCount,
+            FilteredCount = filteredCount,
+            CurrentPage = currentPage,
+            TotalPages = totalPages,
             Threads = items
         });
     }

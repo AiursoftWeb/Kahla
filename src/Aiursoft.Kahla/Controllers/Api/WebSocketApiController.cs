@@ -8,6 +8,7 @@ using Aiursoft.Kahla.Services.Push;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
 namespace Aiursoft.Kahla.Controllers.Api;
@@ -33,16 +34,63 @@ public class WebSocketApiController(
         }
 
         var currentUserId = userManager.GetUserId(User)!;
+        var currentUser = await userManager.FindByIdAsync(currentUserId);
+        if (currentUser == null)
+        {
+            HttpContext.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return;
+        }
+
         var socket = await HttpContext.AcceptWebSocketClient();
-        var session = realtimeHub.RegisterSession(currentUserId, socket);
+        var (session, transitionedOnline) = realtimeHub.RegisterSession(
+            currentUserId,
+            socket,
+            currentUser.DisplayName,
+            currentUser.EnableHideMyOnlineStatus);
         try
         {
+            if (transitionedOnline)
+            {
+                await BroadcastPresenceToDmPeersAsync(currentUserId, isOnline: true);
+            }
+
             using var inboundSubscription = socket.Subscribe(rawFrame => HandleClientFrameAsync(session, rawFrame, HttpContext));
             await socket.Listen(HttpContext.RequestAborted);
         }
         finally
         {
             await session.DisposeAsync();
+            if (session.TransitionedVisibleOffline)
+            {
+                await BroadcastPresenceToDmPeersAsync(currentUserId, isOnline: false);
+            }
+        }
+    }
+
+    private async Task BroadcastPresenceToDmPeersAsync(string userId, bool isOnline)
+    {
+        try
+        {
+            await using var scope = serviceScopeFactory.CreateAsyncScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var dmThreadIds = dbContext.UserThreadRelations
+                .AsNoTracking()
+                .Where(r => r.UserId == userId && r.Thread.IsDirectMessage)
+                .Select(r => r.ThreadId);
+            var peerIds = await dbContext.UserThreadRelations
+                .AsNoTracking()
+                .Where(r => r.UserId != userId && dmThreadIds.Contains(r.ThreadId))
+                .Select(r => r.UserId)
+                .Distinct()
+                .ToListAsync(CancellationToken.None);
+            if (peerIds.Count > 0)
+            {
+                await realtimeHub.BroadcastPresenceAsync(peerIds, userId, isOnline);
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogDebug(ex, "Failed to broadcast presence update for user {UserId}.", userId);
         }
     }
 
@@ -112,6 +160,16 @@ public class WebSocketApiController(
 
                 case WsFrameTypes.MarkRead:
                     await HandleMarkReadAsync(session, frame, httpContext.RequestAborted);
+                    return;
+
+                case WsFrameTypes.Typing:
+                    if (frame.ThreadId is > 0 &&
+                        session.ActiveThreadId == frame.ThreadId.Value &&
+                        session.TryConsumeTypingQuota())
+                    {
+                        await realtimeHub.BroadcastTypingAsync(frame.ThreadId.Value, session.UserId, session.DisplayName);
+                    }
+
                     return;
 
                 default:

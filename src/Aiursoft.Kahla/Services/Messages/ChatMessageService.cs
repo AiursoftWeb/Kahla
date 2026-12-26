@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models;
@@ -296,9 +297,18 @@ public class ChatMessageService(
             .ToList();
         if (offlineRecipientIds.Count > 0)
         {
-            var hasDevices = await dbContext.Devices
-                .AsNoTracking()
-                .AnyAsync(d => offlineRecipientIds.Contains(d.OwnerId), cancellationToken);
+            var hasDevices = false;
+            foreach (var chunk in offlineRecipientIds.Chunk(200))
+            {
+                if (await dbContext.Devices
+                        .AsNoTracking()
+                        .AnyAsync(d => chunk.Contains(d.OwnerId), cancellationToken))
+                {
+                    hasDevices = true;
+                    break;
+                }
+            }
+
             if (hasDevices)
             {
                 var pushTitle = thread.IsDirectMessage ? sender.DisplayName : thread.Name;
@@ -328,7 +338,7 @@ public class ChatMessageService(
 
         _ = Task.Run(async () =>
         {
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
             try
             {
                 await using var scope = scopeFactory.CreateAsyncScope();
@@ -336,26 +346,35 @@ public class ChatMessageService(
                 var vapid = scope.ServiceProvider.GetRequiredService<VapidKeyService>();
                 var pushSender = scope.ServiceProvider.GetRequiredService<WebPushSenderService>();
 
-                var devices = await scopedDb.Devices
-                    .Where(d => offlineRecipientIds.Contains(d.OwnerId))
-                    .ToListAsync(cts.Token);
+                var devices = new List<Device>();
+                foreach (var chunk in offlineRecipientIds.Chunk(200))
+                {
+                    var batch = await scopedDb.Devices
+                        .Where(d => chunk.Contains(d.OwnerId))
+                        .ToListAsync(cts.Token);
+                    devices.AddRange(batch);
+                }
+
                 if (devices.Count == 0)
                 {
                     return;
                 }
 
                 var (pub, priv) = await vapid.GetKeyPairAsync();
-                var dead = new List<Device>();
-                foreach (var device in devices)
-                {
-                    var outcome = await pushSender.SendAsync(device, payload, pub, priv, cts.Token);
-                    if (outcome == WebPushSendOutcome.Gone)
+                var dead = new ConcurrentBag<Device>();
+                await Parallel.ForEachAsync(
+                    devices,
+                    new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = cts.Token },
+                    async (device, token) =>
                     {
-                        dead.Add(device);
-                    }
-                }
+                        var outcome = await pushSender.SendAsync(device, payload, pub, priv, token);
+                        if (outcome == WebPushSendOutcome.Gone)
+                        {
+                            dead.Add(device);
+                        }
+                    });
 
-                if (dead.Count > 0)
+                if (!dead.IsEmpty)
                 {
                     scopedDb.Devices.RemoveRange(dead);
                     await scopedDb.SaveChangesAsync(cts.Token);

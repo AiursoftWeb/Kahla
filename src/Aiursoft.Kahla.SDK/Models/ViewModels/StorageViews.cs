@@ -15,6 +15,7 @@ public class SignedAttachmentUrl
 {
     public required string Path { get; init; }
     public required string Url { get; init; }
+    public bool Expired { get; init; }
 }
 
 public class SignChatDownloadsResponse : AiurResponse

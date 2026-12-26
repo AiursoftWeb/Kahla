@@ -14,6 +14,7 @@ public class SettingsMap
     public const string VapidPrivateKey = "VapidPrivateKey";
     public const string AllowUserCreateGroup = "AllowUserCreateGroup";
     public const string MaxChatAttachmentSizeMb = "MaxChatAttachmentSizeMb";
+    public const string ChatAttachmentRetentionDays = "ChatAttachmentRetentionDays";
     public const string DummyNumber = "DummyNumber";
     public const string DummyChoice = "DummyChoice";
 
@@ -108,6 +109,14 @@ public class SettingsMap
             Description = Localizer["Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)."],
             Type = SettingType.Number,
             DefaultValue = "100"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = ChatAttachmentRetentionDays,
+            Name = Localizer["Chat Attachment Retention (Days)"],
+            Description = Localizer["Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age."],
+            Type = SettingType.Number,
+            DefaultValue = "120"
         },
         new GlobalSettingDefinition
         {

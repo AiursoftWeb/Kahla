@@ -109,7 +109,12 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
                         </span>
                       }
                       @if (thread.isDirectMessage) {
-                        <span class="presence-dot" [class.online]="store.connectionState() === 'connected'" aria-hidden="true"></span>
+                        <span
+                          class="presence-dot"
+                          [class.online]="store.isPeerOnline(thread)"
+                          [title]="store.isPeerOnline(thread) ? 'Online' : 'Offline'"
+                          aria-hidden="true"
+                        ></span>
                       }
                     </div>
 
@@ -182,7 +187,11 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
                   <a class="menu-row me-hero" routerLink="/settings">
                     <div class="me-avatar-wrap">
                       <img [src]="me.avatarUrl" [alt]="me.displayName" class="me-avatar" />
-                      <span class="presence-dot online" aria-hidden="true"></span>
+                      <span
+                        class="presence-dot"
+                        [class.online]="store.connectionState() === 'connected' && !store.preferences()?.enableHideMyOnlineStatus"
+                        aria-hidden="true"
+                      ></span>
                     </div>
                     <div class="menu-row-body">
                       <div class="me-name truncate">{{ me.displayName }}</div>

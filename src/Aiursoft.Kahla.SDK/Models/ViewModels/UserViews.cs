@@ -11,6 +11,7 @@ public class UserPublicView
     public required string AvatarRelativePath { get; init; }
     public required string AvatarUrl { get; init; }
     public DateTime CreationTime { get; init; }
+    public bool? IsOnline { get; init; }
 }
 
 public class UserPreferencesView : AiurResponse

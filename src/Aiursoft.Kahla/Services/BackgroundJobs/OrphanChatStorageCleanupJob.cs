@@ -1,4 +1,6 @@
+using System.Globalization;
 using Aiursoft.Canon.BackgroundJobs;
+using Aiursoft.Kahla.Configuration;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK;
 using Aiursoft.Kahla.Services.FileStorage;
@@ -8,13 +10,15 @@ using Microsoft.EntityFrameworkCore;
 namespace Aiursoft.Kahla.Services.BackgroundJobs;
 
 /// <summary>
-/// Reclaims orphaned chat media directories in Vault, orphaned ArrayDb message partitions,
-/// and unreferenced thread icons in Workspace after a 7-hour upload grace period.
+/// Reclaims orphaned chat media directories in Vault, expired chat attachments past retention,
+/// orphaned ArrayDb message partitions, unreferenced thread icons, and stale derived image caches.
 /// </summary>
 public class OrphanChatStorageCleanupJob(
     TemplateDbContext dbContext,
     FeatureFoldersProvider folders,
     MessageStorageService messageStorage,
+    ChatStorageCleanupService chatStorageCleanup,
+    GlobalSettingsService globalSettingsService,
     ILogger<OrphanChatStorageCleanupJob> logger) : IBackgroundJob
 {
     private static readonly TimeSpan GracePeriod = TimeSpan.FromHours(7);
@@ -43,14 +47,24 @@ public class OrphanChatStorageCleanupJob(
         var cutoff = DateTime.UtcNow - GracePeriod;
 
         var deletedVaultDirs = CleanupOrphanVaultChatFolders(activeThreadIds, cutoff);
+        var retentionDays = Math.Max(0, await globalSettingsService.GetIntSettingAsync(SettingsMap.ChatAttachmentRetentionDays));
+        var expiredAttachments = retentionDays > 0
+            ? CleanupExpiredChatAttachments(retentionDays)
+            : 0;
         var deletedPartitions = await CleanupOrphanArrayDbPartitionsAsync(activeThreadIds, cutoff);
         var deletedIcons = CleanupOrphanThreadIcons(referencedIcons, cutoff);
+        var deletedDerived =
+            chatStorageCleanup.CleanupOrphanDerivedCaches("Vault", "chat", cutoff) +
+            chatStorageCleanup.CleanupOrphanDerivedCaches("Workspace", "thread-icons", cutoff);
 
         logger.LogInformation(
-            "OrphanChatStorageCleanupJob finished. Removed {VaultDirs} Vault thread dir(s), {Partitions} ArrayDb partition(s), and {Icons} orphan thread icon(s).",
+            "OrphanChatStorageCleanupJob finished. Removed {VaultDirs} Vault thread dir(s), {Expired} expired attachment entry/entries (retention {RetentionDays}d), {Partitions} ArrayDb partition(s), {Icons} orphan thread icon(s), and {Derived} derived cache file(s).",
             deletedVaultDirs,
+            expiredAttachments,
+            retentionDays,
             deletedPartitions,
-            deletedIcons);
+            deletedIcons,
+            deletedDerived);
     }
 
     private int CleanupOrphanVaultChatFolders(HashSet<int> activeThreadIds, DateTime cutoff)
@@ -77,7 +91,7 @@ public class OrphanChatStorageCleanupJob(
 
             try
             {
-                Directory.Delete(threadDir, recursive: true);
+                chatStorageCleanup.DeleteThreadStorageDirectories(threadId);
                 deleted++;
                 logger.LogInformation("OrphanChatStorageCleanupJob: deleted orphan Vault folder chat/{ThreadId}.", threadId);
             }
@@ -149,6 +163,7 @@ public class OrphanChatStorageCleanupJob(
                 }
 
                 File.Delete(file);
+                chatStorageCleanup.DeleteDerivedImageCachesForFile(relativePath, isVault: false);
                 deleted++;
                 logger.LogInformation("OrphanChatStorageCleanupJob: deleted orphan thread icon '{RelativePath}'.", relativePath);
             }
@@ -172,6 +187,129 @@ public class OrphanChatStorageCleanupJob(
             catch (Exception ex)
             {
                 logger.LogDebug(ex, "OrphanChatStorageCleanupJob: skipped pruning directory {Dir}.", dir);
+            }
+        }
+
+        return deleted;
+    }
+
+    private int CleanupExpiredChatAttachments(int retentionDays)
+    {
+        var vaultRoot = folders.GetVaultFolder();
+        var chatVaultRoot = Path.Combine(vaultRoot, "chat");
+        if (!Directory.Exists(chatVaultRoot))
+        {
+            return 0;
+        }
+
+        var retentionCutoff = DateTime.UtcNow.AddDays(-retentionDays);
+        var deleted = 0;
+
+        foreach (var threadDir in Directory.EnumerateDirectories(chatVaultRoot))
+        {
+            var threadName = Path.GetFileName(threadDir);
+            if (!int.TryParse(threadName, out var threadId))
+            {
+                continue;
+            }
+
+            // Fast date-directory pruning for chat/{threadId}/{yyyy}/{MM}/{dd}
+            foreach (var entry in Directory.EnumerateDirectories(threadDir))
+            {
+                var yearName = Path.GetFileName(entry);
+                if (yearName.Length == 4 && int.TryParse(yearName, out _))
+                {
+                    foreach (var monthDir in Directory.EnumerateDirectories(entry))
+                    {
+                        var monthName = Path.GetFileName(monthDir);
+                        foreach (var dayDir in Directory.EnumerateDirectories(monthDir))
+                        {
+                            var dayName = Path.GetFileName(dayDir);
+                            if (DateTime.TryParseExact(
+                                    $"{yearName}-{monthName}-{dayName}",
+                                    "yyyy-MM-dd",
+                                    CultureInfo.InvariantCulture,
+                                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                                    out var dayStartUtc) &&
+                                dayStartUtc.AddDays(1) < retentionCutoff &&
+                                !HasAnyRecentEntry(dayDir, retentionCutoff))
+                            {
+                                try
+                                {
+                                    Directory.Delete(dayDir, recursive: true);
+                                    chatStorageCleanup.DeleteDerivedVaultSubdirectory($"chat/{threadId}/{yearName}/{monthName}/{dayName}");
+                                    deleted++;
+                                }
+                                catch (Exception ex)
+                                {
+                                    logger.LogWarning(ex, "Failed to delete expired Vault day directory chat/{ThreadId}/{Y}/{M}/{D}.", threadId, yearName, monthName, dayName);
+                                }
+                            }
+                            else
+                            {
+                                deleted += DeleteExpiredFilesIndividually(dayDir, vaultRoot, retentionCutoff);
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    deleted += DeleteExpiredFilesIndividually(entry, vaultRoot, retentionCutoff);
+                }
+            }
+
+            // Handle any flat files placed directly under chat/{threadId}
+            foreach (var flatFile in Directory.EnumerateFiles(threadDir))
+            {
+                try
+                {
+                    if (File.GetLastWriteTimeUtc(flatFile) >= retentionCutoff)
+                    {
+                        continue;
+                    }
+
+                    var rel = Path.GetRelativePath(vaultRoot, flatFile).Replace('\\', '/');
+                    File.Delete(flatFile);
+                    chatStorageCleanup.DeleteDerivedImageCachesForFile(rel, isVault: true);
+                    deleted++;
+                }
+                catch (Exception ex)
+                {
+                    logger.LogDebug(ex, "Skipped expired flat file {File}.", flatFile);
+                }
+            }
+
+            chatStorageCleanup.PruneEmptyDirectories(threadDir, retentionCutoff);
+        }
+
+        return deleted;
+    }
+
+    private int DeleteExpiredFilesIndividually(string directory, string vaultRoot, DateTime retentionCutoff)
+    {
+        if (!Directory.Exists(directory))
+        {
+            return 0;
+        }
+
+        var deleted = 0;
+        foreach (var file in Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories))
+        {
+            try
+            {
+                if (File.GetLastWriteTimeUtc(file) >= retentionCutoff)
+                {
+                    continue;
+                }
+
+                var rel = Path.GetRelativePath(vaultRoot, file).Replace('\\', '/');
+                File.Delete(file);
+                chatStorageCleanup.DeleteDerivedImageCachesForFile(rel, isVault: true);
+                deleted++;
+            }
+            catch (Exception ex)
+            {
+                logger.LogDebug(ex, "Skipped expired chat file {File}.", file);
             }
         }
 

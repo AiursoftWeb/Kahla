@@ -15,6 +15,7 @@ namespace Aiursoft.Kahla.Services.BackgroundJobs;
 public class OrphanAvatarCleanupJob(
     UserManager<User> userManager,
     FeatureFoldersProvider folders,
+    ChatStorageCleanupService chatStorageCleanup,
     ILogger<OrphanAvatarCleanupJob> logger) : IBackgroundJob
 {
     // The job runs every 6 hours. Keeping new files for one full interval plus
@@ -90,6 +91,7 @@ public class OrphanAvatarCleanupJob(
                 }
 
                 File.Delete(physicalPath);
+                chatStorageCleanup.DeleteDerivedImageCachesForFile(relativePath, isVault: false);
                 deletedCount++;
                 logger.LogInformation(
                     "OrphanAvatarCleanupJob: deleted orphan avatar '{RelativePath}'.",
@@ -103,8 +105,10 @@ public class OrphanAvatarCleanupJob(
             }
         }
 
+        var deletedDerived = chatStorageCleanup.CleanupOrphanDerivedCaches("Workspace", "avatar", cutoff);
+
         logger.LogInformation(
-            "OrphanAvatarCleanupJob finished. {Deleted}/{Total} orphan file(s) removed.",
-            deletedCount, allAvatarFiles.Count);
+            "OrphanAvatarCleanupJob finished. {Deleted}/{Total} orphan file(s) and {Derived} derived cache file(s) removed.",
+            deletedCount, allAvatarFiles.Count, deletedDerived);
     }
 }

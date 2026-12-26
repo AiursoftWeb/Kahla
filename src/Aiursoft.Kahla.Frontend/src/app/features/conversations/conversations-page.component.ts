@@ -53,7 +53,12 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
               <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
 
-            <div id="active-thread-name" class="kahla-topbar-title chat-header-title truncate">{{ active.name }}</div>
+            <div class="chat-header-center">
+              <div id="active-thread-name" class="kahla-topbar-title chat-header-title truncate">{{ active.name }}</div>
+              @if (headerSubtitle(); as statusText) {
+                <div id="chat-header-status" class="chat-header-sub truncate">{{ statusText }}</div>
+              }
+            </div>
 
             <div class="chat-menu-anchor">
               <button
@@ -79,6 +84,17 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                   >
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     <span>Conversation Info</span>
+                  </button>
+
+                  <button
+                    id="btn-search-messages"
+                    type="button"
+                    class="header-menu-item"
+                    role="menuitem"
+                    (click)="openSearchBar()"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <span>Search messages</span>
                   </button>
 
                   <button
@@ -109,6 +125,58 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
               }
             </div>
           </header>
+
+          @if (searchOpen()) {
+            <div id="chat-search-bar" class="chat-search-bar" (click)="$event.stopPropagation()">
+              <div class="chat-search-input-row">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon-muted" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input
+                  #chatSearchInput
+                  id="chat-search-input"
+                  type="text"
+                  class="chat-search-input"
+                  placeholder="Search cached messages..."
+                  [ngModel]="searchQuery()"
+                  (ngModelChange)="onSearchQueryChanged($event)"
+                />
+                @if (searchQuery().trim()) {
+                  <span class="chat-search-count">
+                    {{ searchResults().length }} {{ searchResults().length === 1 ? 'match' : 'matches' }}
+                  </span>
+                }
+                <button
+                  type="button"
+                  class="btn btn-sm btn-ghost chat-search-close"
+                  aria-label="Close search"
+                  (click)="closeSearchBar()"
+                >
+                  Close
+                </button>
+              </div>
+              @if (searchQuery().trim()) {
+                <div class="chat-search-results">
+                  @if (searchResults().length === 0) {
+                    <div class="chat-search-empty">No matching cached messages.</div>
+                  } @else {
+                    @for (hit of searchResults(); track hit.offset) {
+                      <button
+                        type="button"
+                        class="chat-search-hit"
+                        [attr.data-search-offset]="hit.offset"
+                        (click)="onSearchHitClick(hit.offset)"
+                      >
+                        <div class="chat-search-hit-top">
+                          <span class="chat-search-sender truncate">{{ hit.senderDisplayName }}</span>
+                          <span class="chat-search-meta">#{{ hit.offset }} · {{ formatHitTime(hit.sendTime) }}</span>
+                        </div>
+                        <div class="chat-search-preview truncate">{{ hit.preview }}</div>
+                      </button>
+                    }
+                  }
+                </div>
+              }
+            </div>
+          }
 
           <div
             #messageScroll
@@ -500,11 +568,143 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       overflow: hidden;
     }
 
-    .chat-header-title {
+    .chat-header-center {
       flex: 1;
       min-width: 0;
-      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
       padding: 0 8px;
+    }
+
+    .chat-header-title {
+      max-width: 100%;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .chat-header-sub {
+      max-width: 100%;
+      font-size: 11px;
+      line-height: 1.15;
+      color: #ffffff;
+      opacity: 0.9;
+      font-weight: 400;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
+    }
+
+    .chat-search-bar {
+      position: absolute;
+      top: 45px;
+      left: 0;
+      right: 0;
+      z-index: 38;
+      background: var(--bg-toolbar);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.22);
+    }
+
+    .chat-search-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+    }
+
+    .search-icon-muted {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .chat-search-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .chat-search-input:focus {
+      border-color: var(--primary-2);
+    }
+
+    .chat-search-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chat-search-close {
+      flex-shrink: 0;
+      font-size: 12px;
+      padding: 4px 8px;
+    }
+
+    .chat-search-results {
+      max-height: 240px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-search-empty {
+      padding: 12px 16px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .chat-search-hit {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 16px;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+      width: 100%;
+    }
+
+    .chat-search-hit:last-child {
+      border-bottom: none;
+    }
+
+    .chat-search-hit:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .chat-search-hit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chat-search-sender {
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .chat-search-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chat-search-preview {
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
     .back-icon-mobile {
@@ -1148,9 +1348,30 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   @ViewChild('messageScroll') private messageScroll?: ElementRef<HTMLDivElement>;
   @ViewChild('fileInput') private fileInput?: ElementRef<HTMLInputElement>;
   @ViewChild('composerInput') private composerInput?: ElementRef<HTMLTextAreaElement>;
+  @ViewChild('chatSearchInput') private chatSearchInput?: ElementRef<HTMLInputElement>;
 
   readonly drawerOpen = signal(false);
   readonly headerMenuOpen = signal(false);
+  readonly searchOpen = signal(false);
+  readonly searchQuery = signal('');
+  readonly searchResults = signal<ChatMessageCommit[]>([]);
+  private searchSeq = 0;
+
+  readonly headerSubtitle = computed<string | null>(() => {
+    const active = this.store.activeThread();
+    if (!active) return null;
+    const typing = this.store.typingByThread()[active.id] ?? [];
+    if (typing.length === 1) {
+      return `${typing[0].displayName} is typing...`;
+    }
+    if (typing.length >= 2) {
+      return `${typing.map((t) => t.displayName).slice(0, 2).join(', ')} are typing...`;
+    }
+    if (active.isDirectMessage) {
+      return this.store.isPeerOnline(active) ? 'Online' : 'Offline';
+    }
+    return null;
+  });
   readonly uploadingFile = signal(false);
   readonly replyingTo = signal<MessageReplyTo | null>(null);
   readonly highlightedOffset = signal<number | null>(null);
@@ -1231,6 +1452,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
         this.stickToBottom = true;
         this.hasNewBelow.set(false);
         this.showScrollDown.set(false);
+        this.closeSearchBar();
         queueMicrotask(() => this.scrollToBottom(false));
         return;
       }
@@ -1254,6 +1476,68 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     if (this.headerMenuOpen()) {
       this.headerMenuOpen.set(false);
     }
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onDocumentKeydown(event: KeyboardEvent): void {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f' && this.store.activeThread()) {
+      event.preventDefault();
+      this.openSearchBar();
+      return;
+    }
+    if (event.key !== 'Escape') {
+      return;
+    }
+    if (this.lightboxUrl()) {
+      this.lightboxUrl.set(null);
+    } else if (this.forwardCommit() || this.shareContactCard()) {
+      this.closeForwardModal();
+    } else if (this.searchOpen()) {
+      this.closeSearchBar();
+    } else if (this.drawerOpen()) {
+      this.drawerOpen.set(false);
+    } else {
+      this.closeFloatingPopovers();
+    }
+  }
+
+  openSearchBar(): void {
+    this.headerMenuOpen.set(false);
+    this.searchOpen.set(true);
+    setTimeout(() => this.chatSearchInput?.nativeElement.focus(), 0);
+  }
+
+  closeSearchBar(): void {
+    this.searchOpen.set(false);
+    this.searchQuery.set('');
+    this.searchResults.set([]);
+    this.searchSeq++;
+  }
+
+  async onSearchQueryChanged(value: string): Promise<void> {
+    const q = value ?? '';
+    this.searchQuery.set(q);
+    const tid = this.store.activeThreadId();
+    const seq = ++this.searchSeq;
+    if (!tid || !q.trim()) {
+      this.searchResults.set([]);
+      return;
+    }
+    const hits = await this.store.searchThreadMessages(tid, q);
+    if (seq === this.searchSeq && this.store.activeThreadId() === tid) {
+      this.searchResults.set(hits);
+    }
+  }
+
+  async onSearchHitClick(offset: number): Promise<void> {
+    this.closeSearchBar();
+    await this.scrollToOffset(offset);
+  }
+
+  formatHitTime(iso: string): string {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   }
 
   ngOnInit(): void {
@@ -1395,7 +1679,16 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  scrollToOffset(offset: number): void {
+  async scrollToOffset(offset: number): Promise<void> {
+    const tid = this.store.activeThreadId();
+    if (tid !== null) {
+      const ok = await this.store.ensureOffsetLoaded(tid, offset);
+      if (!ok) {
+        this.store.showToast(`Message #${offset} is not loaded yet — click "Load earlier messages".`);
+        return;
+      }
+      await new Promise((r) => setTimeout(r, 30));
+    }
     const el = this.messageScroll?.nativeElement?.querySelector(`[data-offset="${offset}"]`);
     if (!el) {
       this.store.showToast(`Message #${offset} is not loaded yet — click "Load earlier messages".`);
@@ -1493,6 +1786,10 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   onDraftChanged(val: string): void {
     const next = val ?? '';
     this.draftText.set(next);
+    const tid = this.store.activeThreadId();
+    if (tid !== null && next.trim().length > 0) {
+      this.store.sendTyping(tid);
+    }
     const match = /(?:^|\s)@([^\s@]{0,24})$/.exec(next);
     if (match && this.threadMembers().length > 0) {
       this.mentionQuery.set(match[1]);

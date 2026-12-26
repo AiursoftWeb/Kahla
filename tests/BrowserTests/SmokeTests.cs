@@ -1,4 +1,6 @@
 using System.Net;
+using System.Net.WebSockets;
+using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Playwright;
 using Newtonsoft.Json;
@@ -413,6 +415,109 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator($"[data-share-thread-id='{targetThreadId}']").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"/app#/conversations/{targetThreadId}$", RegexOptions.IgnoreCase));
         await Expect(Page.Locator("[data-offset='1']")).ToContainTextAsync("https://www.anduinos.com");
+    }
+
+    [TestMethod]
+    public async Task ConsumerPresenceTypingInChatSearchAndCopyFlow()
+    {
+        async Task<(HttpClient Client, CookieContainer Cookies, string Email, string UserId)> RegisterApiUserAsync(string prefix)
+        {
+            var cookies = new CookieContainer();
+            var handler = new HttpClientHandler
+            {
+                CookieContainer = cookies,
+                AllowAutoRedirect = false
+            };
+            var client = new HttpClient(handler) { BaseAddress = Http.BaseAddress };
+            var regPage = await client.GetStringAsync("/Account/Register");
+            var tokenMatch = Regex.Match(regPage, @"<input name=""__RequestVerificationToken"" type=""hidden"" value=""([^""]+)"" />");
+            Assert.IsTrue(tokenMatch.Success, "Missing CSRF token on /Account/Register");
+
+            var email = $"{prefix}-{Guid.NewGuid():N}"[..20] + "@aiursoft.com";
+            const string password = "Test-Password-123";
+            var regResp = await client.PostAsync("/Account/Register", new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["Email"] = email,
+                ["Password"] = password,
+                ["ConfirmPassword"] = password,
+                ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
+            }));
+            Assert.AreEqual(HttpStatusCode.Found, regResp.StatusCode);
+
+            var meJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await client.GetStringAsync("/api/session/me"))!;
+            return (client, cookies, email, meJson["id"]!.ToString()!);
+        }
+
+        var (aliceClient, _, aliceEmail, aliceId) = await RegisterApiUserAsync("s9e2ea");
+        var (bobClient, bobCookies, _, _) = await RegisterApiUserAsync("s9e2eb");
+        using (aliceClient)
+        using (bobClient)
+        {
+            var dmResp = await bobClient.PostAsync($"/api/threads/direct/{aliceId}", null);
+            dmResp.EnsureSuccessStatusCode();
+            var dmJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await dmResp.Content.ReadAsStringAsync())!;
+            var threadId = Convert.ToInt32(dmJson["Id"] ?? dmJson["id"]);
+
+            await bobClient.PostAsJsonAsync($"/api/messages/{threadId}", new
+            {
+                commits = new[]
+                {
+                    new { content = "{\"version\":2,\"preview\":\"Zephyr quantum anchor phrase\",\"segments\":[{\"type\":\"text\",\"content\":\"Zephyr quantum anchor phrase\"}]}", preview = "Zephyr quantum anchor phrase" },
+                    new { content = "{\"version\":2,\"preview\":\"Regular follow up\",\"segments\":[{\"type\":\"text\",\"content\":\"Regular follow up\"}]}", preview = "Regular follow up" }
+                }
+            });
+
+            // Sign in as Alice in browser and open the DM thread
+            await NavigateAsync("/");
+            await Page.Locator("#EmailOrUserName").FillAsync(aliceEmail);
+            await Page.Locator("#Password").FillAsync("Test-Password-123");
+            await Page.Locator("button[type=submit]").ClickAsync();
+            await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+            var dmRow = Page.Locator($".thread-item[data-thread-id='{threadId}']");
+            await Expect(dmRow).ToBeVisibleAsync();
+            await dmRow.ClickAsync();
+            await Expect(Page.Locator("#chat-header-status")).ToHaveTextAsync("Offline");
+
+            // Bob connects WebSocket -> Alice sees Online and live typing indicator
+            using var bobWs = new ClientWebSocket();
+            var cookieHeader = bobCookies.GetCookieHeader(Http.BaseAddress!);
+            if (!string.IsNullOrEmpty(cookieHeader))
+            {
+                bobWs.Options.SetRequestHeader("Cookie", cookieHeader);
+            }
+
+            await bobWs.ConnectAsync(new Uri($"ws://localhost:{Http.BaseAddress!.Port}/api/ws"), CancellationToken.None);
+            await Expect(Page.Locator("#chat-header-status")).ToHaveTextAsync("Online");
+            await Expect(dmRow.Locator(".presence-dot.online")).ToBeVisibleAsync();
+
+            var subBytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(new { type = "subscribe", threadId, take = 0 }));
+            await bobWs.SendAsync(subBytes, WebSocketMessageType.Text, true, CancellationToken.None);
+            var buf = new byte[4096];
+            await bobWs.ReceiveAsync(buf, CancellationToken.None);
+
+            var typingBytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(new { type = "typing", threadId }));
+            await bobWs.SendAsync(typingBytes, WebSocketMessageType.Text, true, CancellationToken.None);
+            await Expect(Page.Locator("#chat-header-status")).ToContainTextAsync("is typing...");
+
+            await bobWs.CloseAsync(WebSocketCloseStatus.NormalClosure, "bye", CancellationToken.None);
+            await Expect(Page.Locator("#chat-header-status")).ToHaveTextAsync("Offline");
+
+            // In-chat offline IndexedDB search + jump-to-offset highlight + copy toast
+            await Page.Locator("#btn-thread-menu").ClickAsync();
+            await Page.Locator("#btn-search-messages").ClickAsync();
+            await Expect(Page.Locator("#chat-search-bar")).ToBeVisibleAsync();
+            await Page.Locator("#chat-search-input").FillAsync("Zephyr quantum");
+            var hit = Page.Locator(".chat-search-hit[data-search-offset='0']");
+            await Expect(hit).ToBeVisibleAsync();
+            await hit.ClickAsync();
+            await Expect(Page.Locator("[data-offset='0']")).ToHaveClassAsync(new Regex("highlighted"));
+
+            var msg0 = Page.Locator("[data-offset='0']");
+            await msg0.HoverAsync();
+            await msg0.Locator(".side-copy-btn").ClickAsync();
+            await Expect(Page.Locator("#kahla-toast")).ToContainTextAsync("Copied to clipboard");
+        }
     }
 
     [TestMethod]

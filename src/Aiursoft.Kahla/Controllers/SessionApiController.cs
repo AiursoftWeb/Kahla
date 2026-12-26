@@ -8,10 +8,12 @@ using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
+using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 namespace Aiursoft.Kahla.Controllers;
@@ -23,9 +25,11 @@ namespace Aiursoft.Kahla.Controllers;
 [ApiExceptionHandler(PassthroughRemoteErrors = true, PassthroughAiurServerException = true)]
 [ApiModelStateChecker]
 public class SessionApiController(
+    TemplateDbContext dbContext,
     UserManager<User> userManager,
     StorageService storageService,
     GlobalSettingsService globalSettingsService,
+    KahlaRealtimeHub realtimeHub,
     IOptions<AppSettings> appSettings) : ControllerBase
 {
     private static readonly HashSet<string> AdminPermissionKeys =
@@ -129,6 +133,7 @@ public class SessionApiController(
 
             user.AvatarRelativePath = normalizedAvatar;
         }
+        var oldHideOnline = user.EnableHideMyOnlineStatus;
         if (request.ThemeId.HasValue) user.ThemeId = request.ThemeId.Value;
         if (request.AllowHardInvitation.HasValue) user.AllowHardInvitation = request.AllowHardInvitation.Value;
         if (request.AllowSearchByName.HasValue) user.AllowSearchByName = request.AllowSearchByName.Value;
@@ -137,6 +142,29 @@ public class SessionApiController(
         if (request.EnableHideMyOnlineStatus.HasValue) user.EnableHideMyOnlineStatus = request.EnableHideMyOnlineStatus.Value;
 
         await userManager.UpdateAsync(user);
+
+        if (request.EnableHideMyOnlineStatus.HasValue && oldHideOnline != user.EnableHideMyOnlineStatus)
+        {
+            var newVisible = realtimeHub.SetUserHideOnlineStatus(user.Id, user.EnableHideMyOnlineStatus);
+            if (newVisible.HasValue)
+            {
+                var dmThreadIds = dbContext.UserThreadRelations
+                    .AsNoTracking()
+                    .Where(r => r.UserId == user.Id && r.Thread.IsDirectMessage)
+                    .Select(r => r.ThreadId);
+                var peerIds = await dbContext.UserThreadRelations
+                    .AsNoTracking()
+                    .Where(r => r.UserId != user.Id && dmThreadIds.Contains(r.ThreadId))
+                    .Select(r => r.UserId)
+                    .Distinct()
+                    .ToListAsync();
+                if (peerIds.Count > 0)
+                {
+                    await realtimeHub.BroadcastPresenceAsync(peerIds, user.Id, newVisible.Value);
+                }
+            }
+        }
+
         return this.Protocol(Code.JobDone, "Chat preferences updated.");
     }
 }

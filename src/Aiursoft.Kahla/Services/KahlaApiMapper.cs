@@ -16,7 +16,7 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
             ? $"{userId1}:{userId2}"
             : $"{userId2}:{userId1}";
 
-    public UserPublicView ToPublicUser(User user, HttpContext httpContext) => new()
+    public UserPublicView ToPublicUser(User user, HttpContext httpContext, bool? isOnline = null) => new()
     {
         Id = user.Id,
         UserName = user.UserName ?? string.Empty,
@@ -24,7 +24,8 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
         Bio = user.Bio,
         AvatarRelativePath = user.AvatarRelativePath,
         AvatarUrl = $"{storageService.RelativePathToInternetUrl(user.AvatarRelativePath, httpContext)}?w=128&square=true",
-        CreationTime = user.CreationTime
+        CreationTime = user.CreationTime,
+        IsOnline = isOnline
     };
 
     private string ToAvatarThumbUrl(string relativePath, HttpContext httpContext) =>
@@ -90,9 +91,10 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
         User? peerUser,
         HttpContext httpContext,
         ThreadHeadInfo? head = null,
-        IReadOnlyList<string>? memberAvatarUrls = null)
+        IReadOnlyList<string>? memberAvatarUrls = null,
+        bool? peerIsOnline = null)
     {
-        var peerView = peerUser != null ? ToPublicUser(peerUser, httpContext) : null;
+        var peerView = peerUser != null ? ToPublicUser(peerUser, httpContext, peerIsOnline) : null;
         var iconPath = thread.IsDirectMessage && peerUser != null
             ? peerUser.AvatarRelativePath
             : thread.IconFilePath;
@@ -135,9 +137,10 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
         HttpContext httpContext,
         string message,
         ThreadHeadInfo? head = null,
-        IReadOnlyList<string>? memberAvatarUrls = null)
+        IReadOnlyList<string>? memberAvatarUrls = null,
+        bool? peerIsOnline = null)
     {
-        var peerView = peerUser != null ? ToPublicUser(peerUser, httpContext) : null;
+        var peerView = peerUser != null ? ToPublicUser(peerUser, httpContext, peerIsOnline) : null;
         var iconPath = thread.IsDirectMessage && peerUser != null
             ? peerUser.AvatarRelativePath
             : thread.IconFilePath;

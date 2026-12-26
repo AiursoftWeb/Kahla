@@ -95,7 +95,9 @@ interface TextChunk {
                 }
 
                 @case ('image') {
-                  @if (resolveSignedUrl(seg.content.file); as imgUrl) {
+                  @if (isMediaExpired(seg.content.file)) {
+                    <div class="media-placeholder">Expired · Removed after retention period</div>
+                  } @else if (resolveSignedUrl(seg.content.file); as imgUrl) {
                     <button
                       type="button"
                       class="image-btn"
@@ -119,7 +121,9 @@ interface TextChunk {
                       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
                       <span>{{ seg.content.fileName || 'Voice message' }}</span>
                     </div>
-                    @if (resolveSignedUrl(seg.content.file); as audioUrl) {
+                    @if (isMediaExpired(seg.content.file)) {
+                      <div class="media-placeholder">Expired · Removed after retention period</div>
+                    } @else if (resolveSignedUrl(seg.content.file); as audioUrl) {
                       <audio controls preload="metadata" [src]="audioUrl" class="seg-audio"></audio>
                     } @else {
                       <div class="media-placeholder">Audio unavailable offline</div>
@@ -129,7 +133,9 @@ interface TextChunk {
 
                 @case ('video') {
                   <div class="media-card">
-                    @if (resolveSignedUrl(seg.content.file); as videoUrl) {
+                    @if (isMediaExpired(seg.content.file)) {
+                      <div class="media-placeholder">Expired · Removed after retention period</div>
+                    } @else if (resolveSignedUrl(seg.content.file); as videoUrl) {
                       <video controls preload="metadata" [src]="videoUrl" class="seg-video"></video>
                     } @else {
                       <div class="media-placeholder">Video unavailable offline ({{ seg.content.fileName || 'video' }})</div>
@@ -148,7 +154,9 @@ interface TextChunk {
                         <div class="file-size">{{ formatFileSize(seg.content.size) }}</div>
                       }
                     </div>
-                    @if (resolveSignedUrl(seg.content.file); as fileUrl) {
+                    @if (isMediaExpired(seg.content.file)) {
+                      <span class="file-size">Expired</span>
+                    } @else if (resolveSignedUrl(seg.content.file); as fileUrl) {
                       <a
                         [href]="fileUrl"
                         target="_blank"
@@ -226,6 +234,17 @@ interface TextChunk {
                 >
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></svg>
                 </button>
+                @if (copyableText()) {
+                  <button
+                    type="button"
+                    class="side-reply-btn side-copy-btn"
+                    title="Copy"
+                    aria-label="Copy message"
+                    (click)="copyMessage()"
+                  >
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                }
               </div>
               @if (isLastInGroup()) {
                 <span class="side-time-row">
@@ -810,6 +829,38 @@ export class MessageBubbleComponent {
     return seg.type === 'text' && isSingleEmoji(seg.content);
   });
 
+  readonly copyableText = computed(() => {
+    const texts = this.envelope().segments
+      .filter((s): s is { type: 'text'; content: string } => s.type === 'text' && !!s.content)
+      .map((s) => s.content);
+    if (texts.length > 0) {
+      return texts.join('\n');
+    }
+    return this.commit()?.preview?.trim() || '';
+  });
+
+  async copyMessage(): Promise<void> {
+    const text = this.copyableText();
+    if (!text) return;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      this.store.showToast('Copied to clipboard');
+    } catch {
+      this.store.showToast('Unable to copy text');
+    }
+  }
+
   readonly formattedTime = computed(() => {
     const iso = this.commit()?.sendTime || this.outbox()?.createdAt;
     if (!iso) return '';
@@ -837,6 +888,10 @@ export class MessageBubbleComponent {
 
   resolveSignedUrl(logicalPath: string): string | null {
     return this.store.getSignedUrl(logicalPath);
+  }
+
+  isMediaExpired(logicalPath: string): boolean {
+    return this.store.isMediaExpired(logicalPath);
   }
 
   appendWidthParam(url: string, width: number): string {
