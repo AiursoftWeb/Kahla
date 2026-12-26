@@ -42,6 +42,9 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Tutte le dipendenze vengono registrate automaticamente e sono sempre disponibili tramite l&apos;iniezione tramite costruttore.</value>
   </data>
+  <data name="ArrayDb Partitions" xml:space="preserve">
+    <value>Partizioni ArrayDb</value>
+  </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Modalità Scura Automatica</value>
   </data>
@@ -63,6 +66,9 @@
   <data name="Built-in User Management" xml:space="preserve">
     <value>Gestione Utenti Integrata</value>
   </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Thread di chat</value>
+  </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Viene fornito con il supporto a Docker per distribuzioni semplificate e coerenti.</value>
   </data>
@@ -71,6 +77,9 @@
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Documentazione Completa</value>
+  </data>
+  <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
+    <value>Configura branding, politica di creazione dei gruppi, limiti degli allegati e impostazioni runtime con override dell&apos;ambiente.</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Convalida della coerenza</value>
@@ -102,6 +111,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Include un sistema integrato di gestione dei file con compressione automatica degli avatar.</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>Impostazioni globali</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Gestisci i compiti ricorrenti come pulizia e sincronizzazione con un&apos;interfaccia grafica completa per il monitoraggio della cronologia di esecuzione e dei log.</value>
   </data>
@@ -111,11 +123,32 @@
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Include documentazione completa ed esempi pratici per iniziare rapidamente.</value>
   </data>
+  <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
+    <value>Ispeziona i task di pulizia pianificati, le code di elaborazione in background, le diagnostiche runtime e riavvia l&apos;istanza del server.</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Gestione File Integrata</value>
   </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>Lavori</value>
+  </data>
+  <data name="Jobs &amp; System" xml:space="preserve">
+    <value>Lavori e sistema</value>
+  </data>
+  <data name="Kahla Administration" xml:space="preserve">
+    <value>Amministrazione Kahla</value>
+  </data>
+  <data name="Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions." xml:space="preserve">
+    <value>Gestisci account locali o sincronizzati con OIDC, assegna ruoli e verifica le autorizzazioni granulari.</value>
+  </data>
+  <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
+    <value>Gestisci utenti, ruoli, autorizzazioni, moderazione, impostazioni globali, attività in background e stato di salute del sistema per questo server Kahla.</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>I modelli vengono convalidati sia lato client che lato server in base alle annotazioni dei dati.</value>
+  </data>
+  <data name="Moderation &amp; Governance" xml:space="preserve">
+    <value>Moderazione e governance</value>
   </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>Supporto per più provider di database</value>
@@ -123,8 +156,17 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Supporto per Database Multipli</value>
   </data>
+  <data name="Open Kahla Chat" xml:space="preserve">
+    <value>Apri Kahla Chat</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Integrazione OpenID Connect</value>
+  </data>
+  <data name="Pending Reports" xml:space="preserve">
+    <value>Segnalazioni in attesa</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>Autorizzazioni</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>Autorizzazione RBAC</value>
@@ -132,11 +174,20 @@
   <data name="Read the document" xml:space="preserve">
     <value>Leggi il documento</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Segnalazioni</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Design Reattivo</value>
   </data>
+  <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
+    <value>Rivedi le segnalazioni di abusi e gestisci i metadati dei thread, le politiche di gruppo e la chiusura dei thread non conformi.</value>
+  </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Test di integrazione robusti</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Ruoli</value>
   </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Gestione dei compiti pianificati</value>
@@ -159,11 +210,23 @@
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Supporta sia le variabili d&apos;ambiente che le impostazioni basate sul database, con priorità automatica alle variabili d&apos;ambiente per sovrascritture senza interruzioni.</value>
   </data>
+  <data name="System" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>La barra di navigazione si adatta automaticamente in base ai ruoli e alle autorizzazioni dell&apos;utente.</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Questo è un progetto template, da cui iniziamo il viaggio...</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Thread</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Utenti</value>
+  </data>
+  <data name="Users &amp; Roles" xml:space="preserve">
+    <value>Utenti e ruoli</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Benvenuto</value>

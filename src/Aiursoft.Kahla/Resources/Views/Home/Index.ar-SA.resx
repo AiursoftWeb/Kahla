@@ -54,6 +54,9 @@
   <data name="Admin site included" xml:space="preserve">
     <value>موقع الإدارة مضمن</value>
   </data>
+  <data name="Aiursoft Kahla" xml:space="preserve">
+    <value>Aiursoft Kahla</value>
+  </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
@@ -276,6 +279,9 @@
   <data name="Documentation" xml:space="preserve">
     <value>التوثيق</value>
   </data>
+  <data name="Don&apos;t have an account?" xml:space="preserve">
+    <value>ليس لديك حساب؟</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>شريط التنقل الديناميكي</value>
   </data>
@@ -288,11 +294,20 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>اكتب اختبارات التكامل بسهولة باستخدام قواعد بيانات الذاكرة، وأنظمة ملفات مؤقتة، والمحاكاة المدمجة، ومحاكاة طلبات HTTP الحقيقية.</value>
   </data>
+  <data name="Email or Username" xml:space="preserve">
+    <value>البريد الإلكتروني أو اسم المستخدم</value>
+  </data>
   <data name="Enforced" xml:space="preserve">
     <value>مُطبَّق</value>
   </data>
   <data name="Enforced quality gate" xml:space="preserve">
     <value>بوابة جودة مفروضة</value>
+  </data>
+  <data name="Enter your email or username" xml:space="preserve">
+    <value>أدخل بريدك الإلكتروني أو اسم المستخدم</value>
+  </data>
+  <data name="Enter your password" xml:space="preserve">
+    <value>أدخل كلمة المرور الخاصة بك</value>
   </data>
   <data name="Enterprise C#" xml:space="preserve">
     <value>C# المؤسسي</value>
@@ -311,6 +326,9 @@
   </data>
   <data name="FAQ" xml:space="preserve">
     <value>الأسئلة الشائعة</value>
+  </data>
+  <data name="Fast, offline-first business messaging." xml:space="preserve">
+    <value>مراسلات تجارية سريعة تعتمد على العمل دون اتصال أولاً.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>اختبارات الميزات متاحة</value>
@@ -483,6 +501,9 @@
   <data name="Lint Check" xml:space="preserve">
     <value>فحص اللينت</value>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>رخصة MIT</value>
   </data>
@@ -588,6 +609,9 @@
   <data name="Out-of-the-box" xml:space="preserve">
     <value>جاهز للاستخدام فوراً</value>
   </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
   <data name="Permission discovery and sync" xml:space="preserve">
     <value>اكتشاف الصلاحيات ومزامنتها</value>
   </data>
@@ -647,6 +671,12 @@
   </data>
   <data name="Shift with confidence" xml:space="preserve">
     <value>انقل بثقة</value>
+  </data>
+  <data name="Sign in to your account to continue" xml:space="preserve">
+    <value>سجّل الدخول إلى حسابك للمتابعة</value>
+  </data>
+  <data name="Sign up" xml:space="preserve">
+    <value>سجّل الآن</value>
   </data>
   <data name="Simple &amp; Easy" xml:space="preserve">
     <value>بسيط وسهل</value>
@@ -770,6 +800,9 @@
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>مرحباً بك</value>
+  </data>
+  <data name="Welcome back!" xml:space="preserve">
+    <value>أهلاً بعودتك!</value>
   </data>
   <data name="What do I need to get started?" xml:space="preserve">
     <value>ماذا أحتاج للبدء؟</value>

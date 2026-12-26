@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Allow direct join without invitation" xml:space="preserve">
+    <value>Разрешить прямое вступление без приглашения</value>
+  </data>
+  <data name="Allow members to create soft invites" xml:space="preserve">
+    <value>Разрешить участникам создавать мягкие приглашения</value>
+  </data>
+  <data name="Allow members to list all members" xml:space="preserve">
+    <value>Разрешить участникам просматривать список всех участников</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Разрешить участникам отправлять сообщения</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Разрешить поиск по имени</value>
+  </data>
+  <data name="Avatar" xml:space="preserve">
+    <value>Аватар</value>
+  </data>
+  <data name="Back to Threads" xml:space="preserve">
+    <value>Назад к чатам</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Confirm Thread Dissolution" xml:space="preserve">
+    <value>Подтверждение закрытия треда</value>
+  </data>
+  <data name="Danger Zone" xml:space="preserve">
+    <value>Опасная зона</value>
+  </data>
+  <data name="Direct Message Thread" xml:space="preserve">
+    <value>Диалог</value>
+  </data>
+  <data name="Dissolve Thread" xml:space="preserve">
+    <value>Расформировать тред</value>
+  </data>
+  <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
+    <value>Удаление этого потока безвозвратно стирает запись потока, его раздел сообщений ArrayDb и все сохранённые вложения чата Vault.</value>
+  </data>
+  <data name="Group Policies" xml:space="preserve">
+    <value>Политики группы</value>
+  </data>
+  <data name="Group Thread" xml:space="preserve">
+    <value>Групповой чат</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Дата присоединения</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Последняя активность</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Участник</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Участники</value>
+  </data>
+  <data name="Members Roster" xml:space="preserve">
+    <value>Список участников</value>
+  </data>
+  <data name="Metadata-only governance view (message contents are private)." xml:space="preserve">
+    <value>Режим управления только метаданными (содержание сообщений конфиденциально).</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Замолчан</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Владелец</value>
+  </data>
+  <data name="Permanently Dissolve" xml:space="preserve">
+    <value>Удалить навсегда</value>
+  </data>
+  <data name="Related Reports" xml:space="preserve">
+    <value>Связанные отчёты</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Роль</value>
+  </data>
+  <data name="Save Policies" xml:space="preserve">
+    <value>Сохранить политики</value>
+  </data>
+  <data name="Stored Messages" xml:space="preserve">
+    <value>Сохранённые сообщения</value>
+  </data>
+  <data name="This action permanently removes" xml:space="preserve">
+    <value>Это действие безвозвратно удаляет</value>
+  </data>
+  <data name="along with its ArrayDb messages and Vault attachments. This cannot be undone." xml:space="preserve">
+    <value>вместе с его сообщениями ArrayDb и вложениями Vault. Это действие необратимо.</value>
+  </data>
+
+</root>

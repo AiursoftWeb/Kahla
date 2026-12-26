@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Allow direct join without invitation" xml:space="preserve">
+    <value>Tillåt direkt anslutning utan inbjudan</value>
+  </data>
+  <data name="Allow members to create soft invites" xml:space="preserve">
+    <value>Tillåt medlemmar att skapa mjuka inbjudningar</value>
+  </data>
+  <data name="Allow members to list all members" xml:space="preserve">
+    <value>Tillåt medlemmar att lista alla medlemmar</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Tillåt medlemmar att skicka meddelanden</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Tillåt sökning efter namn</value>
+  </data>
+  <data name="Avatar" xml:space="preserve">
+    <value>Avatar</value>
+  </data>
+  <data name="Back to Threads" xml:space="preserve">
+    <value>Tillbaka till trådar</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="Confirm Thread Dissolution" xml:space="preserve">
+    <value>Bekräfta upplösning av tråd</value>
+  </data>
+  <data name="Danger Zone" xml:space="preserve">
+    <value>Farligt område</value>
+  </data>
+  <data name="Direct Message Thread" xml:space="preserve">
+    <value>Direktpersonlig tråd</value>
+  </data>
+  <data name="Dissolve Thread" xml:space="preserve">
+    <value>Upplös tråd</value>
+  </data>
+  <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
+    <value>Att upplösa denna tråd raderar trådens post, dess ArrayDb-meddelandepartition och alla lagrade Vault-chattbilagor permanent.</value>
+  </data>
+  <data name="Group Policies" xml:space="preserve">
+    <value>Gruppolicyer</value>
+  </data>
+  <data name="Group Thread" xml:space="preserve">
+    <value>Gruppchatt</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Gick med</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Senaste aktivitet</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Medlem</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Medlemmar</value>
+  </data>
+  <data name="Members Roster" xml:space="preserve">
+    <value>Medlemslista</value>
+  </data>
+  <data name="Metadata-only governance view (message contents are private)." xml:space="preserve">
+    <value>Styrningsvy med endast metadata (meddelandens innehåll är privata).</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Tystad</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Ägare</value>
+  </data>
+  <data name="Permanently Dissolve" xml:space="preserve">
+    <value>Dissolva permanent</value>
+  </data>
+  <data name="Related Reports" xml:space="preserve">
+    <value>Relaterade rapporter</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Roll</value>
+  </data>
+  <data name="Save Policies" xml:space="preserve">
+    <value>Spara policyer</value>
+  </data>
+  <data name="Stored Messages" xml:space="preserve">
+    <value>Sparade meddelanden</value>
+  </data>
+  <data name="This action permanently removes" xml:space="preserve">
+    <value>Denna åtgärd tar bort</value>
+  </data>
+  <data name="along with its ArrayDb messages and Vault attachments. This cannot be undone." xml:space="preserve">
+    <value>samt dess ArrayDb-meddelanden och Vault-bifogade filer. Detta kan inte ångras.</value>
+  </data>
+
+</root>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Admin Only" xml:space="preserve">
+    <value>Sadece Yönetici</value>
+  </data>
+  <data name="All Threads" xml:space="preserve">
+    <value>Tüm Konular</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Sohbet Konuları</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Gösterge Paneli</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>Doğrudan</value>
+  </data>
+  <data name="Direct Messages" xml:space="preserve">
+    <value>Doğrudan Mesajlar</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filtrele</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="Group Threads" xml:space="preserve">
+    <value>Grup Konuları</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>Kimlik</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Sembol</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Son Etkinlik</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Üyeler</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>Mesajlar</value>
+  </data>
+  <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
+    <value>Grup ve doğrudan mesaj konuları için yalnızca meta verilerle yönetim. Özel mesaj içerikleri burada asla ifşa edilmez.</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="No threads matched your filter." xml:space="preserve">
+    <value>Filtrenizle eşleşen konum yok.</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Sahip</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Sayfa</value>
+  </data>
+  <data name="Policies" xml:space="preserve">
+    <value>Politikalar</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="Public Join" xml:space="preserve">
+    <value>Herkese Açık Katılım</value>
+  </data>
+  <data name="Search by thread name or ID..." xml:space="preserve">
+    <value>Konu adı veya kimliğine göre ara...</value>
+  </data>
+  <data name="Searchable" xml:space="preserve">
+    <value>Aranabilir</value>
+  </data>
+  <data name="Threads Directory" xml:space="preserve">
+    <value>Konuşma Dizini</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Görüntüle</value>
+  </data>
+
+</root>

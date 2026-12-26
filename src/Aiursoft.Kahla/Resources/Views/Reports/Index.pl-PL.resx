@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Abuse Reports" xml:space="preserve">
+    <value>Zgłoszenia nadużyć</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Akcje</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Pulpit</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Odrzuć</value>
+  </data>
+  <data name="Dismissed" xml:space="preserve">
+    <value>Odrzucone</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="No reports found for this filter." xml:space="preserve">
+    <value>Nie znaleziono zgłoszeń dla tego filtra.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Oczekujące</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>Powód</value>
+  </data>
+  <data name="Reopen" xml:space="preserve">
+    <value>Ponów</value>
+  </data>
+  <data name="Reported At" xml:space="preserve">
+    <value>Zgłoszono</value>
+  </data>
+  <data name="Reporter" xml:space="preserve">
+    <value>Zgłaszający</value>
+  </data>
+  <data name="Reports Queue" xml:space="preserve">
+    <value>Kolejka zgłoszeń</value>
+  </data>
+  <data name="Resolve" xml:space="preserve">
+    <value>Rozwiąż</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Rozwiązane</value>
+  </data>
+  <data name="Review and resolve user-submitted abuse reports. Private message contents are not displayed here." xml:space="preserve">
+    <value>Przeglądaj i rozstrzygaj zgłoszenia nadużyć przesłane przez użytkowników. Zawartość wiadomości prywatnych nie jest tutaj wyświetlana.</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Target User" xml:space="preserve">
+    <value>Użytkownik docelowy</value>
+  </data>
+  <data name="Thread" xml:space="preserve">
+    <value>Wątek</value>
+  </data>
+
+</root>

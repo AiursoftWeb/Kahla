@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>إجراءات</value>
+  </data>
+  <data name="Admin Only" xml:space="preserve">
+    <value>للمشرفين فقط</value>
+  </data>
+  <data name="All Threads" xml:space="preserve">
+    <value>جميع المحادثات</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>الحوارات</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة المعلومات</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>مباشر</value>
+  </data>
+  <data name="Direct Messages" xml:space="preserve">
+    <value>الرسائل المباشرة</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>مجموعة</value>
+  </data>
+  <data name="Group Threads" xml:space="preserve">
+    <value>المجموعات</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>المعرّف</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>الأيقونة</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>آخر نشاط</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>الأعضاء</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>الرسائل</value>
+  </data>
+  <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
+    <value>إدارة المعطيات الوصفية فقط لخيطي الرسائل الجماعية والرسائل المباشرة. لا يتم الكشف عن محتوى الرسائل الخاصة هنا أبدًا.</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="No threads matched your filter." xml:space="preserve">
+    <value>لا توجد خيوط تطابق مرشحك.</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>المالك</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>صفحة</value>
+  </data>
+  <data name="Policies" xml:space="preserve">
+    <value>السياسات</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="Public Join" xml:space="preserve">
+    <value>انضمام عام</value>
+  </data>
+  <data name="Search by thread name or ID..." xml:space="preserve">
+    <value>البحث باسم الخيط أو المعرف...</value>
+  </data>
+  <data name="Searchable" xml:space="preserve">
+    <value>قابل للبحث</value>
+  </data>
+  <data name="Threads Directory" xml:space="preserve">
+    <value>دليل الخيوط</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+
+</root>
