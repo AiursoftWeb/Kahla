@@ -6,8 +6,10 @@ using Aiursoft.AiurProtocol.Models;
 using Aiursoft.ArrayDb.Partitions;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
+using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Services.Push;
+using Microsoft.Extensions.Logging.Abstractions;
 using Newtonsoft.Json;
 
 namespace Aiursoft.Kahla.Tests.IntegrationTests;
@@ -554,5 +556,165 @@ public class KahlaMessagesAndWebSocketTests : TestBase
         var result = await aliceWs.ReceiveAsync(readBuffer, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(5));
         Assert.AreEqual(WebSocketMessageType.Close, result.MessageType);
         Assert.AreEqual(WebSocketCloseStatus.MessageTooBig, result.CloseStatus);
+    }
+
+    [TestMethod]
+    public async Task IdempotentMessageAppendDeduplicatesRestWsMixedBatchesPerSenderAndAcrossRestart()
+    {
+        using var alice = await CreateUserSessionAsync("idemp_a");
+        using var bob = await CreateUserSessionAsync("idemp_b");
+
+        var groupA = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Idemp A" }));
+        var groupB = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Idemp B" }));
+        await SoftInviteAndJoinAsync(alice, bob, groupA.Id);
+
+        using var aliceWs = await ConnectWebSocketAsync(alice);
+        using var bobWs = await ConnectWebSocketAsync(bob);
+
+        await SendWsFrameAsync(aliceWs, new WsClientFrame { Type = WsFrameTypes.Subscribe, ThreadId = groupA.Id, Take = 50 });
+        Assert.AreEqual(WsFrameTypes.Subscribed, (await ReceiveWsFrameAsync(aliceWs)).Type);
+        await SendWsFrameAsync(bobWs, new WsClientFrame { Type = WsFrameTypes.Subscribe, ThreadId = groupA.Id, Take = 50 });
+        Assert.AreEqual(WsFrameTypes.Subscribed, (await ReceiveWsFrameAsync(bobWs)).Type);
+
+        // 1. REST send G1, then REST retry G1 -> same offset 0, TotalCount stays 1, original content preserved
+        var g1 = Guid.NewGuid().ToString("D");
+        var firstRest = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{groupA.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Id = g1, Content = "Original G1", Ats = [bob.UserId] }]
+            }));
+        Assert.AreEqual(Code.JobDone, firstRest.Code);
+        Assert.AreEqual(0, firstRest.StartOffset);
+        Assert.AreEqual(1, firstRest.TotalCount);
+        Assert.AreEqual(0, (await ReceiveWsFrameAsync(aliceWs)).StartOffset);
+        Assert.AreEqual(0, (await ReceiveWsFrameAsync(bobWs)).StartOffset);
+
+        var retryRest = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{groupA.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Id = g1, Content = "Mutated retry G1" }]
+            }));
+        Assert.AreEqual(Code.JobDone, retryRest.Code);
+        Assert.AreEqual(0, retryRest.StartOffset);
+        Assert.AreEqual(1, retryRest.TotalCount);
+        Assert.HasCount(1, retryRest.Messages);
+        Assert.AreEqual(0, retryRest.Messages[0].Offset);
+        Assert.AreEqual("Original G1", retryRest.Messages[0].Content);
+
+        // 2. WS pure duplicate push while subscribed to active thread -> Alice reconciled directly, Bob receives zero duplicate broadcast
+        await SendWsFrameAsync(aliceWs, new WsClientFrame
+        {
+            Type = WsFrameTypes.Push,
+            ThreadId = groupA.Id,
+            Commits = [new PushMessageCommitInput { Id = g1, Content = "WS retry G1" }]
+        });
+        var aliceDupAck = await ReceiveWsFrameAsync(aliceWs);
+        Assert.AreEqual(WsFrameTypes.Messages, aliceDupAck.Type);
+        Assert.AreEqual(1, aliceDupAck.TotalCount);
+        Assert.IsNotNull(aliceDupAck.Messages);
+        Assert.HasCount(1, aliceDupAck.Messages);
+        Assert.AreEqual(g1, aliceDupAck.Messages[0].Id);
+        Assert.AreEqual(0, aliceDupAck.Messages[0].Offset);
+        Assert.AreEqual("Original G1", aliceDupAck.Messages[0].Content);
+
+        // Confirm Bob received no duplicate frame before pong
+        await SendWsFrameAsync(bobWs, new WsClientFrame { Type = WsFrameTypes.Ping });
+        Assert.AreEqual(WsFrameTypes.Pong, (await ReceiveWsFrameAsync(bobWs)).Type);
+
+        // 3. WS pure duplicate push while viewing Group B -> Alice still reconciled directly
+        await SendWsFrameAsync(aliceWs, new WsClientFrame { Type = WsFrameTypes.Subscribe, ThreadId = groupB.Id, Take = 50 });
+        Assert.AreEqual(WsFrameTypes.Subscribed, (await ReceiveWsFrameAsync(aliceWs)).Type);
+        await SendWsFrameAsync(aliceWs, new WsClientFrame
+        {
+            Type = WsFrameTypes.Push,
+            ThreadId = groupA.Id,
+            Commits = [new PushMessageCommitInput { Id = g1, Content = "Background retry G1" }]
+        });
+        var aliceBgAck = await ReceiveWsFrameAsync(aliceWs);
+        Assert.AreEqual(WsFrameTypes.Messages, aliceBgAck.Type);
+        Assert.AreEqual(0, aliceBgAck.Messages![0].Offset);
+        Assert.AreEqual(1, aliceBgAck.TotalCount);
+
+        // Switch Alice back to Group A
+        await SendWsFrameAsync(aliceWs, new WsClientFrame { Type = WsFrameTypes.Subscribe, ThreadId = groupA.Id, Take = 50 });
+        Assert.AreEqual(WsFrameTypes.Subscribed, (await ReceiveWsFrameAsync(aliceWs)).Type);
+
+        // 4. Mixed batch [G1 (existing), G2 (new), G2 (intra-batch dup)] -> ONLY G2 appended once at offset 1
+        var g2 = Guid.NewGuid().ToString("D");
+        await SendWsFrameAsync(aliceWs, new WsClientFrame
+        {
+            Type = WsFrameTypes.Push,
+            ThreadId = groupA.Id,
+            Commits =
+            [
+                new PushMessageCommitInput { Id = g1, Content = "Dup G1" },
+                new PushMessageCommitInput { Id = g2, Content = "New G2" },
+                new PushMessageCommitInput { Id = g2, Content = "Intra-batch dup G2" }
+            ]
+        });
+
+        var bobG2 = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(WsFrameTypes.Messages, bobG2.Type);
+        Assert.AreEqual(2, bobG2.TotalCount);
+        Assert.IsNotNull(bobG2.Messages);
+        Assert.HasCount(1, bobG2.Messages);
+        Assert.AreEqual(g2, bobG2.Messages[0].Id);
+        Assert.AreEqual(1, bobG2.Messages[0].Offset);
+        Assert.AreEqual("New G2", bobG2.Messages[0].Content);
+
+        // Alice receives broadcast for G2 plus direct reconciliation frame for deduplicated G1 (and intra-batch dup G2)
+        var aliceMixed1 = await ReceiveWsFrameAsync(aliceWs);
+        var aliceMixed2 = await ReceiveWsFrameAsync(aliceWs);
+        var seenOffsets = new[] { aliceMixed1, aliceMixed2 }
+            .SelectMany(f => f.Messages!)
+            .Select(m => (m.Id, m.Offset))
+            .ToHashSet();
+        Assert.IsTrue(seenOffsets.Contains((g1, 0)));
+        Assert.IsTrue(seenOffsets.Contains((g2, 1)));
+
+        // 5. Per-sender isolation: Bob sending Alice's G1 GUID must NOT deduplicate against Alice's commit
+        var bobSameGuid = await ReadProtocolAsync<SendMessageResponse>(
+            await bob.Client.PostAsJsonAsync($"/api/messages/{groupA.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Id = g1, Content = "Bob reusing G1 guid" }]
+            }));
+        Assert.AreEqual(Code.JobDone, bobSameGuid.Code);
+        Assert.AreEqual(2, bobSameGuid.StartOffset);
+        Assert.AreEqual(3, bobSameGuid.TotalCount);
+        Assert.AreEqual("Bob reusing G1 guid", bobSameGuid.Messages[0].Content);
+
+        // 6. Cold-start restart warm-up: fresh MessageStorageService on same directory deduplicates G1 from tail
+        var storageRoot = Path.GetDirectoryName(GetService<MessageStorageService>().StorageDirectory)!;
+        await Server!.StopAsync();
+
+        var freshConfig = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["Storage:Path"] = storageRoot })
+            .Build();
+        await using var freshStorage = new MessageStorageService(
+            new StorageRootPathProvider(freshConfig),
+            NullLogger<MessageStorageService>.Instance);
+
+        var coldRetry = await freshStorage.AppendIdempotentAsync(
+            groupA.Id,
+            alice.UserId,
+            [
+                new MessageInDatabaseEntity
+                {
+                    PartitionId = groupA.Id,
+                    MessageId = Guid.Parse(g1),
+                    SenderIdBytes = MessageInDatabaseEntity.EncodeSenderId(alice.UserId),
+                    SendTime = DateTime.UtcNow,
+                    PreviewBytes = MessageInDatabaseEntity.EncodePreview("After restart"),
+                    Content = "After restart"
+                }
+            ]);
+        Assert.AreEqual(0, coldRetry.NewlyAppendedCount);
+        Assert.AreEqual(1, coldRetry.DeduplicatedCount);
+        Assert.AreEqual(3, coldRetry.TotalCount);
+        Assert.IsTrue(coldRetry.Outcomes[0].WasDeduplicated);
+        Assert.AreEqual(0, coldRetry.Outcomes[0].Offset);
+        Assert.AreEqual("Original G1", coldRetry.Outcomes[0].Entity.Content);
     }
 }

@@ -22,14 +22,19 @@ Each thread's synchronization state tracks two logical boundaries:
 ## Workflows
 
 ### 1. Sending a Message (Optimistic Local Commit)
-1. Client generates a UUID v4 **`id`** and appends the commit to the persistent `outbox` in IndexedDB.
+1. Client generates a UUID v4 **`id`** and persists the commit to IndexedDB `outbox` with status **`pending`** (never pre-marked as in-flight).
 2. The UI immediately renders the pending message at the bottom of the active thread (zero network wait).
-3. `LastPushed` does not advance until a send attempt begins.
+3. Items are only eligible for push after their initial IndexedDB write finishes, eliminating any delete-before-put resurrection race.
 
-### 2. Pushing to Server (Sync Up)
-1. When online, the sync worker iterates pending commits in `outbox` starting after `LastPushed`.
-2. Commits are sent in batches over the single user-level multiplexed WebSocket (`/api/ws`, frame `type: "push"`) or via `POST /api/messages/{threadId}`.
-3. If the socket drops before confirmation, unconfirmed commits remain in `outbox` and are retried automatically upon reconnect.
+### 2. Pushing to Server (Strict `LastPushed` Frontier & Chunking)
+1. Only **`pending`** commits (strictly after `LastPushed`) are transmitted over `/api/ws` (frame `type: "push"`) in bounded chunks (`<= 50` commits and `<= 48 KB` estimated payload per frame).
+2. Immediately upon synchronous `ws.send(...)`, transmitted items advance to in-memory status **`sending`** (moving `LastPushed` forward without writing `'sending'` to IndexedDB). Rapid back-to-back sends never re-push already in-flight commits.
+3. On WebSocket disconnect or page reload, any remaining in-flight **`sending`** items reset to **`pending`** (pulling `LastPushed` back to the last confirmed boundary). For the active thread, flushing waits until the `subscribe` catch-up frame finishes reconciling any half-open commits that already reached the server.
+
+### 2b. Server-Side O(1) Bounded Idempotency
+- Per thread, `MessageStorageService` maintains an in-memory bounded FIFO ring of the most recent **`128`** `(MessageId, SenderId) -> offset` entries (capped at `2048` active threads), warmed lazily on cold start from at most the last `128` records in ArrayDb.
+- Retries matching an existing `(MessageId, SenderId)` (including intra-batch duplicates and retries after a container restart) return the original authoritative `offset` without appending duplicate records, re-broadcasting to viewers, or re-triggering Web Push.
+- Pure duplicate retries and mixed batches still reconcile the sender socket directly with the existing `offset`.
 
 ### 3. Pulling from Server (Sync Down & Reordering)
 When confirmed commits arrive from the server (live `messages` frame or `subscribed` catch-up slice):

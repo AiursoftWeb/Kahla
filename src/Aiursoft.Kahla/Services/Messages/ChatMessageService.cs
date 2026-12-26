@@ -16,7 +16,20 @@ public sealed record SendMessagesResult(
     string Message,
     int StartOffset,
     int TotalCount,
-    List<ChatMessageCommit> Messages);
+    List<ChatMessageCommit> Messages,
+    List<ChatMessageCommit> DeduplicatedMessages,
+    int NewlyAppendedCount)
+{
+    public SendMessagesResult(
+        Code code,
+        string message,
+        int startOffset,
+        int totalCount,
+        List<ChatMessageCommit> messages)
+        : this(code, message, startOffset, totalCount, messages, [], 0)
+    {
+    }
+}
 
 public sealed record ReadMessagesResult(
     Code Code,
@@ -174,7 +187,6 @@ public class ChatMessageService(
 
         var senderBytes = MessageInDatabaseEntity.EncodeSenderId(currentUserId);
         var entities = new MessageInDatabaseEntity[inputs.Count];
-        var mentionedUserIds = new HashSet<string>(StringComparer.Ordinal);
         var nowUtc = DateTime.UtcNow;
 
         for (var i = 0; i < inputs.Count; i++)
@@ -233,7 +245,6 @@ public class ChatMessageService(
                     if (seen.Add(trimmedAt))
                     {
                         normalizedAts.Add(trimmedAt);
-                        mentionedUserIds.Add(trimmedAt);
                     }
                 }
             }
@@ -252,75 +263,104 @@ public class ChatMessageService(
             };
         }
 
-        // Persist atomically under per-thread SemaphoreSlim; lock is released before broadcasting over network.
-        var (startOffset, totalCount) = await messageStorage.AppendAsync(threadId, entities, cancellationToken);
+        // Persist atomically under per-thread SemaphoreSlim with O(1) bounded MessageId idempotency deduplication;
+        // lock is released before broadcasting over network.
+        var appendResult = await messageStorage.AppendIdempotentAsync(threadId, currentUserId, entities, cancellationToken);
 
-        if (totalCount > myRelation.ReadMessageIndex)
+        if (appendResult.TotalCount > myRelation.ReadMessageIndex)
         {
-            myRelation.ReadMessageIndex = totalCount;
+            myRelation.ReadMessageIndex = appendResult.TotalCount;
             await dbContext.SaveChangesAsync(cancellationToken);
         }
 
         var sender = myRelation.User;
         var senderAvatarUrl = $"{storageService.RelativePathToInternetUrl(sender.AvatarRelativePath, httpContext)}?w=128&square=true";
-        var commits = new List<ChatMessageCommit>(entities.Length);
-        for (var i = 0; i < entities.Length; i++)
+        var allCommits = new List<ChatMessageCommit>(appendResult.Outcomes.Count);
+        var newlyAppendedCommits = new List<ChatMessageCommit>(appendResult.NewlyAppendedCount);
+        var deduplicatedCommits = new List<ChatMessageCommit>(appendResult.DeduplicatedCount);
+        var newMentionedUserIds = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (var outcome in appendResult.Outcomes)
         {
-            var e = entities[i];
-            commits.Add(new ChatMessageCommit
+            var e = outcome.Entity;
+            var ats = e.GetAts();
+            var commit = new ChatMessageCommit
             {
                 Id = e.MessageId.ToString("D"),
-                Offset = startOffset + i,
+                Offset = outcome.Offset,
                 ThreadId = threadId,
                 SenderId = currentUserId,
                 SenderDisplayName = sender.DisplayName,
                 SenderAvatarUrl = senderAvatarUrl,
                 Content = e.Content,
                 Preview = e.GetPreview(),
-                Ats = e.GetAts(),
+                Ats = ats,
                 Flags = e.Flags,
                 SendTime = e.GetSendTimeUtc()
-            });
-        }
-
-        await realtimeHub.BroadcastNewMessagesAsync(
-            threadId,
-            memberUserIds,
-            startOffset,
-            totalCount,
-            commits,
-            mentionedUserIds);
-
-        var offlineRecipientIds = memberRelations
-            .Where(r => r.UserId != currentUserId && !r.Muted && !realtimeHub.IsUserOnline(r.UserId))
-            .Select(r => r.UserId)
-            .ToList();
-        if (offlineRecipientIds.Count > 0)
-        {
-            var hasDevices = false;
-            foreach (var chunk in offlineRecipientIds.Chunk(200))
+            };
+            allCommits.Add(commit);
+            if (outcome.WasDeduplicated)
             {
-                if (await dbContext.Devices
-                        .AsNoTracking()
-                        .AnyAsync(d => chunk.Contains(d.OwnerId), cancellationToken))
+                deduplicatedCommits.Add(commit);
+            }
+            else
+            {
+                newlyAppendedCommits.Add(commit);
+                foreach (var atUserId in ats)
                 {
-                    hasDevices = true;
-                    break;
+                    newMentionedUserIds.Add(atUserId);
                 }
             }
+        }
 
-            if (hasDevices)
+        if (newlyAppendedCommits.Count > 0)
+        {
+            await realtimeHub.BroadcastNewMessagesAsync(
+                threadId,
+                memberUserIds,
+                newlyAppendedCommits[0].Offset,
+                appendResult.TotalCount,
+                newlyAppendedCommits,
+                newMentionedUserIds);
+
+            var offlineRecipientIds = memberRelations
+                .Where(r => r.UserId != currentUserId && !r.Muted && !realtimeHub.IsUserOnline(r.UserId))
+                .Select(r => r.UserId)
+                .ToList();
+            if (offlineRecipientIds.Count > 0)
             {
-                var pushTitle = thread.IsDirectMessage ? sender.DisplayName : thread.Name;
-                var pushPreview = commits[^1].Preview;
-                var pushBody = thread.IsDirectMessage
-                    ? pushPreview
-                    : $"{sender.DisplayName}: {pushPreview}";
-                DispatchOfflinePush(offlineRecipientIds, threadId, pushTitle, pushBody);
+                var hasDevices = false;
+                foreach (var chunk in offlineRecipientIds.Chunk(200))
+                {
+                    if (await dbContext.Devices
+                            .AsNoTracking()
+                            .AnyAsync(d => chunk.Contains(d.OwnerId), cancellationToken))
+                    {
+                        hasDevices = true;
+                        break;
+                    }
+                }
+
+                if (hasDevices)
+                {
+                    var pushTitle = thread.IsDirectMessage ? sender.DisplayName : thread.Name;
+                    var pushPreview = newlyAppendedCommits[^1].Preview;
+                    var pushBody = thread.IsDirectMessage
+                        ? pushPreview
+                        : $"{sender.DisplayName}: {pushPreview}";
+                    DispatchOfflinePush(offlineRecipientIds, threadId, pushTitle, pushBody);
+                }
             }
         }
 
-        return new SendMessagesResult(Code.JobDone, "Messages sent.", startOffset, totalCount, commits);
+        return new SendMessagesResult(
+            Code.JobDone,
+            "Messages sent.",
+            appendResult.StartOffset,
+            appendResult.TotalCount,
+            allCommits,
+            deduplicatedCommits,
+            newlyAppendedCommits.Count);
     }
 
     private void DispatchOfflinePush(

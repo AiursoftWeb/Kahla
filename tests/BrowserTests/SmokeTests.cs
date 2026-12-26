@@ -601,6 +601,138 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task DoublePointerStrictLastPushedAndDisconnectRetryFlow()
+    {
+        await Page.AddInitScriptAsync("""
+            (() => {
+              const OriginalWebSocket = window.WebSocket;
+              const nativeOnMessage = Object.getOwnPropertyDescriptor(OriginalWebSocket.prototype, 'onmessage');
+              window.__kahlaWsPushes = [];
+              window.__kahlaHoldMessages = false;
+              window.__kahlaHeldFrames = [];
+              window.__kahlaActiveSocket = null;
+              window.__kahlaSubscribedCount = 0;
+              window.__kahlaReleaseMessages = () => {
+                window.__kahlaHoldMessages = false;
+                const queue = window.__kahlaHeldFrames.splice(0);
+                for (const item of queue) {
+                  item.handler(item.event);
+                }
+              };
+              window.__kahlaForceWsDrop = () => {
+                if (window.__kahlaActiveSocket) {
+                  window.__kahlaActiveSocket.close(4001, 'Simulated tunnel drop');
+                }
+              };
+
+              class WrappedWebSocket extends OriginalWebSocket {
+                constructor(url, protocols) {
+                  super(url, protocols);
+                  this.__isKahlaWs = typeof url === 'string' && url.includes('/api/ws');
+                  if (this.__isKahlaWs) {
+                    window.__kahlaActiveSocket = this;
+                    const socket = this;
+                    socket.__origOnMessage = null;
+                    Object.defineProperty(socket, 'onmessage', {
+                      configurable: true,
+                      get() {
+                        return socket.__origOnMessage;
+                      },
+                      set(fn) {
+                        socket.__origOnMessage = fn;
+                        nativeOnMessage.set.call(socket, (event) => {
+                          if (typeof event.data === 'string') {
+                            try {
+                              const parsed = JSON.parse(event.data);
+                              if (parsed.type === 'subscribed') {
+                                window.__kahlaSubscribedCount++;
+                              }
+                              if (window.__kahlaHoldMessages && parsed.type === 'messages') {
+                                window.__kahlaHeldFrames.push({ handler: fn, event });
+                                return;
+                              }
+                            } catch {}
+                          }
+                          if (typeof fn === 'function') {
+                            fn(event);
+                          }
+                        });
+                      }
+                    });
+                  }
+                }
+
+                send(data) {
+                  if (this.__isKahlaWs && typeof data === 'string') {
+                    try {
+                      const parsed = JSON.parse(data);
+                      if (parsed.type === 'push') {
+                        window.__kahlaWsPushes.push(parsed);
+                      }
+                    } catch {}
+                  }
+                  return super.send(data);
+                }
+              }
+
+              window.WebSocket = WrappedWebSocket;
+            })();
+            """);
+
+        await NavigateAsync("/");
+        var email = $"dp-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(email);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await Page.Locator("#btn-new-group").ClickAsync();
+        await Page.Locator("#new-group-name-input").FillAsync("Double Pointer Test");
+        await Page.Locator("#btn-create-group-submit").ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Double Pointer Test");
+        await Page.WaitForFunctionAsync("() => window.__kahlaSubscribedCount >= 1");
+
+        // Hold server 'messages' confirmations so Rapid A stays in-flight while Rapid B is sent
+        await Page.EvaluateAsync("() => { window.__kahlaHoldMessages = true; }");
+
+        var composer = Page.Locator("#chat-composer-input");
+        await composer.FillAsync("Rapid A");
+        await composer.PressAsync("Enter");
+        await Expect(Page.Locator("[data-status='sending']")).ToHaveCountAsync(1);
+
+        await composer.FillAsync("Rapid B");
+        await composer.PressAsync("Enter");
+        await Expect(Page.Locator("[data-status='sending']")).ToHaveCountAsync(2);
+
+        var pushLengths = await Page.EvaluateAsync<int[]>(
+            "() => window.__kahlaWsPushes.map(p => (p.commits || []).length)");
+        Assert.HasCount(2, pushLengths, "Expected two separate push frames for Rapid A and Rapid B.");
+        Assert.AreEqual(1, pushLengths[0], "First push should contain only Rapid A.");
+        Assert.AreEqual(1, pushLengths[1], "Second push must contain only Rapid B (strict LastPushed).");
+
+        await Page.EvaluateAsync("() => window.__kahlaReleaseMessages()");
+        await Expect(Page.Locator("[data-offset='0']")).ToContainTextAsync("Rapid A");
+        await Expect(Page.Locator("[data-offset='1']")).ToContainTextAsync("Rapid B");
+        await Expect(Page.Locator("[data-outbox-id]")).ToHaveCountAsync(0);
+
+        // Simulate tunnel drop while Tunnel C is in-flight -> must reset to 'pending' and auto-retry once on reconnect
+        await Page.EvaluateAsync("() => { window.__kahlaHoldMessages = true; }");
+        await composer.FillAsync("Tunnel C");
+        await composer.PressAsync("Enter");
+        await Expect(Page.Locator("[data-status='sending']")).ToHaveCountAsync(1);
+
+        await Page.EvaluateAsync("() => window.__kahlaForceWsDrop()");
+        await Expect(Page.Locator("[data-status='pending']")).ToHaveCountAsync(1);
+
+        await Page.EvaluateAsync("() => window.__kahlaReleaseMessages()");
+        await Expect(Page.Locator("[data-offset='2']")).ToContainTextAsync("Tunnel C", new() { Timeout = 10000 });
+        await Expect(Page.Locator("[data-offset]")).ToHaveCountAsync(3);
+        await Expect(Page.Locator("[data-outbox-id]")).ToHaveCountAsync(0);
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();
