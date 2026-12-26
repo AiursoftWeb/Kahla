@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -8,13 +8,15 @@ import {
   ThreadPublicView,
   UserPublicView
 } from '../../core/models/api.models';
+import { MessageEnvelopeV2 } from '../../core/protocol/message-protocol';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
+import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component';
 
 @Component({
   selector: 'kahla-contacts-page',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, KahlaThreadAvatarComponent],
   template: `
     <div id="view-contacts" class="page-wrap">
       <header class="kahla-topbar kahla-topbar-float">
@@ -158,6 +160,9 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
                   <button type="button" class="btn btn-sm btn-primary" (click)="startDirect(contact.user.id)">
                     Message
                   </button>
+                  <button type="button" class="btn btn-sm" (click)="openShareContact(contact.user)">
+                    Share
+                  </button>
                   <button type="button" class="btn btn-sm btn-ghost" (click)="removeContact(contact.user.id)">
                     Remove
                   </button>
@@ -190,6 +195,45 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
         </div>
       </div>
     </div>
+
+    @if (sharingContact(); as contact) {
+      <div class="modal-backdrop" (click)="sharingContact.set(null)">
+        <div class="modal-card popup-menu" (click)="$event.stopPropagation()">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <h3 style="margin: 0; font-size: 16.5px;">Share {{ contact.displayName }}</h3>
+            <button type="button" class="btn btn-sm btn-ghost" (click)="sharingContact.set(null)">&times;</button>
+          </div>
+          <input
+            class="input"
+            type="search"
+            [ngModel]="shareFilter()"
+            (ngModelChange)="shareFilter.set($event)"
+            placeholder="Search conversation..."
+            style="margin: 10px 0;"
+          />
+          <div class="share-list">
+            @for (t of shareThreads(); track t.id) {
+              <button
+                type="button"
+                class="share-row"
+                (click)="sendContactCard(t.id, t.name, contact)"
+              >
+                <kahla-thread-avatar
+                  [iconUrl]="t.iconUrl"
+                  [name]="t.name"
+                  [isDirectMessage]="t.isDirectMessage"
+                  [hasCustomIcon]="!!t.hasCustomIcon"
+                  [memberAvatarUrls]="t.memberAvatarUrls ?? []"
+                  [size]="36"
+                />
+                <span class="truncate" style="flex: 1; text-align: left; font-weight: 500;">{{ t.name }}</span>
+                <span class="btn btn-sm btn-primary">Send</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    }
   `,
   styles: [`
     :host {
@@ -250,6 +294,30 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
       flex-wrap: wrap;
     }
 
+    .share-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .share-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+    }
+
+    .share-row:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-subtle);
+    }
+
     @media (max-width: 768px) {
       .close-icon-desktop {
         display: none;
@@ -278,6 +346,44 @@ export class ContactsPageComponent implements OnInit {
   readonly inspectingInvite = signal(false);
   readonly completingInvite = signal(false);
   readonly invitePreview = signal<SoftInvitePreviewResponse | null>(null);
+  readonly sharingContact = signal<UserPublicView | null>(null);
+  readonly shareFilter = signal('');
+
+  readonly shareThreads = computed(() => {
+    const q = this.shareFilter().trim().toLowerCase();
+    const list = this.store.threads();
+    if (!q) return list;
+    return list.filter((t) => t.name.toLowerCase().includes(q));
+  });
+
+  openShareContact(user: UserPublicView): void {
+    this.shareFilter.set('');
+    this.sharingContact.set(user);
+  }
+
+  async sendContactCard(threadId: number, threadName: string, contact: UserPublicView): Promise<void> {
+    try {
+      const envelope: MessageEnvelopeV2 = {
+        version: 2,
+        preview: `[Contact] ${contact.displayName}`,
+        segments: [
+          {
+            type: 'contact-card',
+            content: {
+              userid: contact.id,
+              name: contact.displayName,
+              avatar: contact.avatarUrl
+            }
+          }
+        ]
+      };
+      await this.store.sendMessage(threadId, envelope);
+      this.sharingContact.set(null);
+      this.store.showToast(`Shared ${contact.displayName} to ${threadName}.`);
+    } catch {
+      this.store.showToast('Failed to share contact card.');
+    }
+  }
 
   ngOnInit(): void {
     void this.loadLists();

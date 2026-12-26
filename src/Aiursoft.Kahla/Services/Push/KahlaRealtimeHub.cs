@@ -179,6 +179,14 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
     private readonly Dictionary<string, HashSet<KahlaWebSocketSession>> _sessionsByUser = new();
     private readonly Dictionary<int, HashSet<KahlaWebSocketSession>> _sessionsByThread = new();
 
+    public bool IsUserOnline(string userId)
+    {
+        lock (_routingLock)
+        {
+            return _sessionsByUser.TryGetValue(userId, out var sessions) && sessions.Count > 0;
+        }
+    }
+
     public static string SerializeFrame(WsServerFrame frame) =>
         JsonConvert.SerializeObject(frame, WireJsonSettings);
 

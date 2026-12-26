@@ -35,7 +35,9 @@ public class ChatMessageService(
     TemplateDbContext dbContext,
     MessageStorageService messageStorage,
     KahlaRealtimeHub realtimeHub,
-    StorageService storageService) : IScopedDependency
+    StorageService storageService,
+    IServiceScopeFactory scopeFactory,
+    ILogger<ChatMessageService> logger) : IScopedDependency
 {
     public const int DefaultPageSize = 50;
     public const int MaxBatchCommits = 50;
@@ -147,11 +149,12 @@ public class ChatMessageService(
             return new SendMessagesResult(Code.Unauthorized, "Only thread administrators can send messages in this thread.", 0, 0, []);
         }
 
-        var memberUserIds = await dbContext.UserThreadRelations
+        var memberRelations = await dbContext.UserThreadRelations
             .AsNoTracking()
             .Where(r => r.ThreadId == threadId)
-            .Select(r => r.UserId)
+            .Select(r => new { r.UserId, r.Muted })
             .ToListAsync(cancellationToken);
+        var memberUserIds = memberRelations.Select(r => r.UserId).ToList();
 
         if (thread.IsDirectMessage)
         {
@@ -287,7 +290,82 @@ public class ChatMessageService(
             commits,
             mentionedUserIds);
 
+        var offlineRecipientIds = memberRelations
+            .Where(r => r.UserId != currentUserId && !r.Muted && !realtimeHub.IsUserOnline(r.UserId))
+            .Select(r => r.UserId)
+            .ToList();
+        if (offlineRecipientIds.Count > 0)
+        {
+            var hasDevices = await dbContext.Devices
+                .AsNoTracking()
+                .AnyAsync(d => offlineRecipientIds.Contains(d.OwnerId), cancellationToken);
+            if (hasDevices)
+            {
+                var pushTitle = thread.IsDirectMessage ? sender.DisplayName : thread.Name;
+                var pushPreview = commits[^1].Preview;
+                var pushBody = thread.IsDirectMessage
+                    ? pushPreview
+                    : $"{sender.DisplayName}: {pushPreview}";
+                DispatchOfflinePush(offlineRecipientIds, threadId, pushTitle, pushBody);
+            }
+        }
+
         return new SendMessagesResult(Code.JobDone, "Messages sent.", startOffset, totalCount, commits);
+    }
+
+    private void DispatchOfflinePush(
+        List<string> offlineRecipientIds,
+        int threadId,
+        string title,
+        string body)
+    {
+        var payload = System.Text.Json.JsonSerializer.Serialize(new
+        {
+            title,
+            body,
+            threadId
+        });
+
+        _ = Task.Run(async () =>
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            try
+            {
+                await using var scope = scopeFactory.CreateAsyncScope();
+                var scopedDb = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+                var vapid = scope.ServiceProvider.GetRequiredService<VapidKeyService>();
+                var pushSender = scope.ServiceProvider.GetRequiredService<WebPushSenderService>();
+
+                var devices = await scopedDb.Devices
+                    .Where(d => offlineRecipientIds.Contains(d.OwnerId))
+                    .ToListAsync(cts.Token);
+                if (devices.Count == 0)
+                {
+                    return;
+                }
+
+                var (pub, priv) = await vapid.GetKeyPairAsync();
+                var dead = new List<Device>();
+                foreach (var device in devices)
+                {
+                    var outcome = await pushSender.SendAsync(device, payload, pub, priv, cts.Token);
+                    if (outcome == WebPushSendOutcome.Gone)
+                    {
+                        dead.Add(device);
+                    }
+                }
+
+                if (dead.Count > 0)
+                {
+                    scopedDb.Devices.RemoveRange(dead);
+                    await scopedDb.SaveChangesAsync(cts.Token);
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "Offline Web Push dispatch failed for thread {ThreadId}.", threadId);
+            }
+        });
     }
 
     public async Task<MarkReadResult> MarkReadAsync(

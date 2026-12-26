@@ -339,6 +339,83 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task ConsumerForwardGalleryShareTargetAndDrawerTagsFlow()
+    {
+        await NavigateAsync("/");
+        var email = $"stage8-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(email);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        // Create Source Group
+        await Page.Locator("#btn-new-group").ClickAsync();
+        await Page.Locator("#new-group-name-input").FillAsync("Gallery Source");
+        await Page.Locator("#btn-create-group-submit").ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Gallery Source");
+        var sourceThreadId = int.Parse(Regex.Match(Page.Url, @"/conversations/(\d+)").Groups[1].Value);
+
+        // Create Target Group
+        await Page.Locator("#btn-new-group").ClickAsync();
+        await Page.Locator("#new-group-name-input").FillAsync("Forward Target");
+        await Page.Locator("#btn-create-group-submit").ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Forward Target");
+        var targetThreadId = int.Parse(Regex.Match(Page.Url, @"/conversations/(\d+)").Groups[1].Value);
+        Assert.AreNotEqual(sourceThreadId, targetThreadId);
+
+        // Switch back to Source Group and upload a private Vault PNG
+        await Page.Locator($".thread-item[data-thread-id='{sourceThreadId}']").ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Gallery Source");
+
+        using var bitmap = new SKBitmap(32, 32);
+        bitmap.Erase(SKColors.MediumPurple);
+        using var image = SKImage.FromBitmap(bitmap);
+        using var png = image.Encode(SKEncodedImageFormat.Png, 100);
+        await Page.Locator("#chat-file-input").SetInputFilesAsync(new FilePayload
+        {
+            Name = "gallery-shot.png",
+            MimeType = "image/png",
+            Buffer = png.ToArray()
+        });
+        await Expect(Page.Locator("[data-offset='0'] img.seg-image")).ToBeVisibleAsync();
+
+        // Open Thread Info drawer -> Media & Files tab -> verify thumbnail loads
+        await Page.Locator("#btn-thread-menu").ClickAsync();
+        await Page.Locator("#btn-thread-info").ClickAsync();
+        await Page.Locator("#drawer-tab-media").ClickAsync();
+        var galleryImg = Page.Locator("kahla-thread-drawer img.media-thumb-img");
+        await Expect(galleryImg).ToBeVisibleAsync();
+        await Expect(galleryImg).ToHaveJSPropertyAsync("complete", true);
+        Assert.IsTrue(await galleryImg.EvaluateAsync<int>("img => img.naturalWidth") > 0, "Drawer gallery thumbnail failed to load.");
+        await Page.Locator("kahla-thread-drawer button[aria-label='Close conversation info']").ClickAsync();
+
+        // Forward the image message to Target Group and verify isolated Vault path
+        var msg0 = Page.Locator("[data-offset='0']");
+        await msg0.HoverAsync();
+        await msg0.Locator("button[aria-label='Forward message']").ClickAsync();
+        await Expect(Page.Locator("#forward-modal")).ToBeVisibleAsync();
+        await Page.Locator($"#forward-modal [data-forward-thread-id='{targetThreadId}']").ClickAsync();
+        await Expect(Page.Locator("#forward-modal")).ToBeHiddenAsync();
+
+        await Page.Locator($".thread-item[data-thread-id='{targetThreadId}']").ClickAsync();
+        var forwardedImg = Page.Locator("[data-offset='0'] img.seg-image");
+        await Expect(forwardedImg).ToBeVisibleAsync();
+        await Expect(forwardedImg).ToHaveAttributeAsync("src", new Regex($"/download-private/chat/{targetThreadId}/.*token=.*w=512"));
+        await Expect(forwardedImg).ToHaveJSPropertyAsync("complete", true);
+        Assert.IsTrue(await forwardedImg.EvaluateAsync<int>("img => img.naturalWidth") > 0, "Forwarded image failed to load from target vault.");
+
+        // Navigate via PWA share-target route and send to Target Group
+        await NavigateAsync("/app/share-target?title=AnduinOS&url=https://www.anduinos.com");
+        await Expect(Page.Locator("#view-share")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#share-message-input")).ToHaveValueAsync("AnduinOS\nhttps://www.anduinos.com");
+        await Page.Locator($"[data-share-thread-id='{targetThreadId}']").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/app#/conversations/{targetThreadId}$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("[data-offset='1']")).ToContainTextAsync("https://www.anduinos.com");
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();

@@ -7,6 +7,7 @@ import {
   AiurValue,
   BlockView,
   ContactView,
+  CopyChatAttachmentResponse,
   CreateSoftInviteResponse,
   DeviceView,
   FilesUploadResult,
@@ -17,6 +18,7 @@ import {
   SignChatDownloadsResponse,
   SoftInvitePreviewResponse,
   StorageUploadTokenResponse,
+  TestPushResponse,
   ThreadDetail,
   ThreadMember,
   ThreadMessagesResponse,
@@ -237,6 +239,17 @@ export class KahlaApiService {
     return this.post<SignChatDownloadsResponse>(`/api/storage/threads/${threadId}/sign-download`, { paths });
   }
 
+  copyChatAttachment(
+    targetThreadId: number,
+    sourceThreadId: number,
+    sourcePath: string
+  ): Promise<CopyChatAttachmentResponse> {
+    return this.post<CopyChatAttachmentResponse>(`/api/storage/threads/${targetThreadId}/copy-from`, {
+      sourceThreadId,
+      sourcePath
+    });
+  }
+
   uploadFileToGrant(uploadUrl: string, file: File): Promise<FilesUploadResult> {
     const form = new FormData();
     form.append('file', file, file.name);
@@ -263,6 +276,10 @@ export class KahlaApiService {
 
   deleteDevice(deviceId: number): Promise<AiurResponse> {
     return this.del<AiurResponse>(`/api/devices/${deviceId}`);
+  }
+
+  sendTestPush(): Promise<TestPushResponse> {
+    return this.post<TestPushResponse>('/api/devices/test-push');
   }
 
   createReport(payload: { targetUserId: string; targetThreadId?: number; reason: string }): Promise<AiurResponse> {

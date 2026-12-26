@@ -13,11 +13,12 @@ import {
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ChatMessageCommit, ThreadMember } from '../../core/models/api.models';
+import { ChatMessageCommit, ThreadMember, UserPublicView } from '../../core/models/api.models';
 import {
   MessageEnvelopeV2,
   MessageReplyTo,
-  buildTextEnvelope
+  buildTextEnvelope,
+  decodeMessageEnvelope
 } from '../../core/protocol/message-protocol';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
@@ -168,6 +169,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 [isGroupChat]="!active.isDirectMessage"
                 [highlighted]="highlightedOffset() === msg.offset"
                 (replyToMessage)="setReply($event)"
+                (forwardMessage)="openForwardModal($event)"
                 (jumpToOffset)="scrollToOffset($event)"
                 (openLightbox)="lightboxUrl.set($event)"
                 (startDirectUser)="startDirectWith($event)"
@@ -385,6 +387,8 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
             [threadId]="tid"
             (closed)="drawerOpen.set(false)"
             (threadRemoved)="onThreadRemoved()"
+            (shareContact)="openShareContactModal($event)"
+            (openMediaUrl)="lightboxUrl.set($event)"
           />
         }
       } @else {
@@ -411,6 +415,49 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
         </section>
       }
     </div>
+
+    @if (forwardCommit() || shareContactCard()) {
+      <div class="modal-backdrop" (click)="closeForwardModal()">
+        <div id="forward-modal" class="modal-card popup-menu" (click)="$event.stopPropagation()">
+          <div class="forward-header">
+            <h3 style="margin: 0; font-size: 16.5px;">
+              {{ shareContactCard() ? 'Share Contact Card' : 'Forward Message' }}
+            </h3>
+            <button type="button" class="btn btn-sm btn-ghost" (click)="closeForwardModal()">&times;</button>
+          </div>
+          <input
+            class="input"
+            type="search"
+            [ngModel]="forwardFilter()"
+            (ngModelChange)="forwardFilter.set($event)"
+            placeholder="Search target conversation..."
+            style="margin: 10px 0;"
+          />
+          <div class="forward-list">
+            @for (target of forwardTargetThreads(); track target.id) {
+              <button
+                type="button"
+                class="forward-row"
+                [attr.data-forward-thread-id]="target.id"
+                [disabled]="forwarding()"
+                (click)="confirmForwardOrShare(target.id, target.name)"
+              >
+                <kahla-thread-avatar
+                  [iconUrl]="target.iconUrl"
+                  [name]="target.name"
+                  [isDirectMessage]="target.isDirectMessage"
+                  [hasCustomIcon]="!!target.hasCustomIcon"
+                  [memberAvatarUrls]="target.memberAvatarUrls ?? []"
+                  [size]="36"
+                />
+                <span class="truncate" style="flex: 1; text-align: left; font-weight: 500;">{{ target.name }}</span>
+                <span class="btn btn-sm btn-primary">{{ forwarding() ? '...' : 'Send' }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    }
 
     @if (lightboxUrl(); as url) {
       <div class="modal-backdrop" (click)="lightboxUrl.set(null)">
@@ -1008,6 +1055,37 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       color: var(--text-bubble-out);
     }
 
+    .forward-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .forward-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .forward-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      transition: background 0.12s ease;
+    }
+
+    .forward-row:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-subtle);
+    }
+
     .lightbox-wrap {
       display: flex;
       flex-direction: column;
@@ -1077,6 +1155,17 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   readonly replyingTo = signal<MessageReplyTo | null>(null);
   readonly highlightedOffset = signal<number | null>(null);
   readonly lightboxUrl = signal<string | null>(null);
+  readonly forwardCommit = signal<ChatMessageCommit | null>(null);
+  readonly shareContactCard = signal<UserPublicView | null>(null);
+  readonly forwardFilter = signal('');
+  readonly forwarding = signal(false);
+
+  readonly forwardTargetThreads = computed(() => {
+    const q = this.forwardFilter().trim().toLowerCase();
+    const list = this.store.threads();
+    if (!q) return list;
+    return list.filter((t) => t.name.toLowerCase().includes(q));
+  });
   readonly showScrollDown = signal(false);
   readonly hasNewBelow = signal(false);
   readonly dragActive = signal(false);
@@ -1324,6 +1413,81 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   setReply(reply: MessageReplyTo): void {
     this.replyingTo.set(reply);
     this.composerInput?.nativeElement.focus();
+  }
+
+  openForwardModal(commit: ChatMessageCommit): void {
+    this.shareContactCard.set(null);
+    this.forwardCommit.set(commit);
+    this.forwardFilter.set('');
+  }
+
+  openShareContactModal(user: UserPublicView): void {
+    this.forwardCommit.set(null);
+    this.shareContactCard.set(user);
+    this.forwardFilter.set('');
+  }
+
+  closeForwardModal(): void {
+    this.forwardCommit.set(null);
+    this.shareContactCard.set(null);
+  }
+
+  async confirmForwardOrShare(targetThreadId: number, targetThreadName: string): Promise<void> {
+    const contact = this.shareContactCard();
+    const commit = this.forwardCommit();
+    if (!contact && !commit) return;
+
+    this.forwarding.set(true);
+    try {
+      if (contact) {
+        const envelope: MessageEnvelopeV2 = {
+          version: 2,
+          preview: `[Contact] ${contact.displayName}`,
+          segments: [
+            {
+              type: 'contact-card',
+              content: {
+                userid: contact.id,
+                name: contact.displayName,
+                avatar: contact.avatarUrl
+              }
+            }
+          ]
+        };
+        await this.store.sendMessage(targetThreadId, envelope);
+        this.closeForwardModal();
+        this.store.showToast(`Shared ${contact.displayName} to ${targetThreadName}.`);
+        return;
+      }
+
+      if (commit) {
+        const decoded = decodeMessageEnvelope(commit.content, commit.preview);
+        const copiedSegments = [];
+        for (const seg of decoded.segments) {
+          if (seg.type === 'image' || seg.type === 'video' || seg.type === 'voice' || seg.type === 'file') {
+            const copied = await this.api.copyChatAttachment(targetThreadId, commit.threadId, seg.content.file);
+            copiedSegments.push({
+              ...seg,
+              content: { ...seg.content, file: copied.path }
+            });
+          } else {
+            copiedSegments.push(seg);
+          }
+        }
+        const forwarded: MessageEnvelopeV2 = {
+          version: 2,
+          preview: decoded.preview || commit.preview || 'Forwarded message',
+          segments: copiedSegments
+        };
+        await this.store.sendMessage(targetThreadId, forwarded);
+        this.closeForwardModal();
+        this.store.showToast(`Forwarded to ${targetThreadName}.`);
+      }
+    } catch {
+      this.store.showToast('Failed to forward message. You may not have permission in the target conversation.');
+    } finally {
+      this.forwarding.set(false);
+    }
   }
 
   onDraftChanged(val: string): void {

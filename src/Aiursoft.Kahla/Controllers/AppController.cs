@@ -34,4 +34,31 @@ public class AppController(IWebHostEnvironment environment) : Controller
         Response.Headers["Cache-Control"] = "no-cache";
         return PhysicalFile(indexPath, "text/html; charset=utf-8");
     }
+
+    [HttpGet]
+    [Route("app/share-target")]
+    public IActionResult ShareTarget(
+        [FromQuery] string? title,
+        [FromQuery] string? text,
+        [FromQuery] string? url)
+    {
+        var queryParts = new List<string>(3);
+        if (!string.IsNullOrWhiteSpace(title))
+        {
+            queryParts.Add($"title={Uri.EscapeDataString(title.Trim())}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(text))
+        {
+            queryParts.Add($"text={Uri.EscapeDataString(text.Trim())}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(url))
+        {
+            queryParts.Add($"url={Uri.EscapeDataString(url.Trim())}");
+        }
+
+        var query = queryParts.Count > 0 ? "?" + string.Join("&", queryParts) : string.Empty;
+        return Redirect($"/app#/share{query}");
+    }
 }

@@ -6,6 +6,15 @@
   "display": "standalone",
   "background_color": "#2c3e50",
   "theme_color": "#18a4f9",
+  "share_target": {
+    "action": "/app/share-target",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
   "icons": [
     {
       "src": "/app/icons/144x144.png",

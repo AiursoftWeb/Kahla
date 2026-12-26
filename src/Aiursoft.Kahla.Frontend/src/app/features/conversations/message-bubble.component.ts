@@ -207,15 +207,26 @@ interface TextChunk {
 
           <div class="bubble-side-meta">
             @if (commit(); as c) {
-              <button
-                type="button"
-                class="side-reply-btn"
-                title="Reply"
-                aria-label="Reply to message"
-                (click)="emitReply(c)"
-              >
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
-              </button>
+              <div class="side-action-row">
+                <button
+                  type="button"
+                  class="side-reply-btn"
+                  title="Reply"
+                  aria-label="Reply to message"
+                  (click)="emitReply(c)"
+                >
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
+                </button>
+                <button
+                  type="button"
+                  class="side-reply-btn side-forward-btn"
+                  title="Forward"
+                  aria-label="Forward message"
+                  (click)="forwardMessage.emit(c)"
+                >
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></svg>
+                </button>
+              </div>
               @if (isLastInGroup()) {
                 <span class="side-time-row">
                   <span>{{ formattedTime() }}</span>
@@ -475,6 +486,12 @@ interface TextChunk {
       color: var(--danger);
     }
 
+    .side-action-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
     .side-reply-btn {
       display: inline-flex;
       align-items: center;
@@ -725,7 +742,7 @@ interface TextChunk {
         top: 12px;
       }
 
-      .side-reply-btn {
+      .side-action-row {
         display: none;
       }
     }
@@ -742,6 +759,7 @@ export class MessageBubbleComponent {
   readonly highlighted = input<boolean>(false);
 
   readonly replyToMessage = output<MessageReplyTo>();
+  readonly forwardMessage = output<ChatMessageCommit>();
   readonly jumpToOffset = output<number>();
   readonly openLightbox = output<string>();
   readonly retryOutbox = output<string>();

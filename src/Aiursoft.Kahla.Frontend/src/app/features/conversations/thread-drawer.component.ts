@@ -1,4 +1,4 @@
-import { Component, OnChanges, SimpleChanges, inject, input, output, signal } from '@angular/core';
+import { Component, OnChanges, SimpleChanges, computed, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   CreateSoftInviteResponse,
@@ -6,7 +6,7 @@ import {
   ThreadMember,
   UserPublicView
 } from '../../core/models/api.models';
-import { MessageEnvelopeV2 } from '../../core/protocol/message-protocol';
+import { MessageEnvelopeV2, decodeMessageEnvelope, formatBytes } from '../../core/protocol/message-protocol';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
 import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component';
@@ -31,7 +31,107 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
         <span style="width: 34px;" aria-hidden="true"></span>
       </div>
 
-      @if (loading()) {
+      <div class="drawer-tabs" role="tablist" aria-label="Conversation info sections">
+        <button
+          type="button"
+          role="tab"
+          class="drawer-tab"
+          [class.active]="drawerTab() === 'info'"
+          [attr.aria-selected]="drawerTab() === 'info'"
+          (click)="drawerTab.set('info')"
+        >
+          Info
+        </button>
+        <button
+          id="drawer-tab-media"
+          type="button"
+          role="tab"
+          class="drawer-tab"
+          [class.active]="drawerTab() === 'media'"
+          [attr.aria-selected]="drawerTab() === 'media'"
+          (click)="drawerTab.set('media')"
+        >
+          Media &amp; Files
+        </button>
+      </div>
+
+      @if (drawerTab() === 'media') {
+        <div class="drawer-body media-gallery-body">
+          <div class="menu-section-title">Photos &amp; Videos ({{ mediaGalleryItems().length }})</div>
+          @if (mediaGalleryItems().length === 0) {
+            <div class="menu-group">
+              <div class="menu-row"><span class="muted small">No photos or videos loaded yet.</span></div>
+            </div>
+          } @else {
+            <div class="media-grid">
+              @for (item of mediaGalleryItems(); track item.key) {
+                @if (item.kind === 'image') {
+                  @if (resolveSignedUrl(item.file); as imgUrl) {
+                    <button
+                      type="button"
+                      class="media-thumb-btn"
+                      [title]="item.fileName"
+                      (click)="openMediaUrl.emit(imgUrl)"
+                    >
+                      <img [src]="appendWidthParam(imgUrl, 256)" [alt]="item.fileName" class="media-thumb-img" loading="lazy" />
+                    </button>
+                  } @else {
+                    <div class="media-thumb-placeholder">Loading...</div>
+                  }
+                } @else {
+                  @if (resolveSignedUrl(item.file); as videoUrl) {
+                    <video [src]="videoUrl" controls preload="metadata" class="media-thumb-video"></video>
+                  } @else {
+                    <div class="media-thumb-placeholder">Video</div>
+                  }
+                }
+              }
+            </div>
+          }
+
+          <div class="menu-section-title">Files &amp; Voice ({{ fileGalleryItems().length }})</div>
+          <div class="menu-group">
+            @if (fileGalleryItems().length === 0) {
+              <div class="menu-row"><span class="muted small">No files or voice messages loaded yet.</span></div>
+            } @else {
+              @for (item of fileGalleryItems(); track item.key) {
+                <div class="menu-row">
+                  <span class="menu-icon" aria-hidden="true">
+                    @if (item.kind === 'voice') {
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                    } @else {
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    }
+                  </span>
+                  <div class="menu-row-body">
+                    <div class="menu-row-title truncate">{{ item.fileName }}</div>
+                    <div class="menu-row-sub">{{ item.kind === 'voice' ? 'Voice' : formatFileSize(item.size) }}</div>
+                  </div>
+                  @if (resolveSignedUrl(item.file); as dlUrl) {
+                    <a [href]="dlUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm" [attr.download]="item.fileName">
+                      Open
+                    </a>
+                  }
+                </div>
+              }
+            }
+          </div>
+
+          @if (store.hasMoreHistory()) {
+            <div style="padding: 4px 16px 16px;">
+              <button
+                type="button"
+                class="btn btn-sm"
+                style="width: 100%;"
+                [disabled]="store.loadingHistory()"
+                (click)="store.loadOlderMessages()"
+              >
+                {{ store.loadingHistory() ? 'Loading...' : 'Load earlier messages' }}
+              </button>
+            </div>
+          }
+        </div>
+      } @else if (loading()) {
         <div class="empty-state">Loading thread details...</div>
       } @else if (detail(); as d) {
         <div class="drawer-body">
@@ -180,8 +280,8 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 <div class="menu-row">
                   <img [src]="m.user.avatarUrl" [alt]="m.user.displayName" class="avatar avatar-sm" />
                   <div class="menu-row-body">
-                    <div class="menu-row-title truncate">
-                      {{ m.user.displayName }}
+                    <div class="member-name-line">
+                      <span class="menu-row-title truncate">{{ m.user.displayName }}</span>
                       @if (m.isOwner) {
                         <span class="role-tag">Owner</span>
                       } @else if (m.role === 1) {
@@ -190,12 +290,20 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                     </div>
                     <div class="menu-row-sub truncate">&#64;{{ m.user.userName }}</div>
                   </div>
-                  @if (canManageMember(d, m)) {
-                    <div class="member-actions">
+                  <div class="member-actions">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-ghost action-compact"
+                      title="Share contact card"
+                      (click)="shareContact.emit(m.user)"
+                    >
+                      Card
+                    </button>
+                    @if (canManageMember(d, m)) {
                       @if (isOwner(d)) {
                         <button
                           type="button"
-                          class="btn btn-sm btn-ghost"
+                          class="btn btn-sm btn-ghost action-compact"
                           (click)="toggleAdminRole(d.id, m)"
                         >
                           {{ m.role === 1 ? 'Demote' : 'Admin' }}
@@ -203,13 +311,13 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                       }
                       <button
                         type="button"
-                        class="btn btn-sm btn-ghost"
+                        class="btn btn-sm btn-ghost action-compact"
                         (click)="kick(d.id, m.user.id)"
                       >
                         Kick
                       </button>
-                    </div>
-                  }
+                    }
+                  </div>
                 </div>
               }
             }
@@ -316,6 +424,73 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       align-items: center;
     }
 
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .drawer-tab {
+      height: 38px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .drawer-tab.active {
+      color: var(--primary-2);
+      border-bottom-color: var(--primary-2);
+      font-weight: 600;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 6px 14px 12px;
+    }
+
+    .media-thumb-btn,
+    .media-thumb-video,
+    .media-thumb-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      padding: 0;
+      background: var(--bg-surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .media-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .member-name-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .action-compact {
+      padding: 3px 6px;
+      font-size: 11.5px;
+    }
+
     .member-actions {
       display: flex;
       gap: 2px;
@@ -325,11 +500,12 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
     .role-tag {
       font-size: 10px;
       font-weight: 700;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--primary-2);
-      margin-left: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .invite-box {
@@ -376,13 +552,67 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
 })
 export class ThreadDrawerComponent implements OnChanges {
   private readonly api = inject(KahlaApiService);
-  private readonly store = inject(KahlaStoreService);
+  readonly store = inject(KahlaStoreService);
 
   readonly threadId = input.required<number>();
   readonly closed = output<void>();
   readonly threadRemoved = output<number>();
+  readonly shareContact = output<UserPublicView>();
+  readonly openMediaUrl = output<string>();
 
+  readonly drawerTab = signal<'info' | 'media'>('info');
   readonly loading = signal(false);
+
+  readonly mediaGalleryItems = computed(() => {
+    if (this.store.activeThreadId() !== this.threadId()) return [];
+    const items: { key: string; kind: 'image' | 'video'; file: string; fileName: string }[] = [];
+    for (const msg of this.store.activeMessages()) {
+      const env = decodeMessageEnvelope(msg.content, msg.preview);
+      env.segments.forEach((seg, idx) => {
+        if (seg.type === 'image' || seg.type === 'video') {
+          items.push({
+            key: `${msg.offset}-${idx}`,
+            kind: seg.type,
+            file: seg.content.file,
+            fileName: seg.content.fileName || seg.type
+          });
+        }
+      });
+    }
+    return items.reverse();
+  });
+
+  readonly fileGalleryItems = computed(() => {
+    if (this.store.activeThreadId() !== this.threadId()) return [];
+    const items: { key: string; kind: 'file' | 'voice'; file: string; fileName: string; size?: number }[] = [];
+    for (const msg of this.store.activeMessages()) {
+      const env = decodeMessageEnvelope(msg.content, msg.preview);
+      env.segments.forEach((seg, idx) => {
+        if (seg.type === 'file' || seg.type === 'voice') {
+          items.push({
+            key: `${msg.offset}-${idx}`,
+            kind: seg.type,
+            file: seg.content.file,
+            fileName: seg.content.fileName || seg.content.alt || seg.type,
+            size: seg.content.size
+          });
+        }
+      });
+    }
+    return items.reverse();
+  });
+
+  resolveSignedUrl(path: string): string | null {
+    return this.store.getSignedUrl(path);
+  }
+
+  appendWidthParam(url: string, width: number): string {
+    return url.includes('?') ? `${url}&w=${width}` : `${url}?w=${width}`;
+  }
+
+  formatFileSize(bytes?: number): string {
+    return formatBytes(bytes);
+  }
   readonly saving = signal(false);
   readonly uploadingIcon = signal(false);
   readonly detail = signal<ThreadDetail | null>(null);

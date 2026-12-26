@@ -42,3 +42,10 @@ public class VapidPublicKeyResponse : AiurResponse
 {
     public required string PublicKey { get; init; }
 }
+
+public class TestPushResponse : AiurResponse
+{
+    public int Attempted { get; init; }
+    public int Delivered { get; init; }
+    public int Pruned { get; init; }
+}

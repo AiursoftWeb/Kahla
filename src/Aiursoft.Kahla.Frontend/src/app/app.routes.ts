@@ -4,6 +4,7 @@ import { ContactsPageComponent } from './features/contacts/contacts-page.compone
 import { SettingsPageComponent } from './features/settings/settings-page.component';
 import { AboutPageComponent } from './features/about/about-page.component';
 import { ThemePageComponent } from './features/theme/theme-page.component';
+import { SharePageComponent } from './features/share/share-page.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'conversations', pathMatch: 'full' },
@@ -14,5 +15,6 @@ export const routes: Routes = [
   { path: 'theme', component: ThemePageComponent },
   { path: 'settings', component: SettingsPageComponent },
   { path: 'about', component: AboutPageComponent },
+  { path: 'share', component: SharePageComponent },
   { path: '**', redirectTo: 'conversations' }
 ];
