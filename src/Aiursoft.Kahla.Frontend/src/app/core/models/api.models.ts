@@ -31,6 +31,7 @@ export interface UserPublicView {
   avatarRelativePath: string;
   avatarUrl: string;
   creationTime: string;
+  isOnline?: boolean;
 }
 
 export interface UserPreferences extends AiurResponse {
@@ -163,7 +164,7 @@ export interface PushMessageCommitInput {
 }
 
 export interface WsClientFrame {
-  type: 'subscribe' | 'unsubscribe' | 'push' | 'mark_read' | 'ping';
+  type: 'subscribe' | 'unsubscribe' | 'push' | 'mark_read' | 'typing' | 'ping';
   threadId?: number;
   start?: number;
   take?: number;
@@ -172,7 +173,7 @@ export interface WsClientFrame {
 }
 
 export interface WsServerFrame {
-  type: 'subscribed' | 'unsubscribed' | 'messages' | 'thread_updated' | 'read_updated' | 'pong' | 'error';
+  type: 'subscribed' | 'unsubscribed' | 'messages' | 'thread_updated' | 'read_updated' | 'presence' | 'typing' | 'pong' | 'error';
   threadId?: number;
   totalCount?: number;
   startOffset?: number;
@@ -182,6 +183,9 @@ export interface WsServerFrame {
   lastMessagePreview?: string;
   lastMessageTime?: string;
   senderId?: string;
+  userId?: string;
+  isOnline?: boolean;
+  displayName?: string;
   atMe?: boolean;
   errorCode?: string;
   message?: string;

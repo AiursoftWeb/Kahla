@@ -41,6 +41,7 @@ public static class WsFrameTypes
     public const string Unsubscribe = "unsubscribe";
     public const string Push = "push";
     public const string MarkRead = "mark_read";
+    public const string Typing = "typing";
     public const string Ping = "ping";
 
     // Server -> Client
@@ -49,6 +50,7 @@ public static class WsFrameTypes
     public const string Messages = "messages";
     public const string ThreadUpdated = "thread_updated";
     public const string ReadUpdated = "read_updated";
+    public const string Presence = "presence";
     public const string Pong = "pong";
     public const string Error = "error";
 }
@@ -75,6 +77,9 @@ public class WsServerFrame
     public string? LastMessagePreview { get; init; }
     public DateTime? LastMessageTime { get; init; }
     public string? SenderId { get; init; }
+    public string? UserId { get; init; }
+    public bool? IsOnline { get; init; }
+    public string? DisplayName { get; init; }
     public bool? AtMe { get; init; }
     public string? ErrorCode { get; init; }
     public string? Message { get; init; }

@@ -24,15 +24,18 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
     private readonly Task _drainTask;
     private int _disposed;
     private int _activeThreadId = -1;
+    private long _lastTypingTickMs = -10_000;
 
     internal KahlaWebSocketSession(
         KahlaRealtimeHub hub,
         string userId,
+        string displayName,
         ObservableWebSocket socket,
         ILogger logger)
     {
         _hub = hub;
         UserId = userId;
+        DisplayName = displayName;
         _socket = socket;
         _logger = logger;
 
@@ -63,6 +66,20 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
     }
 
     public string UserId { get; }
+    public string DisplayName { get; }
+    public bool TransitionedVisibleOffline { get; private set; }
+
+    internal bool TryConsumeTypingQuota(long minIntervalMs = 2000)
+    {
+        var now = Environment.TickCount64;
+        var prev = Interlocked.Read(ref _lastTypingTickMs);
+        if (now - prev < minIntervalMs)
+        {
+            return false;
+        }
+
+        return Interlocked.CompareExchange(ref _lastTypingTickMs, now, prev) == prev;
+    }
 
     public int? ActiveThreadId
     {
@@ -143,7 +160,7 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
             return;
         }
 
-        _hub.UnregisterSession(this);
+        TransitionedVisibleOffline = _hub.UnregisterSession(this);
         _outbound.Writer.TryComplete();
         await _cts.CancelAsync();
 
@@ -178,6 +195,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
     private readonly Dictionary<string, AsyncObservable<UserChannelEvent>> _userChannels = new();
     private readonly Dictionary<string, HashSet<KahlaWebSocketSession>> _sessionsByUser = new();
     private readonly Dictionary<int, HashSet<KahlaWebSocketSession>> _sessionsByThread = new();
+    private readonly HashSet<string> _hiddenPresenceUsers = new(StringComparer.Ordinal);
 
     public bool IsUserOnline(string userId)
     {
@@ -187,14 +205,68 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
         }
     }
 
+    public bool IsUserVisiblyOnline(string userId)
+    {
+        lock (_routingLock)
+        {
+            return _sessionsByUser.TryGetValue(userId, out var sessions) &&
+                   sessions.Count > 0 &&
+                   !_hiddenPresenceUsers.Contains(userId);
+        }
+    }
+
+    public bool? SetUserHideOnlineStatus(string userId, bool hideOnlineStatus)
+    {
+        lock (_routingLock)
+        {
+            var hasSessions = _sessionsByUser.TryGetValue(userId, out var sessions) && sessions.Count > 0;
+            if (!hasSessions)
+            {
+                return null;
+            }
+
+            var wasVisiblyOnline = !_hiddenPresenceUsers.Contains(userId);
+            if (hideOnlineStatus)
+            {
+                _hiddenPresenceUsers.Add(userId);
+            }
+            else
+            {
+                _hiddenPresenceUsers.Remove(userId);
+            }
+
+            var isVisiblyOnline = !_hiddenPresenceUsers.Contains(userId);
+            return wasVisiblyOnline == isVisiblyOnline ? null : isVisiblyOnline;
+        }
+    }
+
     public static string SerializeFrame(WsServerFrame frame) =>
         JsonConvert.SerializeObject(frame, WireJsonSettings);
 
-    public KahlaWebSocketSession RegisterSession(string userId, ObservableWebSocket socket)
+    public (KahlaWebSocketSession Session, bool TransitionedVisibleOnline) RegisterSession(
+        string userId,
+        ObservableWebSocket socket,
+        string displayName = "",
+        bool hideOnlineStatus = false)
     {
-        var session = new KahlaWebSocketSession(this, userId, socket, logger);
+        var session = new KahlaWebSocketSession(this, userId, displayName, socket, logger);
+        bool transitionedVisibleOnline;
         lock (_routingLock)
         {
+            var wasVisiblyOnline =
+                _sessionsByUser.TryGetValue(userId, out var existingSessions) &&
+                existingSessions.Count > 0 &&
+                !_hiddenPresenceUsers.Contains(userId);
+
+            if (hideOnlineStatus)
+            {
+                _hiddenPresenceUsers.Add(userId);
+            }
+            else
+            {
+                _hiddenPresenceUsers.Remove(userId);
+            }
+
             if (!_userChannels.TryGetValue(userId, out var userChannel))
             {
                 userChannel = new AsyncObservable<UserChannelEvent>();
@@ -209,9 +281,11 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
             }
 
             userSessions.Add(session);
+            var isVisiblyOnline = !_hiddenPresenceUsers.Contains(userId);
+            transitionedVisibleOnline = !wasVisiblyOnline && isVisiblyOnline;
         }
 
-        return session;
+        return (session, transitionedVisibleOnline);
     }
 
     public void SetActiveThread(KahlaWebSocketSession session, int? newThreadId)
@@ -251,10 +325,15 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
         }
     }
 
-    internal void UnregisterSession(KahlaWebSocketSession session)
+    internal bool UnregisterSession(KahlaWebSocketSession session)
     {
         lock (_routingLock)
         {
+            var wasVisiblyOnline =
+                _sessionsByUser.TryGetValue(session.UserId, out var beforeSessions) &&
+                beforeSessions.Count > 0 &&
+                !_hiddenPresenceUsers.Contains(session.UserId);
+
             var oldThreadId = session.ActiveThreadId;
             if (oldThreadId.HasValue)
             {
@@ -270,6 +349,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
                 if (userSessions.Count == 0)
                 {
                     _sessionsByUser.Remove(session.UserId);
+                    _hiddenPresenceUsers.Remove(session.UserId);
                 }
             }
 
@@ -278,7 +358,80 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
             {
                 _userChannels.Remove(session.UserId);
             }
+
+            var isVisiblyOnline =
+                _sessionsByUser.TryGetValue(session.UserId, out var afterSessions) &&
+                afterSessions.Count > 0 &&
+                !_hiddenPresenceUsers.Contains(session.UserId);
+
+            return wasVisiblyOnline && !isVisiblyOnline;
         }
+    }
+
+    public async Task BroadcastPresenceAsync(IReadOnlyList<string> targetUserIds, string userId, bool isOnline)
+    {
+        if (targetUserIds.Count == 0)
+        {
+            return;
+        }
+
+        var evt = new UserChannelEvent(
+            null,
+            SerializeFrame(new WsServerFrame
+            {
+                Type = WsFrameTypes.Presence,
+                UserId = userId,
+                IsOnline = isOnline
+            }));
+
+        List<AsyncObservable<UserChannelEvent>>? channels = null;
+        lock (_routingLock)
+        {
+            foreach (var targetId in targetUserIds)
+            {
+                if (targetId == userId)
+                {
+                    continue;
+                }
+
+                if (_userChannels.TryGetValue(targetId, out var channel))
+                {
+                    channels ??= [];
+                    channels.Add(channel);
+                }
+            }
+        }
+
+        if (channels != null)
+        {
+            foreach (var channel in channels)
+            {
+                await channel.BroadcastAsync(evt);
+            }
+        }
+    }
+
+    public async Task BroadcastTypingAsync(int threadId, string userId, string displayName)
+    {
+        AsyncObservable<string>? threadChannel;
+        lock (_routingLock)
+        {
+            _threadChannels.TryGetValue(threadId, out threadChannel);
+        }
+
+        if (threadChannel == null)
+        {
+            return;
+        }
+
+        var json = SerializeFrame(new WsServerFrame
+        {
+            Type = WsFrameTypes.Typing,
+            ThreadId = threadId,
+            UserId = userId,
+            DisplayName = displayName
+        });
+        await threadChannel.BroadcastAsync(json);
     }
 
     public async Task BroadcastNewMessagesAsync(

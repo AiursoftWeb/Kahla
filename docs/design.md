@@ -79,6 +79,9 @@ Users can **never** be forcibly dragged into a group thread without consent:
 - Every WebSocket session drains a bounded `Channel<string>` on a dedicated loop so slow or broken sockets never block or fail group broadcasts.
 - Switching chats sends a single `subscribe` frame (`{ type: "subscribe", threadId, start, take }`) that switches the active thread subscription in O(1) and returns missing offsets in 1 RTT.
 - Leaving, being kicked from, or dissolving a thread immediately detaches active thread subscriptions.
+- Ephemeral `presence` (`userId`, `isOnline`) frames broadcast visible online transitions to direct-message peers while strictly enforcing `EnableHideMyOnlineStatus` (toggling stealth while connected immediately pushes `isOnline: false`/`true` without disconnecting the socket or disabling Web Push suppression).
+- Ephemeral `typing` (`threadId`, `userId`, `displayName`) frames relay strictly to the caller's currently subscribed thread with zero database queries and a per-session 2-second throttle.
+- In-chat message search queries the browser's local IndexedDB `[threadId, offset]` cache offline (newest-first, matching text segments, file metadata, preview, and sender name) and lazily loads missing offset ranges on click.
 
 ## 6. Media & Attachments (`FileStorage`)
 
@@ -91,8 +94,12 @@ Kahla reuses Template's built-in `StorageService` and `FilesController` (kept st
 - **Private Vault (`Vault`)**:
   - Chat attachments: `chat/{threadId}/{yyyy}/{MM}/{dd}/{fileName}`
   - Authorized members request a 60-minute upload grant via `POST /api/storage/threads/{threadId}/upload-token` and upload directly to `/upload-private/...`.
+  - Forwarding attachments across threads uses `POST /api/storage/threads/{threadId}/copy-from` (re-verifying source and target membership, mute, broadcast, DM-block, path prefix, and `MaxChatAttachmentSizeMb`) so target threads keep independent Vault copies even if the source group is later dissolved.
   - Message payloads store **only the logical path** — never signed URLs or tokens.
   - When rendering media, members batch-request 60-minute signed download URLs via `POST /api/storage/threads/{threadId}/sign-download` (strictly enforcing `chat/{threadId}/` prefix isolation) and fetch `/download-private/...?token=...` (supporting `?w=512` thumbnails and magic-byte-verified inline audio/video with HTTP 206 Range seeking).
+- **Web Push & PWA Sharing**:
+  - `manifest.webmanifest` declares `share_target` targeting `GET /app/share-target` (redirecting authenticated shares into `/app#/share?...`).
+  - `WebPushSenderService` implements pure .NET 10 RFC 8291 (`aes128gcm`) payload encryption and RFC 8292 (ES256 VAPID) signing with strict HTTPS/non-private-IP SSRF validation, dispatching offline non-muted notifications and pruning `404`/`410` subscriptions (`POST /api/devices/test-push`).
 - **Cleanup**:
   - Dissolving a thread immediately removes its ArrayDb partition, Vault `chat/{threadId}` folder, and Workspace `thread-icons/{threadId}` folder.
   - Scheduled `OrphanAvatarCleanupJob` and `OrphanChatStorageCleanupJob` periodically reclaim unreferenced avatars, replaced thread icons, and orphaned chat folders/partitions with a 7-hour upload grace period.

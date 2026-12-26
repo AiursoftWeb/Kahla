@@ -235,6 +235,76 @@ export class KahlaIndexedDbService {
     });
   }
 
+  async searchThreadMessages(threadId: number, query: string, limit = 50): Promise<ChatMessageCommit[]> {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+
+    const matches = (commit: ChatMessageCommit): boolean => {
+      if (commit.preview?.toLowerCase().includes(q)) return true;
+      if (commit.senderDisplayName?.toLowerCase().includes(q)) return true;
+      if (!commit.content) return false;
+      try {
+        const parsed = JSON.parse(commit.content) as { segments?: Array<{ type?: string; content?: unknown }> };
+        if (Array.isArray(parsed.segments)) {
+          for (const seg of parsed.segments) {
+            if (seg.type === 'text' && typeof seg.content === 'string' && seg.content.toLowerCase().includes(q)) {
+              return true;
+            }
+            if (seg.content && typeof seg.content === 'object') {
+              const obj = seg.content as { fileName?: string; alt?: string; name?: string };
+              if (
+                obj.fileName?.toLowerCase().includes(q) ||
+                obj.alt?.toLowerCase().includes(q) ||
+                obj.name?.toLowerCase().includes(q)
+              ) {
+                return true;
+              }
+            }
+          }
+          return false;
+        }
+      } catch {
+        // Plain-text fallback
+      }
+      return commit.content.toLowerCase().includes(q);
+    };
+
+    const db = await this.open();
+    if (!db) {
+      const bucket = this.memMessages.get(threadId);
+      if (!bucket) return [];
+      const hits: ChatMessageCommit[] = [];
+      const sorted = Array.from(bucket.values()).sort((a, b) => b.offset - a.offset);
+      for (const m of sorted) {
+        if (matches(m)) {
+          hits.push(m);
+          if (hits.length >= limit) break;
+        }
+      }
+      return hits;
+    }
+
+    return new Promise((resolve) => {
+      const results: ChatMessageCommit[] = [];
+      const tx = db.transaction(STORE_MESSAGES, 'readonly');
+      const range = IDBKeyRange.bound([threadId, 0], [threadId, Number.MAX_SAFE_INTEGER]);
+      const req = tx.objectStore(STORE_MESSAGES).openCursor(range, 'prev');
+      req.onsuccess = () => {
+        const cursor = req.result;
+        if (cursor && results.length < limit) {
+          const item = cursor.value as ChatMessageCommit;
+          if (matches(item)) {
+            results.push(item);
+          }
+          cursor.continue();
+        } else {
+          resolve(results);
+        }
+      };
+      req.onerror = () => resolve([]);
+    });
+  }
+
   /**
    * Returns the next offset to pull (highest cached offset + 1), or 0 if no messages are cached.
    */

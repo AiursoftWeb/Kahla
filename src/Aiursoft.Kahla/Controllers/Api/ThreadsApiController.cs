@@ -65,12 +65,13 @@ public class ThreadsApiController(
             .ToList();
         var dmPeers = dmThreadIds.Count == 0
             ? new Dictionary<int, User>()
-            : await dbContext.UserThreadRelations
+            : (await dbContext.UserThreadRelations
                 .AsNoTracking()
                 .Where(r => dmThreadIds.Contains(r.ThreadId) && r.UserId != currentUserId)
                 .Include(r => r.User)
+                .ToListAsync())
                 .GroupBy(r => r.ThreadId)
-                .ToDictionaryAsync(g => g.Key, g => g.First().User);
+                .ToDictionary(g => g.Key, g => g.First().User);
 
         var collageGroupIds = relations
             .Where(r =>
@@ -101,7 +102,10 @@ public class ThreadsApiController(
             var memberAvatars = groupMemberAvatars.TryGetValue(r.ThreadId, out var memberRows)
                 ? mapper.BuildGroupAvatarUrls(r.Thread, r, memberRows, HttpContext)
                 : [];
-            return mapper.ToThreadSummary(r.Thread, r, count, peer, HttpContext, head, memberAvatars);
+            bool? peerIsOnline = peer != null
+                ? !peer.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(peer.Id)
+                : null;
+            return mapper.ToThreadSummary(r.Thread, r, count, peer, HttpContext, head, memberAvatars, peerIsOnline);
         })
         .OrderByDescending(t => t.Pinned)
         .ThenByDescending(t => t.LastMessageTime ?? t.CreateTime)
@@ -158,9 +162,11 @@ public class ThreadsApiController(
                 await dbContext.SaveChangesAsync();
             }
 
+            var existingPeerOnline = !targetUser.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(targetUser.Id);
             return this.Protocol(mapper.ToThreadDetail(
                 existing, myRelation, existing.Members.Count, targetUser, HttpContext, "Direct message thread retrieved.",
-                messageStorage.GetThreadHead(existing.Id)));
+                messageStorage.GetThreadHead(existing.Id),
+                peerIsOnline: existingPeerOnline));
         }
 
         if (!targetUser.AllowHardInvitation)
@@ -204,8 +210,10 @@ public class ThreadsApiController(
         dbContext.UserThreadRelations.AddRange(myNewRelation, targetRelation);
         await dbContext.SaveChangesAsync();
 
+        var newPeerOnline = !targetUser.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(targetUser.Id);
         return this.Protocol(mapper.ToThreadDetail(
-            thread, myNewRelation, memberCount: 2, targetUser, HttpContext, "Direct message thread created."));
+            thread, myNewRelation, memberCount: 2, targetUser, HttpContext, "Direct message thread created.",
+            peerIsOnline: newPeerOnline));
     }
 
     [HttpPost("group")]
@@ -292,10 +300,14 @@ public class ThreadsApiController(
             myRelation,
             thread.Members.Select(m => (m.UserId, m.JoinTime, m.User.AvatarRelativePath)),
             HttpContext);
+        bool? peerIsOnline = peer != null
+            ? !peer.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(peer.Id)
+            : null;
         return this.Protocol(mapper.ToThreadDetail(
             thread, myRelation, thread.Members.Count, peer, HttpContext, "Thread details retrieved.",
             messageStorage.GetThreadHead(thread.Id),
-            memberAvatars));
+            memberAvatars,
+            peerIsOnline));
     }
 
     [HttpGet("{threadId:int}/members")]
