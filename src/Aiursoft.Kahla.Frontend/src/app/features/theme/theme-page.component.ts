@@ -124,7 +124,9 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 62px 24px 36px;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: calc(45px + env(safe-area-inset-top, 0px) + 17px) 24px calc(36px + env(safe-area-inset-bottom, 0px));
       background: var(--bg-app);
     }
 
@@ -219,7 +221,7 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
       }
 
       .theme-canvas {
-        padding: 62px 16px 36px;
+        padding: calc(45px + env(safe-area-inset-top, 0px) + 17px) 16px calc(36px + env(safe-area-inset-bottom, 0px));
       }
     }
   `]

@@ -521,6 +521,86 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task MobileKeyboardViewportAutoGrowAndTouchActionsFlow()
+    {
+        await NavigateAsync("/");
+        var email = $"mob-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(email);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await Page.Locator("#btn-new-group").ClickAsync();
+        await Page.Locator("#new-group-name-input").FillAsync("Mobile Keyboard Test");
+        await Page.Locator("#btn-create-group-submit").ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Mobile Keyboard Test");
+
+        var composer = Page.Locator("#chat-composer-input");
+        for (var i = 0; i < 3; i++)
+        {
+            await composer.FillAsync($"Mobile message {i}");
+            await composer.PressAsync("Enter");
+            await Expect(Page.Locator($"[data-offset='{i}']")).ToContainTextAsync($"Mobile message {i}");
+        }
+
+        await Page.SetViewportSizeAsync(390, 844);
+        await Expect(Page.Locator(".chat-pane header.kahla-topbar")).ToBeVisibleAsync();
+
+        // Tap bubble on mobile to reveal touch action buttons and activate Reply
+        var msg2 = Page.Locator("[data-offset='2']");
+        await msg2.Locator(".bubble-card").ClickAsync();
+        var replyBtn = msg2.Locator("button[aria-label='Reply to message']");
+        await Expect(replyBtn).ToBeVisibleAsync();
+        await replyBtn.ClickAsync();
+        await Expect(Page.Locator(".reply-banner")).ToBeVisibleAsync();
+
+        // Simulate Android soft keyboard opening by shrinking viewport height to 460px
+        await Page.SetViewportSizeAsync(390, 460);
+        await composer.FillAsync("Line 1\nLine 2\nLine 3\nLine 4");
+        await Page.WaitForTimeoutAsync(120);
+
+        await Expect(composer).ToHaveAttributeAsync("enterkeyhint", "send");
+        await Expect(Page.Locator("button[aria-label='Record voice message']")).ToBeHiddenAsync();
+        await Expect(Page.Locator("button[aria-label='Attach media']")).ToBeHiddenAsync();
+        await Expect(Page.Locator("#chat-send-btn")).ToBeVisibleAsync();
+
+        var topbarBox = await Page.Locator(".chat-pane header.kahla-topbar").BoundingBoxAsync();
+        var composerFooterBox = await Page.Locator("footer.composer-wrap").BoundingBoxAsync();
+        var textareaBox = await composer.BoundingBoxAsync();
+        var msg2Box = await msg2.BoundingBoxAsync();
+
+        Assert.IsNotNull(topbarBox);
+        Assert.IsNotNull(composerFooterBox);
+        Assert.IsNotNull(textareaBox);
+        Assert.IsNotNull(msg2Box);
+
+        Assert.IsTrue(topbarBox.Y >= -1 && topbarBox.Y <= 2 && topbarBox.Y + topbarBox.Height <= 460,
+            $"Topbar drifted off-screen: Y={topbarBox.Y}, H={topbarBox.Height}");
+        Assert.IsTrue(composerFooterBox.Y >= 45 && composerFooterBox.Y + composerFooterBox.Height <= 462,
+            $"Composer clipped by keyboard viewport: Y={composerFooterBox.Y}, H={composerFooterBox.Height}");
+        Assert.IsTrue(textareaBox.Height > 60,
+            $"Composer textarea did not auto-grow for 4 lines: H={textareaBox.Height}");
+        Assert.IsTrue(msg2Box.Y + msg2Box.Height <= composerFooterBox.Y + 2,
+            $"Latest message covered by composer: msgBottom={msg2Box.Y + msg2Box.Height}, composerTop={composerFooterBox.Y}");
+
+        var hasOverflow = await Page.EvaluateAsync<bool>(
+            "() => document.documentElement.scrollWidth > document.documentElement.clientWidth");
+        Assert.IsFalse(hasOverflow, "Unexpected horizontal overflow on 390px mobile viewport.");
+
+        // Verify mobile Thread Info drawer expands full-width without leaving a left gap
+        await Page.SetViewportSizeAsync(390, 844);
+        await Page.Locator("#btn-thread-menu").ClickAsync();
+        await Page.Locator("#btn-thread-info").ClickAsync();
+        var drawer = Page.Locator("kahla-thread-drawer .drawer");
+        await Expect(drawer).ToBeVisibleAsync();
+        var drawerBox = await drawer.BoundingBoxAsync();
+        Assert.IsNotNull(drawerBox);
+        Assert.IsTrue(drawerBox.Width >= 388, $"Mobile drawer should be full-width, got {drawerBox.Width}px.");
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();

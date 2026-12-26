@@ -62,6 +62,7 @@ export class KahlaStoreService {
   readonly typingByThread = signal<Record<number, TypingIndicatorEntry[]>>({});
   readonly newGroupModalOpen = signal<boolean>(false);
   readonly pwaInstallPrompt = signal<BeforeInstallPromptEvent | null>(null);
+  readonly viewportHeight = signal<number>(typeof window !== 'undefined' ? window.innerHeight : 0);
   readonly connectionState = this.realtime.connectionState;
 
   readonly activeThread = computed(() => {
