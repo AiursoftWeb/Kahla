@@ -39,8 +39,9 @@
 
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
   --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.14);
-  --shadow-header: 0 6px 20px -10px rgba(15, 23, 42, 0.35);
-  --shadow-toolbar: 0 -6px 22px -12px rgba(15, 23, 42, 0.28);
+  --shadow-header: 0 16px 24px -13px rgba(15, 23, 42, 0.34);
+  --shadow-toolbar: 0 -10px 24px -12px rgba(15, 23, 42, 0.24);
+  --pane-divider-shadow: -4px 0 8px rgba(0, 0, 0, 0.12);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -69,8 +70,9 @@
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
-  --shadow-header: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
-  --shadow-toolbar: 0 -8px 26px -12px rgba(0, 0, 0, 0.5);
+  --shadow-header: 0 20px 29px -13px rgba(0, 0, 0, 0.41);
+  --shadow-toolbar: 0 -10px 24px -12px rgba(0, 0, 0, 0.46);
+  --pane-divider-shadow: -4px 0 8px rgba(0, 0, 0, 0.24);
 }
 
 /* 12 Concrete Themes: 6 Color Palettes x Light / Dark */
@@ -265,7 +267,7 @@ button:disabled {
 
 /* Shared classic Kahla frosted top & bottom bars */
 .kahla-topbar {
-  height: 48px;
+  height: 45px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -274,16 +276,24 @@ button:disabled {
   padding: 0 12px;
   background: var(--header-bg);
   color: #ffffff;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: var(--shadow-header);
   user-select: none;
   z-index: 20;
 }
 
+.kahla-topbar-float {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
 .kahla-topbar-title {
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.01em;
   color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
@@ -312,17 +322,138 @@ button:disabled {
 }
 
 .kahla-bottombar {
-  height: 56px;
+  height: 54px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   background: var(--bg-toolbar);
   border-top: 1px solid var(--border-subtle);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: var(--shadow-toolbar);
   padding-bottom: env(safe-area-inset-bottom, 0);
   z-index: 20;
+}
+
+/* Native full-bleed grouped menu list primitives (Classic Kahla style) */
+.menu-section-title {
+  padding: 18px 18px 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-2);
+}
+
+.menu-group {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 16px;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  width: 100%;
+  padding: 10px 18px;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  font-size: 14.5px;
+  transition: background 0.12s ease;
+}
+
+.menu-row:last-child {
+  border-bottom: none;
+}
+
+a.menu-row:hover,
+button.menu-row:hover,
+label.menu-row:hover {
+  background: var(--bg-surface-hover);
+}
+
+a.menu-row.active-row,
+button.menu-row.active-row {
+  background: var(--bg-surface-active);
+}
+
+.menu-icon {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-2);
+  flex-shrink: 0;
+}
+
+.menu-row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-row-title {
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.menu-row-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.menu-row-chevron {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.menu-hint {
+  padding: 6px 18px 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: -12px 0 10px;
+}
+
+/* Shared frosted glass popup menu & classic micro-animations */
+.popup-menu {
+  background: var(--bg-toolbar);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  animation: kahla-popup-open 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.08);
+  transform-origin: top center;
+}
+
+@keyframes kahla-popup-open {
+  from {
+    opacity: 0;
+    transform: scale(0.92, 0.72);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kahla-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
 }
 
 .btn {
@@ -468,11 +599,12 @@ button:disabled {
   border-bottom: none;
 }
 
-.switch-row input[type='checkbox'] {
+.switch-row input[type='checkbox'],
+.kahla-toggle {
   appearance: none;
   -webkit-appearance: none;
   position: relative;
-  width: 42px;
+  width: 44px;
   height: 24px;
   border-radius: 999px;
   background: var(--border-strong);
@@ -482,7 +614,8 @@ button:disabled {
   transition: background 0.18s ease;
 }
 
-.switch-row input[type='checkbox']::after {
+.switch-row input[type='checkbox']::after,
+.kahla-toggle::after {
   content: '';
   position: absolute;
   top: 2px;
@@ -495,12 +628,14 @@ button:disabled {
   transition: transform 0.18s ease;
 }
 
-.switch-row input[type='checkbox']:checked {
-  background: var(--primary-3);
+.switch-row input[type='checkbox']:checked,
+.kahla-toggle:checked {
+  background: #5cb85c;
 }
 
-.switch-row input[type='checkbox']:checked::after {
-  transform: translateX(18px);
+.switch-row input[type='checkbox']:checked::after,
+.kahla-toggle:checked::after {
+  transform: translateX(20px);
 }
 
 .empty-state {
@@ -519,7 +654,7 @@ button:disabled {
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 20px 24px 36px;
+  padding: 45px 0 36px;
 }
 
 .page-container {
@@ -566,6 +701,6 @@ button:disabled {
 
 @media (max-width: 768px) {
   .page-scroll {
-    padding: 14px 12px 24px;
+    padding: 45px 0 72px;
   }
 }

@@ -6,6 +6,8 @@ import { ThreadSummary } from './core/models/api.models';
 import { KahlaApiService } from './core/services/kahla-api.service';
 import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kahla-store.service';
 
+type LeftTab = 'kahla' | 'contacts' | 'me';
+
 @Component({
   selector: 'kahla-root',
   standalone: true,
@@ -15,150 +17,223 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
       <span id="kahla-user-email" class="sr-only">{{ store.session()?.email || '' }}</span>
 
       <aside class="left-pane" aria-label="Kahla navigation and conversations">
-        <header class="kahla-topbar left-topbar">
-          <div class="topbar-left">
-            <img src="/logo.svg" alt="Kahla" class="topbar-logo" />
-            <span
-              id="kahla-conn-status"
-              class="conn-indicator"
-              [attr.data-state]="store.connectionState()"
-              [title]="connectionLabel()"
-            >
-              <span class="conn-dot"></span>
-              @if (store.connectionState() === 'connecting') {
-                <span class="conn-spinner" aria-hidden="true"></span>
-              }
-            </span>
-          </div>
-
-          <div class="kahla-topbar-title truncate">{{ headerTitle() }}</div>
-
-          <div class="topbar-right">
-            <button
-              id="btn-new-group"
-              type="button"
-              class="kahla-topbar-btn"
-              title="Create new group"
-              aria-label="Create new group"
-              (click)="openNewGroupModal()"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-
-            <form
-              #signOutForm
-              method="post"
-              action="/Account/LogOff"
-              class="signout-form"
-              (submit)="onSignOut($event, signOutForm)"
-            >
-              <button
-                type="submit"
-                class="kahla-topbar-btn"
-                title="Sign out"
-                aria-label="Sign out"
-              >
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-              </button>
-            </form>
-          </div>
+        <header class="kahla-topbar kahla-topbar-float left-topbar">
+          <div class="kahla-topbar-title truncate">{{ leftHeaderTitle() }}</div>
         </header>
 
-        <div class="left-search">
-          <div class="search-box">
-            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input
-              class="search-input"
-              type="search"
-              [ngModel]="filterText()"
-              (ngModelChange)="filterText.set($event)"
-              placeholder="Search conversations..."
-              aria-label="Search conversations"
-            />
-            @if (filterText()) {
-              <button
-                type="button"
-                class="search-clear"
-                aria-label="Clear search"
-                (click)="filterText.set('')"
-              >
-                &times;
-              </button>
-            }
-          </div>
+        <div
+          id="kahla-conn-status"
+          [class.sr-only]="store.connectionState() === 'connected'"
+          class="conn-banner"
+          [attr.data-state]="store.connectionState()"
+          role="status"
+          aria-live="polite"
+        >
+          @if (store.connectionState() === 'connecting') {
+            <span class="conn-spinner" aria-hidden="true"></span>
+            <span>Reconnecting...</span>
+          } @else {
+            <span>Offline &mdash; messages will queue locally</span>
+          }
         </div>
 
-        <div class="thread-items" role="list">
-          @if (filteredThreads().length === 0) {
-            <div class="empty-state list-empty">
-              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.45;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <div style="font-weight: 500;">No conversations yet</div>
-              <div class="muted" style="font-size: 12.5px;">
-                Start talking by creating a group or discovering users in Contacts.
+        <div class="left-scroll" [class.has-conn-banner]="store.connectionState() !== 'connected'">
+          @if (leftTab() === 'kahla') {
+            <div class="left-search-row">
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input
+                  class="search-input"
+                  type="search"
+                  [ngModel]="filterText()"
+                  (ngModelChange)="filterText.set($event)"
+                  placeholder="Search..."
+                  aria-label="Search conversations"
+                />
+                @if (filterText()) {
+                  <button
+                    type="button"
+                    class="search-clear"
+                    aria-label="Clear search"
+                    (click)="filterText.set('')"
+                  >
+                    &times;
+                  </button>
+                }
               </div>
-            </div>
-          } @else {
-            @for (thread of filteredThreads(); track thread.id) {
               <button
+                id="btn-new-group"
                 type="button"
-                role="listitem"
-                class="thread-item"
-                [attr.data-thread-id]="thread.id"
-                [class.active]="isThreadSelected(thread.id)"
-                [class.pinned]="thread.pinned"
-                (click)="openThread(thread.id)"
+                class="search-add-btn"
+                title="Create new group"
+                aria-label="Create new group"
+                (click)="openNewGroupModal()"
               >
-                <div class="thread-avatar-wrap">
-                  <img [src]="thread.iconUrl" [alt]="thread.name" class="thread-avatar" />
-                  @if (thread.isDirectMessage) {
-                    <span class="presence-dot" [class.online]="store.connectionState() === 'connected'" aria-hidden="true"></span>
-                  }
-                </div>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
 
-                <div class="thread-item-body">
-                  <div class="thread-top">
-                    <span class="thread-name truncate">
-                      @if (thread.pinned) {
-                        <span class="pin-icon" title="Pinned" aria-label="Pinned">
-                          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .707 1.707L15 6.414V11l2.293 2.293A1 1 0 0 1 16.586 15H13v6a1 1 0 1 1-2 0v-6H7.414a1 1 0 0 1-.707-1.707L9 11V6.414L7.293 4.707A1 1 0 0 1 8 3h8z"/></svg>
-                        </span>
-                      }
-                      {{ thread.name }}
-                    </span>
-                    <span class="thread-time">{{ formatShortTime(thread.lastMessageTime || thread.createTime) }}</span>
+            <div class="thread-items" role="list">
+              @if (filteredThreads().length === 0) {
+                <div class="empty-state list-empty">
+                  <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.42;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <div style="font-weight: 500;">No conversations yet</div>
+                  <div class="muted" style="font-size: 12.5px;">
+                    Create a group or discover teammates in Contacts.
                   </div>
-
-                  <div class="thread-bottom">
-                    <span class="thread-preview truncate">
-                      @if (thread.lastMessagePreview) {
-                        <span class="dir-arrow" [class.outgoing]="isMyLastMessage(thread)">
-                          {{ isMyLastMessage(thread) ? '›' : '‹' }}
-                        </span>
-                        <span>{{ thread.lastMessagePreview }}</span>
-                      } @else {
-                        <span class="preview-empty">No messages yet. Start talking!</span>
-                      }
-                    </span>
-
-                    <div class="thread-badges">
-                      @if (thread.muted) {
-                        <span class="muted-icon" title="Muted" aria-label="Muted">
-                          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
-                        </span>
-                      }
-                      @if (store.atMeThreads()[thread.id]) {
-                        <span class="badge badge-at" title="Mentioned you">&#64;</span>
-                      }
+                </div>
+              } @else {
+                @for (thread of filteredThreads(); track thread.id) {
+                  <button
+                    type="button"
+                    role="listitem"
+                    class="thread-item"
+                    [attr.data-thread-id]="thread.id"
+                    [class.active]="isThreadSelected(thread.id)"
+                    [class.pinned]="thread.pinned"
+                    (click)="openThread(thread.id)"
+                  >
+                    <div class="thread-avatar-wrap">
+                      <img [src]="thread.iconUrl" [alt]="thread.name" class="thread-avatar" />
                       @if (thread.unreadCount > 0) {
-                        <span class="badge" [class.badge-muted]="thread.muted">
+                        <span class="avatar-unread-badge" [class.muted]="thread.muted">
                           {{ thread.unreadCount > 99 ? '99+' : thread.unreadCount }}
                         </span>
                       }
+                      @if (thread.isDirectMessage) {
+                        <span class="presence-dot" [class.online]="store.connectionState() === 'connected'" aria-hidden="true"></span>
+                      }
                     </div>
-                  </div>
-                </div>
+
+                    <div class="thread-item-body">
+                      <div class="thread-top">
+                        <span class="thread-name truncate">
+                          @if (thread.pinned) {
+                            <span class="pin-icon" title="Pinned" aria-label="Pinned">
+                              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .707 1.707L15 6.414V11l2.293 2.293A1 1 0 0 1 16.586 15H13v6a1 1 0 1 1-2 0v-6H7.414a1 1 0 0 1-.707-1.707L9 11V6.414L7.293 4.707A1 1 0 0 1 8 3h8z"/></svg>
+                            </span>
+                          }
+                          {{ thread.name }}
+                        </span>
+                        <span class="thread-time">{{ formatShortTime(thread.lastMessageTime || thread.createTime) }}</span>
+                      </div>
+
+                      <div class="thread-bottom">
+                        <span class="thread-preview truncate">
+                          @if (thread.lastMessagePreview) {
+                            <span class="dir-arrow" [class.outgoing]="isMyLastMessage(thread)">
+                              {{ isMyLastMessage(thread) ? '›' : '‹' }}
+                            </span>
+                            <span>{{ thread.lastMessagePreview }}</span>
+                          } @else {
+                            <span class="preview-empty">No messages yet. Start talking!</span>
+                          }
+                        </span>
+
+                        <div class="thread-badges">
+                          @if (thread.muted) {
+                            <span class="muted-icon" title="Muted" aria-label="Muted">
+                              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+                            </span>
+                          }
+                          @if (store.atMeThreads()[thread.id]) {
+                            <span class="badge badge-at" title="Mentioned you">&#64;</span>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                }
+              }
+            </div>
+          } @else if (leftTab() === 'contacts') {
+            <div class="menu-group" style="margin-top: 12px;">
+              <a class="menu-row" routerLink="/contacts" routerLinkActive="active-row">
+                <span class="menu-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <span class="menu-row-body">
+                  <span class="menu-row-title">Discover People &amp; Groups</span>
+                  <span class="menu-row-sub">Search directory or redeem soft invites</span>
+                </span>
+              </a>
+              <button type="button" id="btn-new-group" class="menu-row" (click)="openNewGroupModal()">
+                <span class="menu-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                </span>
+                <span class="menu-row-body">
+                  <span class="menu-row-title">New Group</span>
+                  <span class="menu-row-sub">Start a multi-person conversation</span>
+                </span>
               </button>
-            }
+            </div>
+          } @else {
+            <div class="me-hub">
+              @if (store.session(); as me) {
+                <div class="menu-group me-profile-group">
+                  <a class="menu-row me-hero" routerLink="/settings">
+                    <div class="me-avatar-wrap">
+                      <img [src]="me.avatarUrl" [alt]="me.displayName" class="me-avatar" />
+                      <span class="presence-dot online" aria-hidden="true"></span>
+                    </div>
+                    <div class="menu-row-body">
+                      <div class="me-name truncate">{{ me.displayName }}</div>
+                      <div class="me-email truncate">{{ me.email }}</div>
+                    </div>
+                  </a>
+                  @if (store.pwaInstallPrompt()) {
+                    <button type="button" class="menu-row" (click)="installPwa()">
+                      <span class="menu-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                      </span>
+                      <span class="menu-row-title">Pin Kahla to home</span>
+                    </button>
+                  }
+                </div>
+              }
+
+              <div class="menu-group me-nav-group">
+                <a class="menu-row" data-route="theme" routerLink="/theme" routerLinkActive="active-row">
+                  <span class="menu-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/><path d="M14.5 17.5 4.5 15"/></svg>
+                  </span>
+                  <span class="menu-row-title">Theme</span>
+                </a>
+
+                <a class="menu-row" data-route="settings" routerLink="/settings" routerLinkActive="active-row">
+                  <span class="menu-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  </span>
+                  <span class="menu-row-title">Settings</span>
+                </a>
+
+                <a class="menu-row" data-route="about" routerLink="/about" routerLinkActive="active-row">
+                  <span class="menu-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                  </span>
+                  <span class="menu-row-title">About</span>
+                </a>
+
+                @if (store.session()?.canAccessAdmin) {
+                  <a class="menu-row" href="/Dashboard/Index">
+                    <span class="menu-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
+                    <span class="menu-row-title">Admin Panel</span>
+                  </a>
+                }
+              </div>
+
+              <form
+                #signOutForm
+                method="post"
+                action="/Account/LogOff"
+                class="me-signout-form"
+                (submit)="onSignOut($event, signOutForm)"
+              >
+                <button type="submit" class="me-signout-btn">Sign out</button>
+              </form>
+            </div>
           }
         </div>
 
@@ -166,11 +241,12 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
           <a
             class="kahla-nav-link"
             data-route="conversations"
-            routerLink="/conversations"
-            routerLinkActive="active"
+            href="#/conversations"
+            [class.active]="leftTab() === 'kahla'"
+            (click)="selectTab($event, 'kahla')"
           >
             <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <svg viewBox="0 0 24 24" width="21" height="21" [attr.fill]="leftTab() === 'kahla' ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               @if (store.totalUnreadCount() > 0) {
                 <span class="nav-badge">{{ store.totalUnreadCount() > 99 ? '99+' : store.totalUnreadCount() }}</span>
               }
@@ -181,37 +257,27 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
           <a
             class="kahla-nav-link"
             data-route="contacts"
-            routerLink="/contacts"
-            routerLinkActive="active"
+            href="#/contacts"
+            [class.active]="leftTab() === 'contacts'"
+            (click)="selectTab($event, 'contacts')"
           >
             <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </span>
             <span class="nav-label">Contacts</span>
           </a>
 
           <a
             class="kahla-nav-link"
-            data-route="settings"
-            routerLink="/settings"
-            routerLinkActive="active"
+            data-route="me"
+            href="#/me"
+            [class.active]="leftTab() === 'me'"
+            (click)="selectTab($event, 'me')"
           >
             <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <svg viewBox="0 0 24 24" width="21" height="21" [attr.fill]="leftTab() === 'me' ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </span>
-            <span class="nav-label">Settings</span>
-          </a>
-
-          <a
-            class="kahla-nav-link"
-            data-route="about"
-            routerLink="/about"
-            routerLinkActive="active"
-          >
-            <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            </span>
-            <span class="nav-label">About</span>
+            <span class="nav-label">Me</span>
           </a>
         </nav>
       </aside>
@@ -293,58 +359,44 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
     }
 
     .left-pane {
-      width: clamp(320px, 33vw, 420px);
+      position: relative;
+      width: clamp(320px, 32vw, 400px);
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
       height: 100%;
-      background: var(--bg-surface);
-      border-right: 1px solid var(--border-subtle);
+      background: var(--bg-app);
+      border-right: none;
       z-index: 15;
+      overflow: hidden;
     }
 
-    .topbar-left {
+    .left-topbar {
+      justify-content: center;
+    }
+
+    .conn-banner {
+      position: absolute;
+      top: 45px;
+      left: 0;
+      right: 0;
+      height: 26px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      min-width: 72px;
+      justify-content: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #ffffff;
+      z-index: 19;
     }
 
-    .topbar-logo {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
-      flex-shrink: 0;
+    .conn-banner[data-state='connecting'] {
+      background: rgba(217, 119, 6, 0.92);
     }
 
-    .conn-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .conn-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.55);
-      transition: background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .conn-indicator[data-state='connected'] .conn-dot {
-      background: #86efac;
-      box-shadow: 0 0 0 3px rgba(134, 239, 172, 0.35);
-    }
-
-    .conn-indicator[data-state='connecting'] .conn-dot {
-      background: #fde047;
-    }
-
-    .conn-indicator[data-state='offline'] .conn-dot {
-      background: #fca5a5;
-      box-shadow: 0 0 0 3px rgba(252, 165, 165, 0.32);
+    .conn-banner[data-state='offline'] {
+      background: rgba(220, 38, 38, 0.92);
     }
 
     .conn-spinner {
@@ -362,28 +414,31 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
       }
     }
 
-    .topbar-right {
+    .left-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 45px 0 54px;
+      background: var(--bg-app);
+    }
+
+    .left-scroll.has-conn-banner {
+      padding-top: 71px;
+    }
+
+    .left-search-row {
+      padding: 10px 10px 8px;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 2px;
-      min-width: 72px;
-    }
-
-    .signout-form {
-      display: inline-flex;
-      margin: 0;
-    }
-
-    .left-search {
-      padding: 10px 12px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-      flex-shrink: 0;
+      gap: 8px;
+      background: var(--bg-app);
     }
 
     .search-box {
       position: relative;
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
     }
@@ -397,13 +452,15 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
 
     .search-input {
       width: 100%;
-      padding: 7px 30px 7px 33px;
-      border-radius: 999px;
+      height: 36px;
+      padding: 0 28px 0 33px;
+      border-radius: 6px;
       border: 1px solid var(--input-border);
       background: var(--input-bg);
       color: var(--text-primary);
       font-size: 13.5px;
       outline: none;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -413,12 +470,12 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
 
     .search-input:focus {
       border-color: var(--primary-3);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent-soft);
     }
 
     .search-clear {
       position: absolute;
-      right: 8px;
+      right: 6px;
       width: 20px;
       height: 20px;
       border: none;
@@ -437,12 +494,31 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
       color: var(--text-primary);
     }
 
-    .thread-items {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
+    .search-add-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid var(--input-border);
       background: var(--bg-surface);
+      color: var(--primary-2);
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .search-add-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--primary-2);
+    }
+
+    .search-add-btn:active {
+      transform: scale(0.95);
+    }
+
+    .thread-items {
+      background: var(--bg-app);
     }
 
     .list-empty {
@@ -451,17 +527,20 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
 
     .thread-item {
       width: 100%;
-      height: 70px;
+      height: 68px;
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 0 14px;
       border: none;
-      border-left: 3px solid transparent;
       border-bottom: 1px solid var(--border-subtle);
-      background: transparent;
+      background: var(--bg-surface);
       text-align: left;
-      transition: background 0.12s ease, border-left-color 0.12s ease;
+      transition: background 0.12s ease;
+    }
+
+    .thread-item:first-child {
+      border-top: 1px solid var(--border-subtle);
     }
 
     .thread-item:hover {
@@ -470,7 +549,6 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
 
     .thread-item.active {
       background: var(--bg-surface-active);
-      border-left-color: var(--primary-3);
     }
 
     .thread-avatar-wrap {
@@ -483,18 +561,39 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
     .thread-avatar {
       width: 48px;
       height: 48px;
-      border-radius: 8px;
+      border-radius: 50%;
       object-fit: cover;
       background: var(--accent-soft);
       display: block;
     }
 
+    .avatar-unread-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #e53935;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 18px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .avatar-unread-badge.muted {
+      background: #94a3b8;
+    }
+
     .presence-dot {
       position: absolute;
-      right: -2px;
-      bottom: -2px;
-      width: 11px;
-      height: 11px;
+      right: 0;
+      bottom: 0;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: #94a3b8;
       border: 2px solid var(--bg-surface);
@@ -534,7 +633,7 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
       display: inline-flex;
       vertical-align: -1px;
       margin-right: 4px;
-      color: var(--primary-3);
+      color: var(--primary-2);
     }
 
     .thread-time {
@@ -577,7 +676,86 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
       opacity: 0.75;
     }
 
+    /* Classic Kahla Me Hub */
+    .me-hub {
+      padding-bottom: 24px;
+    }
+
+    .me-profile-group {
+      margin-top: 0;
+      margin-bottom: 20px;
+      border-top: none;
+    }
+
+    .me-hero {
+      padding: 14px 18px;
+      gap: 14px;
+      min-height: 82px;
+    }
+
+    .me-avatar-wrap {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .me-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--accent-soft);
+      display: block;
+    }
+
+    .me-name {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .me-email {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .me-nav-group {
+      margin-bottom: 20px;
+    }
+
+    .me-signout-form {
+      margin: 20px 14px 16px;
+    }
+
+    .me-signout-btn {
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: 6px;
+      background: #df534e;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .me-signout-btn:hover {
+      background: #cf443f;
+    }
+
+    .me-signout-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Floating 54px bottom 3-tab navigation */
     .bottom-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
       justify-content: space-around;
       padding-left: 4px;
       padding-right: 4px;
@@ -621,7 +799,7 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
       height: 17px;
       padding: 0 4px;
       border-radius: 999px;
-      background: var(--danger);
+      background: #e53935;
       color: #ffffff;
       font-size: 10px;
       font-weight: 700;
@@ -637,7 +815,7 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
       display: flex;
       flex-direction: column;
       background: var(--bg-app);
-      box-shadow: -3px 0 12px rgba(0, 0, 0, 0.1);
+      box-shadow: var(--pane-divider-shadow);
       z-index: 16;
     }
 
@@ -650,7 +828,7 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
 
     .toast {
       position: fixed;
-      top: 58px;
+      top: 54px;
       right: 20px;
       max-width: min(360px, calc(100vw - 32px));
       padding: 10px 16px;
@@ -671,7 +849,6 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
       .left-pane {
         order: 2;
         width: 100%;
-        border-right: none;
         box-shadow: none;
       }
 
@@ -691,28 +868,30 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
         display: none;
       }
 
-      .shell[data-mobile-view='chat'] .left-pane {
+      .shell[data-mobile-view='chat'] .left-pane,
+      .shell[data-mobile-view='detail'] .left-pane {
         display: none;
       }
 
-      .shell[data-mobile-view='chat'] .right-pane {
+      .shell[data-mobile-view='chat'] .right-pane,
+      .shell[data-mobile-view='detail'] .right-pane {
         flex: 1;
         height: 100%;
       }
 
       .shell[data-mobile-view='tab'] .left-pane {
-        height: auto;
+        height: 54px;
         flex-shrink: 0;
       }
 
       .shell[data-mobile-view='tab'] .left-topbar,
-      .shell[data-mobile-view='tab'] .left-search,
-      .shell[data-mobile-view='tab'] .thread-items {
+      .shell[data-mobile-view='tab'] .left-scroll,
+      .shell[data-mobile-view='tab'] .conn-banner {
         display: none;
       }
 
       .toast {
-        top: 56px;
+        top: 52px;
         right: 12px;
       }
     }
@@ -725,6 +904,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   readonly filterText = signal('');
   readonly currentUrl = signal('/conversations');
+  readonly leftTab = signal<LeftTab>('kahla');
   readonly creatingGroup = signal(false);
 
   newGroupName = '';
@@ -747,29 +927,80 @@ export class AppComponent implements OnInit, OnDestroy {
     );
   });
 
-  readonly mobileView = computed<'list' | 'chat' | 'tab'>(() => {
+  readonly leftHeaderTitle = computed(() => {
+    switch (this.leftTab()) {
+      case 'contacts':
+        return 'Contacts';
+      case 'me':
+        return 'Me';
+      default: {
+        const name = this.store.session()?.projectName?.trim();
+        if (!name || name === 'Aiursoft Kahla') {
+          return 'Kahla';
+        }
+        return name;
+      }
+    }
+  });
+
+  readonly mobileView = computed<'list' | 'chat' | 'detail' | 'tab'>(() => {
     const url = this.currentUrl();
     if (/^\/conversations\/\d+/.test(url)) {
       return 'chat';
     }
-    if (url === '/' || url === '/conversations' || url.startsWith('/conversations?')) {
-      return 'list';
+    if (url.startsWith('/theme') || url.startsWith('/settings') || url.startsWith('/about')) {
+      return 'detail';
     }
-    return 'tab';
+    if (url.startsWith('/contacts')) {
+      return 'tab';
+    }
+    return 'list';
   });
 
   ngOnInit(): void {
-    this.currentUrl.set(this.router.url || '/conversations');
+    const initial = this.router.url || '/conversations';
+    this.syncRouteState(initial);
     this.navSub = this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe((e) => {
-        this.currentUrl.set(e.urlAfterRedirects || e.url);
+        this.syncRouteState(e.urlAfterRedirects || e.url);
       });
     void this.store.initialize();
   }
 
   ngOnDestroy(): void {
     this.navSub?.unsubscribe();
+  }
+
+  private syncRouteState(url: string): void {
+    this.currentUrl.set(url);
+    if (
+      url.startsWith('/me') ||
+      url.startsWith('/theme') ||
+      url.startsWith('/settings') ||
+      url.startsWith('/about')
+    ) {
+      this.leftTab.set('me');
+    } else if (url.startsWith('/contacts')) {
+      this.leftTab.set('contacts');
+    } else {
+      this.leftTab.set('kahla');
+    }
+  }
+
+  selectTab(event: Event, tab: LeftTab): void {
+    event.preventDefault();
+    this.leftTab.set(tab);
+    if (tab === 'kahla') {
+      void this.router.navigate(['/conversations']);
+    } else if (tab === 'contacts') {
+      void this.router.navigate(['/contacts']);
+    } else {
+      const url = this.currentUrl();
+      if (!url.startsWith('/theme') && !url.startsWith('/settings') && !url.startsWith('/about')) {
+        void this.router.navigate(['/me']);
+      }
+    }
   }
 
   @HostListener('window:beforeinstallprompt', ['$event'])
@@ -782,25 +1013,6 @@ export class AppComponent implements OnInit, OnDestroy {
   onEscape(): void {
     if (this.store.newGroupModalOpen()) {
       this.closeNewGroupModal();
-    }
-  }
-
-  headerTitle(): string {
-    const name = this.store.session()?.projectName?.trim();
-    if (!name || name === 'Aiursoft Kahla') {
-      return 'Kahla';
-    }
-    return name;
-  }
-
-  connectionLabel(): string {
-    switch (this.store.connectionState()) {
-      case 'connected':
-        return 'Online';
-      case 'connecting':
-        return 'Reconnecting...';
-      default:
-        return 'Offline';
     }
   }
 
@@ -857,6 +1069,13 @@ export class AppComponent implements OnInit, OnDestroy {
     } finally {
       this.creatingGroup.set(false);
     }
+  }
+
+  async installPwa(): Promise<void> {
+    const prompt = this.store.pwaInstallPrompt();
+    if (!prompt) return;
+    await prompt.prompt();
+    this.store.pwaInstallPrompt.set(null);
   }
 
   formatShortTime(iso: string | null): string {

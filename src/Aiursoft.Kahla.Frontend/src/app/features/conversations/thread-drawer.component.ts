@@ -17,91 +17,108 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
   template: `
     <aside class="drawer" aria-label="Conversation info">
       <div class="drawer-header">
+        <button
+          type="button"
+          class="kahla-topbar-btn"
+          title="Close conversation info"
+          aria-label="Close conversation info"
+          (click)="closed.emit()"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
         <h3 class="drawer-title">Conversation Info</h3>
-        <button type="button" class="btn btn-sm btn-ghost" (click)="closed.emit()">Close</button>
+        <span style="width: 34px;" aria-hidden="true"></span>
       </div>
 
       @if (loading()) {
         <div class="empty-state">Loading thread details...</div>
       } @else if (detail(); as d) {
         <div class="drawer-body">
-          <div class="thread-hero">
-            <img [src]="d.iconUrl" [alt]="d.name" class="avatar avatar-lg" />
-            <div class="hero-info">
-              <div class="hero-name">{{ d.name }}</div>
-              <div class="muted hero-sub">
-                {{ d.isDirectMessage ? 'Direct Message' : d.memberCount + ' members' }}
+          <div class="menu-group hero-group">
+            <div class="menu-row thread-hero">
+              <img [src]="d.iconUrl" [alt]="d.name" class="hero-avatar" />
+              <div class="menu-row-body">
+                <div class="hero-name">{{ d.name }}</div>
+                <div class="menu-row-sub">
+                  {{ d.isDirectMessage ? 'Direct Message' : d.memberCount + ' members' }}
+                </div>
+                @if (canManage(d)) {
+                  <label class="btn btn-sm" style="margin-top: 6px; width: fit-content;">
+                    {{ uploadingIcon() ? 'Uploading...' : 'Change Icon' }}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      [disabled]="uploadingIcon()"
+                      (change)="onIconSelected($event, d.id)"
+                    />
+                  </label>
+                }
               </div>
-              @if (canManage(d)) {
-                <label class="btn btn-sm" style="margin-top: 6px;">
-                  {{ uploadingIcon() ? 'Uploading...' : 'Change Icon' }}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    hidden
-                    [disabled]="uploadingIcon()"
-                    (change)="onIconSelected($event, d.id)"
-                  />
-                </label>
-              }
             </div>
           </div>
 
           @if (canManage(d)) {
-            <div class="section">
-              <div class="section-label">Group Settings</div>
-              <input class="input" type="text" [(ngModel)]="editName" maxlength="64" placeholder="Group name" />
-              <label class="switch-row">
-                <span>Allow direct join without invite</span>
-                <input type="checkbox" [(ngModel)]="editAllowDirectJoin" />
+            <div class="menu-section-title">Group Settings</div>
+            <div class="menu-group">
+              <div class="menu-row">
+                <input class="input" type="text" [(ngModel)]="editName" maxlength="64" placeholder="Group name" />
+              </div>
+              <label class="menu-row toggle-row">
+                <span class="menu-row-title" style="flex: 1;">Allow direct join without invite</span>
+                <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowDirectJoin" />
               </label>
-              <label class="switch-row">
-                <span>Allow search by name</span>
-                <input type="checkbox" [(ngModel)]="editAllowSearch" />
+              <label class="menu-row toggle-row">
+                <span class="menu-row-title" style="flex: 1;">Allow search by name</span>
+                <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowSearch" />
               </label>
-              <label class="switch-row">
-                <span>Allow members to create soft invites</span>
-                <input type="checkbox" [(ngModel)]="editAllowSoftInvite" />
+              <label class="menu-row toggle-row">
+                <span class="menu-row-title" style="flex: 1;">Allow soft invites</span>
+                <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowSoftInvite" />
               </label>
-              <label class="switch-row">
-                <span>Allow members to send messages</span>
-                <input type="checkbox" [(ngModel)]="editAllowSendMessages" />
+              <label class="menu-row toggle-row">
+                <span class="menu-row-title" style="flex: 1;">Allow members to send</span>
+                <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowSendMessages" />
               </label>
-              <label class="switch-row">
-                <span>Allow members to list all members</span>
-                <input type="checkbox" [(ngModel)]="editAllowListMembers" />
+              <label class="menu-row toggle-row">
+                <span class="menu-row-title" style="flex: 1;">Allow listing members</span>
+                <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowListMembers" />
               </label>
-              <button
-                type="button"
-                class="btn btn-primary btn-sm"
-                [disabled]="saving()"
-                (click)="saveSettings(d.id)"
-              >
-                {{ saving() ? 'Saving...' : 'Save Settings' }}
-              </button>
+              <div class="menu-row" style="justify-content: flex-end;">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  [disabled]="saving()"
+                  (click)="saveSettings(d.id)"
+                >
+                  {{ saving() ? 'Saving...' : 'Save Settings' }}
+                </button>
+              </div>
             </div>
           }
 
           @if (canSoftInvite(d)) {
-            <div class="section">
-              <div class="section-label">Stateless Soft Invite</div>
-              <form class="inline-row" (submit)="searchInvitees($event)">
-                <input
-                  class="input"
-                  type="search"
-                  [(ngModel)]="inviteSearch"
-                  name="inviteSearch"
-                  placeholder="Find user to invite..."
-                />
-                <button type="submit" class="btn btn-sm">Find</button>
-              </form>
+            <div class="menu-section-title">Stateless Soft Invite</div>
+            <div class="menu-group">
+              <div class="menu-row">
+                <form class="inline-row" style="width: 100%;" (submit)="searchInvitees($event)">
+                  <input
+                    class="input"
+                    type="search"
+                    [(ngModel)]="inviteSearch"
+                    name="inviteSearch"
+                    placeholder="Find user to invite..."
+                  />
+                  <button type="submit" class="btn btn-sm">Find</button>
+                </form>
+              </div>
 
               @for (candidate of inviteCandidates(); track candidate.id) {
-                <div class="member-row">
+                <div class="menu-row">
                   <img [src]="candidate.avatarUrl" [alt]="candidate.displayName" class="avatar avatar-sm" />
-                  <div class="member-info">
-                    <div class="truncate">{{ candidate.displayName }}</div>
-                    <div class="muted small">&#64;{{ candidate.userName }}</div>
+                  <div class="menu-row-body">
+                    <div class="menu-row-title truncate">{{ candidate.displayName }}</div>
+                    <div class="menu-row-sub truncate">&#64;{{ candidate.userName }}</div>
                   </div>
                   <button
                     type="button"
@@ -114,7 +131,7 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
               }
 
               @if (createdInvite(); as inv) {
-                <div class="invite-box">
+                <div class="menu-row invite-box">
                   <div class="small"><strong>Soft Invite Created</strong> (expires {{ formatDate(inv.expireTime) }})</div>
                   <input class="input small" type="text" readonly [value]="inv.token" />
                   <div class="inline-row">
@@ -132,66 +149,65 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
             </div>
           }
 
-          <div class="section">
-            <div class="section-label">Members ({{ members().length }})</div>
+          <div class="menu-section-title">Members ({{ members().length }})</div>
+          <div class="menu-group">
             @if (membersError()) {
-              <p class="muted small">{{ membersError() }}</p>
+              <div class="menu-row">
+                <span class="muted small">{{ membersError() }}</span>
+              </div>
             } @else {
-              <div class="member-list">
-                @for (m of members(); track m.user.id) {
-                  <div class="member-row">
-                    <img [src]="m.user.avatarUrl" [alt]="m.user.displayName" class="avatar avatar-sm" />
-                    <div class="member-info">
-                      <div class="truncate">
-                        {{ m.user.displayName }}
-                        @if (m.isOwner) {
-                          <span class="role-tag">Owner</span>
-                        } @else if (m.role === 1) {
-                          <span class="role-tag">Admin</span>
-                        }
-                      </div>
-                      <div class="muted small">&#64;{{ m.user.userName }}</div>
+              @for (m of members(); track m.user.id) {
+                <div class="menu-row">
+                  <img [src]="m.user.avatarUrl" [alt]="m.user.displayName" class="avatar avatar-sm" />
+                  <div class="menu-row-body">
+                    <div class="menu-row-title truncate">
+                      {{ m.user.displayName }}
+                      @if (m.isOwner) {
+                        <span class="role-tag">Owner</span>
+                      } @else if (m.role === 1) {
+                        <span class="role-tag">Admin</span>
+                      }
                     </div>
-                    @if (canManageMember(d, m)) {
-                      <div class="member-actions">
-                        @if (isOwner(d)) {
-                          <button
-                            type="button"
-                            class="btn btn-sm btn-ghost"
-                            (click)="toggleAdminRole(d.id, m)"
-                          >
-                            {{ m.role === 1 ? 'Demote' : 'Make Admin' }}
-                          </button>
-                        }
+                    <div class="menu-row-sub truncate">&#64;{{ m.user.userName }}</div>
+                  </div>
+                  @if (canManageMember(d, m)) {
+                    <div class="member-actions">
+                      @if (isOwner(d)) {
                         <button
                           type="button"
                           class="btn btn-sm btn-ghost"
-                          (click)="kick(d.id, m.user.id)"
+                          (click)="toggleAdminRole(d.id, m)"
                         >
-                          Kick
+                          {{ m.role === 1 ? 'Demote' : 'Admin' }}
                         </button>
-                      </div>
-                    }
-                  </div>
-                }
-              </div>
+                      }
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-ghost"
+                        (click)="kick(d.id, m.user.id)"
+                      >
+                        Kick
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
             }
           </div>
 
-          <div class="section danger-zone">
-            @if (!d.isDirectMessage && !isOwner(d)) {
-              <button type="button" class="btn btn-danger btn-sm" (click)="leave(d.id)">
-                Leave Group
-              </button>
-            }
-            @if (!d.isDirectMessage && isOwner(d)) {
-              @if (!confirmDissolve()) {
-                <button type="button" class="btn btn-danger btn-sm" (click)="confirmDissolve.set(true)">
+          @if (!d.isDirectMessage) {
+            <div class="danger-zone">
+              @if (!isOwner(d)) {
+                <button type="button" class="danger-full-btn" (click)="leave(d.id)">
+                  Leave Group
+                </button>
+              } @else if (!confirmDissolve()) {
+                <button type="button" class="danger-full-btn" (click)="confirmDissolve.set(true)">
                   Dissolve Group
                 </button>
               } @else {
                 <div class="inline-row">
-                  <button type="button" class="btn btn-danger btn-sm" (click)="dissolve(d.id)">
+                  <button type="button" class="danger-full-btn" style="flex: 1;" (click)="dissolve(d.id)">
                     Confirm Dissolve
                   </button>
                   <button type="button" class="btn btn-sm" (click)="confirmDissolve.set(false)">
@@ -199,8 +215,8 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
                   </button>
                 </div>
               }
-            }
-          </div>
+            </div>
+          }
         </div>
       }
     </aside>
@@ -212,82 +228,66 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
       height: 100%;
       display: flex;
       flex-direction: column;
-      background: var(--bg-surface);
+      background: var(--bg-app);
       border-left: 1px solid var(--border-subtle);
+      box-shadow: var(--pane-divider-shadow);
       flex-shrink: 0;
+      z-index: 30;
     }
 
     .drawer-header {
-      height: 48px;
+      height: 45px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
+      padding: 0 10px;
       background: var(--header-bg);
       color: #ffffff;
       box-shadow: var(--shadow-header);
-    }
-
-    .drawer-header .btn-ghost {
-      color: #ffffff;
-    }
-
-    .drawer-header .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.2);
+      z-index: 2;
     }
 
     .drawer-title {
       margin: 0;
-      font-size: 15.5px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 500;
       color: #ffffff;
     }
 
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      padding-bottom: 24px;
+    }
+
+    .hero-group {
+      border-top: none;
     }
 
     .thread-hero {
-      display: flex;
-      align-items: center;
+      padding-top: 14px;
+      padding-bottom: 14px;
       gap: 12px;
     }
 
-    .hero-info {
-      min-width: 0;
-      flex: 1;
+    .hero-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--accent-soft);
+      flex-shrink: 0;
     }
 
     .hero-name {
-      font-weight: 700;
+      font-weight: 600;
       font-size: 16px;
       word-break: break-word;
     }
 
-    .hero-sub {
-      font-size: 12.5px;
-    }
-
-    .section {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .section-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
+    .toggle-row {
+      cursor: pointer;
     }
 
     .inline-row {
@@ -296,29 +296,9 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
       align-items: center;
     }
 
-    .member-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .member-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: var(--bg-surface-2);
-    }
-
-    .member-info {
-      flex: 1;
-      min-width: 0;
-    }
-
     .member-actions {
       display: flex;
-      gap: 4px;
+      gap: 2px;
       flex-shrink: 0;
     }
 
@@ -328,18 +308,14 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
       padding: 1px 5px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--primary-2);
       margin-left: 4px;
     }
 
     .invite-box {
-      display: flex;
       flex-direction: column;
+      align-items: stretch;
       gap: 8px;
-      padding: 10px;
-      border-radius: 8px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--accent);
     }
 
     .small {
@@ -347,7 +323,23 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
     }
 
     .danger-zone {
-      padding-bottom: 12px;
+      margin: 20px 14px 12px;
+    }
+
+    .danger-full-btn {
+      width: 100%;
+      height: 40px;
+      border: none;
+      border-radius: 6px;
+      background: #df534e;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .danger-full-btn:hover {
+      background: #cf443f;
     }
 
     @media (max-width: 960px) {

@@ -17,111 +17,113 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
   imports: [FormsModule],
   template: `
     <div id="view-contacts" class="page-wrap">
-      <header class="kahla-topbar">
-        <span style="width: 34px;"></span>
+      <header class="kahla-topbar kahla-topbar-float">
+        <button
+          type="button"
+          class="kahla-topbar-btn"
+          title="Close contacts"
+          aria-label="Close contacts"
+          (click)="closePage()"
+        >
+          <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
         <span class="kahla-topbar-title">Contacts</span>
-        <span style="width: 34px;"></span>
+        <span style="width: 34px;" aria-hidden="true"></span>
       </header>
-      <div class="page-scroll">
-        <div class="page-container">
-        <div class="card">
-          <h2 class="section-title">Discover People &amp; Public Groups</h2>
-          <form class="inline-form" (submit)="runSearch($event)">
-            <input
-              id="contacts-search-input"
-              class="input"
-              type="search"
-              [(ngModel)]="searchQuery"
-              name="searchQuery"
-              placeholder="Search users or public groups by name..."
-            />
-            <button type="submit" class="btn btn-primary" [disabled]="searching()">
-              {{ searching() ? 'Searching...' : 'Search' }}
-            </button>
-          </form>
 
-          @if (searchUsers().length > 0) {
-            <div class="sub-heading">Users</div>
-            <div class="item-list">
-              @for (user of searchUsers(); track user.id) {
-                <div class="person-row">
-                  <img [src]="user.avatarUrl" [alt]="user.displayName" class="avatar" />
-                  <div class="person-info">
-                    <div class="person-name">{{ user.displayName }}</div>
-                    <div class="muted person-meta">&#64;{{ user.userName }}</div>
-                  </div>
-                  <div class="row-actions">
-                    <button type="button" class="btn btn-sm btn-primary" (click)="startDirect(user.id)">
-                      Message
-                    </button>
-                    <button type="button" class="btn btn-sm" (click)="addContact(user.id)">
-                      Add
-                    </button>
-                    <button type="button" class="btn btn-sm btn-ghost" (click)="blockUser(user.id)">
-                      Block
-                    </button>
-                  </div>
-                </div>
-              }
+      <div class="page-scroll">
+        <div class="menu-section-title">Discover People &amp; Public Groups</div>
+        <div class="menu-group">
+          <div class="menu-row form-row">
+            <form class="inline-form" (submit)="runSearch($event)">
+              <input
+                id="contacts-search-input"
+                class="input"
+                type="search"
+                [(ngModel)]="searchQuery"
+                name="searchQuery"
+                placeholder="Search users or public groups by name..."
+              />
+              <button type="submit" class="btn btn-primary" [disabled]="searching()">
+                {{ searching() ? 'Searching...' : 'Search' }}
+              </button>
+            </form>
+          </div>
+
+          @for (user of searchUsers(); track user.id) {
+            <div class="menu-row person-row">
+              <img [src]="user.avatarUrl" [alt]="user.displayName" class="avatar" />
+              <div class="menu-row-body">
+                <div class="person-name truncate">{{ user.displayName }}</div>
+                <div class="menu-row-sub truncate">&#64;{{ user.userName }}</div>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm btn-primary" (click)="startDirect(user.id)">
+                  Message
+                </button>
+                <button type="button" class="btn btn-sm" (click)="addContact(user.id)">
+                  Add
+                </button>
+                <button type="button" class="btn btn-sm btn-ghost" (click)="blockUser(user.id)">
+                  Block
+                </button>
+              </div>
             </div>
           }
 
-          @if (searchThreads().length > 0) {
-            <div class="sub-heading">Public Groups</div>
-            <div class="item-list">
-              @for (group of searchThreads(); track group.id) {
-                <div class="person-row">
-                  <img [src]="group.iconUrl" [alt]="group.name" class="avatar" />
-                  <div class="person-info">
-                    <div class="person-name">{{ group.name }}</div>
-                    <div class="muted person-meta">{{ group.memberCount }} members</div>
-                  </div>
-                  <div class="row-actions">
-                    @if (group.joined) {
-                      <button type="button" class="btn btn-sm" (click)="openThread(group.id)">Open</button>
-                    } @else if (group.allowDirectJoinWithoutInvitation) {
-                      <button type="button" class="btn btn-sm btn-primary" (click)="joinGroup(group.id)">
-                        Join
-                      </button>
-                    } @else {
-                      <span class="badge badge-muted">Invite only</span>
-                    }
-                  </div>
-                </div>
-              }
+          @for (group of searchThreads(); track group.id) {
+            <div class="menu-row person-row">
+              <img [src]="group.iconUrl" [alt]="group.name" class="avatar" />
+              <div class="menu-row-body">
+                <div class="person-name truncate">{{ group.name }}</div>
+                <div class="menu-row-sub">{{ group.memberCount }} members</div>
+              </div>
+              <div class="row-actions">
+                @if (group.joined) {
+                  <button type="button" class="btn btn-sm" (click)="openThread(group.id)">Open</button>
+                } @else if (group.allowDirectJoinWithoutInvitation) {
+                  <button type="button" class="btn btn-sm btn-primary" (click)="joinGroup(group.id)">
+                    Join
+                  </button>
+                } @else {
+                  <span class="badge badge-muted">Invite only</span>
+                }
+              </div>
             </div>
           }
 
           @if (searchedOnce() && searchUsers().length === 0 && searchThreads().length === 0) {
-            <p class="muted" style="margin: 12px 0 0;">No matching users or public groups found.</p>
+            <div class="menu-row">
+              <span class="muted">No matching users or public groups found.</span>
+            </div>
           }
         </div>
 
-        <div class="card">
-          <h2 class="section-title">Accept a Group Soft Invite Token</h2>
-          <p class="muted section-sub">
-            Paste a stateless group invitation token to inspect the group before deciding whether to join.
-          </p>
-          <form class="inline-form" (submit)="inspectInvite($event)">
-            <input
-              id="soft-invite-token-input"
-              class="input"
-              type="text"
-              [(ngModel)]="inviteToken"
-              name="inviteToken"
-              placeholder="Paste soft invite token..."
-            />
-            <button type="submit" class="btn" [disabled]="inspectingInvite() || !inviteToken.trim()">
-              {{ inspectingInvite() ? 'Checking...' : 'Preview' }}
-            </button>
-          </form>
+        <div class="menu-section-title">Accept a Group Soft Invite Token</div>
+        <div class="menu-group">
+          <div class="menu-row form-row">
+            <form class="inline-form" (submit)="inspectInvite($event)">
+              <input
+                id="soft-invite-token-input"
+                class="input"
+                type="text"
+                [(ngModel)]="inviteToken"
+                name="inviteToken"
+                placeholder="Paste soft invite token..."
+              />
+              <button type="submit" class="btn" [disabled]="inspectingInvite() || !inviteToken.trim()">
+                {{ inspectingInvite() ? 'Checking...' : 'Preview' }}
+              </button>
+            </form>
+          </div>
 
           @if (invitePreview(); as preview) {
-            <div class="invite-preview">
+            <div class="menu-row person-row">
               <img [src]="preview.threadIconUrl" [alt]="preview.threadName" class="avatar" />
-              <div class="person-info">
-                <div class="person-name">{{ preview.threadName }}</div>
-                <div class="muted person-meta">
+              <div class="menu-row-body">
+                <div class="person-name truncate">{{ preview.threadName }}</div>
+                <div class="menu-row-sub">
                   Invited by {{ preview.inviter.displayName }} &middot; {{ preview.memberCount }} members
                 </div>
               </div>
@@ -136,55 +138,55 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
             </div>
           }
         </div>
+        <p class="menu-hint">Paste a stateless group invitation token to inspect the group before joining.</p>
 
-        <div class="card">
-          <h2 class="section-title">Contacts ({{ contacts().length }})</h2>
+        <div class="menu-section-title">Contacts ({{ contacts().length }})</div>
+        <div class="menu-group">
           @if (contacts().length === 0) {
-            <p class="muted" style="margin: 0;">No contacts saved yet. Search above to connect with people.</p>
-          } @else {
-            <div class="item-list">
-              @for (contact of contacts(); track contact.user.id) {
-                <div class="person-row">
-                  <img [src]="contact.user.avatarUrl" [alt]="contact.user.displayName" class="avatar" />
-                  <div class="person-info">
-                    <div class="person-name">{{ contact.user.displayName }}</div>
-                    <div class="muted person-meta">&#64;{{ contact.user.userName }}</div>
-                  </div>
-                  <div class="row-actions">
-                    <button type="button" class="btn btn-sm btn-primary" (click)="startDirect(contact.user.id)">
-                      Message
-                    </button>
-                    <button type="button" class="btn btn-sm btn-ghost" (click)="removeContact(contact.user.id)">
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              }
+            <div class="menu-row">
+              <span class="muted">No contacts saved yet. Search above to connect with people.</span>
             </div>
-          }
-        </div>
-
-        <div class="card">
-          <h2 class="section-title">Blocked Users ({{ blocks().length }})</h2>
-          @if (blocks().length === 0) {
-            <p class="muted" style="margin: 0;">You have not blocked any users.</p>
           } @else {
-            <div class="item-list">
-              @for (blocked of blocks(); track blocked.user.id) {
-                <div class="person-row">
-                  <img [src]="blocked.user.avatarUrl" [alt]="blocked.user.displayName" class="avatar" />
-                  <div class="person-info">
-                    <div class="person-name">{{ blocked.user.displayName }}</div>
-                    <div class="muted person-meta">&#64;{{ blocked.user.userName }}</div>
-                  </div>
-                  <button type="button" class="btn btn-sm" (click)="unblockUser(blocked.user.id)">
-                    Unblock
+            @for (contact of contacts(); track contact.user.id) {
+              <div class="menu-row person-row">
+                <img [src]="contact.user.avatarUrl" [alt]="contact.user.displayName" class="avatar" />
+                <div class="menu-row-body">
+                  <div class="person-name truncate">{{ contact.user.displayName }}</div>
+                  <div class="menu-row-sub truncate">&#64;{{ contact.user.userName }}</div>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn btn-sm btn-primary" (click)="startDirect(contact.user.id)">
+                    Message
+                  </button>
+                  <button type="button" class="btn btn-sm btn-ghost" (click)="removeContact(contact.user.id)">
+                    Remove
                   </button>
                 </div>
-              }
-            </div>
+              </div>
+            }
           }
         </div>
+
+        <div class="menu-section-title">Blocked Users ({{ blocks().length }})</div>
+        <div class="menu-group">
+          @if (blocks().length === 0) {
+            <div class="menu-row">
+              <span class="muted">You have not blocked any users.</span>
+            </div>
+          } @else {
+            @for (blocked of blocks(); track blocked.user.id) {
+              <div class="menu-row person-row">
+                <img [src]="blocked.user.avatarUrl" [alt]="blocked.user.displayName" class="avatar" />
+                <div class="menu-row-body">
+                  <div class="person-name truncate">{{ blocked.user.displayName }}</div>
+                  <div class="menu-row-sub truncate">&#64;{{ blocked.user.userName }}</div>
+                </div>
+                <button type="button" class="btn btn-sm" (click)="unblockUser(blocked.user.id)">
+                  Unblock
+                </button>
+              </div>
+            }
+          }
         </div>
       </div>
     </div>
@@ -201,27 +203,29 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
     }
 
     .page-wrap {
+      position: relative;
       display: flex;
       flex-direction: column;
       flex: 1;
       min-height: 0;
       height: 100%;
       overflow: hidden;
+      background: var(--bg-app);
     }
 
-    .section-title {
-      margin: 0 0 10px;
-      font-size: 16.5px;
+    .back-icon-mobile {
+      display: none;
     }
 
-    .section-sub {
-      margin: 0 0 12px;
-      font-size: 13px;
+    .form-row {
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
 
     .inline-form {
       display: flex;
       gap: 8px;
+      width: 100%;
       flex-wrap: wrap;
     }
 
@@ -230,55 +234,30 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
       min-width: 180px;
     }
 
-    .sub-heading {
-      margin: 16px 0 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-
-    .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .person-row,
-    .invite-preview {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
+    .person-row {
       flex-wrap: wrap;
-    }
-
-    .invite-preview {
-      margin-top: 12px;
-      border-color: var(--accent);
-    }
-
-    .person-info {
-      flex: 1;
-      min-width: 120px;
+      gap: 12px;
     }
 
     .person-name {
       font-weight: 600;
-    }
-
-    .person-meta {
-      font-size: 12px;
+      font-size: 14.5px;
     }
 
     .row-actions {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .close-icon-desktop {
+        display: none;
+      }
+
+      .back-icon-mobile {
+        display: inline;
+      }
     }
   `]
 })
@@ -304,7 +283,17 @@ export class ContactsPageComponent implements OnInit {
     void this.loadLists();
   }
 
+  closePage(): void {
+    void this.router.navigate(['/conversations']);
+  }
+
   private async loadLists(): Promise<void> {
+    if (
+      (typeof navigator !== 'undefined' && navigator.onLine === false) ||
+      this.store.connectionState() === 'offline'
+    ) {
+      return;
+    }
     try {
       const [c, b] = await Promise.all([this.api.getContacts(), this.api.getBlocks()]);
       this.contacts.set(c.items ?? []);

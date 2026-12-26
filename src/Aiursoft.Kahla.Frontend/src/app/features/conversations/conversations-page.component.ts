@@ -1,6 +1,7 @@
 import {
   Component,
   ElementRef,
+  HostListener,
   OnDestroy,
   OnInit,
   ViewChild,
@@ -38,69 +39,72 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
     >
       @if (store.activeThread(); as active) {
         <section class="chat-pane" aria-label="Active chat">
-          <header class="kahla-topbar chat-header-float">
-            <div class="chat-header-left">
+          <header class="kahla-topbar kahla-topbar-float">
+            <button
+              type="button"
+              class="kahla-topbar-btn"
+              title="Close conversation"
+              aria-label="Back to conversations"
+              (click)="closeActiveThread()"
+            >
+              <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div id="active-thread-name" class="kahla-topbar-title chat-header-title truncate">{{ active.name }}</div>
+
+            <div class="chat-menu-anchor">
               <button
+                id="btn-thread-menu"
                 type="button"
                 class="kahla-topbar-btn"
-                title="Close conversation"
-                aria-label="Back to conversations"
-                (click)="closeActiveThread()"
-              >
-                <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <img [src]="active.iconUrl" [alt]="active.name" class="header-avatar" />
-            </div>
-
-            <div class="chat-header-center">
-              <div id="active-thread-name" class="kahla-topbar-title truncate">{{ active.name }}</div>
-              <div class="header-subtitle truncate">
-                @if (active.isDirectMessage) {
-                  Direct Message
-                } @else {
-                  {{ active.memberCount }} members
-                }
-              </div>
-            </div>
-
-            <div class="chat-header-actions">
-              <button
-                type="button"
-                class="kahla-topbar-btn"
-                [title]="active.pinned ? 'Unpin conversation' : 'Pin conversation'"
-                [attr.aria-label]="active.pinned ? 'Unpin conversation' : 'Pin conversation'"
-                [class.toggled]="active.pinned"
-                (click)="togglePin(active.id, active.pinned)"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" [attr.fill]="active.pinned ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-              </button>
-
-              <button
-                type="button"
-                class="kahla-topbar-btn"
-                [title]="active.muted ? 'Unmute conversation' : 'Mute conversation'"
-                [attr.aria-label]="active.muted ? 'Unmute conversation' : 'Mute conversation'"
-                [class.toggled]="active.muted"
-                (click)="toggleMute(active.id, active.muted)"
-              >
-                @if (active.muted) {
-                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
-                } @else {
-                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                }
-              </button>
-
-              <button
-                id="btn-thread-info"
-                type="button"
-                class="kahla-topbar-btn"
-                title="Conversation details"
-                aria-label="Conversation details"
-                (click)="drawerOpen.set(!drawerOpen())"
+                title="Conversation menu"
+                aria-label="Conversation menu"
+                [attr.aria-expanded]="headerMenuOpen()"
+                (click)="toggleHeaderMenu($event)"
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
               </button>
+
+              @if (headerMenuOpen()) {
+                <div class="popup-menu header-menu" role="menu" (click)="$event.stopPropagation()">
+                  <button
+                    id="btn-thread-info"
+                    type="button"
+                    class="header-menu-item"
+                    role="menuitem"
+                    (click)="openDrawerFromMenu()"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span>Conversation Info</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="header-menu-item"
+                    role="menuitem"
+                    (click)="togglePin(active.id, active.pinned); headerMenuOpen.set(false)"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" [attr.fill]="active.pinned ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                    <span>{{ active.pinned ? 'Unpin conversation' : 'Pin conversation' }}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="header-menu-item"
+                    role="menuitem"
+                    (click)="toggleMute(active.id, active.muted); headerMenuOpen.set(false)"
+                  >
+                    @if (active.muted) {
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                      <span>Unmute conversation</span>
+                    } @else {
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+                      <span>Mute conversation</span>
+                    }
+                  </button>
+                </div>
+              }
             </div>
           </header>
 
@@ -150,6 +154,8 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
               <kahla-message-bubble
                 [commit]="msg"
                 [grouped]="isGroupedWithPrevious(i)"
+                [isLastInGroup]="isLastInGroup(i)"
+                [isGroupChat]="!active.isDirectMessage"
                 [highlighted]="highlightedOffset() === msg.offset"
                 (replyToMessage)="setReply($event)"
                 (jumpToOffset)="scrollToOffset($event)"
@@ -163,6 +169,8 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
             @for (pending of store.activeOutbox(); track pending.id) {
               <kahla-message-bubble
                 [outbox]="pending"
+                [isLastInGroup]="true"
+                [isGroupChat]="!active.isDirectMessage"
                 (retryOutbox)="store.retryOutboxItem($event)"
                 (discardOutbox)="store.discardOutboxItem($event)"
               />
@@ -198,7 +206,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
 
           <footer class="composer-wrap kahla-bottombar-stack">
             @if (mentionOpen() && mentionSuggestions().length > 0) {
-              <div class="floating-popover mention-popover" role="listbox" aria-label="Mention member">
+              <div class="popup-menu floating-popover mention-popover" role="listbox" aria-label="Mention member">
                 @for (m of mentionSuggestions(); track m.user.id; let idx = $index) {
                   <button
                     type="button"
@@ -215,7 +223,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
             }
 
             @if (emojiOpen()) {
-              <div class="floating-popover emoji-popover" (click)="$event.stopPropagation()">
+              <div class="popup-menu floating-popover emoji-popover" (click)="$event.stopPropagation()">
                 <div class="emoji-tabs">
                   @for (group of emojiGroups; track group.id) {
                     <button
@@ -239,7 +247,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
             }
 
             @if (mediaPanelOpen()) {
-              <div class="floating-popover media-panel" (click)="$event.stopPropagation()">
+              <div class="popup-menu floating-popover media-panel" (click)="$event.stopPropagation()">
                 <button type="button" class="media-tile" (click)="triggerTypedFilePicker('image/*')">
                   <span class="media-tile-icon" style="background: rgba(255, 152, 0, 0.16); color: #f59e0b;">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
@@ -303,35 +311,39 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
                   [class.active]="emojiOpen()"
                   (click)="toggleEmoji($event)"
                 >
-                  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
                 </button>
 
-                <textarea
-                  #composerInput
-                  id="chat-composer-input"
-                  class="composer-input"
-                  rows="1"
-                  [(ngModel)]="draftText"
-                  placeholder="Write a message..."
-                  (ngModelChange)="onDraftChanged($event)"
-                  (paste)="onComposerPaste($event, active.id)"
-                  (keydown)="onComposerKeydown($event, active.id)"
-                ></textarea>
+                <div class="composer-input-group">
+                  <textarea
+                    #composerInput
+                    id="chat-composer-input"
+                    class="composer-input"
+                    [class.with-send]="showSendButton()"
+                    rows="1"
+                    [ngModel]="draftText()"
+                    placeholder="Write a message..."
+                    (ngModelChange)="onDraftChanged($event)"
+                    (paste)="onComposerPaste($event, active.id)"
+                    (keydown)="onComposerKeydown($event, active.id)"
+                  ></textarea>
 
-                <button
-                  id="chat-send-btn"
-                  type="button"
-                  class="send-btn"
-                  [class.compact]="!draftText.trim() && enterToSendEnabled()"
-                  [disabled]="!draftText.trim() && !uploadingFile()"
-                  (click)="sendText(active.id)"
-                >
-                  @if (uploadingFile()) {
-                    <span>...</span>
-                  } @else {
-                    <span>Send</span>
+                  @if (showSendButton()) {
+                    <button
+                      id="chat-send-btn"
+                      type="button"
+                      class="send-btn-attached"
+                      [disabled]="!draftText().trim() && !uploadingFile()"
+                      (click)="sendText(active.id)"
+                    >
+                      @if (uploadingFile()) {
+                        <span>...</span>
+                      } @else {
+                        <span>Send</span>
+                      }
+                    </button>
                   }
-                </button>
+                </div>
 
                 <button
                   type="button"
@@ -340,7 +352,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
                   aria-label="Record voice message"
                   (click)="startVoiceRecording(active.id)"
                 >
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
                 </button>
 
                 <button
@@ -351,7 +363,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
                   [class.active]="mediaPanelOpen()"
                   (click)="toggleMediaPanel($event)"
                 >
-                  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
                 </button>
               }
             </div>
@@ -366,34 +378,26 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
           />
         }
       } @else {
-        <section class="welcome-stage">
-          <div class="kahla-topbar welcome-bar">
-            <span></span>
-            <span class="kahla-topbar-title">{{ store.session()?.projectName || 'Aiursoft Kahla' }}</span>
-            <span></span>
-          </div>
+        <section class="welcome-stage" aria-label="Welcome">
           <div class="welcome-body">
+            <h2 class="welcome-title">Welcome back, {{ store.session()?.displayName || 'there' }}.</h2>
             <img
               [src]="store.session()?.avatarUrl || '/logo.svg'"
               alt="Kahla"
               class="welcome-avatar"
             />
-            <h2 class="welcome-title">Welcome back, {{ store.session()?.displayName || 'there' }}.</h2>
-            <p class="welcome-sub muted">
-              Start talking now! Pick a conversation on the left, create a new group, or find teammates.
-            </p>
+            <p class="welcome-sub">Start talking now!</p>
             <div class="welcome-actions">
               <button
                 type="button"
-                class="btn btn-primary"
+                class="welcome-pill welcome-pill-primary"
                 (click)="store.newGroupModalOpen.set(true)"
               >
                 New Group
               </button>
-              <a routerLink="/contacts" class="btn">Find Contacts</a>
+              <a routerLink="/contacts" class="welcome-pill">Find Contacts</a>
             </div>
           </div>
-          <div class="kahla-bottombar welcome-footer"></div>
         </section>
       }
     </div>
@@ -439,76 +443,66 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       overflow: hidden;
     }
 
-    /* Floating frosted top header overlapping scrolling messages */
-    .chat-header-float {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
-    }
-
-    .chat-header-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 96px;
-    }
-
-    .header-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      object-fit: cover;
-      background: rgba(255, 255, 255, 0.25);
+    .chat-header-title {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      padding: 0 8px;
     }
 
     .back-icon-mobile {
       display: none;
     }
 
-    .chat-header-center {
-      flex: 1;
-      min-width: 0;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.15;
-      gap: 1px;
-    }
-
-    .chat-header-center .kahla-topbar-title {
-      font-size: 16px;
-      line-height: 1.2;
-    }
-
-    .header-subtitle {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.88);
-      line-height: 1.15;
-    }
-
-    .chat-header-actions {
+    .chat-menu-anchor {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      width: 34px;
+      flex-shrink: 0;
+    }
+
+    .header-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 204px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
       gap: 2px;
-      min-width: 96px;
+      transform-origin: top right;
+      z-index: 45;
     }
 
-    .kahla-topbar-btn.toggled {
-      background: rgba(255, 255, 255, 0.26);
+    .header-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+      transition: background 0.12s ease;
     }
 
-    /* Message list scrolls smoothly under frosted top & bottom bars */
+    .header-menu-item:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    /* Message list scrolls cleanly beneath floating 45px top & 54px bottom bars */
     .message-list {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 64px 20px 80px;
+      padding: 60px 20px 72px;
       display: flex;
       flex-direction: column;
     }
@@ -527,7 +521,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
     .empty-thread-icon {
       width: 72px;
       height: 72px;
-      border-radius: 16px;
+      border-radius: 50%;
       object-fit: cover;
       box-shadow: var(--shadow-md);
       margin-bottom: 6px;
@@ -573,13 +567,12 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       opacity: 0.9;
     }
 
-    /* Floating scroll-to-bottom FAB */
     .scroll-fab {
       position: absolute;
       right: 20px;
-      bottom: 72px;
-      width: 42px;
-      height: 42px;
+      bottom: 68px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: none;
       background: var(--primary-3);
@@ -619,7 +612,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
 
     .drop-overlay {
       position: absolute;
-      inset: 48px 0 56px 0;
+      inset: 45px 0 54px 0;
       background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(4px);
       display: flex;
@@ -641,19 +634,19 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       gap: 8px;
     }
 
-    /* Floating frosted composer aligned with left bottom nav bar */
+    /* Floating 54px frosted composer bar matching classic Kahla bottom bar */
     .kahla-bottombar-stack {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      min-height: 56px;
+      min-height: 54px;
       background: var(--bg-toolbar);
       border-top: 1px solid var(--border-subtle);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       box-shadow: var(--shadow-toolbar);
-      padding: 9px 14px calc(9px + env(safe-area-inset-bottom, 0));
+      padding: 9px 10px calc(9px + env(safe-area-inset-bottom, 0));
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -663,15 +656,12 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
     .floating-popover {
       position: absolute;
       bottom: calc(100% + 8px);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      box-shadow: var(--shadow-md);
+      transform-origin: bottom center;
       z-index: 30;
     }
 
     .mention-popover {
-      left: 14px;
+      left: 12px;
       min-width: 220px;
       max-width: 320px;
       max-height: 240px;
@@ -680,6 +670,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       display: flex;
       flex-direction: column;
       gap: 2px;
+      transform-origin: bottom left;
     }
 
     .mention-option {
@@ -709,9 +700,10 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
     }
 
     .emoji-popover {
-      left: 14px;
-      width: min(320px, calc(100% - 28px));
+      left: 12px;
+      width: min(320px, calc(100% - 24px));
       padding: 10px;
+      transform-origin: bottom left;
     }
 
     .emoji-tabs {
@@ -735,7 +727,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
 
     .emoji-tab.active {
       background: var(--accent-soft);
-      color: var(--primary-3);
+      color: var(--primary-2);
     }
 
     .emoji-grid {
@@ -759,10 +751,11 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
     }
 
     .media-panel {
-      right: 14px;
+      right: 12px;
       padding: 12px;
       display: flex;
       gap: 10px;
+      transform-origin: bottom right;
     }
 
     .media-tile {
@@ -774,14 +767,14 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       padding: 10px 6px;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      background: var(--bg-surface-2);
+      background: var(--bg-surface);
       font-size: 12px;
       font-weight: 500;
     }
 
     .media-tile:hover {
       background: var(--bg-surface-hover);
-      border-color: var(--primary-3);
+      border-color: var(--primary-2);
     }
 
     .media-tile-icon {
@@ -800,7 +793,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       gap: 8px;
       padding: 5px 10px;
       border-radius: 8px;
-      background: var(--bg-surface-2);
+      background: var(--bg-surface);
       border-left: 3px solid var(--primary-3);
       font-size: 12.5px;
     }
@@ -808,7 +801,7 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
     .composer-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       min-height: 36px;
     }
 
@@ -829,25 +822,38 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
     .composer-icon-btn:hover,
     .composer-icon-btn.active {
       background: var(--accent-soft);
-      color: var(--primary-3);
+      color: var(--primary-2);
+    }
+
+    .composer-input-group {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: stretch;
     }
 
     .composer-input {
       flex: 1;
-      height: 36px;
-      min-height: 36px;
+      min-width: 0;
+      height: 35px;
+      min-height: 35px;
       max-height: 120px;
-      padding: 7px 14px;
-      border-radius: 18px;
-      border: 1px solid var(--input-border);
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: none;
       background: var(--input-bg);
       color: var(--text-primary);
       font-size: 14px;
-      line-height: 20px;
+      line-height: 21px;
       resize: none;
       outline: none;
       overflow-y: hidden;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: border-radius 0.14s ease, box-shadow 0.15s ease;
+    }
+
+    .composer-input.with-send {
+      border-radius: 6px 0 0 6px;
     }
 
     .composer-input::placeholder {
@@ -855,35 +861,29 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
     }
 
     .composer-input:focus {
-      border-color: var(--primary-3);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      box-shadow: inset 0 0 0 1.5px var(--primary-3);
     }
 
-    .send-btn {
-      height: 34px;
+    .send-btn-attached {
+      height: 35px;
       padding: 0 16px;
       border: none;
-      border-radius: 999px;
+      border-radius: 0 6px 6px 0;
       background: var(--primary-3);
       color: var(--text-bubble-out);
       font-weight: 600;
       font-size: 13px;
       flex-shrink: 0;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      transition: background 0.14s ease, opacity 0.14s ease;
     }
 
-    .send-btn:hover:not(:disabled) {
+    .send-btn-attached:hover:not(:disabled) {
       background: var(--primary-2);
     }
 
-    .send-btn:disabled {
-      opacity: 0.45;
+    .send-btn-attached:disabled {
+      opacity: 0.48;
       cursor: not-allowed;
-    }
-
-    .send-btn.compact {
-      padding: 0 11px;
-      opacity: 0.55;
     }
 
     .recording-bar {
@@ -916,18 +916,13 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       color: var(--danger);
     }
 
-    /* Classic Kahla Welcome Stage */
+    /* Serene Classic Kahla Empty Welcome Stage (zero redundant header/footer) */
     .welcome-stage {
       flex: 1;
       display: flex;
       flex-direction: column;
       height: 100%;
       background: var(--bg-app);
-    }
-
-    .welcome-bar {
-      box-shadow: none;
-      opacity: 0.96;
     }
 
     .welcome-body {
@@ -938,41 +933,71 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       justify-content: center;
       text-align: center;
       padding: 32px;
-      gap: 12px;
+      gap: 16px;
     }
 
     .welcome-avatar {
       width: 96px;
       height: 96px;
-      border-radius: 22px;
+      border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--primary-2);
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
       background: var(--bg-surface);
     }
 
     .welcome-title {
-      margin: 6px 0 0;
-      font-size: 24px;
+      margin: 0;
+      font-size: 22px;
       font-weight: 600;
       color: var(--text-primary);
     }
 
     .welcome-sub {
       margin: 0;
-      max-width: 380px;
-      font-size: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
     .welcome-actions {
-      margin-top: 8px;
+      margin-top: 4px;
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    .welcome-footer {
-      opacity: 0.6;
-      box-shadow: none;
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 18px;
+      border-radius: 17px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .welcome-pill:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .welcome-pill-primary {
+      background: var(--primary-3);
+      border-color: var(--primary-3);
+      color: var(--text-bubble-out);
+    }
+
+    .welcome-pill-primary:hover {
+      background: var(--primary-2);
+      border-color: var(--primary-2);
+      color: var(--text-bubble-out);
     }
 
     .lightbox-wrap {
@@ -1005,21 +1030,12 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
         display: inline;
       }
 
-      .chat-header-left,
-      .chat-header-actions {
-        min-width: auto;
-      }
-
       .message-list {
-        padding: 60px 10px 76px;
+        padding: 58px 10px 68px;
       }
 
       .kahla-bottombar-stack {
-        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0));
-      }
-
-      .send-btn.compact {
-        display: none;
+        padding: 9px 8px calc(9px + env(safe-area-inset-bottom, 0));
       }
 
       .composer-bar {
@@ -1029,6 +1045,10 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       .composer-icon-btn {
         width: 32px;
         height: 32px;
+      }
+
+      .send-btn-attached {
+        padding: 0 12px;
       }
     }
   `]
@@ -1044,6 +1064,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   @ViewChild('composerInput') private composerInput?: ElementRef<HTMLTextAreaElement>;
 
   readonly drawerOpen = signal(false);
+  readonly headerMenuOpen = signal(false);
   readonly uploadingFile = signal(false);
   readonly replyingTo = signal<MessageReplyTo | null>(null);
   readonly highlightedOffset = signal<number | null>(null);
@@ -1061,7 +1082,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   readonly mentionOpen = signal(false);
   readonly mentionQuery = signal('');
   readonly mentionSelectedIndex = signal(0);
-  private readonly pendingMentions = new Map<string, string>(); // userId -> displayName
+  private readonly pendingMentions = new Map<string, string>();
 
   readonly recording = signal(false);
   readonly recordingSeconds = signal(0);
@@ -1070,7 +1091,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   private recordingTimer: ReturnType<typeof setInterval> | null = null;
   private cancelRecordingFlag = false;
 
-  draftText = '';
+  readonly draftText = signal('');
   private routeSub?: Subscription;
   private lastMessageCount = 0;
   private lastThreadId: number | null = null;
@@ -1078,6 +1099,10 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
 
   readonly enterToSendEnabled = computed(
     () => this.store.preferences()?.enableEnterToSendMessage ?? true
+  );
+
+  readonly showSendButton = computed(
+    () => this.draftText().trim().length > 0 || !this.enterToSendEnabled() || this.uploadingFile()
   );
 
   readonly currentEmojiList = computed(() => {
@@ -1127,6 +1152,13 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     });
   }
 
+  @HostListener('document:click')
+  onDocumentClick(): void {
+    if (this.headerMenuOpen()) {
+      this.headerMenuOpen.set(false);
+    }
+  }
+
   ngOnInit(): void {
     this.routeSub = this.route.paramMap.subscribe((params) => {
       const idStr = params.get('threadId');
@@ -1166,6 +1198,19 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     }
   }
 
+  toggleHeaderMenu(event: Event): void {
+    event.stopPropagation();
+    this.emojiOpen.set(false);
+    this.mediaPanelOpen.set(false);
+    this.mentionOpen.set(false);
+    this.headerMenuOpen.update((v) => !v);
+  }
+
+  openDrawerFromMenu(): void {
+    this.headerMenuOpen.set(false);
+    this.drawerOpen.update((v) => !v);
+  }
+
   closeActiveThread(): void {
     this.drawerOpen.set(false);
     this.closeFloatingPopovers();
@@ -1176,6 +1221,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     this.emojiOpen.set(false);
     this.mediaPanelOpen.set(false);
     this.mentionOpen.set(false);
+    this.headerMenuOpen.set(false);
   }
 
   onThreadRemoved(): void {
@@ -1193,6 +1239,12 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     const ct = new Date(curr.sendTime);
     if (pt.toDateString() !== ct.toDateString()) return false;
     return ct.getTime() - pt.getTime() < 60_000;
+  }
+
+  isLastInGroup(index: number): boolean {
+    const list = this.store.activeMessages();
+    if (index >= list.length - 1) return true;
+    return !this.isGroupedWithPrevious(index + 1);
   }
 
   shouldShowDateDivider(index: number): boolean {
@@ -1267,7 +1319,9 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   }
 
   onDraftChanged(val: string): void {
-    const match = /(?:^|\s)@([^\s@]{0,24})$/.exec(val ?? '');
+    const next = val ?? '';
+    this.draftText.set(next);
+    const match = /(?:^|\s)@([^\s@]{0,24})$/.exec(next);
     if (match && this.threadMembers().length > 0) {
       this.mentionQuery.set(match[1]);
       this.mentionSelectedIndex.set(0);
@@ -1278,19 +1332,20 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   }
 
   selectMentionCandidate(member: ThreadMember): void {
-    const replaced = this.draftText.replace(/(?:^|\s)@([^\s@]{0,24})$/, (full) => {
+    const replaced = this.draftText().replace(/(?:^|\s)@([^\s@]{0,24})$/, (full) => {
       const lead = full.startsWith(' ') ? ' ' : '';
       return `${lead}@${member.user.displayName} `;
     });
-    this.draftText = replaced;
+    this.draftText.set(replaced);
     this.pendingMentions.set(member.user.id, member.user.displayName);
     this.mentionOpen.set(false);
     this.composerInput?.nativeElement.focus();
   }
 
   insertMention(userId: string, displayName: string): void {
-    const prefix = this.draftText && !this.draftText.endsWith(' ') ? ' ' : '';
-    this.draftText = `${this.draftText}${prefix}@${displayName} `;
+    const current = this.draftText();
+    const prefix = current && !current.endsWith(' ') ? ' ' : '';
+    this.draftText.set(`${current}${prefix}@${displayName} `);
     this.pendingMentions.set(userId, displayName);
     this.composerInput?.nativeElement.focus();
   }
@@ -1299,11 +1354,12 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     event.stopPropagation();
     this.mediaPanelOpen.set(false);
     this.mentionOpen.set(false);
+    this.headerMenuOpen.set(false);
     this.emojiOpen.update((v) => !v);
   }
 
   appendEmoji(emoji: string): void {
-    this.draftText = `${this.draftText}${emoji}`;
+    this.draftText.update((cur) => `${cur}${emoji}`);
     this.composerInput?.nativeElement.focus();
   }
 
@@ -1311,6 +1367,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     event.stopPropagation();
     this.emojiOpen.set(false);
     this.mentionOpen.set(false);
+    this.headerMenuOpen.set(false);
     this.mediaPanelOpen.update((v) => !v);
   }
 
@@ -1353,7 +1410,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   }
 
   async sendText(threadId: number): Promise<void> {
-    const text = this.draftText.trim();
+    const text = this.draftText().trim();
     if (!text) return;
 
     const reply = this.replyingTo() ?? undefined;
@@ -1364,7 +1421,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
       }
     }
 
-    this.draftText = '';
+    this.draftText.set('');
     this.replyingTo.set(null);
     this.pendingMentions.clear();
     this.closeFloatingPopovers();
