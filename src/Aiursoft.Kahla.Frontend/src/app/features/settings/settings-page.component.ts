@@ -1,279 +1,303 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { DeviceView } from '../../core/models/api.models';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
+import { KAHLA_COLOR_PALETTES, resolveKahlaTheme } from '../../core/theme/kahla-themes';
 
 @Component({
   selector: 'kahla-settings-page',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   template: `
-    <div id="view-settings" class="page-scroll">
-      <div class="page-container">
-        <div class="card">
-          <h2 class="section-title">Profile &amp; Appearance</h2>
-          <div class="profile-row">
-            @if (store.session(); as me) {
-              <img [src]="me.avatarUrl" [alt]="me.displayName" class="avatar avatar-lg" />
-              <div class="profile-info">
-                <div class="profile-name">{{ me.displayName }}</div>
-                <div class="muted">{{ me.email }}</div>
-                <div class="profile-actions">
-                  <label class="btn btn-sm">
-                    {{ uploadingAvatar() ? 'Uploading...' : 'Change Avatar' }}
-                    <input
-                      type="file"
-                      accept="image/*"
-                      hidden
-                      [disabled]="uploadingAvatar()"
-                      (change)="onAvatarSelected($event)"
-                    />
-                  </label>
-                  <a href="/Manage/Index" class="btn btn-sm">Manage Account</a>
-                </div>
+    <div id="view-settings" class="page-wrap">
+      <header class="kahla-topbar kahla-topbar-float">
+        <button
+          type="button"
+          class="kahla-topbar-btn"
+          title="Close settings"
+          aria-label="Close settings"
+          (click)="closePage()"
+        >
+          <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="kahla-topbar-title">Advanced Settings</span>
+        <span style="width: 34px;" aria-hidden="true"></span>
+      </header>
+
+      <div class="page-scroll">
+        <div class="settings-stream">
+          <div class="menu-section-title">General</div>
+          <div class="menu-group">
+            <a class="menu-row" routerLink="/theme">
+              <span class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/><path d="M14.5 17.5 4.5 15"/></svg>
+              </span>
+              <span class="menu-row-title" style="flex: 1;">Theme</span>
+              <span class="row-meta-label">{{ currentThemeSummary() }}</span>
+              <span class="menu-row-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </a>
+
+            <label class="menu-row toggle-row">
+              <span class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              </span>
+              <span class="menu-row-title" style="flex: 1;">Use Enter to send message</span>
+              <input
+                type="checkbox"
+                class="kahla-toggle"
+                [(ngModel)]="enableEnterToSendMessage"
+                (ngModelChange)="autoSavePreferences()"
+              />
+            </label>
+          </div>
+          <p class="menu-hint">You can still insert a line break with Shift+Enter if you enable it.</p>
+
+          <div class="menu-section-title">Privacy</div>
+          <div class="menu-group">
+            <label class="menu-row toggle-row">
+              <span class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+              </span>
+              <span class="menu-row-title" style="flex: 1;">Show my online status</span>
+              <input
+                type="checkbox"
+                class="kahla-toggle"
+                [ngModel]="!enableHideMyOnlineStatus"
+                (ngModelChange)="setShowOnlineStatus($event)"
+              />
+            </label>
+
+            <label class="menu-row toggle-row">
+              <span class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </span>
+              <span class="menu-row-title" style="flex: 1;">List me in search result</span>
+              <input
+                type="checkbox"
+                class="kahla-toggle"
+                [(ngModel)]="allowSearchByName"
+                (ngModelChange)="autoSavePreferences()"
+              />
+            </label>
+
+            <label class="menu-row toggle-row">
+              <span class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span class="menu-row-title" style="flex: 1;">Allow others creating new conversation with me</span>
+              <input
+                type="checkbox"
+                class="kahla-toggle"
+                [(ngModel)]="allowHardInvitation"
+                (ngModelChange)="autoSavePreferences()"
+              />
+            </label>
+          </div>
+
+          <div class="menu-section-title">Notification</div>
+          <div class="menu-group">
+            <label class="menu-row toggle-row">
+              <span class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <span class="menu-row-title" style="flex: 1;">Enable email notifications</span>
+              <input
+                type="checkbox"
+                class="kahla-toggle"
+                [(ngModel)]="enableEmailNotification"
+                (ngModelChange)="autoSavePreferences()"
+              />
+            </label>
+
+            <button
+              type="button"
+              class="menu-row"
+              [disabled]="enablingPush()"
+              (click)="enablePush()"
+            >
+              <span class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </span>
+              <span class="menu-row-body">
+                <span class="menu-row-title">{{ enablingPush() ? 'Subscribing...' : 'Push notification settings' }}</span>
+                <span class="menu-row-sub">Register this browser using zero-config VAPID keys</span>
+              </span>
+            </button>
+
+            <button type="button" class="menu-row" (click)="sendTestNotification()">
+              <span class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </span>
+              <span class="menu-row-title">Send test notification</span>
+            </button>
+
+            @for (device of devices(); track device.id) {
+              <div class="menu-row device-row">
+                <span class="menu-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </span>
+                <span class="menu-row-body">
+                  <span class="menu-row-title">{{ device.name }}</span>
+                  <span class="menu-row-sub">{{ device.ipAddress }} &middot; {{ formatDate(device.addTime) }}</span>
+                </span>
+                <button type="button" class="btn btn-sm btn-ghost" (click)="removeDevice(device.id)">
+                  Remove
+                </button>
               </div>
             }
           </div>
 
-          <div class="form-grid">
-            <label class="field">
-              <span class="field-label">Bio</span>
+          <div class="menu-section-title">Account &amp; Profile</div>
+          <div class="menu-group">
+            @if (store.session(); as me) {
+              <div class="menu-row profile-row">
+                <img [src]="me.avatarUrl" [alt]="me.displayName" class="profile-avatar" />
+                <div class="menu-row-body">
+                  <div class="profile-name">{{ me.displayName }}</div>
+                  <div class="menu-row-sub">{{ me.email }}</div>
+                </div>
+                <label class="btn btn-sm">
+                  {{ uploadingAvatar() ? 'Uploading...' : 'Change Avatar' }}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    [disabled]="uploadingAvatar()"
+                    (change)="onAvatarSelected($event)"
+                  />
+                </label>
+              </div>
+            }
+
+            <div class="menu-row bio-row">
               <textarea
                 class="textarea"
                 rows="2"
                 maxlength="200"
                 [(ngModel)]="bio"
-                placeholder="Tell others a little about yourself..."
+                placeholder="Bio — tell others a little about yourself..."
               ></textarea>
-            </label>
+              <button
+                id="settings-save-btn"
+                type="button"
+                class="btn btn-primary btn-sm"
+                [disabled]="saving()"
+                (click)="savePreferences(true)"
+              >
+                {{ saving() ? 'Saving...' : 'Save Preferences' }}
+              </button>
+            </div>
 
-            <label class="field">
-              <span class="field-label">Theme</span>
-              <select class="input" [(ngModel)]="themeId" (ngModelChange)="onThemeChanged($event)">
-                <option [ngValue]="0">Light</option>
-                <option [ngValue]="1">Dark</option>
-              </select>
-            </label>
+            <a class="menu-row" href="/Manage/Index">
+              <span class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <span class="menu-row-title" style="flex: 1;">Manage Account &amp; Password</span>
+              <span class="menu-row-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </a>
           </div>
-        </div>
-
-        <div class="card">
-          <h2 class="section-title">Privacy &amp; Messaging</h2>
-
-          <label class="switch-row">
-            <div>
-              <div class="switch-title">Allow Direct Message invitations (Hard Invite)</div>
-              <div class="muted switch-desc">
-                Allow other users to start a 1-on-1 direct message thread with you. Group chats always use
-                consent-based Soft Invites.
-              </div>
-            </div>
-            <input type="checkbox" [(ngModel)]="allowHardInvitation" />
-          </label>
-
-          <label class="switch-row">
-            <div>
-              <div class="switch-title">Allow others to find me by search</div>
-              <div class="muted switch-desc">Show your display name and username in directory search results.</div>
-            </div>
-            <input type="checkbox" [(ngModel)]="allowSearchByName" />
-          </label>
-
-          <label class="switch-row">
-            <div>
-              <div class="switch-title">Press Enter to send messages</div>
-              <div class="muted switch-desc">Use Shift+Enter for newlines when enabled.</div>
-            </div>
-            <input type="checkbox" [(ngModel)]="enableEnterToSendMessage" />
-          </label>
-
-          <label class="switch-row">
-            <div>
-              <div class="switch-title">Enable email notifications</div>
-              <div class="muted switch-desc">Receive email digests for unread offline messages.</div>
-            </div>
-            <input type="checkbox" [(ngModel)]="enableEmailNotification" />
-          </label>
-
-          <label class="switch-row">
-            <div>
-              <div class="switch-title">Hide my online status</div>
-              <div class="muted switch-desc">Keep your presence hidden from other users.</div>
-            </div>
-            <input type="checkbox" [(ngModel)]="enableHideMyOnlineStatus" />
-          </label>
-
-          <div class="save-bar">
-            <button
-              id="settings-save-btn"
-              type="button"
-              class="btn btn-primary"
-              [disabled]="saving()"
-              (click)="savePreferences()"
-            >
-              {{ saving() ? 'Saving...' : 'Save Preferences' }}
-            </button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="row-between">
-            <div>
-              <h2 class="section-title">Browser Web Push &amp; Devices</h2>
-              <p class="muted section-sub">
-                Receive push notifications even when Kahla is closed using zero-config VAPID keys.
-              </p>
-            </div>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm"
-              [disabled]="enablingPush()"
-              (click)="enablePush()"
-            >
-              {{ enablingPush() ? 'Subscribing...' : 'Enable Push on This Device' }}
-            </button>
-          </div>
-
-          @if (devices().length === 0) {
-            <p class="muted" style="margin: 12px 0 0;">No registered push devices yet.</p>
-          } @else {
-            <div class="device-list">
-              @for (device of devices(); track device.id) {
-                <div class="device-row">
-                  <div>
-                    <div class="device-name">{{ device.name }}</div>
-                    <div class="muted device-meta">{{ device.ipAddress }} &middot; {{ formatDate(device.addTime) }}</div>
-                  </div>
-                  <button type="button" class="btn btn-sm btn-ghost" (click)="removeDevice(device.id)">
-                    Remove
-                  </button>
-                </div>
-              }
-            </div>
-          }
         </div>
       </div>
     </div>
   `,
   styles: [`
     :host {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .page-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
       flex: 1;
       min-height: 0;
       height: 100%;
       overflow: hidden;
+      background: var(--bg-app);
     }
 
-    .section-title {
-      margin: 0 0 12px;
-      font-size: 16.5px;
+    .back-icon-mobile {
+      display: none;
     }
 
-    .section-sub {
-      margin: 0;
+    .settings-stream {
+      width: 100%;
+      padding-bottom: 24px;
+    }
+
+    .toggle-row {
+      cursor: pointer;
+    }
+
+    .row-meta-label {
       font-size: 13px;
+      color: var(--text-muted);
+      margin-right: 4px;
     }
 
     .profile-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
       flex-wrap: wrap;
+      padding-top: 14px;
+      padding-bottom: 14px;
     }
 
-    .profile-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    .profile-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--accent-soft);
+      flex-shrink: 0;
     }
 
     .profile-name {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .profile-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
-
-    .form-grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .switch-title {
+      font-size: 15.5px;
       font-weight: 600;
     }
 
-    .switch-desc {
-      font-size: 12.5px;
-      margin-top: 2px;
-    }
-
-    .save-bar {
-      margin-top: 16px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .row-between {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .device-list {
-      margin-top: 14px;
-      display: flex;
+    .bio-row {
       flex-direction: column;
-      gap: 8px;
+      align-items: flex-end;
+      gap: 10px;
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
 
     .device-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
+      padding-top: 8px;
+      padding-bottom: 8px;
     }
 
-    .device-name {
-      font-weight: 600;
-    }
+    @media (max-width: 768px) {
+      .close-icon-desktop {
+        display: none;
+      }
 
-    .device-meta {
-      font-size: 12px;
+      .back-icon-mobile {
+        display: inline;
+      }
     }
   `]
 })
 export class SettingsPageComponent implements OnInit {
   private readonly api = inject(KahlaApiService);
+  private readonly router = inject(Router);
   readonly store = inject(KahlaStoreService);
 
   bio = '';
-  themeId = 0;
   allowHardInvitation = true;
   allowSearchByName = true;
   enableEmailNotification = false;
@@ -285,38 +309,71 @@ export class SettingsPageComponent implements OnInit {
   readonly enablingPush = signal(false);
   readonly devices = signal<DeviceView[]>([]);
 
+  readonly currentThemeSummary = computed(() => {
+    const prefersDark =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const resolved = resolveKahlaTheme(this.store.themeId(), prefersDark);
+    const paletteLabel = KAHLA_COLOR_PALETTES[resolved.colorIndex]?.label ?? 'Kahla';
+    const modeLabel = resolved.mode === 0 ? 'System' : resolved.mode === 1 ? 'Light' : 'Dark';
+    return `${paletteLabel} · ${modeLabel}`;
+  });
+
   ngOnInit(): void {
+    const cached = this.store.preferences();
+    if (cached) {
+      this.applyPrefsToForm(cached);
+    }
     void this.loadData();
   }
 
+  closePage(): void {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      void this.router.navigate(['/me']);
+    } else {
+      void this.router.navigate(['/conversations']);
+    }
+  }
+
+  private applyPrefsToForm(prefs: {
+    bio?: string | null;
+    allowHardInvitation: boolean;
+    allowSearchByName: boolean;
+    enableEmailNotification: boolean;
+    enableEnterToSendMessage: boolean;
+    enableHideMyOnlineStatus: boolean;
+  }): void {
+    this.bio = prefs.bio ?? '';
+    this.allowHardInvitation = prefs.allowHardInvitation;
+    this.allowSearchByName = prefs.allowSearchByName;
+    this.enableEmailNotification = prefs.enableEmailNotification;
+    this.enableEnterToSendMessage = prefs.enableEnterToSendMessage;
+    this.enableHideMyOnlineStatus = prefs.enableHideMyOnlineStatus;
+  }
+
+  private isOffline(): boolean {
+    return (
+      (typeof navigator !== 'undefined' && navigator.onLine === false) ||
+      this.store.connectionState() === 'offline'
+    );
+  }
+
   private async loadData(): Promise<void> {
+    if (this.isOffline()) return;
     try {
       const prefs = await this.api.getPreferences();
       this.store.preferences.set(prefs);
-      this.bio = prefs.bio ?? '';
-      this.themeId = prefs.themeId ?? 0;
-      this.allowHardInvitation = prefs.allowHardInvitation;
-      this.allowSearchByName = prefs.allowSearchByName;
-      this.enableEmailNotification = prefs.enableEmailNotification;
-      this.enableEnterToSendMessage = prefs.enableEnterToSendMessage;
-      this.enableHideMyOnlineStatus = prefs.enableHideMyOnlineStatus;
+      this.applyPrefsToForm(prefs);
     } catch {
-      const cached = this.store.preferences();
-      if (cached) {
-        this.bio = cached.bio ?? '';
-        this.themeId = cached.themeId ?? 0;
-        this.allowHardInvitation = cached.allowHardInvitation;
-        this.allowSearchByName = cached.allowSearchByName;
-        this.enableEmailNotification = cached.enableEmailNotification;
-        this.enableEnterToSendMessage = cached.enableEnterToSendMessage;
-        this.enableHideMyOnlineStatus = cached.enableHideMyOnlineStatus;
-      }
+      // Cached prefs already applied
     }
 
     await this.loadDevices();
   }
 
   private async loadDevices(): Promise<void> {
+    if (this.isOffline()) return;
     try {
       const res = await this.api.getDevices();
       this.devices.set(res.items ?? []);
@@ -325,36 +382,50 @@ export class SettingsPageComponent implements OnInit {
     }
   }
 
-  onThemeChanged(nextTheme: number): void {
-    this.store.applyTheme(nextTheme === 1);
+  setShowOnlineStatus(show: boolean): void {
+    this.enableHideMyOnlineStatus = !show;
+    this.autoSavePreferences();
   }
 
-  async savePreferences(): Promise<void> {
+  autoSavePreferences(): void {
+    void this.savePreferences(false);
+  }
+
+  async savePreferences(showSuccessToast: boolean): Promise<void> {
+    if (this.isOffline()) {
+      if (showSuccessToast) {
+        this.store.showToast('You are offline; preferences will sync once connected.');
+      }
+      return;
+    }
     this.saving.set(true);
     try {
       await this.api.updatePreferences({
         bio: this.bio,
-        themeId: this.themeId,
+        themeId: this.store.themeId(),
         allowHardInvitation: this.allowHardInvitation,
         allowSearchByName: this.allowSearchByName,
         enableEmailNotification: this.enableEmailNotification,
         enableEnterToSendMessage: this.enableEnterToSendMessage,
         enableHideMyOnlineStatus: this.enableHideMyOnlineStatus
       });
-      this.store.applyTheme(this.themeId === 1);
-      await this.store.refreshSessionAndThreads();
-      this.store.showToast('Preferences saved.');
+      if (showSuccessToast) {
+        await this.store.refreshSessionAndThreads();
+        this.store.showToast('Preferences saved.');
+      }
     } catch {
-      this.store.showToast('Unable to save preferences right now.');
+      if (showSuccessToast) {
+        this.store.showToast('Unable to save preferences right now.');
+      }
     } finally {
       this.saving.set(false);
     }
   }
 
   async onAvatarSelected(event: Event): Promise<void> {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    input.value = '';
+    const inputEl = event.target as HTMLInputElement;
+    const file = inputEl.files?.[0];
+    inputEl.value = '';
     if (!file) return;
 
     this.uploadingAvatar.set(true);
@@ -383,10 +454,14 @@ export class SettingsPageComponent implements OnInit {
     }
   }
 
+  async sendTestNotification(): Promise<void> {
+    await this.store.sendTestLocalNotification();
+  }
+
   async removeDevice(deviceId: number): Promise<void> {
     try {
       await this.api.deleteDevice(deviceId);
-      this.devices.set(this.devices().filter((d) => d.id !== deviceId));
+      await this.loadDevices();
       this.store.showToast('Device removed.');
     } catch {
       this.store.showToast('Failed to remove device.');
@@ -395,7 +470,7 @@ export class SettingsPageComponent implements OnInit {
 
   formatDate(iso: string): string {
     try {
-      return new Date(iso).toLocaleDateString();
+      return new Date(iso).toLocaleString();
     } catch {
       return iso;
     }

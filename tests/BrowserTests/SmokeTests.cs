@@ -38,7 +38,8 @@ public class SmokeTests : BrowserTestBase
         await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync("admin@default.com");
 
         // Admin sees the Admin button on /app#/about and can jump to /Dashboard/Index
-        await Page.Locator("a.kahla-nav-link[data-route='about']").ClickAsync();
+        await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
+        await Page.Locator("a[data-route='about']").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/about$", RegexOptions.IgnoreCase));
         var adminBtn = Page.Locator("#about-admin-btn");
         await Expect(adminBtn).ToBeVisibleAsync();
@@ -50,6 +51,7 @@ public class SmokeTests : BrowserTestBase
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
 
         // Sign out and register a regular consumer user who must NOT see Admin button
+        await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
         await Page.Locator("form[action='/Account/LogOff'] button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/$", RegexOptions.IgnoreCase));
 
@@ -62,7 +64,8 @@ public class SmokeTests : BrowserTestBase
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync(email);
 
-        await Page.Locator("a.kahla-nav-link[data-route='about']").ClickAsync();
+        await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
+        await Page.Locator("a[data-route='about']").ClickAsync();
         await Expect(Page.Locator("#view-about")).ToBeVisibleAsync();
         await Expect(Page.Locator("#about-admin-btn")).ToBeHiddenAsync();
     }
@@ -82,11 +85,29 @@ public class SmokeTests : BrowserTestBase
         await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync(email);
         await Expect(Page.Locator("#kahla-conn-status")).ToHaveAttributeAsync("data-state", "connected");
 
-        // 2. Verify /app/-scoped Service Worker and manifest assets are served cleanly
+        // 2. Verify /app/-scoped Service Worker, manifest, and official Kahla brand icons are served cleanly
         var swResp = await Page.APIRequest.GetAsync("/app/sw.js");
         Assert.IsTrue(swResp.Ok, $"/app/sw.js returned HTTP {swResp.Status}");
         var manifestResp = await Page.APIRequest.GetAsync("/app/manifest.webmanifest");
         Assert.IsTrue(manifestResp.Ok, $"/app/manifest.webmanifest returned HTTP {manifestResp.Status}");
+        var iconResp = await Page.APIRequest.GetAsync("/app/icons/192x192.png");
+        Assert.IsTrue(iconResp.Ok, $"/app/icons/192x192.png returned HTTP {iconResp.Status}");
+        var favResp = await Page.APIRequest.GetAsync("/favicon.ico");
+        Assert.IsTrue(favResp.Ok, $"/favicon.ico returned HTTP {favResp.Status}");
+        var favNotifyResp = await Page.APIRequest.GetAsync("/favicon_notify.ico");
+        Assert.IsTrue(favNotifyResp.Ok, $"/favicon_notify.ico returned HTTP {favNotifyResp.Status}");
+
+        // 2b. Switch theme to Sakura Dark via Me -> Theme chip picker and verify live theme-color + class update
+        await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
+        await Page.Locator("a[data-route='theme']").ClickAsync();
+        await Expect(Page.Locator("#view-theme")).ToBeVisibleAsync();
+        await Page.Locator("[data-theme-color='sakura']").ClickAsync();
+        await Page.Locator("[data-theme-mode='dark']").ClickAsync();
+        await Expect(Page.Locator("html")).ToHaveClassAsync(new Regex("theme-sakura-dark"));
+        await Expect(Page.Locator("meta[name='theme-color']")).ToHaveAttributeAsync("content", "#cf4c78");
+        await Page.Locator("[data-theme-color='kahla']").ClickAsync();
+        await Page.Locator("[data-theme-mode='auto']").ClickAsync();
+        await Page.Locator("a.kahla-nav-link[data-route='conversations']").ClickAsync();
 
         // 3. Create a group and send an online message
         await Page.Locator("#btn-new-group").ClickAsync();
@@ -118,8 +139,9 @@ public class SmokeTests : BrowserTestBase
             await Expect(pendingBubble).ToBeVisibleAsync();
             await Expect(pendingBubble).ToContainTextAsync("Queued inside railway tunnel!");
 
-            // Switch away to About and back to Conversations -> thread while STILL offline
-            await Page.Locator("a.kahla-nav-link[data-route='about']").ClickAsync();
+            // Switch away to Me -> About and back to Conversations -> thread while STILL offline
+            await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
+            await Page.Locator("a[data-route='about']").ClickAsync();
             await Expect(Page.Locator("#view-about")).ToBeVisibleAsync();
             await Page.Locator("a.kahla-nav-link[data-route='conversations']").ClickAsync();
             await Page.Locator(".thread-item", new() { HasTextString = "Offline Tunnel Squad" }).ClickAsync();

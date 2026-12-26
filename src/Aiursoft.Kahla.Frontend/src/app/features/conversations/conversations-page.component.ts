@@ -1,6 +1,7 @@
 import {
   Component,
   ElementRef,
+  HostListener,
   OnDestroy,
   OnInit,
   ViewChild,
@@ -10,9 +11,9 @@ import {
   signal
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ThreadSummary } from '../../core/models/api.models';
+import { ChatMessageCommit, ThreadMember } from '../../core/models/api.models';
 import {
   MessageEnvelopeV2,
   MessageReplyTo,
@@ -20,134 +21,100 @@ import {
 } from '../../core/protocol/message-protocol';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
+import { COMMON_EMOJI_GROUPS, extractDroppedFiles } from '../../core/utils/kahla-utils';
 import { MessageBubbleComponent } from './message-bubble.component';
 import { ThreadDrawerComponent } from './thread-drawer.component';
 
 @Component({
   selector: 'kahla-conversations-page',
   standalone: true,
-  imports: [FormsModule, MessageBubbleComponent, ThreadDrawerComponent],
+  imports: [FormsModule, RouterLink, MessageBubbleComponent, ThreadDrawerComponent],
   template: `
-    <div id="view-conversations" class="workspace" [class.has-active]="store.activeThreadId() !== null">
-      <section class="thread-list-pane" aria-label="Conversations">
-        <div class="list-header">
-          <h2 class="pane-title">Conversations</h2>
-          <button
-            id="btn-new-group"
-            type="button"
-            class="btn btn-primary btn-sm"
-            (click)="openNewGroupModal()"
-          >
-            + Group
-          </button>
-        </div>
-
-        <div class="list-search">
-          <input
-            class="input"
-            type="search"
-            [ngModel]="filterText()"
-            (ngModelChange)="filterText.set($event)"
-            placeholder="Filter conversations..."
-          />
-        </div>
-
-        <div class="thread-items">
-          @if (filteredThreads().length === 0) {
-            <div class="empty-state">
-              <div>No conversations yet.</div>
-              <div class="muted" style="font-size: 12.5px;">
-                Create a group or discover users in Contacts.
-              </div>
-            </div>
-          } @else {
-            @for (thread of filteredThreads(); track thread.id) {
-              <button
-                type="button"
-                class="thread-item"
-                [attr.data-thread-id]="thread.id"
-                [class.active]="store.activeThreadId() === thread.id"
-                (click)="openThread(thread.id)"
-              >
-                <img [src]="thread.iconUrl" [alt]="thread.name" class="avatar" />
-                <div class="thread-item-body">
-                  <div class="thread-top">
-                    <span class="thread-name truncate">
-                      @if (thread.pinned) {
-                        <span class="mini-icon" title="Pinned" aria-label="Pinned">
-                          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-                        </span>
-                      }
-                      {{ thread.name }}
-                    </span>
-                    <span class="thread-time">{{ formatShortTime(thread.lastMessageTime || thread.createTime) }}</span>
-                  </div>
-                  <div class="thread-bottom">
-                    <span class="thread-preview truncate">
-                      {{ thread.lastMessagePreview || 'No messages yet' }}
-                    </span>
-                    @if (thread.unreadCount > 0) {
-                      <span class="badge" [class.badge-muted]="thread.muted">{{ thread.unreadCount }}</span>
-                    }
-                  </div>
-                </div>
-              </button>
-            }
-          }
-        </div>
-      </section>
-
-      <section class="chat-pane" aria-label="Active chat">
-        @if (store.activeThread(); as active) {
-          <header class="chat-header">
+    <div
+      id="view-conversations"
+      class="chat-stage"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+    >
+      @if (store.activeThread(); as active) {
+        <section class="chat-pane" aria-label="Active chat">
+          <header class="kahla-topbar kahla-topbar-float">
             <button
               type="button"
-              class="btn btn-sm btn-ghost mobile-back-btn"
+              class="kahla-topbar-btn"
+              title="Close conversation"
+              aria-label="Back to conversations"
               (click)="closeActiveThread()"
             >
-              &larr; Back
+              <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <img [src]="active.iconUrl" [alt]="active.name" class="avatar" />
-            <div class="chat-header-info">
-              <div id="active-thread-name" class="chat-title truncate">{{ active.name }}</div>
-              <div class="muted chat-subtitle truncate">
-                @if (active.isDirectMessage) {
-                  Direct Message
-                } @else {
-                  {{ active.memberCount }} members
-                }
-                &middot; {{ store.connectionState() === 'connected' ? 'Synced' : 'Offline mode' }}
-              </div>
-            </div>
-            <div class="chat-header-actions">
+
+            <div id="active-thread-name" class="kahla-topbar-title chat-header-title truncate">{{ active.name }}</div>
+
+            <div class="chat-menu-anchor">
               <button
+                id="btn-thread-menu"
                 type="button"
-                class="btn btn-sm btn-ghost"
-                [title]="active.pinned ? 'Unpin' : 'Pin'"
-                (click)="togglePin(active)"
+                class="kahla-topbar-btn"
+                title="Conversation menu"
+                aria-label="Conversation menu"
+                [attr.aria-expanded]="headerMenuOpen()"
+                (click)="toggleHeaderMenu($event)"
               >
-                {{ active.pinned ? 'Unpin' : 'Pin' }}
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
               </button>
-              <button
-                type="button"
-                class="btn btn-sm btn-ghost"
-                [title]="active.muted ? 'Unmute' : 'Mute'"
-                (click)="toggleMute(active)"
-              >
-                {{ active.muted ? 'Unmute' : 'Mute' }}
-              </button>
-              <button
-                id="btn-thread-info"
-                type="button"
-                class="btn btn-sm"
-                (click)="drawerOpen.set(!drawerOpen())"
-              >
-                Info
-              </button>
+
+              @if (headerMenuOpen()) {
+                <div class="popup-menu header-menu" role="menu" (click)="$event.stopPropagation()">
+                  <button
+                    id="btn-thread-info"
+                    type="button"
+                    class="header-menu-item"
+                    role="menuitem"
+                    (click)="openDrawerFromMenu()"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span>Conversation Info</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="header-menu-item"
+                    role="menuitem"
+                    (click)="togglePin(active.id, active.pinned); headerMenuOpen.set(false)"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" [attr.fill]="active.pinned ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                    <span>{{ active.pinned ? 'Unpin conversation' : 'Pin conversation' }}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="header-menu-item"
+                    role="menuitem"
+                    (click)="toggleMute(active.id, active.muted); headerMenuOpen.set(false)"
+                  >
+                    @if (active.muted) {
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                      <span>Unmute conversation</span>
+                    } @else {
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+                      <span>Mute conversation</span>
+                    }
+                  </button>
+                </div>
+              }
             </div>
           </header>
 
-          <div #messageScroll class="message-list" id="chat-message-list">
+          <div
+            #messageScroll
+            id="chat-message-list"
+            class="message-list"
+            (scroll)="onMessageScroll()"
+            (click)="closeFloatingPopovers()"
+          >
             @if (store.hasMoreHistory()) {
               <div class="history-bar">
                 <button
@@ -162,36 +129,146 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
             }
 
             @if (store.activeMessages().length === 0 && store.activeOutbox().length === 0) {
-              <div class="empty-state">
-                <div>Start the conversation!</div>
-                <div class="muted" style="font-size: 12.5px;">
-                  Messages are cached in IndexedDB and synced automatically even across offline tunnels.
+              <div class="empty-state chat-empty">
+                <img [src]="active.iconUrl" [alt]="active.name" class="empty-thread-icon" />
+                <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">
+                  Start talking with {{ active.name }}
+                </div>
+                <div class="muted" style="font-size: 13px; max-width: 340px;">
+                  Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets.
                 </div>
               </div>
             }
 
-            @for (msg of store.activeMessages(); track msg.offset) {
+            @for (msg of store.activeMessages(); track msg.offset; let i = $index) {
+              @if (shouldShowDateDivider(i)) {
+                <div class="divider-row">
+                  <span class="date-bar">{{ formatDateDivider(msg.sendTime) }}</span>
+                </div>
+              }
+              @if (shouldShowLastReadDivider(msg)) {
+                <div class="divider-row">
+                  <span class="last-read-bar">LAST READ</span>
+                </div>
+              }
               <kahla-message-bubble
                 [commit]="msg"
+                [grouped]="isGroupedWithPrevious(i)"
+                [isLastInGroup]="isLastInGroup(i)"
+                [isGroupChat]="!active.isDirectMessage"
                 [highlighted]="highlightedOffset() === msg.offset"
                 (replyToMessage)="setReply($event)"
                 (jumpToOffset)="scrollToOffset($event)"
                 (openLightbox)="lightboxUrl.set($event)"
                 (startDirectUser)="startDirectWith($event)"
                 (acceptInviteToken)="acceptInviteFromCard($event)"
+                (mentionSender)="insertMention($event.id, $event.name)"
               />
             }
 
             @for (pending of store.activeOutbox(); track pending.id) {
               <kahla-message-bubble
                 [outbox]="pending"
+                [isLastInGroup]="true"
+                [isGroupChat]="!active.isDirectMessage"
                 (retryOutbox)="store.retryOutboxItem($event)"
                 (discardOutbox)="store.discardOutboxItem($event)"
               />
             }
           </div>
 
-          <footer class="composer-wrap">
+          @if (showScrollDown()) {
+            <button
+              id="btn-scroll-bottom"
+              type="button"
+              class="scroll-fab"
+              [class.emphasis]="hasNewBelow()"
+              aria-label="Scroll to latest message"
+              title="Jump to latest"
+              (click)="scrollToBottom(true)"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              @if (hasNewBelow()) {
+                <span class="fab-dot"></span>
+              }
+            </button>
+          }
+
+          @if (dragActive()) {
+            <div class="drop-overlay">
+              <div class="drop-box">
+                <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <div style="font-size: 16px; font-weight: 600;">Drop files to send in {{ active.name }}</div>
+                <div style="font-size: 12.5px; opacity: 0.8;">Images, videos, audio, and documents supported</div>
+              </div>
+            </div>
+          }
+
+          <footer class="composer-wrap kahla-bottombar-stack">
+            @if (mentionOpen() && mentionSuggestions().length > 0) {
+              <div class="popup-menu floating-popover mention-popover" role="listbox" aria-label="Mention member">
+                @for (m of mentionSuggestions(); track m.user.id; let idx = $index) {
+                  <button
+                    type="button"
+                    class="mention-option"
+                    [class.selected]="idx === mentionSelectedIndex()"
+                    (click)="selectMentionCandidate(m)"
+                  >
+                    <img [src]="m.user.avatarUrl" [alt]="m.user.displayName" class="avatar avatar-sm" />
+                    <span class="mention-name">{{ m.user.displayName }}</span>
+                    <span class="muted mention-user">&#64;{{ m.user.userName }}</span>
+                  </button>
+                }
+              </div>
+            }
+
+            @if (emojiOpen()) {
+              <div class="popup-menu floating-popover emoji-popover" (click)="$event.stopPropagation()">
+                <div class="emoji-tabs">
+                  @for (group of emojiGroups; track group.id) {
+                    <button
+                      type="button"
+                      class="emoji-tab"
+                      [class.active]="activeEmojiTab() === group.id"
+                      (click)="activeEmojiTab.set(group.id)"
+                    >
+                      {{ group.label }}
+                    </button>
+                  }
+                </div>
+                <div class="emoji-grid">
+                  @for (emoji of currentEmojiList(); track emoji) {
+                    <button type="button" class="emoji-cell" (click)="appendEmoji(emoji)">
+                      {{ emoji }}
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+
+            @if (mediaPanelOpen()) {
+              <div class="popup-menu floating-popover media-panel" (click)="$event.stopPropagation()">
+                <button type="button" class="media-tile" (click)="triggerTypedFilePicker('image/*')">
+                  <span class="media-tile-icon" style="background: rgba(255, 152, 0, 0.16); color: #f59e0b;">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  </span>
+                  <span>Image</span>
+                </button>
+                <button type="button" class="media-tile" (click)="triggerTypedFilePicker('video/*')">
+                  <span class="media-tile-icon" style="background: rgba(16, 185, 129, 0.16); color: #10b981;">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                  </span>
+                  <span>Video</span>
+                </button>
+                <button type="button" class="media-tile" (click)="triggerTypedFilePicker('*/*')">
+                  <span class="media-tile-icon" style="background: rgba(59, 130, 246, 0.16); color: #3b82f6;">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </span>
+                  <span>File</span>
+                </button>
+              </div>
+            }
+
             @if (replyingTo(); as rep) {
               <div class="reply-banner">
                 <div class="truncate">
@@ -204,113 +281,126 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
               </div>
             }
 
+            <input
+              #fileInput
+              id="chat-file-input"
+              type="file"
+              hidden
+              [disabled]="uploadingFile()"
+              (change)="onAttachmentSelected($event, active.id)"
+            />
+
             <div class="composer-bar">
-              <label class="btn btn-sm attach-btn" [class.disabled]="uploadingFile()">
-                {{ uploadingFile() ? 'Uploading...' : 'Attach' }}
-                <input
-                  id="chat-file-input"
-                  type="file"
-                  hidden
-                  [disabled]="uploadingFile()"
-                  (change)="onAttachmentSelected($event, active.id)"
-                />
-              </label>
+              @if (recording()) {
+                <div class="recording-bar">
+                  <span class="rec-dot"></span>
+                  <span class="rec-text">Recording {{ formatRecordingTime(recordingSeconds()) }}</span>
+                  <button type="button" class="btn btn-sm btn-ghost" (click)="cancelVoiceRecording()">
+                    Cancel
+                  </button>
+                  <button type="button" class="btn btn-sm btn-primary" (click)="stopAndSendVoiceRecording(active.id)">
+                    Send Voice
+                  </button>
+                </div>
+              } @else {
+                <button
+                  type="button"
+                  class="composer-icon-btn"
+                  title="Emoji"
+                  aria-label="Emoji picker"
+                  [class.active]="emojiOpen()"
+                  (click)="toggleEmoji($event)"
+                >
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                </button>
 
-              <textarea
-                id="chat-composer-input"
-                class="textarea composer-input"
-                rows="1"
-                [(ngModel)]="draftText"
-                placeholder="Write a message (works offline too)..."
-                (keydown)="onComposerKeydown($event, active.id)"
-              ></textarea>
+                <div class="composer-input-group">
+                  <textarea
+                    #composerInput
+                    id="chat-composer-input"
+                    class="composer-input"
+                    [class.with-send]="showSendButton()"
+                    rows="1"
+                    [ngModel]="draftText()"
+                    placeholder="Write a message..."
+                    (ngModelChange)="onDraftChanged($event)"
+                    (paste)="onComposerPaste($event, active.id)"
+                    (keydown)="onComposerKeydown($event, active.id)"
+                  ></textarea>
 
-              <button
-                id="chat-send-btn"
-                type="button"
-                class="btn btn-primary"
-                [disabled]="!draftText.trim()"
-                (click)="sendText(active.id)"
-              >
-                Send
-              </button>
+                  @if (showSendButton()) {
+                    <button
+                      id="chat-send-btn"
+                      type="button"
+                      class="send-btn-attached"
+                      [disabled]="!draftText().trim() && !uploadingFile()"
+                      (click)="sendText(active.id)"
+                    >
+                      @if (uploadingFile()) {
+                        <span>...</span>
+                      } @else {
+                        <span>Send</span>
+                      }
+                    </button>
+                  }
+                </div>
+
+                <button
+                  type="button"
+                  class="composer-icon-btn"
+                  title="Record voice message"
+                  aria-label="Record voice message"
+                  (click)="startVoiceRecording(active.id)"
+                >
+                  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="composer-icon-btn"
+                  title="Attach image, video, or file"
+                  aria-label="Attach media"
+                  [class.active]="mediaPanelOpen()"
+                  (click)="toggleMediaPanel($event)"
+                >
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                </button>
+              }
             </div>
           </footer>
-        } @else {
-          <div class="empty-state full-empty">
-            <img src="/logo.svg" alt="Kahla" style="width: 56px; height: 56px; border-radius: 14px;" />
-            <h3 style="margin: 8px 0 2px;">Welcome to Kahla</h3>
-            <p class="muted" style="max-width: 340px; margin: 0;">
-              Select a conversation on the left or create a new group to begin messaging.
-            </p>
-          </div>
-        }
-      </section>
+        </section>
 
-      @if (drawerOpen() && store.activeThreadId(); as tid) {
-        <kahla-thread-drawer
-          [threadId]="tid"
-          (closed)="drawerOpen.set(false)"
-          (threadRemoved)="onThreadRemoved()"
-        />
+        @if (drawerOpen() && store.activeThreadId(); as tid) {
+          <kahla-thread-drawer
+            [threadId]="tid"
+            (closed)="drawerOpen.set(false)"
+            (threadRemoved)="onThreadRemoved()"
+          />
+        }
+      } @else {
+        <section class="welcome-stage" aria-label="Welcome">
+          <div class="welcome-body">
+            <h2 class="welcome-title">Welcome back, {{ store.session()?.displayName || 'there' }}.</h2>
+            <img
+              [src]="store.session()?.avatarUrl || '/logo.svg'"
+              alt="Kahla"
+              class="welcome-avatar"
+            />
+            <p class="welcome-sub">Start talking now!</p>
+            <div class="welcome-actions">
+              <button
+                type="button"
+                class="welcome-pill welcome-pill-primary"
+                (click)="store.newGroupModalOpen.set(true)"
+              >
+                New Group
+              </button>
+              <a routerLink="/contacts" class="welcome-pill">Find Contacts</a>
+            </div>
+          </div>
+        </section>
       }
     </div>
-
-    @if (newGroupOpen()) {
-      <div class="modal-backdrop" (click)="newGroupOpen.set(false)">
-        <div class="modal-card" (click)="$event.stopPropagation()">
-          <h3 style="margin: 0 0 12px;">Create New Group</h3>
-          <form (submit)="submitCreateGroup($event)">
-            <label style="display: block; margin-bottom: 12px;">
-              <div style="font-size: 12.5px; font-weight: 600; margin-bottom: 5px;">Group Name</div>
-              <input
-                id="new-group-name-input"
-                class="input"
-                type="text"
-                [(ngModel)]="newGroupName"
-                name="newGroupName"
-                maxlength="64"
-                required
-                placeholder="e.g. Engineering Team"
-              />
-            </label>
-
-            <label class="switch-row">
-              <span>Allow direct join without invite</span>
-              <input type="checkbox" [(ngModel)]="newGroupDirectJoin" name="newGroupDirectJoin" />
-            </label>
-            <label class="switch-row">
-              <span>Allow finding group in search</span>
-              <input type="checkbox" [(ngModel)]="newGroupSearchable" name="newGroupSearchable" />
-            </label>
-            <label class="switch-row">
-              <span>Allow members to create soft invites</span>
-              <input type="checkbox" [(ngModel)]="newGroupSoftInvite" name="newGroupSoftInvite" />
-            </label>
-            <label class="switch-row">
-              <span>Allow members to send messages</span>
-              <input type="checkbox" [(ngModel)]="newGroupMembersSend" name="newGroupMembersSend" />
-            </label>
-            <label class="switch-row">
-              <span>Allow members to view member list</span>
-              <input type="checkbox" [(ngModel)]="newGroupMembersList" name="newGroupMembersList" />
-            </label>
-
-            <div class="modal-actions">
-              <button type="button" class="btn" (click)="newGroupOpen.set(false)">Cancel</button>
-              <button
-                id="btn-create-group-submit"
-                type="submit"
-                class="btn btn-primary"
-                [disabled]="creatingGroup() || !newGroupName.trim()"
-              >
-                {{ creatingGroup() ? 'Creating...' : 'Create Group' }}
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    }
 
     @if (lightboxUrl(); as url) {
       <div class="modal-backdrop" (click)="lightboxUrl.set(null)">
@@ -331,179 +421,369 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       flex: 1;
       min-height: 0;
       height: 100%;
+      width: 100%;
     }
 
-    .workspace {
+    .chat-stage {
+      position: relative;
       display: flex;
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background: var(--bg-app);
     }
 
-    .thread-list-pane {
-      width: 310px;
-      flex-shrink: 0;
+    .chat-pane {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      background: var(--bg-surface);
-      border-right: 1px solid var(--border-subtle);
-      height: 100%;
+      overflow: hidden;
     }
 
-    .list-header {
+    .chat-header-title {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    .back-icon-mobile {
+      display: none;
+    }
+
+    .chat-menu-anchor {
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px 10px;
+      justify-content: flex-end;
+      width: 34px;
+      flex-shrink: 0;
     }
 
-    .pane-title {
-      margin: 0;
-      font-size: 16.5px;
-    }
-
-    .list-search {
-      padding: 0 12px 10px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .thread-items {
-      flex: 1;
-      overflow-y: auto;
-      padding: 8px;
+    .header-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 204px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
+      transform-origin: top right;
+      z-index: 45;
     }
 
-    .thread-item {
+    .header-menu-item {
       width: 100%;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px;
-      border: 1px solid transparent;
-      border-radius: 10px;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 7px;
       background: transparent;
-      text-align: left;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-
-    .thread-item:hover {
-      background: var(--bg-surface-2);
-    }
-
-    .thread-item.active {
-      background: var(--accent-soft);
-      border-color: rgba(37, 99, 235, 0.25);
-    }
-
-    .thread-item-body {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .thread-top,
-    .thread-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .thread-name {
-      font-weight: 600;
+      color: var(--text-primary);
       font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+      transition: background 0.12s ease;
     }
 
-    .mini-icon {
-      display: inline-flex;
-      align-items: center;
-      vertical-align: middle;
-      margin-right: 4px;
-      color: var(--accent);
+    .header-menu-item:hover {
+      background: var(--bg-surface-hover);
     }
 
-    .thread-time {
-      font-size: 11px;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .thread-preview {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .chat-pane {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      background: var(--bg-app);
-    }
-
-    .chat-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-    }
-
-    .mobile-back-btn {
-      display: none;
-    }
-
-    .chat-header-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .chat-title {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .chat-subtitle {
-      font-size: 12px;
-    }
-
-    .chat-header-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    /* Message list scrolls cleanly beneath floating 45px top & 54px bottom bars */
     .message-list {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding: 16px;
+      overflow-x: hidden;
+      padding: 60px 20px 72px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
     }
 
     .history-bar {
       display: flex;
       justify-content: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .composer-wrap {
-      background: var(--bg-surface);
+    .chat-empty {
+      margin: auto;
+      padding: 40px 24px;
+    }
+
+    .empty-thread-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 6px;
+    }
+
+    .divider-row {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0 6px;
+    }
+
+    .date-bar,
+    .last-read-bar {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+
+    .date-bar::before,
+    .date-bar::after,
+    .last-read-bar::before,
+    .last-read-bar::after {
+      content: '';
+      width: 68px;
+      border-bottom: 1px solid var(--border-strong);
+      opacity: 0.7;
+    }
+
+    .last-read-bar {
+      color: var(--primary-2);
+      font-weight: 700;
+    }
+
+    .last-read-bar::before,
+    .last-read-bar::after {
+      border-bottom: 2px solid var(--primary-2);
+      opacity: 0.9;
+    }
+
+    .scroll-fab {
+      position: absolute;
+      right: 20px;
+      bottom: 68px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary-3);
+      color: var(--text-bubble-out);
+      box-shadow: var(--shadow-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 25;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .scroll-fab:hover {
+      background: var(--primary-2);
+      transform: translateY(-2px);
+    }
+
+    .scroll-fab.emphasis {
+      animation: kahla-pulse 1.4s ease-in-out infinite;
+    }
+
+    .fab-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--danger);
+      border: 2px solid var(--primary-3);
+    }
+
+    @keyframes kahla-pulse {
+      0%, 100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); }
+      50% { box-shadow: 0 0 0 6px var(--accent-soft), 0 6px 18px rgba(0, 0, 0, 0.28); }
+    }
+
+    .drop-overlay {
+      position: absolute;
+      inset: 45px 0 54px 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      pointer-events: none;
+    }
+
+    .drop-box {
+      padding: 28px 40px;
+      border-radius: 16px;
+      border: 2px dashed var(--primary-2);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Floating 54px frosted composer bar matching classic Kahla bottom bar */
+    .kahla-bottombar-stack {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      min-height: 54px;
+      background: var(--bg-toolbar);
       border-top: 1px solid var(--border-subtle);
-      padding: 10px 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-toolbar);
+      padding: 9px 10px calc(9px + env(safe-area-inset-bottom, 0));
       display: flex;
       flex-direction: column;
       gap: 8px;
-      flex-shrink: 0;
+      z-index: 22;
+    }
+
+    .floating-popover {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      transform-origin: bottom center;
+      z-index: 30;
+    }
+
+    .mention-popover {
+      left: 12px;
+      min-width: 220px;
+      max-width: 320px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform-origin: bottom left;
+    }
+
+    .mention-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      text-align: left;
+    }
+
+    .mention-option:hover,
+    .mention-option.selected {
+      background: var(--bg-surface-active);
+    }
+
+    .mention-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .mention-user {
+      font-size: 12px;
+      margin-left: auto;
+    }
+
+    .emoji-popover {
+      left: 12px;
+      width: min(320px, calc(100% - 24px));
+      padding: 10px;
+      transform-origin: bottom left;
+    }
+
+    .emoji-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 6px;
+    }
+
+    .emoji-tab {
+      flex: 1;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 6px;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .emoji-tab.active {
+      background: var(--accent-soft);
+      color: var(--primary-2);
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .emoji-cell {
+      border: none;
+      background: transparent;
+      font-size: 22px;
+      padding: 5px 0;
+      border-radius: 8px;
+    }
+
+    .emoji-cell:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .media-panel {
+      right: 12px;
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      transform-origin: bottom right;
+    }
+
+    .media-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 78px;
+      padding: 10px 6px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      background: var(--bg-surface);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .media-tile:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--primary-2);
+    }
+
+    .media-tile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .reply-banner {
@@ -511,40 +791,213 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 8px;
-      background: var(--bg-surface-2);
-      border-left: 3px solid var(--accent);
+      background: var(--bg-surface);
+      border-left: 3px solid var(--primary-3);
       font-size: 12.5px;
     }
 
     .composer-bar {
       display: flex;
-      align-items: flex-end;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
     }
 
-    .attach-btn {
+    .composer-icon-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .composer-icon-btn:hover,
+    .composer-icon-btn.active {
+      background: var(--accent-soft);
+      color: var(--primary-2);
+    }
+
+    .composer-input-group {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: stretch;
     }
 
     .composer-input {
       flex: 1;
-      min-height: 38px;
+      min-width: 0;
+      height: 35px;
+      min-height: 35px;
       max-height: 120px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: none;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 21px;
       resize: none;
+      outline: none;
+      overflow-y: hidden;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: border-radius 0.14s ease, box-shadow 0.15s ease;
     }
 
-    .full-empty {
+    .composer-input.with-send {
+      border-radius: 6px 0 0 6px;
+    }
+
+    .composer-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .composer-input:focus {
+      box-shadow: inset 0 0 0 1.5px var(--primary-3);
+    }
+
+    .send-btn-attached {
+      height: 35px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 0 6px 6px 0;
+      background: var(--primary-3);
+      color: var(--text-bubble-out);
+      font-weight: 600;
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: background 0.14s ease, opacity 0.14s ease;
+    }
+
+    .send-btn-attached:hover:not(:disabled) {
+      background: var(--primary-2);
+    }
+
+    .send-btn-attached:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .recording-bar {
       flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--danger-soft);
     }
 
-    .modal-actions {
-      margin-top: 16px;
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--danger);
+      animation: kahla-blink 1s infinite;
+    }
+
+    @keyframes kahla-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .rec-text {
+      flex: 1;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--danger);
+    }
+
+    /* Serene Classic Kahla Empty Welcome Stage (zero redundant header/footer) */
+    .welcome-stage {
+      flex: 1;
       display: flex;
-      justify-content: flex-end;
-      gap: 8px;
+      flex-direction: column;
+      height: 100%;
+      background: var(--bg-app);
+    }
+
+    .welcome-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      gap: 16px;
+    }
+
+    .welcome-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+      background: var(--bg-surface);
+    }
+
+    .welcome-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .welcome-sub {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .welcome-actions {
+      margin-top: 4px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 18px;
+      border-radius: 17px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .welcome-pill:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .welcome-pill-primary {
+      background: var(--primary-3);
+      border-color: var(--primary-3);
+      color: var(--text-bubble-out);
+    }
+
+    .welcome-pill-primary:hover {
+      background: var(--primary-2);
+      border-color: var(--primary-2);
+      color: var(--text-bubble-out);
     }
 
     .lightbox-wrap {
@@ -569,25 +1022,33 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
     }
 
     @media (max-width: 768px) {
-      .thread-list-pane {
-        width: 100%;
-        border-right: none;
-      }
-
-      .workspace.has-active .thread-list-pane {
+      .close-icon-desktop {
         display: none;
       }
 
-      .workspace:not(.has-active) .chat-pane {
-        display: none;
+      .back-icon-mobile {
+        display: inline;
       }
 
-      .mobile-back-btn {
-        display: inline-flex;
+      .message-list {
+        padding: 58px 10px 68px;
       }
 
-      .chat-header-actions .btn-ghost {
-        display: none;
+      .kahla-bottombar-stack {
+        padding: 9px 8px calc(9px + env(safe-area-inset-bottom, 0));
+      }
+
+      .composer-bar {
+        gap: 4px;
+      }
+
+      .composer-icon-btn {
+        width: 32px;
+        height: 32px;
+      }
+
+      .send-btn-attached {
+        padding: 0 12px;
       }
     }
   `]
@@ -599,171 +1060,457 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   readonly store = inject(KahlaStoreService);
 
   @ViewChild('messageScroll') private messageScroll?: ElementRef<HTMLDivElement>;
+  @ViewChild('fileInput') private fileInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('composerInput') private composerInput?: ElementRef<HTMLTextAreaElement>;
 
-  readonly filterText = signal('');
   readonly drawerOpen = signal(false);
-  readonly newGroupOpen = signal(false);
-  readonly creatingGroup = signal(false);
+  readonly headerMenuOpen = signal(false);
   readonly uploadingFile = signal(false);
   readonly replyingTo = signal<MessageReplyTo | null>(null);
   readonly highlightedOffset = signal<number | null>(null);
   readonly lightboxUrl = signal<string | null>(null);
+  readonly showScrollDown = signal(false);
+  readonly hasNewBelow = signal(false);
+  readonly dragActive = signal(false);
 
-  draftText = '';
-  newGroupName = '';
-  newGroupDirectJoin = false;
-  newGroupSearchable = true;
-  newGroupSoftInvite = true;
-  newGroupMembersSend = true;
-  newGroupMembersList = true;
+  readonly emojiGroups = COMMON_EMOJI_GROUPS;
+  readonly emojiOpen = signal(false);
+  readonly activeEmojiTab = signal(COMMON_EMOJI_GROUPS[0].id);
+  readonly mediaPanelOpen = signal(false);
 
+  readonly threadMembers = signal<ThreadMember[]>([]);
+  readonly mentionOpen = signal(false);
+  readonly mentionQuery = signal('');
+  readonly mentionSelectedIndex = signal(0);
+  private readonly pendingMentions = new Map<string, string>();
+
+  readonly recording = signal(false);
+  readonly recordingSeconds = signal(0);
+  private mediaRecorder: MediaRecorder | null = null;
+  private audioChunks: Blob[] = [];
+  private recordingTimer: ReturnType<typeof setInterval> | null = null;
+  private cancelRecordingFlag = false;
+
+  readonly draftText = signal('');
   private routeSub?: Subscription;
-  private lastScrollCount = 0;
+  private lastMessageCount = 0;
+  private lastThreadId: number | null = null;
+  private stickToBottom = true;
 
-  readonly filteredThreads = computed(() => {
-    const q = this.filterText().trim().toLowerCase();
-    const list = this.store.threads();
-    if (!q) return list;
-    return list.filter(
-      (t) =>
-        t.name.toLowerCase().includes(q) ||
-        (t.lastMessagePreview ?? '').toLowerCase().includes(q)
-    );
+  readonly enterToSendEnabled = computed(
+    () => this.store.preferences()?.enableEnterToSendMessage ?? true
+  );
+
+  readonly showSendButton = computed(
+    () => this.draftText().trim().length > 0 || !this.enterToSendEnabled() || this.uploadingFile()
+  );
+
+  readonly currentEmojiList = computed(() => {
+    const id = this.activeEmojiTab();
+    return this.emojiGroups.find((g) => g.id === id)?.emojis ?? this.emojiGroups[0].emojis;
+  });
+
+  readonly mentionSuggestions = computed(() => {
+    const q = this.mentionQuery().toLowerCase();
+    const me = this.store.session()?.id;
+    return this.threadMembers()
+      .filter((m) => m.user.id !== me)
+      .filter(
+        (m) =>
+          !q ||
+          m.user.displayName.toLowerCase().includes(q) ||
+          m.user.userName.toLowerCase().includes(q)
+      )
+      .slice(0, 8);
   });
 
   constructor() {
     effect(() => {
-      const totalVisible = this.store.activeMessages().length + this.store.activeOutbox().length;
       const tid = this.store.activeThreadId();
-      if (tid !== null && totalVisible !== this.lastScrollCount) {
-        this.lastScrollCount = totalVisible;
-        queueMicrotask(() => this.scrollToBottom());
+      const count = this.store.activeMessages().length + this.store.activeOutbox().length;
+      if (tid !== this.lastThreadId) {
+        this.lastThreadId = tid;
+        this.lastMessageCount = count;
+        this.stickToBottom = true;
+        this.hasNewBelow.set(false);
+        this.showScrollDown.set(false);
+        queueMicrotask(() => this.scrollToBottom(false));
+        return;
+      }
+
+      if (count > this.lastMessageCount) {
+        const added = count - this.lastMessageCount;
+        this.lastMessageCount = count;
+        if (this.stickToBottom) {
+          queueMicrotask(() => this.scrollToBottom(added === 1));
+        } else {
+          this.hasNewBelow.set(true);
+        }
+      } else {
+        this.lastMessageCount = count;
       }
     });
   }
 
+  @HostListener('document:click')
+  onDocumentClick(): void {
+    if (this.headerMenuOpen()) {
+      this.headerMenuOpen.set(false);
+    }
+  }
+
   ngOnInit(): void {
     this.routeSub = this.route.paramMap.subscribe((params) => {
-      const raw = params.get('threadId');
-      const parsed = raw ? Number(raw) : null;
-      const threadId = parsed !== null && Number.isFinite(parsed) && parsed > 0 ? parsed : null;
-      this.replyingTo.set(null);
-      this.drawerOpen.set(false);
-      this.lastScrollCount = 0;
-      void this.store.selectThread(threadId);
+      const idStr = params.get('threadId');
+      this.closeFloatingPopovers();
+      if (idStr) {
+        const id = Number(idStr);
+        if (Number.isInteger(id) && id > 0) {
+          void this.store.selectThread(id);
+          void this.loadMembersForMentions(id);
+          return;
+        }
+      }
+      this.threadMembers.set([]);
+      void this.store.selectThread(null);
     });
   }
 
   ngOnDestroy(): void {
     this.routeSub?.unsubscribe();
+    this.cleanupRecorder();
   }
 
-  async openThread(threadId: number): Promise<void> {
-    await this.router.navigate(['/conversations', threadId]);
-  }
-
-  async closeActiveThread(): Promise<void> {
-    await this.router.navigate(['/conversations']);
-  }
-
-  openNewGroupModal(): void {
-    this.newGroupName = '';
-    this.newGroupOpen.set(true);
-  }
-
-  async submitCreateGroup(event: Event): Promise<void> {
-    event.preventDefault();
-    const name = this.newGroupName.trim();
-    if (!name) return;
-
-    this.creatingGroup.set(true);
+  private async loadMembersForMentions(threadId: number): Promise<void> {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return;
+    }
+    if (this.store.connectionState() === 'offline') {
+      return;
+    }
     try {
-      const created = await this.api.createGroup({
-        name,
-        allowDirectJoinWithoutInvitation: this.newGroupDirectJoin,
-        allowSearchByName: this.newGroupSearchable,
-        allowMemberSoftInvitation: this.newGroupSoftInvite,
-        allowMembersSendMessages: this.newGroupMembersSend,
-        allowMembersEnlistAllMembers: this.newGroupMembersList
-      });
-      this.newGroupOpen.set(false);
-      await this.store.refreshThreads();
-      await this.router.navigate(['/conversations', created.id]);
+      const res = await this.api.getThreadMembers(threadId);
+      if (this.store.activeThreadId() === threadId) {
+        this.threadMembers.set(res.items ?? []);
+      }
     } catch {
-      this.store.showToast('Failed to create group.');
-    } finally {
-      this.creatingGroup.set(false);
+      this.threadMembers.set([]);
     }
   }
 
+  toggleHeaderMenu(event: Event): void {
+    event.stopPropagation();
+    this.emojiOpen.set(false);
+    this.mediaPanelOpen.set(false);
+    this.mentionOpen.set(false);
+    this.headerMenuOpen.update((v) => !v);
+  }
+
+  openDrawerFromMenu(): void {
+    this.headerMenuOpen.set(false);
+    this.drawerOpen.update((v) => !v);
+  }
+
+  closeActiveThread(): void {
+    this.drawerOpen.set(false);
+    this.closeFloatingPopovers();
+    void this.router.navigate(['/conversations']);
+  }
+
+  closeFloatingPopovers(): void {
+    this.emojiOpen.set(false);
+    this.mediaPanelOpen.set(false);
+    this.mentionOpen.set(false);
+    this.headerMenuOpen.set(false);
+  }
+
+  onThreadRemoved(): void {
+    this.drawerOpen.set(false);
+    void this.router.navigate(['/conversations']);
+  }
+
+  isGroupedWithPrevious(index: number): boolean {
+    if (index <= 0) return false;
+    const list = this.store.activeMessages();
+    const prev = list[index - 1];
+    const curr = list[index];
+    if (!prev || !curr || prev.senderId !== curr.senderId) return false;
+    const pt = new Date(prev.sendTime);
+    const ct = new Date(curr.sendTime);
+    if (pt.toDateString() !== ct.toDateString()) return false;
+    return ct.getTime() - pt.getTime() < 60_000;
+  }
+
+  isLastInGroup(index: number): boolean {
+    const list = this.store.activeMessages();
+    if (index >= list.length - 1) return true;
+    return !this.isGroupedWithPrevious(index + 1);
+  }
+
+  shouldShowDateDivider(index: number): boolean {
+    const list = this.store.activeMessages();
+    const curr = list[index];
+    if (!curr) return false;
+    if (index === 0) return true;
+    const prev = list[index - 1];
+    return new Date(prev.sendTime).toDateString() !== new Date(curr.sendTime).toDateString();
+  }
+
+  formatDateDivider(iso: string): string {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    const now = new Date();
+    if (d.toDateString() === now.toDateString()) return 'Today';
+    const yesterday = new Date(now);
+    yesterday.setDate(now.getDate() - 1);
+    if (d.toDateString() === yesterday.toDateString()) return 'Yesterday';
+    return d.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  shouldShowLastReadDivider(msg: ChatMessageCommit): boolean {
+    const tid = this.store.activeThreadId();
+    if (tid === null) return false;
+    const cutoff = this.store.lastReadCutoff()[tid];
+    return typeof cutoff === 'number' && cutoff > 0 && msg.offset === cutoff;
+  }
+
+  onMessageScroll(): void {
+    const el = this.messageScroll?.nativeElement;
+    if (!el) return;
+    const distFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    this.stickToBottom = distFromBottom < 140;
+    this.showScrollDown.set(distFromBottom > 180);
+    if (this.stickToBottom) {
+      this.hasNewBelow.set(false);
+    }
+  }
+
+  scrollToBottom(smooth: boolean): void {
+    const el = this.messageScroll?.nativeElement;
+    if (!el) return;
+    this.stickToBottom = true;
+    this.hasNewBelow.set(false);
+    this.showScrollDown.set(false);
+    if (smooth && typeof el.scrollTo === 'function') {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    } else {
+      el.scrollTop = el.scrollHeight;
+    }
+  }
+
+  scrollToOffset(offset: number): void {
+    const el = this.messageScroll?.nativeElement?.querySelector(`[data-offset="${offset}"]`);
+    if (!el) {
+      this.store.showToast(`Message #${offset} is not loaded yet — click "Load earlier messages".`);
+      return;
+    }
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    this.highlightedOffset.set(offset);
+    setTimeout(() => {
+      if (this.highlightedOffset() === offset) {
+        this.highlightedOffset.set(null);
+      }
+    }, 1800);
+  }
+
+  setReply(reply: MessageReplyTo): void {
+    this.replyingTo.set(reply);
+    this.composerInput?.nativeElement.focus();
+  }
+
+  onDraftChanged(val: string): void {
+    const next = val ?? '';
+    this.draftText.set(next);
+    const match = /(?:^|\s)@([^\s@]{0,24})$/.exec(next);
+    if (match && this.threadMembers().length > 0) {
+      this.mentionQuery.set(match[1]);
+      this.mentionSelectedIndex.set(0);
+      this.mentionOpen.set(true);
+    } else {
+      this.mentionOpen.set(false);
+    }
+  }
+
+  selectMentionCandidate(member: ThreadMember): void {
+    const replaced = this.draftText().replace(/(?:^|\s)@([^\s@]{0,24})$/, (full) => {
+      const lead = full.startsWith(' ') ? ' ' : '';
+      return `${lead}@${member.user.displayName} `;
+    });
+    this.draftText.set(replaced);
+    this.pendingMentions.set(member.user.id, member.user.displayName);
+    this.mentionOpen.set(false);
+    this.composerInput?.nativeElement.focus();
+  }
+
+  insertMention(userId: string, displayName: string): void {
+    const current = this.draftText();
+    const prefix = current && !current.endsWith(' ') ? ' ' : '';
+    this.draftText.set(`${current}${prefix}@${displayName} `);
+    this.pendingMentions.set(userId, displayName);
+    this.composerInput?.nativeElement.focus();
+  }
+
+  toggleEmoji(event: Event): void {
+    event.stopPropagation();
+    this.mediaPanelOpen.set(false);
+    this.mentionOpen.set(false);
+    this.headerMenuOpen.set(false);
+    this.emojiOpen.update((v) => !v);
+  }
+
+  appendEmoji(emoji: string): void {
+    this.draftText.update((cur) => `${cur}${emoji}`);
+    this.composerInput?.nativeElement.focus();
+  }
+
+  toggleMediaPanel(event: Event): void {
+    event.stopPropagation();
+    this.emojiOpen.set(false);
+    this.mentionOpen.set(false);
+    this.headerMenuOpen.set(false);
+    this.mediaPanelOpen.update((v) => !v);
+  }
+
+  triggerTypedFilePicker(accept: string): void {
+    this.mediaPanelOpen.set(false);
+    const inputEl = this.fileInput?.nativeElement;
+    if (!inputEl) return;
+    inputEl.accept = accept;
+    inputEl.click();
+  }
+
   onComposerKeydown(event: KeyboardEvent, threadId: number): void {
-    const enterSends = this.store.preferences()?.enableEnterToSendMessage ?? true;
-    if (enterSends && event.key === 'Enter' && !event.shiftKey) {
+    if (this.mentionOpen() && this.mentionSuggestions().length > 0) {
+      const len = this.mentionSuggestions().length;
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        this.mentionSelectedIndex.update((i) => (i + 1) % len);
+        return;
+      }
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.mentionSelectedIndex.update((i) => (i - 1 + len) % len);
+        return;
+      }
+      if (event.key === 'Enter' || event.key === 'Tab') {
+        event.preventDefault();
+        this.selectMentionCandidate(this.mentionSuggestions()[this.mentionSelectedIndex()]);
+        return;
+      }
+      if (event.key === 'Escape') {
+        this.mentionOpen.set(false);
+        return;
+      }
+    }
+
+    if (event.key === 'Enter' && !event.shiftKey && !event.ctrlKey && this.enterToSendEnabled()) {
       event.preventDefault();
       void this.sendText(threadId);
     }
   }
 
   async sendText(threadId: number): Promise<void> {
-    const text = this.draftText.trim();
+    const text = this.draftText().trim();
     if (!text) return;
+
     const reply = this.replyingTo() ?? undefined;
-    this.draftText = '';
+    const ats: string[] = [];
+    for (const [uid, name] of this.pendingMentions.entries()) {
+      if (text.includes(`@${name}`)) {
+        ats.push(uid);
+      }
+    }
+
+    this.draftText.set('');
     this.replyingTo.set(null);
+    this.pendingMentions.clear();
+    this.closeFloatingPopovers();
+    this.stickToBottom = true;
+
     const envelope = buildTextEnvelope(text, reply);
-    await this.store.sendMessage(threadId, envelope);
+    await this.store.sendMessage(threadId, envelope, ats);
   }
 
   async onAttachmentSelected(event: Event, threadId: number): Promise<void> {
     const inputEl = event.target as HTMLInputElement;
     const file = inputEl.files?.[0];
     inputEl.value = '';
+    inputEl.removeAttribute('accept');
     if (!file) return;
+    await this.uploadAndSendFile(threadId, file);
+  }
 
-    const mime = (file.type || '').toLowerCase();
-    let kind: 'image' | 'voice' | 'video' | 'file' = 'file';
-    if (mime.startsWith('image/')) kind = 'image';
-    else if (mime.startsWith('audio/')) kind = 'voice';
-    else if (mime.startsWith('video/')) kind = 'video';
+  onDragOver(event: DragEvent): void {
+    if (!this.store.activeThread()) return;
+    event.preventDefault();
+    this.dragActive.set(true);
+  }
 
+  onDragLeave(event: DragEvent): void {
+    if (event.currentTarget === event.target) {
+      this.dragActive.set(false);
+    }
+  }
+
+  async onDrop(event: DragEvent): Promise<void> {
+    event.preventDefault();
+    this.dragActive.set(false);
+    const tid = this.store.activeThreadId();
+    if (!tid) return;
+    const files = await extractDroppedFiles(event.dataTransfer?.items);
+    for (const file of files) {
+      await this.uploadAndSendFile(tid, file);
+    }
+  }
+
+  async onComposerPaste(event: ClipboardEvent, threadId: number): Promise<void> {
+    const files = await extractDroppedFiles(event.clipboardData?.items);
+    if (files.length === 0) return;
+    event.preventDefault();
+    for (const file of files) {
+      await this.uploadAndSendFile(threadId, file);
+    }
+  }
+
+  private async uploadAndSendFile(
+    threadId: number,
+    file: File,
+    explicitKind?: 'image' | 'video' | 'voice' | 'file'
+  ): Promise<void> {
     this.uploadingFile.set(true);
     try {
-      const grant = await this.api.getChatUploadToken(threadId, kind);
-      const uploaded = await this.api.uploadFileToGrant(grant.uploadUrl, file);
-      const reply = this.replyingTo() ?? undefined;
-      this.replyingTo.set(null);
+      const kind = explicitKind ?? this.detectAttachmentKind(file);
+      const token = await this.api.getChatUploadToken(threadId, kind);
+      const uploaded = await this.api.uploadFileToGrant(token.uploadUrl, file);
 
       let envelope: MessageEnvelopeV2;
       if (kind === 'image') {
         envelope = {
           version: 2,
-          preview: `[Image] ${file.name}`,
-          ...(reply ? { replyTo: reply } : {}),
-          segments: [{ type: 'image', content: { file: uploaded.path, fileName: file.name, size: file.size, alt: file.name } }]
-        };
-      } else if (kind === 'voice') {
-        envelope = {
-          version: 2,
-          preview: `[Audio] ${file.name}`,
-          ...(reply ? { replyTo: reply } : {}),
-          segments: [{ type: 'voice', content: { file: uploaded.path, fileName: file.name, size: file.size } }]
+          preview: '[Image]',
+          segments: [{ type: 'image', content: { file: uploaded.path, fileName: file.name, size: file.size } }]
         };
       } else if (kind === 'video') {
         envelope = {
           version: 2,
-          preview: `[Video] ${file.name}`,
-          ...(reply ? { replyTo: reply } : {}),
+          preview: '[Video]',
           segments: [{ type: 'video', content: { file: uploaded.path, fileName: file.name, size: file.size } }]
+        };
+      } else if (kind === 'voice') {
+        envelope = {
+          version: 2,
+          preview: '[Voice]',
+          segments: [{ type: 'voice', content: { file: uploaded.path, fileName: file.name, size: file.size } }]
         };
       } else {
         envelope = {
           version: 2,
           preview: `[File] ${file.name}`,
-          ...(reply ? { replyTo: reply } : {}),
           segments: [{ type: 'file', content: { file: uploaded.path, fileName: file.name, size: file.size } }]
         };
       }
 
+      this.stickToBottom = true;
       await this.store.sendMessage(threadId, envelope);
     } catch {
       this.store.showToast('Failed to upload attachment.');
@@ -772,87 +1519,132 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  async togglePin(thread: ThreadSummary): Promise<void> {
-    try {
-      await this.api.updateMyThreadState(thread.id, { pinned: !thread.pinned });
-      await this.store.refreshThreads();
-    } catch {
-      this.store.showToast('Unable to update pin state while offline.');
+  async startVoiceRecording(threadId: number): Promise<void> {
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      this.store.showToast('Voice recording is not supported in this browser.');
+      return;
     }
-  }
-
-  async toggleMute(thread: ThreadSummary): Promise<void> {
     try {
-      await this.api.updateMyThreadState(thread.id, { muted: !thread.muted });
-      await this.store.refreshThreads();
-    } catch {
-      this.store.showToast('Unable to update mute state while offline.');
-    }
-  }
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+      const mimeType = preferredTypes.find((t) => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(t));
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
 
-  setReply(reply: MessageReplyTo): void {
-    this.replyingTo.set(reply);
-  }
+      this.audioChunks = [];
+      this.cancelRecordingFlag = false;
+      this.mediaRecorder = recorder;
+      this.recordingSeconds.set(0);
+      this.recording.set(true);
 
-  scrollToOffset(offset: number): void {
-    const container = this.messageScroll?.nativeElement;
-    if (!container) return;
-    const target = container.querySelector<HTMLElement>(`[data-offset="${offset}"]`);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      this.highlightedOffset.set(offset);
-      setTimeout(() => {
-        if (this.highlightedOffset() === offset) {
-          this.highlightedOffset.set(null);
+      recorder.ondataavailable = (ev) => {
+        if (ev.data.size > 0) this.audioChunks.push(ev.data);
+      };
+
+      recorder.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const shouldCancel = this.cancelRecordingFlag;
+        const chunks = this.audioChunks;
+        const actualMime = recorder.mimeType || 'audio/webm';
+        this.cleanupRecorder();
+        if (shouldCancel || chunks.length === 0) return;
+
+        const ext = actualMime.includes('ogg') ? 'ogg' : actualMime.includes('mp4') ? 'm4a' : 'webm';
+        const blob = new Blob(chunks, { type: actualMime });
+        const file = new File([blob], `voice-${Date.now()}.${ext}`, { type: actualMime });
+        void this.uploadAndSendFile(threadId, file, 'voice');
+      };
+
+      recorder.start();
+      this.recordingTimer = setInterval(() => {
+        const next = this.recordingSeconds() + 1;
+        this.recordingSeconds.set(next);
+        if (next >= 180) {
+          this.stopAndSendVoiceRecording(threadId);
         }
-      }, 1800);
+      }, 1000);
+    } catch {
+      this.cleanupRecorder();
+      this.store.showToast('Microphone permission was denied.');
+    }
+  }
+
+  cancelVoiceRecording(): void {
+    this.cancelRecordingFlag = true;
+    if (this.mediaRecorder && this.mediaRecorder.state === 'recording') {
+      this.mediaRecorder.stop();
+    } else {
+      this.cleanupRecorder();
+    }
+  }
+
+  stopAndSendVoiceRecording(_threadId: number): void {
+    this.cancelRecordingFlag = false;
+    if (this.mediaRecorder && this.mediaRecorder.state === 'recording') {
+      this.mediaRecorder.stop();
+    }
+  }
+
+  private cleanupRecorder(): void {
+    if (this.recordingTimer) {
+      clearInterval(this.recordingTimer);
+      this.recordingTimer = null;
+    }
+    this.mediaRecorder = null;
+    this.audioChunks = [];
+    this.recording.set(false);
+    this.recordingSeconds.set(0);
+  }
+
+  formatRecordingTime(seconds: number): string {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  async togglePin(threadId: number, current: boolean): Promise<void> {
+    try {
+      await this.api.updateMyThreadState(threadId, { pinned: !current });
+      await this.store.refreshThreads();
+    } catch {
+      this.store.showToast('Failed to update pin status.');
+    }
+  }
+
+  async toggleMute(threadId: number, current: boolean): Promise<void> {
+    try {
+      await this.api.updateMyThreadState(threadId, { muted: !current });
+      await this.store.refreshThreads();
+    } catch {
+      this.store.showToast('Failed to update mute status.');
     }
   }
 
   async startDirectWith(userId: string): Promise<void> {
     try {
-      const dm = await this.api.createOrGetDirect(userId);
+      const detail = await this.api.createOrGetDirect(userId);
       await this.store.refreshThreads();
-      await this.router.navigate(['/conversations', dm.id]);
+      await this.router.navigate(['/conversations', detail.id]);
     } catch {
-      this.store.showToast('Unable to start direct message.');
+      this.store.showToast('Unable to start direct message with this user.');
     }
   }
 
   async acceptInviteFromCard(token: string): Promise<void> {
     try {
-      const joined = await this.api.completeSoftInvite(token);
+      const detail = await this.api.completeSoftInvite(token);
       await this.store.refreshThreads();
-      this.store.showToast(`Joined ${joined.name}.`);
-      await this.router.navigate(['/conversations', joined.id]);
+      await this.router.navigate(['/conversations', detail.id]);
+      this.store.showToast(`Joined ${detail.name}.`);
     } catch {
-      this.store.showToast('This group invitation is invalid, expired, or not intended for your account.');
+      this.store.showToast('This group invitation is invalid or has expired.');
     }
   }
 
-  async onThreadRemoved(): Promise<void> {
-    this.drawerOpen.set(false);
-    await this.router.navigate(['/conversations']);
-  }
-
-  formatShortTime(iso: string | null): string {
-    if (!iso) return '';
-    try {
-      const d = new Date(iso);
-      const now = new Date();
-      if (d.toDateString() === now.toDateString()) {
-        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      }
-      return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
-    } catch {
-      return '';
-    }
-  }
-
-  private scrollToBottom(): void {
-    const el = this.messageScroll?.nativeElement;
-    if (el) {
-      el.scrollTop = el.scrollHeight;
-    }
+  private detectAttachmentKind(file: File): 'image' | 'video' | 'voice' | 'file' {
+    const mime = (file.type || '').toLowerCase();
+    if (mime.startsWith('image/')) return 'image';
+    if (mime.startsWith('video/')) return 'video';
+    if (mime.startsWith('audio/')) return 'voice';
+    return 'file';
   }
 }

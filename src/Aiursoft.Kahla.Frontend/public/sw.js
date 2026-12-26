@@ -1,8 +1,11 @@
-const CACHE_NAME = 'kahla-app-shell-v1';
+const CACHE_NAME = 'kahla-app-shell-v2';
 const APP_SHELL_URLS = [
   '/app',
   '/app/index.html',
   '/app/manifest.webmanifest',
+  '/app/icons/192x192.png',
+  '/favicon.ico',
+  '/favicon_notify.ico',
   '/favicon.svg',
   '/logo.svg'
 ];
@@ -84,12 +87,27 @@ self.addEventListener('push', (event) => {
     }
   }
 
+  const targetSuffix = payload.threadId ? `/app#/conversations/${payload.threadId}` : null;
+  const tag = payload.threadId ? `kahla-thread-${payload.threadId}` : 'kahla';
+
   event.waitUntil(
-    self.registration.showNotification(payload.title, {
-      body: payload.body,
-      icon: '/logo.svg',
-      badge: '/favicon.svg',
-      data: { threadId: payload.threadId }
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      if (targetSuffix) {
+        const alreadyViewing = clients.some(
+          (c) => c.focused && typeof c.url === 'string' && c.url.includes(targetSuffix)
+        );
+        if (alreadyViewing) {
+          return undefined;
+        }
+      }
+
+      return self.registration.showNotification(payload.title, {
+        body: payload.body,
+        icon: '/app/icons/192x192.png',
+        badge: '/favicon.ico',
+        tag,
+        data: { threadId: payload.threadId }
+      });
     })
   );
 });

@@ -4,9 +4,24 @@
   "start_url": "/app#/conversations",
   "scope": "/app/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#2563eb",
+  "background_color": "#2c3e50",
+  "theme_color": "#18a4f9",
   "icons": [
+    {
+      "src": "/app/icons/144x144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/icons/192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/icons/512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
     {
       "src": "/favicon.svg",
       "sizes": "any",
