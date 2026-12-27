@@ -39,6 +39,9 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Sve ovisnosti se automatski registriraju i uvijek su dostupne putem injekcije konstruktora.</value>
   </data>
+  <data name="ArrayDb Partitions" xml:space="preserve">
+    <value>ArrayDb particije</value>
+  </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Automatski tamni način</value>
   </data>
@@ -57,11 +60,17 @@
   <data name="Built-in User Management" xml:space="preserve">
     <value>Ugrađeno upravljanje korisnicima</value>
   </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Razgovorne nitke</value>
+  </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Dolazi s podrškom za Docker za pojednostavljeno i dosljedno razmještavanje.</value>
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Sveobuhvatna dokumentacija</value>
+  </data>
+  <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
+    <value>Podesite brendiranje, politiku stvaranja grupa, ograničenja za privitke i postavke tijekom izvođenja s iznimkama okoline.</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Validacija konzistentnosti</value>
@@ -84,6 +93,9 @@
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Uključuje ugrađeni sustav za upravljanje datotekama s automatskom kompresijom avatarâ i zaštitom privatnosti.</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>Globalna postavka</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Upravljajte ponavljajućim zadacima poput čišćenja i sinkronizacije pomoću sveobuhvatnog grafičkog sučelja za praćenje povijesti izvršavanja i zapisa.</value>
   </data>
@@ -93,17 +105,47 @@
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Uključuje opsežnu dokumentaciju i praktične primjere kako biste brzo započeli.</value>
   </data>
+  <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
+    <value>Pregledajte zakazane zadatke za čišćenje, pozadinske redove, dijagnostiku u vrijeme izvođenja i ponovno pokrenite instancu poslužitelja.</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Integrirano upravljanje datotekama</value>
+  </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>Poslovi</value>
+  </data>
+  <data name="Jobs &amp; System" xml:space="preserve">
+    <value>Zadaci i sustav</value>
+  </data>
+  <data name="Kahla Administration" xml:space="preserve">
+    <value>Kahla administracija</value>
+  </data>
+  <data name="Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions." xml:space="preserve">
+    <value>Upravljajte lokalnim ili OIDC-sinkroniziranim računima, dodjeljujte uloge i provodite reviziju fino zrnastih dopuštenja.</value>
+  </data>
+  <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
+    <value>Upravljajte korisnicima, ulogama, dopustima, moderacijom, globalnim postavkama, pozadinskim poslovima i zdravstvenim stanjem sustava za ovaj Kahla poslužitelj.</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Modeli se validiraju na obje strane, klijentskoj i poslužiteljskoj, na temelju anotacija podataka.</value>
   </data>
+  <data name="Moderation &amp; Governance" xml:space="preserve">
+    <value>Moderacija i upravljanje</value>
+  </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>Podrška za više pružatelja baza podataka</value>
   </data>
+  <data name="Open Kahla Chat" xml:space="preserve">
+    <value>Otvori Kahla Chat</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Integracija OpenID Connecta</value>
+  </data>
+  <data name="Pending Reports" xml:space="preserve">
+    <value>Očekivana prijava</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>Dozvole</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC autorizacija</value>
@@ -111,11 +153,20 @@
   <data name="Read the document" xml:space="preserve">
     <value>Pročitaj dokumentaciju</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Prijava</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Responzivni dizajn</value>
   </data>
+  <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
+    <value>Pregledajte prijave zlostavljanja i upravljajte metapodacima nitiju, pravilima grupa i rješavanjem nitiju koje krše pravila.</value>
+  </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Robusno integracijsko testiranje</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Uloge</value>
   </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Upravljanje zakazanim zadacima</value>
@@ -135,11 +186,23 @@
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Podržava i varijable okruženja i postavke temeljene na bazi podataka, s automatskom prednošću za varijable okruženja radi besprijekornog preuzimanja.</value>
   </data>
+  <data name="System" xml:space="preserve">
+    <value>Sustav</value>
+  </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Traka za navigaciju se automatski prilagođava na temelju korisničkih uloga i dopuštenja.</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Ovo je predložak projekta, gdje počinjemo putovanje...</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Niti</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Korisnici</value>
+  </data>
+  <data name="Users &amp; Roles" xml:space="preserve">
+    <value>Korisnici i uloge</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Dobrodošli</value>

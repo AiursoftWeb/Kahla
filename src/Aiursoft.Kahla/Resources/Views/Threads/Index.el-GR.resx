@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>Ενέργειες</value>
+  </data>
+  <data name="Admin Only" xml:space="preserve">
+    <value>Μόνο διαχειριστές</value>
+  </data>
+  <data name="All Threads" xml:space="preserve">
+    <value>Όλες οι Συνομιλίες</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Συνομιλίες</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Πίνακας Ελέγχου</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>Απευθείας</value>
+  </data>
+  <data name="Direct Messages" xml:space="preserve">
+    <value>Απόκρυφα Μηνύματα</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Φιλτράρισμα</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Ομάδα</value>
+  </data>
+  <data name="Group Threads" xml:space="preserve">
+    <value>Ομάδες Συνομιλιών</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>Αναγνωριστικό</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Εικόνα</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Τελευταία Δραστηριότητα</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Μέλη</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>Μηνύματα</value>
+  </data>
+  <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
+    <value>Διαχείριση μόνο μεταδεδομένων για νήματα ομαδικών και απευθείας μηνυμάτων. Τα ιδιωτικά περιεχόμενα μηνυμάτων δεν αποκαλύπτονται ποτέ εδώ.</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Όνομα</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
+  <data name="No threads matched your filter." xml:space="preserve">
+    <value>Κανένη συζήτηση δεν ταιριάζει με το φίλτρο σας.</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Ιδιοκτήτης</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Σελίδα</value>
+  </data>
+  <data name="Policies" xml:space="preserve">
+    <value>Πολιτικές</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Προηγούμενη</value>
+  </data>
+  <data name="Public Join" xml:space="preserve">
+    <value>Δημόσια Εγγραφή</value>
+  </data>
+  <data name="Search by thread name or ID..." xml:space="preserve">
+    <value>Αναζήτηση κατά ονόματος ή ID νήματος...</value>
+  </data>
+  <data name="Searchable" xml:space="preserve">
+    <value>Αναζητήσιμο</value>
+  </data>
+  <data name="Threads Directory" xml:space="preserve">
+    <value>Κατάλογος Σημείων</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Τύπος</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Προβολή</value>
+  </data>
+
+</root>

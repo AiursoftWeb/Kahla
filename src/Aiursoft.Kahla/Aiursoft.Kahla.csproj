@@ -11,7 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Aiursoft.AiurObserver.WebSocket.Server" Version="10.0.19" />
-    <PackageReference Include="Aiursoft.AiurProtocol.Server" Version="10.0.42" />
+    <PackageReference Include="Aiursoft.AiurProtocol.Server" Version="10.0.45" />
     <PackageReference Include="Aiursoft.ArrayDb.Partitions" Version="10.0.3" />
     <PackageReference Include="Aiursoft.ClickhouseLoggerProvider" Version="10.0.32" />
     <PackageReference Include="Aiursoft.DbTools.Switchable" Version="10.0.33" />
@@ -20,9 +20,8 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Aiursoft.Scanner" Version="10.0.17" />
-    <PackageReference Include="Aiursoft.UiStack" Version="10.1.7" />
+    <PackageReference Include="Aiursoft.UiStack" Version="10.1.8" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.16" />
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>

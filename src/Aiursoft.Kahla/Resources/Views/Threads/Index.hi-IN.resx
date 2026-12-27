@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>क्रियाएँ</value>
+  </data>
+  <data name="Admin Only" xml:space="preserve">
+    <value>केवल प्रशासक</value>
+  </data>
+  <data name="All Threads" xml:space="preserve">
+    <value>सभी थ्रेड</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>चैट थ्रेड्स</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>डैशबोर्ड</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>सीधा</value>
+  </data>
+  <data name="Direct Messages" xml:space="preserve">
+    <value>प्रत्यक्ष संदेश</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>फ़िल्टर</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>समूह</value>
+  </data>
+  <data name="Group Threads" xml:space="preserve">
+    <value>समूह थ्रेड्स</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>पहचान</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>आइकन</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>अंतिम गतिविधि</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>सदस्य</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>संदेश</value>
+  </data>
+  <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
+    <value>समूह और प्रत्यक्ष संदेश थ्रेड्स के लिए केवल मेटाडेटा प्रबंधन। निजी संदेशों की सामग्री यहाँ कभी प्रकट नहीं की जाती है।</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>अगला</value>
+  </data>
+  <data name="No threads matched your filter." xml:space="preserve">
+    <value>कोई थ्रेड आपके फ़िल्टर से मेल नहीं खाते।</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>मालिक</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>पृष्ठ</value>
+  </data>
+  <data name="Policies" xml:space="preserve">
+    <value>नीतियाँ</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>पिछला</value>
+  </data>
+  <data name="Public Join" xml:space="preserve">
+    <value>सार्वजनिक जुड़ें</value>
+  </data>
+  <data name="Search by thread name or ID..." xml:space="preserve">
+    <value>थ्रेड के नाम या ID से खोजें...</value>
+  </data>
+  <data name="Searchable" xml:space="preserve">
+    <value>खोज योग्य</value>
+  </data>
+  <data name="Threads Directory" xml:space="preserve">
+    <value>थ्रेड्स डायरेक्टरी</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>देखें</value>
+  </data>
+
+</root>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Allow direct join without invitation" xml:space="preserve">
+    <value>Дозволити безпосереднє приєднання без запрошення</value>
+  </data>
+  <data name="Allow members to create soft invites" xml:space="preserve">
+    <value>Дозволити учасникам створювати м&apos;які запрошення</value>
+  </data>
+  <data name="Allow members to list all members" xml:space="preserve">
+    <value>Дозволити учасникам переглядати список всіх учасників</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Дозволити учасникам надсилати повідомлення</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Дозволити пошук за ім&apos;ям</value>
+  </data>
+  <data name="Avatar" xml:space="preserve">
+    <value>Аватар</value>
+  </data>
+  <data name="Back to Threads" xml:space="preserve">
+    <value>Назад до потоків</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="Confirm Thread Dissolution" xml:space="preserve">
+    <value>Підтвердити розпуск теми</value>
+  </data>
+  <data name="Danger Zone" xml:space="preserve">
+    <value>Зона небезпеки</value>
+  </data>
+  <data name="Direct Message Thread" xml:space="preserve">
+    <value>Потік особистих повідомлень</value>
+  </data>
+  <data name="Dissolve Thread" xml:space="preserve">
+    <value>Розпустити тему</value>
+  </data>
+  <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
+    <value>Розпуск цього потоку остаточно видаляє запис потоку, його розділ повідомлень ArrayDb та всі збережені додатки чату Vault.</value>
+  </data>
+  <data name="Group Policies" xml:space="preserve">
+    <value>Політики групи</value>
+  </data>
+  <data name="Group Thread" xml:space="preserve">
+    <value>Групове обговорення</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Приєднався</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Остання активність</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Учасник</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Учасники</value>
+  </data>
+  <data name="Members Roster" xml:space="preserve">
+    <value>Список учасників</value>
+  </data>
+  <data name="Metadata-only governance view (message contents are private)." xml:space="preserve">
+    <value>Вид лише метаданих для керування (зміст повідомлень є приватним).</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Заглушений</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Власник</value>
+  </data>
+  <data name="Permanently Dissolve" xml:space="preserve">
+    <value>Тривало розпустити</value>
+  </data>
+  <data name="Related Reports" xml:space="preserve">
+    <value>Пов&apos;язані звіти</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Роль</value>
+  </data>
+  <data name="Save Policies" xml:space="preserve">
+    <value>Зберегти політики</value>
+  </data>
+  <data name="Stored Messages" xml:space="preserve">
+    <value>Збережені повідомлення</value>
+  </data>
+  <data name="This action permanently removes" xml:space="preserve">
+    <value>Ця дія безповоротно видаляє</value>
+  </data>
+  <data name="along with its ArrayDb messages and Vault attachments. This cannot be undone." xml:space="preserve">
+    <value>вздовж із її повідомленнями ArrayDb та вкладеннями Vault. Цю дію неможливо скасувати.</value>
+  </data>
+
+</root>
