@@ -42,6 +42,9 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>يتم تسجيل جميع التبعيات تلقائيًا وهي متاحة دائمًا عبر حقن المُنشئ.</value>
   </data>
+  <data name="ArrayDb Partitions" xml:space="preserve">
+    <value>تقسيمات ArrayDb</value>
+  </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>الوضع الداكن التلقائي</value>
   </data>
@@ -63,6 +66,9 @@
   <data name="Built-in User Management" xml:space="preserve">
     <value>إدارة المستخدمين المدمجة</value>
   </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>الصفحات الدردشية</value>
+  </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>يأتي مع دعم Docker لنشر مبسط ومتسق.</value>
   </data>
@@ -71,6 +77,9 @@
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>توثيق شامل</value>
+  </data>
+  <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
+    <value>قم بإعداد الهوية التجارية، وسياسة إنشاء المجموعات، وحدود المرفقات، وإعدادات وقت التشغيل مع تجاوزات البيئة.</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>التحقق من الاتساق</value>
@@ -102,6 +111,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>يتميز بنظام مدمج لإدارة الملفات مع ضغط تلقائي للصور الشخصية.</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>الإعدادات العامة</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>قم بإدارة المهام المتكررة مثل التنظيف والمزامنة باستخدام واجهة رسومية شاملة لمراقبة سجلات تاريخ التنفيذ والسجلات.</value>
   </data>
@@ -111,11 +123,32 @@
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>يحتوي على وثائق شاملة وأمثلة عملية لمساعدتك على البدء بسرعة.</value>
   </data>
+  <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
+    <value>فحص مهام التنظيف المجدولة، والطوابير الخلفية، وتشخيصات وقت التشغيل، وإعادة تشغيل مثيل الخادم.</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>إدارة الملفات المتكاملة</value>
   </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>المهام</value>
+  </data>
+  <data name="Jobs &amp; System" xml:space="preserve">
+    <value>المهام والنظام</value>
+  </data>
+  <data name="Kahla Administration" xml:space="preserve">
+    <value>إدارة Kahla</value>
+  </data>
+  <data name="Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions." xml:space="preserve">
+    <value>إدارة الحسابات المحلية أو المتزامنة عبر OIDC، وتعيين الأدوار، ومراجعة الصلاحيات الدقيقة.</value>
+  </data>
+  <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
+    <value>إدارة المستخدمين والأدوار والصلاحيات والإشراف والإعدادات العامة والمهام الخلفية وصحة النظام لهذا خادم Kahla.</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>تتم مصادقة النماذج على الطرفين العميل والخادم بناءً على ملاحظات البيانات.</value>
+  </data>
+  <data name="Moderation &amp; Governance" xml:space="preserve">
+    <value>الرقابة والحوكمة</value>
   </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>دعم متعدد لمزودي قواعد البيانات</value>
@@ -123,8 +156,17 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>دعم قواعد بيانات متعددة</value>
   </data>
+  <data name="Open Kahla Chat" xml:space="preserve">
+    <value>افتح دردشة Kahla</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>دمج OpenID Connect</value>
+  </data>
+  <data name="Pending Reports" xml:space="preserve">
+    <value>التقارير المعلقة</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>الصلاحيات</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>الترخيص القائم على الأدوار (RBAC)</value>
@@ -132,11 +174,20 @@
   <data name="Read the document" xml:space="preserve">
     <value>اقرأ المستند</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>تصميم متجاوب</value>
   </data>
+  <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
+    <value>راجع تقارير الإساءة وأدر بيانات الخيوط الوصفية وسياسات المجموعات وحل الخيوط المخالفة.</value>
+  </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>اختبارات دمج قوية</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>الأدوار</value>
   </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>إدارة المهام المجدولة</value>
@@ -159,11 +210,23 @@
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>يدعم متغيرات البيئة والإعدادات المخزنة في قاعدة البيانات، مع إعطاء الأولوية التلقائية لمتغيرات البيئة لتمكين التجاوزات السلسة.</value>
   </data>
+  <data name="System" xml:space="preserve">
+    <value>النظام</value>
+  </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>يتم تعديل شريط التنقل تلقائيًا بناءً على أدوار المستخدمين والأذونات.</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>هذا مشروع قالب، حيث نبدأ رحلة المستكشف...</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>الحوارات</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="Users &amp; Roles" xml:space="preserve">
+    <value>المستخدمون والأدوار</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>مرحباً</value>

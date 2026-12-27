@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>Azioni</value>
+  </data>
+  <data name="Admin Only" xml:space="preserve">
+    <value>Solo amministratori</value>
+  </data>
+  <data name="All Threads" xml:space="preserve">
+    <value>Tutti i thread</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>Diretto</value>
+  </data>
+  <data name="Direct Messages" xml:space="preserve">
+    <value>Messaggi diretti</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filtra</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Gruppo</value>
+  </data>
+  <data name="Group Threads" xml:space="preserve">
+    <value>Thread di gruppo</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Icona</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Ultima attività</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Membri</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>Messaggi</value>
+  </data>
+  <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
+    <value>Gestione basata solo su metadati per le chat di gruppo e i messaggi diretti. I contenuti dei messaggi privati non vengono mai esposti qui.</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Avanti</value>
+  </data>
+  <data name="No threads matched your filter." xml:space="preserve">
+    <value>Nessun thread corrisponde al filtro.</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Proprietario</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Pagina</value>
+  </data>
+  <data name="Policies" xml:space="preserve">
+    <value>Politiche</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Precedente</value>
+  </data>
+  <data name="Public Join" xml:space="preserve">
+    <value>Partecipazione pubblica</value>
+  </data>
+  <data name="Search by thread name or ID..." xml:space="preserve">
+    <value>Cerca per nome o ID del thread...</value>
+  </data>
+  <data name="Searchable" xml:space="preserve">
+    <value>Ricerchabile</value>
+  </data>
+  <data name="Threads Directory" xml:space="preserve">
+    <value>Directory delle chat</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Visualizza</value>
+  </data>
+
+</root>

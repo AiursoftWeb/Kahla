@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Allow direct join without invitation" xml:space="preserve">
+    <value>Davetsiz doğrudan katılmaya izin ver</value>
+  </data>
+  <data name="Allow members to create soft invites" xml:space="preserve">
+    <value>Üyelerin yumuşak davet oluşturmalarına izin ver</value>
+  </data>
+  <data name="Allow members to list all members" xml:space="preserve">
+    <value>Üyelerin tüm üyeleri listelemesine izin ver</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Üyelerin mesaj göndermesine izin ver</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Ada aramaya izin ver</value>
+  </data>
+  <data name="Avatar" xml:space="preserve">
+    <value>Avatar</value>
+  </data>
+  <data name="Back to Threads" xml:space="preserve">
+    <value>Konulara Dön</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Confirm Thread Dissolution" xml:space="preserve">
+    <value>Konu Çözümlemesini Onayla</value>
+  </data>
+  <data name="Danger Zone" xml:space="preserve">
+    <value>Tehlike Bölgesi</value>
+  </data>
+  <data name="Direct Message Thread" xml:space="preserve">
+    <value>Doğrudan Mesaj Konusu</value>
+  </data>
+  <data name="Dissolve Thread" xml:space="preserve">
+    <value>Konuyu Çöz</value>
+  </data>
+  <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
+    <value>Bu konuyu feshetmek, konu kaydını, ArrayDb mesaj bölümünü ve Vault&apos;ta saklanan tüm sohbet eklerini kalıcı olarak siler.</value>
+  </data>
+  <data name="Group Policies" xml:space="preserve">
+    <value>Grup Politikaları</value>
+  </data>
+  <data name="Group Thread" xml:space="preserve">
+    <value>Grup Konuşması</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Katılım</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Son Aktivite</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Üye</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Üyeler</value>
+  </data>
+  <data name="Members Roster" xml:space="preserve">
+    <value>Üye Listesi</value>
+  </data>
+  <data name="Metadata-only governance view (message contents are private)." xml:space="preserve">
+    <value>Yalnızca meta verili yönetim görünümü (mesaj içerikleri gizlidir).</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Susturuldu</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Sahip</value>
+  </data>
+  <data name="Permanently Dissolve" xml:space="preserve">
+    <value>Kalıcı olarak Dağıt</value>
+  </data>
+  <data name="Related Reports" xml:space="preserve">
+    <value>İlgili Raporlar</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="Save Policies" xml:space="preserve">
+    <value>Kuralları Kaydet</value>
+  </data>
+  <data name="Stored Messages" xml:space="preserve">
+    <value>Depolanan Mesajlar</value>
+  </data>
+  <data name="This action permanently removes" xml:space="preserve">
+    <value>Bu işlem kalıcı olarak kaldırır</value>
+  </data>
+  <data name="along with its ArrayDb messages and Vault attachments. This cannot be undone." xml:space="preserve">
+    <value>ArrayDb mesajları ve Vault ekleriyle birlikte. Bu işlem geri alınamaz.</value>
+  </data>
+
+</root>

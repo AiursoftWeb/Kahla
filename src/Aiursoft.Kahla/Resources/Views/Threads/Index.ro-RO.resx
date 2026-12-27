@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>Acțiuni</value>
+  </data>
+  <data name="Admin Only" xml:space="preserve">
+    <value>Doar administratori</value>
+  </data>
+  <data name="All Threads" xml:space="preserve">
+    <value>Toate thread-urile</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Fire de chat</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Tablou de bord</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>Direct</value>
+  </data>
+  <data name="Direct Messages" xml:space="preserve">
+    <value>Mesaje directe</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filtrează</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="Group Threads" xml:space="preserve">
+    <value>Threaduri de grup</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Iconiță</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Ultima activitate</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Membri</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>Mesaje</value>
+  </data>
+  <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
+    <value>Gestionare bazată exclusiv pe metadate pentru firele de mesaj de grup și mesajele directe. Conținutul mesajelor private nu este niciodată expus aici.</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Următorul</value>
+  </data>
+  <data name="No threads matched your filter." xml:space="preserve">
+    <value>Niciun fir nu corespunde filtrului dvs.</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Proprietar</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Pagina</value>
+  </data>
+  <data name="Policies" xml:space="preserve">
+    <value>Politici</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Public Join" xml:space="preserve">
+    <value>Participare publică</value>
+  </data>
+  <data name="Search by thread name or ID..." xml:space="preserve">
+    <value>Cautare după numele sau ID-ul firului...</value>
+  </data>
+  <data name="Searchable" xml:space="preserve">
+    <value>Căutabil</value>
+  </data>
+  <data name="Threads Directory" xml:space="preserve">
+    <value>Directoriu de fire de discuție</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Vizualizare</value>
+  </data>
+
+</root>
