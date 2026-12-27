@@ -54,6 +54,9 @@
   <data name="Admin site included" xml:space="preserve">
     <value>Hallintaportaali sisältyy</value>
   </data>
+  <data name="Aiursoft Kahla" xml:space="preserve">
+    <value>Aiursoft Kahla</value>
+  </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
@@ -276,6 +279,9 @@
   <data name="Documentation" xml:space="preserve">
     <value>Dokumentaatio</value>
   </data>
+  <data name="Don&apos;t have an account?" xml:space="preserve">
+    <value>Eikö sinulla ole tiliä?</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Dynaaminen navigointipalkki</value>
   </data>
@@ -288,11 +294,20 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Kirjoita integraatiotestejä helposti käyttämällä muistin tietokantoja, väliaikaisia tiedostojärjestelmiä, sisäänrakennettua mockausta ja todellisia HTTP-pyyntösimulaatioita.</value>
   </data>
+  <data name="Email or Username" xml:space="preserve">
+    <value>Sähköposti tai käyttäjänimi</value>
+  </data>
   <data name="Enforced" xml:space="preserve">
     <value>Pakotettu</value>
   </data>
   <data name="Enforced quality gate" xml:space="preserve">
     <value>Pakotettu laadunvalvontaraja</value>
+  </data>
+  <data name="Enter your email or username" xml:space="preserve">
+    <value>Syötä sähköpostiosoitteesi tai käyttäjänimesi</value>
+  </data>
+  <data name="Enter your password" xml:space="preserve">
+    <value>Syötä salasanasi</value>
   </data>
   <data name="Enterprise C#" xml:space="preserve">
     <value>Enterprise C#</value>
@@ -311,6 +326,9 @@
   </data>
   <data name="FAQ" xml:space="preserve">
     <value>UKK</value>
+  </data>
+  <data name="Fast, offline-first business messaging." xml:space="preserve">
+    <value>Nopea, offline-painotteleva liiketoimintaviestintä.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Ominaisuustestit saatavilla</value>
@@ -483,6 +501,9 @@
   <data name="Lint Check" xml:space="preserve">
     <value>Lint-tarkistus</value>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>Kirjaudu</value>
+  </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>MIT-lisenssi</value>
   </data>
@@ -588,6 +609,9 @@
   <data name="Out-of-the-box" xml:space="preserve">
     <value>Valmiina käytettävä</value>
   </data>
+  <data name="Password" xml:space="preserve">
+    <value>Salasana</value>
+  </data>
   <data name="Permission discovery and sync" xml:space="preserve">
     <value>Oikeuksien havaitseminen ja synkronointi</value>
   </data>
@@ -647,6 +671,12 @@
   </data>
   <data name="Shift with confidence" xml:space="preserve">
     <value>Siirry luottavasti</value>
+  </data>
+  <data name="Sign in to your account to continue" xml:space="preserve">
+    <value>Kirjaudu tilillesi jatkaaksesi</value>
+  </data>
+  <data name="Sign up" xml:space="preserve">
+    <value>Rekisteröidy</value>
   </data>
   <data name="Simple &amp; Easy" xml:space="preserve">
     <value>Yksinkertainen &amp; helppo</value>
@@ -770,6 +800,9 @@
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Tervetuloa</value>
+  </data>
+  <data name="Welcome back!" xml:space="preserve">
+    <value>Tervetuloa takaisin!</value>
   </data>
   <data name="What do I need to get started?" xml:space="preserve">
     <value>Mitä tarvitsen aloittamiseen?</value>

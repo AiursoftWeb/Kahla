@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Aiursoft Template - A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
+      <data name="Aiursoft Kahla - Fast, offline-first business messaging." xml:space="preserve">
+    <value>Aiursoft Kahla - Brza poslovna poruka bez potrebe za internetskom vezom.</value>
+  </data>
+  <data name="Aiursoft Template - A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
     <value>Aiursoft Template - Moderna, bogata funkcijama i visoko proširiva osnova za vašu sljedeću web aplikaciju.</value>
   </data>
   <data name="Community" xml:space="preserve">

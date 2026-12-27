@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>Akcije</value>
+  </data>
+  <data name="Admin Only" xml:space="preserve">
+    <value>Samo administratori</value>
+  </data>
+  <data name="All Threads" xml:space="preserve">
+    <value>Sve niti</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Razgovorne nitke</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Nadzorna ploča</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>Direktne</value>
+  </data>
+  <data name="Direct Messages" xml:space="preserve">
+    <value>Direktne poruke</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filtriraj</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Grupa</value>
+  </data>
+  <data name="Group Threads" xml:space="preserve">
+    <value>Grupne nitke</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Ikona</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Posljednja aktivnost</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Članovi</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>Poruke</value>
+  </data>
+  <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
+    <value>Upravljanje samo metapodacima za grupne i izravne poruke. Sadržaj privatnih poruka nikada se ne prikazuje ovdje.</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Naziv</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sljedeća</value>
+  </data>
+  <data name="No threads matched your filter." xml:space="preserve">
+    <value>Nijedna nit ne odgovara vašem filteru.</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Vlasnik</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Stranica</value>
+  </data>
+  <data name="Policies" xml:space="preserve">
+    <value>Pravila</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Prethodna</value>
+  </data>
+  <data name="Public Join" xml:space="preserve">
+    <value>Javno pridruživanje</value>
+  </data>
+  <data name="Search by thread name or ID..." xml:space="preserve">
+    <value>Pretraži po imenu ili ID-u konverzacije...</value>
+  </data>
+  <data name="Searchable" xml:space="preserve">
+    <value>Pretraživ</value>
+  </data>
+  <data name="Threads Directory" xml:space="preserve">
+    <value>Imenik nitki</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Vrsta</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+
+</root>

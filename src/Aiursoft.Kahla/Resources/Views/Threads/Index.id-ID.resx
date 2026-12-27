@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actions" xml:space="preserve">
+    <value>Aksi</value>
+  </data>
+  <data name="Admin Only" xml:space="preserve">
+    <value>Khusus Admin</value>
+  </data>
+  <data name="All Threads" xml:space="preserve">
+    <value>Semua Benang</value>
+  </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Utas Obrolan</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dasbor</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>Langsung</value>
+  </data>
+  <data name="Direct Messages" xml:space="preserve">
+    <value>Pesan Langsung</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="Group Threads" xml:space="preserve">
+    <value>Utas Grup</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Ikon</value>
+  </data>
+  <data name="Last Activity" xml:space="preserve">
+    <value>Aktivitas Terakhir</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Anggota</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>Pesan</value>
+  </data>
+  <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
+    <value>Manajemen hanya metadata untuk utas pesan grup dan langsung. Isi pesan pribadi tidak pernah ditampilkan di sini.</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nama</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
+  <data name="No threads matched your filter." xml:space="preserve">
+    <value>Tidak ada utas yang cocok dengan filter Anda.</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Pemilik</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Halaman</value>
+  </data>
+  <data name="Policies" xml:space="preserve">
+    <value>Kebijakan</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Sebelumnya</value>
+  </data>
+  <data name="Public Join" xml:space="preserve">
+    <value>Gabung Publik</value>
+  </data>
+  <data name="Search by thread name or ID..." xml:space="preserve">
+    <value>Cari berdasarkan nama utas atau ID...</value>
+  </data>
+  <data name="Searchable" xml:space="preserve">
+    <value>Dapat Dicari</value>
+  </data>
+  <data name="Threads Directory" xml:space="preserve">
+    <value>Direktori Thread</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Jenis</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Lihat</value>
+  </data>
+
+</root>

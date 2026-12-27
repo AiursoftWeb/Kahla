@@ -42,6 +42,9 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Semua dependensi terdaftar secara otomatis dan selalu tersedia melalui constructor injection.</value>
   </data>
+  <data name="ArrayDb Partitions" xml:space="preserve">
+    <value>Partisi ArrayDb</value>
+  </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Mode Gelap Otomatis</value>
   </data>
@@ -63,6 +66,9 @@
   <data name="Built-in User Management" xml:space="preserve">
     <value>Manajemen Pengguna Bawaan</value>
   </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>Utas Obrolan</value>
+  </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Dilengkapi dukungan Docker untuk deployment yang sederhana dan konsisten.</value>
   </data>
@@ -71,6 +77,9 @@
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Dokumentasi Komprehensif</value>
+  </data>
+  <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
+    <value>Konfigurasikan branding, kebijakan pembuatan grup, batas lampiran, dan pengaturan runtime dengan penimpaan lingkungan.</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Validasi Konsistensi</value>
@@ -102,6 +111,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Fitur sistem manajemen file bawaan dengan kompresi avatar otomatis.</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>Pengaturan Global</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Kelola pekerjaan berulang seperti pembersihan dan sinkronisasi dengan antarmuka grafis komprehensif untuk memantau riwayat eksekusi dan log.</value>
   </data>
@@ -111,11 +123,32 @@
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Mencakup dokumentasi yang luas dan contoh-contoh praktis untuk memudahkan Anda memulai dengan cepat.</value>
   </data>
+  <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
+    <value>Periksa tugas pembersihan terjadwal, antrean latar belakang, diagnostik runtime, dan restart instans server.</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Manajemen File Terintegrasi</value>
   </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>Tugas</value>
+  </data>
+  <data name="Jobs &amp; System" xml:space="preserve">
+    <value>Tugas &amp; Sistem</value>
+  </data>
+  <data name="Kahla Administration" xml:space="preserve">
+    <value>Administrasi Kahla</value>
+  </data>
+  <data name="Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions." xml:space="preserve">
+    <value>Kelola akun lokal atau tersinkronisasi OIDC, tetapkan peran, dan audit izin terperinci.</value>
+  </data>
+  <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
+    <value>Kelola pengguna, peran, izin, moderasi, pengaturan global, tugas latar belakang, dan kesehatan sistem untuk server Kahla ini.</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Model divalidasi di sisi klien dan server berdasarkan anotasi data.</value>
+  </data>
+  <data name="Moderation &amp; Governance" xml:space="preserve">
+    <value>Moderasi &amp; Tata Kelola</value>
   </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>Dukungan Beberapa Penyedia Basis Data</value>
@@ -123,8 +156,17 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Dukungan Banyak Basis Data</value>
   </data>
+  <data name="Open Kahla Chat" xml:space="preserve">
+    <value>Buka Kahla Chat</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Integrasi OpenID Connect</value>
+  </data>
+  <data name="Pending Reports" xml:space="preserve">
+    <value>Laporan Tertunda</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>Izin</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>Otorisasi RBAC</value>
@@ -132,11 +174,20 @@
   <data name="Read the document" xml:space="preserve">
     <value>Baca dokumen</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Laporan</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Desain Responsif</value>
   </data>
+  <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
+    <value>Tinjau laporan penyalahgunaan dan kelola metadata utas, kebijakan grup, serta pembubaran utas yang bermasalah.</value>
+  </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Pengujian Integrasi yang Kuat</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Peran</value>
   </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Manajemen Tugas yang Dijadwalkan</value>
@@ -159,11 +210,23 @@
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Mendukung variabel lingkungan dan pengaturan berbasis basis data, dengan prioritas otomatis diberikan kepada variabel lingkungan untuk override yang mulus.</value>
   </data>
+  <data name="System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Bilah navigasi secara otomatis menyesuaikan berdasarkan peran dan izin pengguna.</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Ini adalah proyek templat, di mana kita memulai perjalanan...</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>Utas</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Pengguna</value>
+  </data>
+  <data name="Users &amp; Roles" xml:space="preserve">
+    <value>Pengguna &amp; Peran</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Selamat datang</value>

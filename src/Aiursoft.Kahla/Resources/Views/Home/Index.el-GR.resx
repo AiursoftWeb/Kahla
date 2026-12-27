@@ -54,6 +54,9 @@
   <data name="Admin site included" xml:space="preserve">
     <value>Περιλαμβάνεται το διαχειριστικό site</value>
   </data>
+  <data name="Aiursoft Kahla" xml:space="preserve">
+    <value>Aiursoft Kahla</value>
+  </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
@@ -276,6 +279,9 @@
   <data name="Documentation" xml:space="preserve">
     <value>Τεκμηρίωση</value>
   </data>
+  <data name="Don&apos;t have an account?" xml:space="preserve">
+    <value>Δεν έχετε λογαριασμό;</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Δυναμική Γραμμή Πλοήγησης</value>
   </data>
@@ -288,11 +294,20 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Γράψτε εύκολα δοκιμές ενοποίησης χρησιμοποιώντας βάσεις δεδομένων στη μνήμη, προσωρινά συστήματα αρχείων, ενσωματωμένο mocking και προσομοίωση πραγματικών αιτημάτων HTTP.</value>
   </data>
+  <data name="Email or Username" xml:space="preserve">
+    <value>Email ή Όνομα χρήστη</value>
+  </data>
   <data name="Enforced" xml:space="preserve">
     <value>Υποχρεωτικό</value>
   </data>
   <data name="Enforced quality gate" xml:space="preserve">
     <value>Υποχρεωτικό φράγμα ποιότητας</value>
+  </data>
+  <data name="Enter your email or username" xml:space="preserve">
+    <value>Εισάγετε το email ή το όνομα χρήστη σας</value>
+  </data>
+  <data name="Enter your password" xml:space="preserve">
+    <value>Εισάγετε τον κωδικό σας</value>
   </data>
   <data name="Enterprise C#" xml:space="preserve">
     <value>Enterprise C#</value>
@@ -311,6 +326,9 @@
   </data>
   <data name="FAQ" xml:space="preserve">
     <value>Συχνές Ερωτήσεις</value>
+  </data>
+  <data name="Fast, offline-first business messaging." xml:space="preserve">
+    <value>Γρήγορη, επιχειρηματική αλληλογραφία με προτεραιότητα στην αποδοχή εκτός σύνδεσης.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Διαθέσιμες δοκιμές λειτουργιών</value>
@@ -483,6 +501,9 @@
   <data name="Lint Check" xml:space="preserve">
     <value>Έλεγχος Lint</value>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>Άδεια MIT</value>
   </data>
@@ -588,6 +609,9 @@
   <data name="Out-of-the-box" xml:space="preserve">
     <value>Έτοιμο προς χρήση</value>
   </data>
+  <data name="Password" xml:space="preserve">
+    <value>Κωδικός πρόσβασης</value>
+  </data>
   <data name="Permission discovery and sync" xml:space="preserve">
     <value>Ανίχνευση και συγχρονισμός δικαιωμάτων</value>
   </data>
@@ -647,6 +671,12 @@
   </data>
   <data name="Shift with confidence" xml:space="preserve">
     <value>Μετακινηθείτε με αυτοπεποίθηση</value>
+  </data>
+  <data name="Sign in to your account to continue" xml:space="preserve">
+    <value>Συνδεθείτε στον λογαριασμό σας για να συνεχίσετε</value>
+  </data>
+  <data name="Sign up" xml:space="preserve">
+    <value>Εγγραφή</value>
   </data>
   <data name="Simple &amp; Easy" xml:space="preserve">
     <value>Απλό και εύκολο</value>
@@ -770,6 +800,9 @@
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Καλώς ήρθατε</value>
+  </data>
+  <data name="Welcome back!" xml:space="preserve">
+    <value>Καλώς ήρθατε ξανά!</value>
   </data>
   <data name="What do I need to get started?" xml:space="preserve">
     <value>Τι χρειάζομαι για να ξεκινήσω;</value>

@@ -42,6 +42,9 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>सभी निर्भरताएँ स्वचालित रूप से पंजीकृत होती हैं और कंस्ट्रक्टर इंजेक्शन के माध्यम से हमेशा उपलब्ध रहती हैं।</value>
   </data>
+  <data name="ArrayDb Partitions" xml:space="preserve">
+    <value>ArrayDb विभाजन</value>
+  </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>स्वचालित डार्क मोड</value>
   </data>
@@ -63,6 +66,9 @@
   <data name="Built-in User Management" xml:space="preserve">
     <value>अंतर्निहित उपयोगकर्ता प्रबंधन</value>
   </data>
+  <data name="Chat Threads" xml:space="preserve">
+    <value>चैट थ्रेड्स</value>
+  </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>डॉकर समर्थन के साथ आता है सरल और समान डेप्लॉयमेंट के लिए।</value>
   </data>
@@ -71,6 +77,9 @@
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>विस्तृत दस्तावेज़ीकरण</value>
+  </data>
+  <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
+    <value>ब्रांडिंग, समूह निर्माण नीति, संलग्नक सीमाओं और पर्यावरण ओवरराइड के साथ रनटाइ सेटिंग्स कॉन्फ़िगर करें।</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>सुसंगतता प्रमाणीकरण</value>
@@ -102,6 +111,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>स्वचालित अवतार संपीड़न के साथ एक अंतर्निहित फ़ाइल प्रबंधन प्रणाली की सुविधा प्रदान करता है।</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>वैश्विक सेटिंग्स</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>नियमित कार्यों जैसे साफ़ करना और समन्वयन को एक व्यापक GUI के साथ प्रबंधित करें जो निष्पादन इतिहास और लॉग के निगरानी के लिए उपलब्ध है।</value>
   </data>
@@ -111,11 +123,32 @@
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>विस्तृत दस्तावेज़ीकरण और व्यावहारिक उदाहरण शामिल हैं ताकि आप जल्दी से शुरुआत कर सकें।</value>
   </data>
+  <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
+    <value>निर्धारित क्लीनअप टास्क, बैकग्राउंड क्यू, रनटाइम डायग्नोस्टिक्स का निरीक्षण करें और सर्वर इंस्टेंस को पुनः आरंभ करें।</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>एकीकृत फ़ाइल प्रबंधन</value>
   </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>कार्य</value>
+  </data>
+  <data name="Jobs &amp; System" xml:space="preserve">
+    <value>कार्य और सिस्टम</value>
+  </data>
+  <data name="Kahla Administration" xml:space="preserve">
+    <value>Kahla प्रशासन</value>
+  </data>
+  <data name="Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions." xml:space="preserve">
+    <value>स्थानीय या OIDC-सिंक किए गए खातों का प्रबंधन करें, भूमिकाएं सौंपें, और सूक्ष्म-स्तरीय अनुमतियों की समीक्षा करें।</value>
+  </data>
+  <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
+    <value>इस Kahla सर्वर के लिए उपयोगकर्ता, भूमिकाएँ, अनुमतियाँ, मॉडरेशन, वैश्विक सेटिंग्स, बैकग्राउंड जॉब और सिस्टम हेल्थ प्रबंधित करें।</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>मॉडल्स को डेटा एनोटेशन्स के आधार पर क्लाइंट और सर्वर दोनों तरफ वैधता के लिए जांचा जाता है।</value>
+  </data>
+  <data name="Moderation &amp; Governance" xml:space="preserve">
+    <value>मॉडरेशन और शासन</value>
   </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>बहु-डेटाबेस प्रोवाइडर समर्थन</value>
@@ -123,8 +156,17 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>एकाधिक डेटाबेस समर्थन</value>
   </data>
+  <data name="Open Kahla Chat" xml:space="preserve">
+    <value>Kahla चैट खोलें</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>ओपनआईडी कनेक्ट एकीकरण</value>
+  </data>
+  <data name="Pending Reports" xml:space="preserve">
+    <value>लंबित रिपोर्ट्स</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>अनुमतियाँ</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>आरबीएसी प्राधिकरण</value>
@@ -132,11 +174,20 @@
   <data name="Read the document" xml:space="preserve">
     <value>दस्तावेज़ पढ़ें</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>रिपोर्ट्स</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>उत्तरदायी डिज़ाइन</value>
   </data>
+  <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
+    <value>अभद्रता रिपोर्ट्स की समीक्षा करें और थ्रेड मेटाडेटा, समूह नीतियों और दोषी थ्रेड्स को समाप्त करने का प्रबंधन करें।</value>
+  </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>दृढ़ एकीकरण परीक्षण</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>भूमिकाएँ</value>
   </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>योजित कार्य प्रबंधन</value>
@@ -159,11 +210,23 @@
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>पर्यावरण चर के साथ-साथ डेटाबेस-आधारित सेटिंग्स का समर्थन करता है, जहां पर्यावरण चर को बिना किसी दिक्कत के ओवरराइड करने के लिए स्वचालित प्राथमिकता दी जाती है।</value>
   </data>
+  <data name="System" xml:space="preserve">
+    <value>सिस्टम</value>
+  </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>नेविगेशन बार उपयोगकर्ता भूमिकाओं और अनुमतियों के आधार पर स्वचालित रूप से समायोजित होता है।</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>यह एक टेम्पलेट प्रोजेक्ट है, जहाँ से हम अपनी यात्रा शुरू करते हैं...</value>
+  </data>
+  <data name="Threads" xml:space="preserve">
+    <value>थ्रेड्स</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>उपयोगकर्ता</value>
+  </data>
+  <data name="Users &amp; Roles" xml:space="preserve">
+    <value>उपयोगकर्ता और भूमिकाएँ</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>स्वागत है</value>
