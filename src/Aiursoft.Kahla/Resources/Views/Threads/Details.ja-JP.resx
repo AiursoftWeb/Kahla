@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -46,7 +45,7 @@
     <value>閉じる</value>
   </data>
   <data name="Confirm Thread Dissolution" xml:space="preserve">
-    <value>スレッドの解除を確認</value>
+    <value>スレッドの解散を確認</value>
   </data>
   <data name="Danger Zone" xml:space="preserve">
     <value>危険区域</value>
@@ -91,7 +90,7 @@
     <value>オーナー</value>
   </data>
   <data name="Permanently Dissolve" xml:space="preserve">
-    <value>恒久に解除</value>
+    <value>完全に解散</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>関連レポート</value>
@@ -109,7 +108,7 @@
     <value>この操作により、</value>
   </data>
   <data name="along with its ArrayDb messages and Vault attachments. This cannot be undone." xml:space="preserve">
-    <value>そのArrayDbメッセージおよびVault添付ファイルも一緒に削除されます。この操作は元に戻せません。</value>
+    <value>およびそのArrayDbメッセージとVault添付ファイルが完全に削除されます。この操作は元に戻せません。</value>
   </data>
 
 </root>

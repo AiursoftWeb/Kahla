@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -43,7 +42,7 @@
     <value>ไม่พบรายงานสำหรับตัวกรองนี้</value>
   </data>
   <data name="Pending" xml:space="preserve">
-    <value>รออนุมัติ</value>
+    <value>รอดำเนินการ</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>เหตุผล</value>
@@ -61,7 +60,7 @@
     <value>คิวรายงาน</value>
   </data>
   <data name="Resolve" xml:space="preserve">
-    <value>แก้ไข</value>
+    <value>จัดการแล้ว</value>
   </data>
   <data name="Resolved" xml:space="preserve">
     <value>เสร็จสิ้น</value>
@@ -76,7 +75,7 @@
     <value>ผู้ใช้ที่ถูกแจ้ง</value>
   </data>
   <data name="Thread" xml:space="preserve">
-    <value>กระทู้</value>
+    <value>เธรด</value>
   </data>
 
 </root>

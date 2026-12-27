@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>อนุญาตให้เข้าร่วมโดยตรงโดยไม่ต้องมีการเชิญ</value>
   </data>
   <data name="Allow members to create soft invites" xml:space="preserve">
-    <value>อนุญาตให้สมาชิกสร้างคำเชิญแบบอ่อน</value>
+    <value>อนุญาตให้สมาชิกสร้างคำเชิญแบบ Soft Invite</value>
   </data>
   <data name="Allow members to list all members" xml:space="preserve">
     <value>อนุญาตให้สมาชิกดูรายชื่อสมาชิกทั้งหมด</value>
@@ -91,7 +90,7 @@
     <value>เจ้าของ</value>
   </data>
   <data name="Permanently Dissolve" xml:space="preserve">
-    <value>สลายถาวร</value>
+    <value>ยุบเธรดถาวร</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>รายงานที่เกี่ยวข้อง</value>
@@ -106,10 +105,10 @@
     <value>ข้อความที่จัดเก็บ</value>
   </data>
   <data name="This action permanently removes" xml:space="preserve">
-    <value>การดำเนินการนี้จะลบออกอย่างถาวร</value>
+    <value>การดำเนินการนี้จะลบ</value>
   </data>
   <data name="along with its ArrayDb messages and Vault attachments. This cannot be undone." xml:space="preserve">
-    <value>พร้อมทั้งข้อความ ArrayDb และไฟล์แนบ Vault ของมัน การดำเนินการนี้ไม่สามารถย้อนกลับได้</value>
+    <value>ออกอย่างถาวร พร้อมทั้งข้อความ ArrayDb และไฟล์แนบ Vault ทั้งหมด การดำเนินการนี้ไม่สามารถย้อนกลับได้</value>
   </data>
 
 </root>

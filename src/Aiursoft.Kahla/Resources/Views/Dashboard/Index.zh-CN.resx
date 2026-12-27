@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -67,7 +66,7 @@
     <value>内置用户管理</value>
   </data>
   <data name="Chat Threads" xml:space="preserve">
-    <value>聊天线程</value>
+    <value>聊天会话</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>自带 Docker 支持，实现简化且一致的部署。</value>
@@ -84,7 +83,7 @@
   <data name="Consistency Validation" xml:space="preserve">
     <value>一致性验证</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>在开发时仅使用 UTC，系统会自动将日期转换并显示为用户的本地时间。</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -148,7 +147,7 @@
     <value>模型会根据数据注解在客户端和服务器端进行验证。</value>
   </data>
   <data name="Moderation &amp; Governance" xml:space="preserve">
-    <value>管理与治理</value>
+    <value>内容审核与治理</value>
   </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>多数据库提供者支持</value>
@@ -181,7 +180,7 @@
     <value>响应式设计</value>
   </data>
   <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
-    <value>审核滥用报告，管理线程元数据、群组策略，并解散违规线程。</value>
+    <value>审核滥用报告，管理会话元数据、群组策略，并解散违规会话。</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>强大的集成测试</value>
@@ -198,10 +197,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>智能配置覆盖</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>智能深色模式，可自动适配用户的系统设置。</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>智能深色模式，可自动适应用户系统设置。</value>
   </data>
   <data name="Start a new project" xml:space="preserve">
@@ -220,7 +219,7 @@
     <value>这是一个模板项目，我们将从这里开启探索之旅...</value>
   </data>
   <data name="Threads" xml:space="preserve">
-    <value>线程</value>
+    <value>会话</value>
   </data>
   <data name="Users" xml:space="preserve">
     <value>用户</value>

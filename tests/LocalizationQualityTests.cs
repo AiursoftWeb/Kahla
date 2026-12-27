@@ -23,8 +23,11 @@ public class LocalizationQualityTests
     private static readonly Regex SimplifiedOnlyForJaRegex = new(@"[们这为从个时发对说还给进让无经种题该应驱软网码证统备设启检认闭仅虽并录盘]", RegexOptions.Compiled);
     private static readonly Regex SimplifiedOnlyForTcRegex = new(@"[们这为从个时发对会说还给进让将无经种题该应驱软网码证统备设启检认闭仅虽并录盘装随处键]", RegexOptions.Compiled);
     private static readonly Regex LatinNonLatinMixedRegex = new(
-        @"[A-Za-z][\u0370-\u03ff\u0400-\u04ff\u0621-\u064a\u0900-\u097f\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]|[\u0370-\u03ff\u0400-\u04ff\u0621-\u064a\u0900-\u097f\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af][A-Za-z]",
+        @"[A-Za-z][\u0370-\u03ff\u0400-\u04ff\u0621-\u064a\u0900-\u0963\u0966-\u097f\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]|[\u0370-\u03ff\u0400-\u04ff\u0621-\u064a\u0900-\u0963\u0966-\u097f\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af][A-Za-z]",
         RegexOptions.Compiled);
+    private static readonly Regex ShadowedLocalizerRegex = new(
+        @"^\s*@inject\s+(?:Microsoft\.AspNetCore\.Mvc\.Localization\.)?IViewLocalizer\s+Localizer\b",
+        RegexOptions.Compiled | RegexOptions.Multiline);
 
     private static readonly Dictionary<string, (Regex Pattern, string Reason)[]> ForbiddenPatternsByCulture = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -110,12 +113,12 @@ public class LocalizationQualityTests
         ]
     };
 
-    private static string FindResourcesRoot()
+    private static string FindWebProjectRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null)
         {
-            var candidate = Path.Combine(dir.FullName, "src", "Aiursoft.Kahla", "Resources");
+            var candidate = Path.Combine(dir.FullName, "src", "Aiursoft.Kahla");
             if (Directory.Exists(candidate))
             {
                 return candidate;
@@ -124,8 +127,10 @@ public class LocalizationQualityTests
             dir = dir.Parent;
         }
 
-        throw new InvalidOperationException("Could not locate src/Aiursoft.Kahla/Resources.");
+        throw new InvalidOperationException("Could not locate src/Aiursoft.Kahla.");
     }
+
+    private static string FindResourcesRoot() => Path.Combine(FindWebProjectRoot(), "Resources");
 
     private static string? ExtractCultureFromPath(string filePath)
     {
@@ -192,8 +197,37 @@ public class LocalizationQualityTests
             }
         }
 
-        Assert.IsGreaterThan(1000, totalFiles, "Expected to scan all Template .resx files.");
+        Assert.IsGreaterThan(1000, totalFiles, "Expected to scan all Kahla .resx files.");
         Assert.IsEmpty(errors, "Invalid .resx entries found:\n" + string.Join("\n", errors.Take(30)));
+    }
+
+    [TestMethod]
+    public void AllResxFilesHaveNoCaseInsensitiveDuplicateKeys()
+    {
+        var errors = new List<string>();
+
+        foreach (var (_, relativePath, _, entries) in EnumerateAllResx())
+        {
+            var seen = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var (key, _) in entries)
+            {
+                if (string.IsNullOrEmpty(key))
+                {
+                    continue;
+                }
+
+                if (seen.TryGetValue(key, out var existing) && !string.Equals(existing, key, StringComparison.Ordinal))
+                {
+                    errors.Add($"{relativePath}: case-only duplicate keys '{existing}' vs '{key}'");
+                }
+                else
+                {
+                    seen[key] = key;
+                }
+            }
+        }
+
+        Assert.IsEmpty(errors, "Case-only duplicate .resx keys found:\n" + string.Join("\n", errors.Take(30)));
     }
 
     [TestMethod]
@@ -356,6 +390,29 @@ public class LocalizationQualityTests
         }
 
         Assert.IsEmpty(errors, "Forbidden translation patterns found:\n" + string.Join("\n", errors.Take(30)));
+    }
+
+    [TestMethod]
+    public void AllRazorViewsDoNotShadowGlobalViewLocalizer()
+    {
+        var viewsRoot = Path.Combine(FindWebProjectRoot(), "Views");
+        var errors = new List<string>();
+
+        foreach (var file in Directory.EnumerateFiles(viewsRoot, "*.cshtml", SearchOption.AllDirectories).OrderBy(p => p, StringComparer.Ordinal))
+        {
+            if (Path.GetFileName(file).Equals("_ViewImports.cshtml", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            var content = File.ReadAllText(file);
+            if (ShadowedLocalizerRegex.IsMatch(content))
+            {
+                errors.Add(Path.GetRelativePath(viewsRoot, file));
+            }
+        }
+
+        Assert.IsEmpty(errors, "Razor views must not shadow _ViewImports IViewLocalizer:\n" + string.Join("\n", errors));
     }
 
     private static int CountOccurrences(string source, string value)

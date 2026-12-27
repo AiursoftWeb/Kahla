@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>긴 실행 시간이 필요한 작업(예: 이메일 또는 AI)에 대한 &quot;파이어 앤 포겟&quot;(Fire-and-forget) 지원, 대기열 관리, 병렬 처리 및 취소 기능을 갖춘 GUI를 제공합니다.</value>
+    <value>긴 실행 시간이 필요한 작업(예: 이메일 또는 AI)에 대한 "파이어 앤 포겟"(Fire-and-forget) 지원, 대기열 관리, 병렬 처리 및 취소 기능을 갖춘 GUI를 제공합니다.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>세분화된 권한 관리를 위한 내장형 역할 기반 접근 제어(RBAC) 시스템.</value>
@@ -84,7 +83,7 @@
   <data name="Consistency Validation" xml:space="preserve">
     <value>일관성 검증</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>UTC에서만 개발하고 시스템이 사용자의 로컬 시간대에 맞게 날짜를 자동으로 변환하여 표시합니다.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -139,7 +138,7 @@
     <value>Kahla 관리</value>
   </data>
   <data name="Manage local or OIDC-synchronized accounts, assign roles, and audit fine-grained permissions." xml:space="preserve">
-    <value>로컬 또는 OIDC 동기화 계정을 관리하고, 역할을 할당하며, 세밀한 권한을 감사합니다.</value>
+    <value>로컬 또는 OIDC 동기화 계정을 관리하고, 역할을 할당하며, 세밀한 권한을 점검합니다.</value>
   </data>
   <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
     <value>이 Kahla 서버의 사용자, 역할, 권한, 모더레이션, 전역 설정, 백그라운드 작업 및 시스템 상태를 관리합니다.</value>
@@ -198,10 +197,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>스마트 설정 오버라이드</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>사용자 시스템 설정에 맞춰 자동으로 조정되는 스마트 다크 모드입니다.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>사용자의 시스템 설정에 자동으로 적응하는 스마트 다크 모드.</value>
   </data>
   <data name="Start a new project" xml:space="preserve">

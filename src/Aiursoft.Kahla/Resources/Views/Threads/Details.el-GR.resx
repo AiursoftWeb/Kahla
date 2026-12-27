@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>Επιτρέπει άμεση συμμετοχή χωρίς πρόσκληση</value>
   </data>
   <data name="Allow members to create soft invites" xml:space="preserve">
-    <value>Επιτρέπεται στα μέλη να δημιουργούν μαλακά προσκλήσεις</value>
+    <value>Επιτρέπεται στα μέλη να δημιουργούν απλές προσκλήσεις</value>
   </data>
   <data name="Allow members to list all members" xml:space="preserve">
     <value>Επιτρέπει στα μέλη να βλέπουν τη λίστα με όλα τα μέλη</value>
@@ -46,7 +45,7 @@
     <value>Κλείσιμο</value>
   </data>
   <data name="Confirm Thread Dissolution" xml:space="preserve">
-    <value>Επιβεβαίωση Διαλύσης Σημείου</value>
+    <value>Επιβεβαίωση Διάλυσης Συνομιλίας</value>
   </data>
   <data name="Danger Zone" xml:space="preserve">
     <value>Ζώνη Κινδύνου</value>
@@ -58,7 +57,7 @@
     <value>Διάλυση Συνομιλίας</value>
   </data>
   <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
-    <value>Η διάλυση αυτού του νήματος διαγράφει οριστικά το εγγραφή του νήματος, το τμήμα μηνυμάτων ArrayDb και όλα τα αποθηκευμένα συνημμένα συνομιλίας Vault.</value>
+    <value>Η διάλυση αυτού του νήματος διαγράφει οριστικά την εγγραφή του νήματος, το τμήμα μηνυμάτων ArrayDb και όλα τα αποθηκευμένα συνημμένα συνομιλίας Vault.</value>
   </data>
   <data name="Group Policies" xml:space="preserve">
     <value>Κανόνες Ομάδας</value>
@@ -85,13 +84,13 @@
     <value>Προβολή διαχείρισης μόνο μεταδεδομένων (τα περιεχόμενα των μηνυμάτων είναι ιδιωτικά).</value>
   </data>
   <data name="Muted" xml:space="preserve">
-    <value>Σιωπηλός</value>
+    <value>Σε σίγαση</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>Ιδιοκτήτης</value>
   </data>
   <data name="Permanently Dissolve" xml:space="preserve">
-    <value>Μόνιμη Λύση</value>
+    <value>Οριστική Διάλυση</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Σχετικές Αναφορές</value>

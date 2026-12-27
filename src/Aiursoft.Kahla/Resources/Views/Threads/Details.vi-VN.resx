@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -52,10 +51,10 @@
     <value>Vùng nguy hiểm</value>
   </data>
   <data name="Direct Message Thread" xml:space="preserve">
-    <value>Nhóm tin nhắn trực tiếp</value>
+    <value>Luồng tin nhắn trực tiếp</value>
   </data>
   <data name="Dissolve Thread" xml:space="preserve">
-    <value>Hủy nhóm</value>
+    <value>Giải tán luồng</value>
   </data>
   <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
     <value>Việc giải tán luồng này sẽ xóa vĩnh viễn bản ghi luồng, phân vùng tin nhắn ArrayDb của nó và tất cả các tệp đính kèm trò chuyện Vault đã lưu trữ.</value>
@@ -64,7 +63,7 @@
     <value>Chính sách nhóm</value>
   </data>
   <data name="Group Thread" xml:space="preserve">
-    <value>Nhóm Thread</value>
+    <value>Luồng nhóm</value>
   </data>
   <data name="Joined" xml:space="preserve">
     <value>Đã tham gia</value>

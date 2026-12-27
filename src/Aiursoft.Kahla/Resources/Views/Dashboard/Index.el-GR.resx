@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Υποστήριξη &quot;Fire-and-forget&quot; για μακροχρόνιες εργασίες (όπως email ή ΤΝ), με GUI για διαχείριση ουράς, παράλληλη επεξεργασία και ακύρωση.</value>
+    <value>Υποστήριξη "Fire-and-forget" για μακροχρόνιες εργασίες (όπως email ή ΤΝ), με GUI για διαχείριση ουράς, παράλληλη επεξεργασία και ακύρωση.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Ένα ενσωματωμένο σύστημα Έλεγχου Πρόσβασης Βάσει Ρόλων (RBAC) για λεπτομερή διαχείριση δικαιωμάτων.</value>
@@ -79,12 +78,12 @@
     <value>Πληρέστερη Τεκμηρίωση</value>
   </data>
   <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
-    <value>Ρυθμίστε τη σήμανση, την πολιτική δημιουργίας ομάδων, τα όρια συνημμένων και τις ρυθμίσεις εκτέλεσης με αναδρομές περιβάλλοντος.</value>
+    <value>Ρυθμίστε την επωνυμία, την πολιτική δημιουργίας ομάδων, τα όρια συνημμένων και τις ρυθμίσεις εκτέλεσης με παρακάμψεις περιβάλλοντος.</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Έλεγχος Συνοχής</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>Αναπτύξτε αποκλειστικά στο UTC, ενώ το σύστημα μετατρέπει και εμφανίζει αυτόματα τις ημερομηνίες στην τοπική ώρα του χρήστη.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -124,7 +123,7 @@
     <value>Περιλαμβάνει εκτενή τεκμηρίωση και πρακτικά παραδείγματα για να ξεκινήσετε γρήγορα.</value>
   </data>
   <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
-    <value>Εξετάστε τα προγραμματισμένα καθήκοντα καθαρισμού, τις ουρές παρασκηνίου, τους διαγνωστικούς έλεγχους εκτέλεσης και επανεκκινήστε την ένσταση του διακομιστή.</value>
+    <value>Εξετάστε τις προγραμματισμένες εργασίες καθαρισμού, τις ουρές παρασκηνίου, τα διαγνωστικά εκτέλεσης και επανεκκινήστε την παρουσία του διακομιστή.</value>
   </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Ενσωματωμένη Διαχείριση Αρχείων</value>
@@ -163,7 +162,7 @@
     <value>Ενσωμάτωση OpenID Connect</value>
   </data>
   <data name="Pending Reports" xml:space="preserve">
-    <value>Ανεπεξέργαστα Αναφορές</value>
+    <value>Εκκρεμείς Αναφορές</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>Δικαιώματα</value>
@@ -181,7 +180,7 @@
     <value>Προσαρμόσιμος Σχεδιασμός</value>
   </data>
   <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
-    <value>Εξετάστε τα αναφορές καταγγελιών και διαχειριστείτε τα μεταδεδομένα των νημάτων, τις πολιτικές ομάδων και τη διάλυση των προβληματικών νημάτων.</value>
+    <value>Εξετάστε τις αναφορές κατάχρησης και διαχειριστείτε τα μεταδεδομένα των νημάτων, τις πολιτικές ομάδων και τη διάλυση των προβληματικών νημάτων.</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Ανθεκτικός Έλεγχος Ενοποίησης</value>
@@ -198,10 +197,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Έξυπνες Αντικαταστάσεις Ρυθμίσεων</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>Έξυπνη σκοτεινή λειτουργία που προσαρμόζεται στις ρυθμίσεις του συστήματος του χρήστη.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>Έξυπνη λειτουργία σκούρου θέματος που προσαρμόζεται αυτόματα στις ρυθμίσεις του συστήματος του χρήστη.</value>
   </data>
   <data name="Start a new project" xml:space="preserve">
