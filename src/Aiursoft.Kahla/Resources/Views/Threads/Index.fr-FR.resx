@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -63,7 +64,7 @@
     <value>Messages</value>
   </data>
   <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
-    <value>Gestion basée uniquement sur les métadonnées pour les fils de messages de groupe et directs. Le contenu des messages privés n'est jamais exposé ici.</value>
+    <value>Gestion basée uniquement sur les métadonnées pour les fils de messages de groupe et directs. Le contenu des messages privés n&apos;est jamais exposé ici.</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Nom</value>

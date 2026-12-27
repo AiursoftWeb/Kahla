@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,16 +19,16 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Prise en charge « fire-and-forget » des tâches longues (comme les e-mails ou l'IA), avec une interface graphique pour la gestion de file d'attente, le traitement parallèle et l'annulation.</value>
+    <value>Prise en charge « fire-and-forget » des tâches longues (comme les e-mails ou l&apos;IA), avec une interface graphique pour la gestion de file d&apos;attente, le traitement parallèle et l&apos;annulation.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
-    <value>Un système intégré de contrôle d'accès basé sur les rôles (RBAC) pour une gestion fine des permissions.</value>
+    <value>Un système intégré de contrôle d&apos;accès basé sur les rôles (RBAC) pour une gestion fine des permissions.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
-    <value>Une solution complète pour l'authentification des utilisateurs et la gestion des profils, prête à l'emploi.</value>
+    <value>Une solution complète pour l&apos;authentification des utilisateurs et la gestion des profils, prête à l&apos;emploi.</value>
   </data>
   <data name="A complete solution for user authentication and profile management." xml:space="preserve">
-    <value>Une solution complète pour l'authentification des utilisateurs et la gestion des profils.</value>
+    <value>Une solution complète pour l&apos;authentification des utilisateurs et la gestion des profils.</value>
   </data>
   <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
     <value>Une mise en page entièrement réactive qui offre un rendu optimal sur les ordinateurs de bureau comme sur les appareils mobiles.</value>
@@ -39,7 +40,7 @@
     <value>Traductions par IA</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
-    <value>Toutes les dépendances sont automatiquement enregistrées et toujours disponibles via l'injection de constructeur.</value>
+    <value>Toutes les dépendances sont automatiquement enregistrées et toujours disponibles via l&apos;injection de constructeur.</value>
   </data>
   <data name="ArrayDb Partitions" xml:space="preserve">
     <value>Partitions ArrayDb</value>
@@ -57,7 +58,7 @@
     <value>Traduction automatique par IA vers 28 langues pour une portée mondiale.</value>
   </data>
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
-    <value>Traduction automatique, pilotée par l'IA, en 28 langues.</value>
+    <value>Traduction automatique, pilotée par l&apos;IA, en 28 langues.</value>
   </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>Traitement des tâches en arrière-plan</value>
@@ -72,19 +73,19 @@
     <value>Fourni avec le support Docker pour un déploiement simplifié et cohérent.</value>
   </data>
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
-    <value>Bénéficie d'une prise en charge complète de Docker pour des déploiements simplifiés, cohérents et fiables.</value>
+    <value>Bénéficie d&apos;une prise en charge complète de Docker pour des déploiements simplifiés, cohérents et fiables.</value>
   </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Documentation complète</value>
   </data>
   <data name="Configure branding, group creation policy, attachment limits, and runtime settings with environment overrides." xml:space="preserve">
-    <value>Configurez la charte graphique, la politique de création de groupes, les limites de pièces jointes et les paramètres d'exécution avec des substitutions d'environnement.</value>
+    <value>Configurez la charte graphique, la politique de création de groupes, les limites de pièces jointes et les paramètres d&apos;exécution avec des substitutions d&apos;environnement.</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Validation de cohérence</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
-    <value>Développez exclusivement en UTC, tandis que le système convertit et affiche automatiquement les dates dans le fuseau horaire local de l'utilisateur.</value>
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+    <value>Développez exclusivement en UTC, tandis que le système convertit et affiche automatiquement les dates dans le fuseau horaire local de l&apos;utilisateur.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Conteneurisé pour le déploiement</value>
@@ -96,13 +97,13 @@
     <value>Barre de navigation dynamique</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
-    <value>Passez facilement d'un fournisseur de base de données à un autre, notamment SQLite, MySQL, SQL Server et une base de données en mémoire pour les tests.</value>
+    <value>Passez facilement d&apos;un fournisseur de base de données à un autre, notamment SQLite, MySQL, SQL Server et une base de données en mémoire pour les tests.</value>
   </data>
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Basculez facilement entre différents fournisseurs tels que SQLite, MySQL, SQL Server et une base de données en mémoire pour les tests.</value>
   </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
-    <value>Rédigez facilement des tests d'intégration en utilisant des bases de données en mémoire, des systèmes de fichiers temporaires, un mock intégré et une simulation de requêtes HTTP du monde réel.</value>
+    <value>Rédigez facilement des tests d&apos;intégration en utilisant des bases de données en mémoire, des systèmes de fichiers temporaires, un mock intégré et une simulation de requêtes HTTP du monde réel.</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Propose un système de gestion de fichiers intégré avec compression automatique des avatars et protection de la vie privée.</value>
@@ -114,7 +115,7 @@
     <value>Paramètres globaux</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
-    <value>Gérez les tâches récurrentes telles que le nettoyage et la synchronisation avec une interface graphique complète pour surveiller l'historique d'exécution et les journaux.</value>
+    <value>Gérez les tâches récurrentes telles que le nettoyage et la synchronisation avec une interface graphique complète pour surveiller l&apos;historique d&apos;exécution et les journaux.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Bonjour le monde !</value>
@@ -123,7 +124,7 @@
     <value>Comprend une documentation exhaustive et des exemples pratiques pour vous permettre de démarrer rapidement.</value>
   </data>
   <data name="Inspect scheduled cleanup tasks, background queues, runtime diagnostics, and restart the server instance." xml:space="preserve">
-    <value>Inspectez les tâches de nettoyage planifiées, les files d'attente en arrière-plan, les diagnostics d'exécution et redémarrez l'instance du serveur.</value>
+    <value>Inspectez les tâches de nettoyage planifiées, les files d&apos;attente en arrière-plan, les diagnostics d&apos;exécution et redémarrez l&apos;instance du serveur.</value>
   </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Gestion intégrée des fichiers</value>
@@ -141,7 +142,7 @@
     <value>Gérer les comptes locaux ou synchronisés via OIDC, attribuer des rôles et auditer les autorisations fines.</value>
   </data>
   <data name="Manage users, roles, permissions, moderation, global settings, background jobs, and system health for this Kahla server." xml:space="preserve">
-    <value>Gérez les utilisateurs, les rôles, les autorisations, la modération, les paramètres globaux, les tâches en arrière-plan et l'état du système pour ce serveur Kahla.</value>
+    <value>Gérez les utilisateurs, les rôles, les autorisations, la modération, les paramètres globaux, les tâches en arrière-plan et l&apos;état du système pour ce serveur Kahla.</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Les modèles sont validés des deux côtés, client et serveur, en fonction des annotations de données.</value>
@@ -180,10 +181,10 @@
     <value>Conception adaptative</value>
   </data>
   <data name="Review abuse reports and govern thread metadata, group policies, and dissolving offending threads." xml:space="preserve">
-    <value>Examiner les signalements d'abus et gérer les métadonnées des fils de discussion, les politiques de groupe et la dissolution des fils fautifs.</value>
+    <value>Examiner les signalements d&apos;abus et gérer les métadonnées des fils de discussion, les politiques de groupe et la dissolution des fils fautifs.</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
-    <value>Tests d'intégration robustes</value>
+    <value>Tests d&apos;intégration robustes</value>
   </data>
   <data name="Roles" xml:space="preserve">
     <value>Rôles</value>
@@ -192,28 +193,28 @@
     <value>Gestion des tâches planifiées</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
-    <value>Intégration transparente avec n'importe quel fournisseur OpenID Connect, avec synchronisation automatique des rôles.</value>
+    <value>Intégration transparente avec n&apos;importe quel fournisseur OpenID Connect, avec synchronisation automatique des rôles.</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Remplacements intelligents de configuration</value>
   </data>
-  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
-    <value>Mode sombre intelligent qui s'adapte aux paramètres système de l'utilisateur.</value>
+  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+    <value>Mode sombre intelligent qui s&apos;adapte aux paramètres système de l&apos;utilisateur.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
-    <value>Mode sombre intelligent qui s'adapte automatiquement aux paramètres système de l'utilisateur.</value>
+  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+    <value>Mode sombre intelligent qui s&apos;adapte automatiquement aux paramètres système de l&apos;utilisateur.</value>
   </data>
   <data name="Start a new project" xml:space="preserve">
     <value>Démarrer un nouveau projet</value>
   </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
-    <value>Prise en charge des variables d'environnement et des paramètres stockés dans la base de données, avec une priorité automatique accordée aux variables d'environnement pour des substitutions transparentes.</value>
+    <value>Prise en charge des variables d&apos;environnement et des paramètres stockés dans la base de données, avec une priorité automatique accordée aux variables d&apos;environnement pour des substitutions transparentes.</value>
   </data>
   <data name="System" xml:space="preserve">
     <value>Système</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
-    <value>La barre de navigation s'ajuste automatiquement en fonction des rôles et des autorisations de l'utilisateur.</value>
+    <value>La barre de navigation s&apos;ajuste automatiquement en fonction des rôles et des autorisations de l&apos;utilisateur.</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Ceci est un projet modèle, où nous commençons le voyage...</value>

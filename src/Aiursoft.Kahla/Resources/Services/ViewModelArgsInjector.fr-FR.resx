@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Abuse Reports" xml:space="preserve">
-    <value>Signalements d'abus</value>
+    <value>Signalements d&apos;abus</value>
   </data>
   <data name="Access Denied" xml:space="preserve">
     <value>Accès refusé</value>
@@ -45,7 +46,7 @@
     <value>Requête incorrecte</value>
   </data>
   <data name="Change Avatar" xml:space="preserve">
-    <value>Changer l'avatar</value>
+    <value>Changer l&apos;avatar</value>
   </data>
   <data name="Change Password" xml:space="preserve">
     <value>Modifier le mot de passe</value>
@@ -75,7 +76,7 @@
     <value>Supprimer le rôle</value>
   </data>
   <data name="Delete User" xml:space="preserve">
-    <value>Supprimer l'utilisateur</value>
+    <value>Supprimer l&apos;utilisateur</value>
   </data>
   <data name="Directory" xml:space="preserve">
     <value>Répertoire</value>
@@ -84,7 +85,7 @@
     <value>Modifier le rôle</value>
   </data>
   <data name="Edit User" xml:space="preserve">
-    <value>Modifier l'utilisateur</value>
+    <value>Modifier l&apos;utilisateur</value>
   </data>
   <data name="Error" xml:space="preserve">
     <value>Erreur</value>
@@ -150,7 +151,7 @@
     <value>Paramètres du profil</value>
   </data>
   <data name="Register" xml:space="preserve">
-    <value>S'inscrire</value>
+    <value>S&apos;inscrire</value>
   </data>
   <data name="Reports" xml:space="preserve">
     <value>Signalements</value>
@@ -186,7 +187,7 @@
     <value>Non autorisé</value>
   </data>
   <data name="User Details" xml:space="preserve">
-    <value>Détails de l'utilisateur</value>
+    <value>Détails de l&apos;utilisateur</value>
   </data>
   <data name="Users" xml:space="preserve">
     <value>Utilisateurs</value>
