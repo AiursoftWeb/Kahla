@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,8 +17,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
-    <value>Le lien vers la page d&apos;accueil de la marque.</value>
+      <data name=" The link to the brand's home page." xml:space="preserve">
+    <value>Le lien vers la page d'accueil de la marque.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
     <value>Un choix factice à des fins de test.</value>
@@ -28,19 +27,19 @@
     <value>Un nombre fictif à des fins de test.</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Autoriser l&apos;utilisateur à modifier son surnom</value>
+    <value>Autoriser l'utilisateur à modifier son surnom</value>
   </data>
   <data name="Allow Users to Create Groups" xml:space="preserve">
     <value>Autoriser les utilisateurs à créer des groupes</value>
   </data>
   <data name="Allow regular users to create new group chat threads. Administrators with thread management permission can always create groups." xml:space="preserve">
-    <value>Autoriser les utilisateurs réguliers à créer de nouvelles conversations de groupe. Les administrateurs disposant de l&apos;autorisation de gestion des conversations peuvent toujours créer des groupes.</value>
+    <value>Autoriser les utilisateurs réguliers à créer de nouvelles conversations de groupe. Les administrateurs disposant de l'autorisation de gestion des conversations peuvent toujours créer des groupes.</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Autoriser les utilisateurs à modifier leur surnom sur la page de gestion du profil.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>URL de la page d&apos;accueil de la marque</value>
+    <value>URL de la page d'accueil de la marque</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Nom de marque</value>
@@ -49,7 +48,7 @@
     <value>Durée de conservation des pièces jointes de chat (jours)</value>
   </data>
   <data name="Delete private chat attachments and derived thumbnails older than this many days. Set to 0 to keep attachments forever. Messages, avatars, and group icons are never expired by age." xml:space="preserve">
-    <value>Supprimez les pièces jointes des chats privés et les vignettes dérivées ayant plus de jours que ce nombre. Définissez la valeur sur 0 pour conserver les pièces jointes indéfiniment. Les messages, les avatars et les icônes de groupe n&apos;expirent jamais en fonction de leur âge.</value>
+    <value>Supprimez les pièces jointes des chats privés et les vignettes dérivées ayant plus de jours que ce nombre. Définissez la valeur sur 0 pour conserver les pièces jointes indéfiniment. Les messages, les avatars et les icônes de groupe n'expirent jamais en fonction de leur âge.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Choix fictif</value>
@@ -64,7 +63,7 @@
     <value>Taille maximale des pièces jointes de chat (Mo)</value>
   </data>
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
-    <value>Taille de fichier maximale en mégoctets pour les pièces jointes des discussions privées (limitée entre 1 et 500 Mo).</value>
+    <value>Taille de fichier maximale en mégaoctets pour les pièces jointes des discussions privées (limitée entre 1 et 500 Mo).</value>
   </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Clé privée utilisée pour signer les notifications Web Push du navigateur. Générée automatiquement au premier démarrage si vide.</value>
@@ -88,7 +87,7 @@
     <value>Le logo du projet affiché dans la barre de navigation et le pied de page. Prise en charge des formats jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Le nom du projet affiché dans l&apos;interface utilisateur.</value>
+    <value>Le nom du projet affiché dans l'interface utilisateur.</value>
   </data>
   <data name="Web Push VAPID Private Key" xml:space="preserve">
     <value>Clé privée VAPID de Web Push</value>

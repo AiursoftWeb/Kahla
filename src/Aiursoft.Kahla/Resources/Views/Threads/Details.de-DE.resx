@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -25,10 +24,10 @@
     <value>Mitglieder dürfen Soft-Einladungen erstellen</value>
   </data>
   <data name="Allow members to list all members" xml:space="preserve">
-    <value>Mitglieder das Auflisten aller Mitglieder erlauben</value>
+    <value>Mitgliedern das Auflisten aller Mitglieder erlauben</value>
   </data>
   <data name="Allow members to send messages" xml:space="preserve">
-    <value>Mitglieder das Senden von Nachrichten erlauben</value>
+    <value>Mitgliedern das Senden von Nachrichten erlauben</value>
   </data>
   <data name="Allow search by name" xml:space="preserve">
     <value>Suche nach Name zulassen</value>
@@ -58,7 +57,7 @@
     <value>Thread auflösen</value>
   </data>
   <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
-    <value>Das Auflösen dieses Threads löscht den Thread-Eintrag, seine ArrayDb-Nachrichtspartition und alle gespeicherten Vault-Chat-Anhänge endgültig.</value>
+    <value>Das Auflösen dieses Threads löscht den Thread-Eintrag, seine ArrayDb-Nachrichtenpartition und alle gespeicherten Vault-Chat-Anhänge endgültig.</value>
   </data>
   <data name="Group Policies" xml:space="preserve">
     <value>Gruppenrichtlinien</value>
@@ -82,7 +81,7 @@
     <value>Mitgliederliste</value>
   </data>
   <data name="Metadata-only governance view (message contents are private)." xml:space="preserve">
-    <value>Governansicht nur mit Metadaten (Nachrichteninhalte sind privat).</value>
+    <value>Governance-Ansicht nur mit Metadaten (Nachrichteninhalte sind privat).</value>
   </data>
   <data name="Muted" xml:space="preserve">
     <value>Stummgeschaltet</value>

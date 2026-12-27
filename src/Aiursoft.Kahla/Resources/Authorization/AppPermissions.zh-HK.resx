@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -88,13 +87,13 @@
     <value>授予重新啟動應用程式實例的權限。可能會導致服務中斷，但所有設定及快取將會重新載入。</value>
   </data>
   <data name="Manage Chat Threads" xml:space="preserve">
-    <value>管理聊天線程</value>
+    <value>管理聊天討論串</value>
   </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>管理全域設定</value>
   </data>
   <data name="Moderate Reports" xml:space="preserve">
-    <value>處理報告</value>
+    <value>審核舉報</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>讀取權限</value>

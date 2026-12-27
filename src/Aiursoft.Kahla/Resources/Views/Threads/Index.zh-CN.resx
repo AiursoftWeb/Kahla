@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,13 +27,13 @@
     <value>所有会话</value>
   </data>
   <data name="Chat Threads" xml:space="preserve">
-    <value>聊天线程</value>
+    <value>聊天会话</value>
   </data>
   <data name="Dashboard" xml:space="preserve">
     <value>仪表盘</value>
   </data>
   <data name="Direct" xml:space="preserve">
-    <value>直接</value>
+    <value>私聊</value>
   </data>
   <data name="Direct Messages" xml:space="preserve">
     <value>私聊</value>
@@ -64,7 +63,7 @@
     <value>消息</value>
   </data>
   <data name="Metadata-only governance for group and direct message threads. Private message contents are never exposed here." xml:space="preserve">
-    <value>仅管理群聊和私聊线程的元数据。此处不会暴露任何私密消息内容。</value>
+    <value>仅管理群聊和私聊会话的元数据。此处不会暴露任何私密消息内容。</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>名称</value>
@@ -73,13 +72,13 @@
     <value>下一页</value>
   </data>
   <data name="No threads matched your filter." xml:space="preserve">
-    <value>没有符合您筛选条件的线程。</value>
+    <value>没有符合您筛选条件的会话。</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>所有者</value>
   </data>
   <data name="Page" xml:space="preserve">
-    <value>页</value>
+    <value>页码</value>
   </data>
   <data name="Policies" xml:space="preserve">
     <value>策略</value>
@@ -91,13 +90,13 @@
     <value>公开加入</value>
   </data>
   <data name="Search by thread name or ID..." xml:space="preserve">
-    <value>按线程名称或 ID 搜索...</value>
+    <value>按会话名称或 ID 搜索...</value>
   </data>
   <data name="Searchable" xml:space="preserve">
     <value>可搜索</value>
   </data>
   <data name="Threads Directory" xml:space="preserve">
-    <value>线程目录</value>
+    <value>会话目录</value>
   </data>
   <data name="Type" xml:space="preserve">
     <value>类型</value>

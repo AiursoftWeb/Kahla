@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -37,7 +36,7 @@
     <value>头像</value>
   </data>
   <data name="Back to Threads" xml:space="preserve">
-    <value>返回线程列表</value>
+    <value>返回会话列表</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
@@ -46,7 +45,7 @@
     <value>关闭</value>
   </data>
   <data name="Confirm Thread Dissolution" xml:space="preserve">
-    <value>确认解散线程</value>
+    <value>确认解散会话</value>
   </data>
   <data name="Danger Zone" xml:space="preserve">
     <value>危险区域</value>
@@ -55,10 +54,10 @@
     <value>私信会话</value>
   </data>
   <data name="Dissolve Thread" xml:space="preserve">
-    <value>解散线程</value>
+    <value>解散会话</value>
   </data>
   <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
-    <value>解散此线程将永久删除该线程记录、其 ArrayDb 消息分区以及所有已存储的 Vault 聊天附件。</value>
+    <value>解散此会话将永久删除该会话记录、其 ArrayDb 消息分区以及所有已存储的 Vault 聊天附件。</value>
   </data>
   <data name="Group Policies" xml:space="preserve">
     <value>群组策略</value>

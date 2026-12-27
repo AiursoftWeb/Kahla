@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -148,13 +147,13 @@
     <value>個人檔案</value>
   </data>
   <data name="Profile Settings" xml:space="preserve">
-    <value>檔案設定</value>
+    <value>個人檔案設定</value>
   </data>
   <data name="Register" xml:space="preserve">
     <value>註冊</value>
   </data>
   <data name="Reports" xml:space="preserve">
-    <value>報告</value>
+    <value>舉報</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>角色詳情</value>
@@ -178,7 +177,7 @@
     <value>範本</value>
   </data>
   <data name="Thread Details" xml:space="preserve">
-    <value>線程詳情</value>
+    <value>討論串詳情</value>
   </data>
   <data name="Threads" xml:space="preserve">
     <value>討論串</value>

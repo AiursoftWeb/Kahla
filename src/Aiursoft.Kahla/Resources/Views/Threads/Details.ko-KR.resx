@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -94,7 +93,7 @@
     <value>영구적으로 해체</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
-    <value>관련 보고서</value>
+    <value>관련 신고</value>
   </data>
   <data name="Role" xml:space="preserve">
     <value>역할</value>
@@ -106,10 +105,10 @@
     <value>저장된 메시지</value>
   </data>
   <data name="This action permanently removes" xml:space="preserve">
-    <value>이 작업은 영구적으로 삭제합니다</value>
+    <value>이 작업은</value>
   </data>
   <data name="along with its ArrayDb messages and Vault attachments. This cannot be undone." xml:space="preserve">
-    <value>그 ArrayDb 메시지와 Vault 첨부 파일과 함께 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</value>
+    <value>및 해당 ArrayDb 메시지와 Vault 첨부 파일을 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다.</value>
   </data>
 
 </root>

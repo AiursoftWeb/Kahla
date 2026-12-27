@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -37,7 +36,7 @@
     <value>頭像</value>
   </data>
   <data name="Back to Threads" xml:space="preserve">
-    <value>返回串列</value>
+    <value>返回討論串列表</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
@@ -55,7 +54,7 @@
     <value>直接訊息串</value>
   </data>
   <data name="Dissolve Thread" xml:space="preserve">
-    <value>解散串</value>
+    <value>解散討論串</value>
   </data>
   <data name="Dissolving this thread permanently deletes the thread record, its ArrayDb message partition, and all stored Vault chat attachments." xml:space="preserve">
     <value>解散此討論串將永久刪除討論串記錄、其 ArrayDb 訊息分割區，以及所有儲存的 Vault 聊天附件。</value>
@@ -82,10 +81,10 @@
     <value>成員名冊</value>
   </data>
   <data name="Metadata-only governance view (message contents are private)." xml:space="preserve">
-    <value>僅限金管的治理檢視（訊息內容為私人）。</value>
+    <value>僅限中繼資料的治理檢視（訊息內容為私人）。</value>
   </data>
   <data name="Muted" xml:space="preserve">
-    <value>靜音</value>
+    <value>已禁言</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>擁有者</value>
