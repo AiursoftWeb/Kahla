@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sljedeća</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>Nema pronađenih prijava za ovaj filter.</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Stranica</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>Očekuje</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Prethodna</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>Razlog</value>
@@ -79,13 +88,4 @@
     <value>Niz</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Stranica</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Prethodna</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Sljedeća</value>
-  </data>
 </root>

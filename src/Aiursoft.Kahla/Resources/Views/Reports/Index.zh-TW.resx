@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一頁</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>此篩選條件下找不到任何報告。</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>第</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>待處理</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>上一頁</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>原因</value>
@@ -79,13 +88,4 @@
     <value>討論串</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>第</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>上一頁</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>下一頁</value>
-  </data>
 </root>

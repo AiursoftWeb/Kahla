@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Muto</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Avanti</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Proprietario</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Pagina</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Sciogli definitivamente</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Precedente</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Report correlati</value>
@@ -112,13 +121,4 @@
     <value>insieme ai suoi messaggi ArrayDb e agli allegati Vault. Questa operazione non può essere annullata.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Pagina</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Precedente</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Avanti</value>
-  </data>
 </root>

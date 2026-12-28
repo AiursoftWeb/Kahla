@@ -51,6 +51,15 @@
   <data name="Name" xml:space="preserve">
     <value>이름</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>페이지</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>이전</value>
+  </data>
   <data name="Roles" xml:space="preserve">
     <value>역할</value>
   </data>
@@ -58,13 +67,4 @@
     <value>사용자 이름</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>페이지</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>이전</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>다음</value>
-  </data>
 </root>

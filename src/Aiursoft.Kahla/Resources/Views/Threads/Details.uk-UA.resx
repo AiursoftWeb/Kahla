@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Заглушений</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Далі</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Власник</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Сторінка</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Тривало розпустити</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Попередня</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Пов&apos;язані звіти</value>
@@ -112,13 +121,4 @@
     <value>вздовж із її повідомленнями ArrayDb та вкладеннями Vault. Цю дію неможливо скасувати.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Сторінка</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Попередня</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Далі</value>
-  </data>
 </root>

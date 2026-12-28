@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Tiếp theo</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>Không tìm thấy báo cáo nào cho bộ lọc này.</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Trang</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>Chờ xử lý</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Trước</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>Lý do</value>
@@ -79,13 +88,4 @@
     <value>Chủ đề</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Trang</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Trước</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Tiếp theo</value>
-  </data>
 </root>

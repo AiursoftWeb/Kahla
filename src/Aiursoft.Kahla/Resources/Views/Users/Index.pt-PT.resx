@@ -51,6 +51,15 @@
   <data name="Name" xml:space="preserve">
     <value>Nome</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Seguinte</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Página</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
   <data name="Roles" xml:space="preserve">
     <value>Funções</value>
   </data>
@@ -58,13 +67,4 @@
     <value>Nome de utilizador</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Página</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Anterior</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Seguinte</value>
-  </data>
 </root>

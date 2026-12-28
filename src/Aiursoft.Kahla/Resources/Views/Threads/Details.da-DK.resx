@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Muted</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Næste</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Ejer</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Side</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Opløs permanent</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Forrige</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Relaterede rapporter</value>
@@ -112,13 +121,4 @@
     <value>sammen med dens ArrayDb-meddelelser og Vault-vedhæftninger. Dette kan ikke fortrydes.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Side</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Forrige</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Næste</value>
-  </data>
 </root>

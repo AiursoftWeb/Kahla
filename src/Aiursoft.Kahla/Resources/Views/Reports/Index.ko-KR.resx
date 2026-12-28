@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>다음</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>이 필터에 해당하는 신고가 없습니다.</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>페이지</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>보류 중</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>이전</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>사유</value>
@@ -79,13 +88,4 @@
     <value>스레드</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>페이지</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>이전</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>다음</value>
-  </data>
 </root>

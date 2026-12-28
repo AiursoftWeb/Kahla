@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Gedempt</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Volgende</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Eigenaar</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Pagina</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Permanently opheffen</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Vorige</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Gerelateerde rapporten</value>
@@ -112,13 +121,4 @@
     <value>samen met de ArrayDb-berichten en Vault-bijlagen. Dit kan niet ongedaan worden gemaakt.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Pagina</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Vorige</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Volgende</value>
-  </data>
 </root>

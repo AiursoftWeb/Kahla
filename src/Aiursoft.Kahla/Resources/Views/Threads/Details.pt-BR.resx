@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Mudo</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Próximo</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Proprietário</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Página</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Dissolver Permanentemente</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Anterior</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Relatórios Relacionados</value>
@@ -112,13 +121,4 @@
     <value>juntamente com suas mensagens ArrayDb e anexos Vault. Isso não pode ser desfeito.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Página</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Anterior</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Próximo</value>
-  </data>
 </root>

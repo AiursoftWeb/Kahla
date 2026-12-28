@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>Δεν βρέθηκαν αναφορές για αυτό το φίλτρο.</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Σελίδα</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>Εκκρεμείς</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Προηγούμενη</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>Αιτία</value>
@@ -79,13 +88,4 @@
     <value>Συζήτηση</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Σελίδα</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Προηγούμενη</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Επόμενο</value>
-  </data>
 </root>

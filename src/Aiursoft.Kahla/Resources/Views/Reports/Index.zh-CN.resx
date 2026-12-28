@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一页</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>未找到符合此筛选条件的报告。</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>页码</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>待处理</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>上一页</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>原因</value>
@@ -79,13 +88,4 @@
     <value>会话</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>页码</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>上一页</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>下一页</value>
-  </data>
 </root>

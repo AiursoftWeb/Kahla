@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>अगला</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>इस फ़िल्टर के लिए कोई रिपोर्ट नहीं मिली।</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>पृष्ठ</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>लंबित</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>पिछला</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>कारण</value>
@@ -79,13 +88,4 @@
     <value>थ्रेड</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>पृष्ठ</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>पिछला</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>अगला</value>
-  </data>
 </root>

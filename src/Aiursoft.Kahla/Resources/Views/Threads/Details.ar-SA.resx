@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>مكتوم</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>المالك</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>صفحة</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>حلّ نهائي</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>التقارير ذات الصلة</value>
@@ -112,13 +121,4 @@
     <value>مع رسائل ArrayDb ومرفقات Vault الخاصة به. لا يمكن التراجع عن هذا الإجراء.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>صفحة</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>السابق</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>التالي</value>
-  </data>
 </root>

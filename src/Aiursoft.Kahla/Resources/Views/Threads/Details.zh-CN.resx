@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>已禁言</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一页</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>所有者</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>页码</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>永久解散</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>上一页</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>相关报告</value>
@@ -112,13 +121,4 @@
     <value>以及其 ArrayDb 消息和 Vault 附件。此操作无法撤销。</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>页码</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>上一页</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>下一页</value>
-  </data>
 </root>

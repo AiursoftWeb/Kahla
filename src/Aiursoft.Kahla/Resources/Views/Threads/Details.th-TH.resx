@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>ปิดเสียง</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>ถัดไป</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>เจ้าของ</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>หน้า</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>ยุบเธรดถาวร</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>ก่อนหน้า</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>รายงานที่เกี่ยวข้อง</value>
@@ -112,13 +121,4 @@
     <value>ออกอย่างถาวร พร้อมทั้งข้อความ ArrayDb และไฟล์แนบ Vault ทั้งหมด การดำเนินการนี้ไม่สามารถย้อนกลับได้</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>หน้า</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>ก่อนหน้า</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>ถัดไป</value>
-  </data>
 </root>

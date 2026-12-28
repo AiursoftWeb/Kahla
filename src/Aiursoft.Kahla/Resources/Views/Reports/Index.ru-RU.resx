@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Далее</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>Отчёты для этого фильтра не найдены.</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Страница</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>Ожидают</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Предыдущая</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>Причина</value>
@@ -79,13 +88,4 @@
     <value>Тема</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Страница</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Предыдущая</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Далее</value>
-  </data>
 </root>

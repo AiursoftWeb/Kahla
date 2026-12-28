@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>Bu filtre için rapor bulunamadı.</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Sayfa</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>Bekleyen</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Önceki</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>Sebep</value>
@@ -79,13 +88,4 @@
     <value>Konu</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Sayfa</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Önceki</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Sonraki</value>
-  </data>
 </root>

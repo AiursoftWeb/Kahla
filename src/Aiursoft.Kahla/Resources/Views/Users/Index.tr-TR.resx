@@ -51,6 +51,15 @@
   <data name="Name" xml:space="preserve">
     <value>Ad</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Sayfa</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
   <data name="Roles" xml:space="preserve">
     <value>Roller</value>
   </data>
@@ -58,13 +67,4 @@
     <value>Kullanıcı adı</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Sayfa</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Önceki</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Sonraki</value>
-  </data>
 </root>

@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Bị khóa</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Tiếp theo</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Chủ sở hữu</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Trang</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Giải tán vĩnh viễn</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Trước</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Báo cáo liên quan</value>
@@ -112,13 +121,4 @@
     <value>cùng với các tin nhắn ArrayDb và tệp đính kèm Vault. Thao tác này không thể hoàn tác.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Trang</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Trước</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Tiếp theo</value>
-  </data>
 </root>

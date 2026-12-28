@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Mutat</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Următorul</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Proprietar</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Pagina</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Dizolvare permanentă</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Anterior</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Raporturi conexe</value>
@@ -112,13 +121,4 @@
     <value>împreună cu mesajele sale ArrayDb și atașamentele Vault. Această acțiune nu poate fi anulată.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Pagina</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Anterior</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Următorul</value>
-  </data>
 </root>

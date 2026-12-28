@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Dibisukan</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Pemilik</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Halaman</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Larutkan Secara Permanen</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Sebelumnya</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Laporan Terkait</value>
@@ -112,13 +121,4 @@
     <value>beserta pesan ArrayDb dan lampiran Vault-nya. Hal ini tidak dapat dibatalkan.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Halaman</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Sebelumnya</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Berikutnya</value>
-  </data>
 </root>

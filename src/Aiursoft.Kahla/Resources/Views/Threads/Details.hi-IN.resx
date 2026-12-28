@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>म्यूट</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>अगला</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>मालिक</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>पृष्ठ</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>स्थायी रूप से भंग करें</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>पिछला</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>संबंधित रिपोर्ट्स</value>
@@ -112,13 +121,4 @@
     <value>और इसके ArrayDb संदेशों और Vault संलग्नकों सहित। इसे पूर्ववत नहीं किया जा सकता।</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>पृष्ठ</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>पिछला</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>अगला</value>
-  </data>
 </root>

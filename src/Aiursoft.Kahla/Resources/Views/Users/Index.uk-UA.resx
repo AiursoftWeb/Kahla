@@ -51,6 +51,15 @@
   <data name="Name" xml:space="preserve">
     <value>Ім&apos;я</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Далі</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Сторінка</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Попередня</value>
+  </data>
   <data name="Roles" xml:space="preserve">
     <value>Ролі</value>
   </data>
@@ -58,13 +67,4 @@
     <value>Ім&apos;я користувача</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Сторінка</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Попередня</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Далі</value>
-  </data>
 </root>
