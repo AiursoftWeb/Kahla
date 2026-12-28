@@ -11,6 +11,11 @@ export interface AiurValue<T> extends AiurResponse {
   value: T;
 }
 
+export interface SupportedCulture {
+  code: string;
+  name: string;
+}
+
 export interface SessionMe {
   id: string;
   userName: string;
@@ -21,6 +26,8 @@ export interface SessionMe {
   canAccessAdmin: boolean;
   authProvider: string;
   projectName: string;
+  culture?: string;
+  supportedCultures?: SupportedCulture[];
 }
 
 export interface UserPublicView {

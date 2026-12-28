@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnChanges, SimpleChanges, computed, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { getCurrentLocale, t } from '../../core/i18n/i18n';
 import {
   ChatMessageCommit,
   ThreadDetail,
@@ -17,22 +18,22 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, KahlaThreadAvatarComponent],
   template: `
-    <aside class="drawer" aria-label="Conversation info">
+    <aside class="drawer" [attr.aria-label]="t('chat.conversationInfo', 'Conversation Info')">
       <div class="drawer-header">
         <button
           type="button"
           class="kahla-topbar-btn"
-          title="Close conversation info"
-          aria-label="Close conversation info"
+          [title]="t('drawer.close', 'Close conversation info')"
+          [attr.aria-label]="t('drawer.close', 'Close conversation info')"
           (click)="closed.emit()"
         >
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
-        <h3 class="drawer-title">Conversation Info</h3>
+        <h3 class="drawer-title">{{ t('chat.conversationInfo', 'Conversation Info') }}</h3>
         <span style="width: 34px;" aria-hidden="true"></span>
       </div>
 
-      <div class="drawer-tabs" role="tablist" aria-label="Conversation info sections">
+      <div class="drawer-tabs" role="tablist" [attr.aria-label]="t('drawer.sectionsAria', 'Conversation info sections')">
         <button
           type="button"
           role="tab"
@@ -41,7 +42,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
           [attr.aria-selected]="drawerTab() === 'info'"
           (click)="drawerTab.set('info')"
         >
-          Info
+          {{ t('drawer.tabInfo', 'Info') }}
         </button>
         <button
           id="drawer-tab-media"
@@ -52,23 +53,23 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
           [attr.aria-selected]="drawerTab() === 'media'"
           (click)="drawerTab.set('media')"
         >
-          Media &amp; Files
+          {{ t('drawer.tabMedia', 'Media & Files') }}
         </button>
       </div>
 
       @if (drawerTab() === 'media') {
         <div class="drawer-body media-gallery-body">
-          <div class="menu-section-title">Photos &amp; Videos ({{ mediaGalleryItems().length }})</div>
+          <div class="menu-section-title">{{ t('drawer.photosVideos', 'Photos & Videos ({0})', mediaGalleryItems().length) }}</div>
           @if (mediaGalleryItems().length === 0) {
             <div class="menu-group">
-              <div class="menu-row"><span class="muted small">No photos or videos loaded yet.</span></div>
+              <div class="menu-row"><span class="muted small">{{ t('drawer.noMedia', 'No photos or videos loaded yet.') }}</span></div>
             </div>
           } @else {
             <div class="media-grid">
               @for (item of mediaGalleryItems(); track item.key) {
                 @if (item.kind === 'image') {
                   @if (isMediaExpired(item.file)) {
-                    <div class="media-thumb-placeholder">Expired</div>
+                    <div class="media-thumb-placeholder">{{ t('common.expired', 'Expired') }}</div>
                   } @else if (resolveSignedUrl(item.file); as imgUrl) {
                     <button
                       type="button"
@@ -79,25 +80,25 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                       <img [src]="appendWidthParam(imgUrl, 256)" [alt]="item.fileName" class="media-thumb-img" loading="lazy" />
                     </button>
                   } @else {
-                    <div class="media-thumb-placeholder">Loading...</div>
+                    <div class="media-thumb-placeholder">{{ t('common.loading', 'Loading...') }}</div>
                   }
                 } @else {
                   @if (isMediaExpired(item.file)) {
-                    <div class="media-thumb-placeholder">Expired</div>
+                    <div class="media-thumb-placeholder">{{ t('common.expired', 'Expired') }}</div>
                   } @else if (resolveSignedUrl(item.file); as videoUrl) {
                     <video [src]="videoUrl" controls preload="metadata" class="media-thumb-video"></video>
                   } @else {
-                    <div class="media-thumb-placeholder">Video</div>
+                    <div class="media-thumb-placeholder">{{ t('common.video', 'Video') }}</div>
                   }
                 }
               }
             </div>
           }
 
-          <div class="menu-section-title">Files &amp; Voice ({{ fileGalleryItems().length }})</div>
+          <div class="menu-section-title">{{ t('drawer.filesVoice', 'Files & Voice ({0})', fileGalleryItems().length) }}</div>
           <div class="menu-group">
             @if (fileGalleryItems().length === 0) {
-              <div class="menu-row"><span class="muted small">No files or voice messages loaded yet.</span></div>
+              <div class="menu-row"><span class="muted small">{{ t('drawer.noFiles', 'No files or voice messages loaded yet.') }}</span></div>
             } @else {
               @for (item of fileGalleryItems(); track item.key) {
                 <div class="menu-row">
@@ -110,13 +111,13 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                   </span>
                   <div class="menu-row-body">
                     <div class="menu-row-title truncate">{{ item.fileName }}</div>
-                    <div class="menu-row-sub">{{ item.kind === 'voice' ? 'Voice' : formatFileSize(item.size) }}</div>
+                    <div class="menu-row-sub">{{ item.kind === 'voice' ? t('drawer.voiceLabel', 'Voice') : formatFileSize(item.size) }}</div>
                   </div>
                   @if (isMediaExpired(item.file)) {
-                    <span class="muted small">Expired</span>
+                    <span class="muted small">{{ t('common.expired', 'Expired') }}</span>
                   } @else if (resolveSignedUrl(item.file); as dlUrl) {
                     <a [href]="dlUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm" [attr.download]="item.fileName">
-                      Open
+                      {{ t('common.open', 'Open') }}
                     </a>
                   }
                 </div>
@@ -133,13 +134,13 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 [disabled]="store.loadingHistory()"
                 (click)="store.loadOlderMessages()"
               >
-                {{ store.loadingHistory() ? 'Loading...' : 'Load earlier messages' }}
+                {{ store.loadingHistory() ? t('common.loading', 'Loading...') : t('chat.loadEarlier', 'Load earlier messages') }}
               </button>
             </div>
           }
         </div>
       } @else if (loading()) {
-        <div class="empty-state">Loading thread details...</div>
+        <div class="empty-state">{{ t('drawer.loadingDetails', 'Loading thread details...') }}</div>
       } @else if (detail(); as d) {
         <div class="drawer-body">
           <div class="menu-group hero-group">
@@ -155,12 +156,12 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
               <div class="menu-row-body">
                 <div class="hero-name">{{ d.name }}</div>
                 <div class="menu-row-sub">
-                  {{ d.isDirectMessage ? 'Direct Message' : d.memberCount + ' members' }}
+                  {{ d.isDirectMessage ? t('common.directMessage', 'Direct Message') : t('common.membersCount', '{0} members', d.memberCount) }}
                 </div>
                 @if (canManage(d)) {
                   <div class="inline-row" style="margin-top: 6px; flex-wrap: wrap;">
                     <label class="btn btn-sm">
-                      {{ uploadingIcon() ? 'Uploading...' : 'Change Icon' }}
+                      {{ uploadingIcon() ? t('common.uploading', 'Uploading...') : t('drawer.changeIcon', 'Change Icon') }}
                       <input
                         type="file"
                         accept="image/*"
@@ -176,7 +177,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                         [disabled]="uploadingIcon()"
                         (click)="resetIconToDefault(d.id)"
                       >
-                        Reset to Grid
+                        {{ t('drawer.resetGrid', 'Reset to Grid') }}
                       </button>
                     }
                   </div>
@@ -186,29 +187,29 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
           </div>
 
           @if (canManage(d)) {
-            <div class="menu-section-title">Group Settings</div>
+            <div class="menu-section-title">{{ t('drawer.groupSettings', 'Group Settings') }}</div>
             <div class="menu-group">
               <div class="menu-row">
-                <input class="input" type="text" [(ngModel)]="editName" maxlength="64" placeholder="Group name" />
+                <input class="input" type="text" [(ngModel)]="editName" maxlength="64" [placeholder]="t('group.nameLabel', 'Group Name')" />
               </div>
               <label class="menu-row toggle-row">
-                <span class="menu-row-title" style="flex: 1;">Anyone can join without an invite</span>
+                <span class="menu-row-title" style="flex: 1;">{{ t('group.directJoin', 'Anyone can join without an invite') }}</span>
                 <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowDirectJoin" />
               </label>
               <label class="menu-row toggle-row">
-                <span class="menu-row-title" style="flex: 1;">Allow search by name</span>
+                <span class="menu-row-title" style="flex: 1;">{{ t('drawer.allowSearch', 'Allow search by name') }}</span>
                 <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowSearch" />
               </label>
               <label class="menu-row toggle-row">
-                <span class="menu-row-title" style="flex: 1;">Members can invite others</span>
+                <span class="menu-row-title" style="flex: 1;">{{ t('group.membersCanInvite', 'Members can invite others') }}</span>
                 <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowSoftInvite" />
               </label>
               <label class="menu-row toggle-row">
-                <span class="menu-row-title" style="flex: 1;">Allow members to send</span>
+                <span class="menu-row-title" style="flex: 1;">{{ t('drawer.allowSend', 'Allow members to send') }}</span>
                 <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowSendMessages" />
               </label>
               <label class="menu-row toggle-row">
-                <span class="menu-row-title" style="flex: 1;">Allow listing members</span>
+                <span class="menu-row-title" style="flex: 1;">{{ t('drawer.allowListMembers', 'Allow listing members') }}</span>
                 <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowListMembers" />
               </label>
               <div class="menu-row" style="justify-content: flex-end;">
@@ -218,7 +219,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                   [disabled]="saving()"
                   (click)="saveSettings(d.id)"
                 >
-                  {{ saving() ? 'Saving...' : 'Save Settings' }}
+                  {{ saving() ? t('common.saving', 'Saving...') : t('drawer.saveSettings', 'Save Settings') }}
                 </button>
               </div>
             </div>
@@ -236,8 +237,8 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                   <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
                 </span>
                 <span class="menu-row-body">
-                  <span class="menu-row-title invite-action-title">Invite People</span>
-                  <span class="menu-row-sub">Send a group invitation or link</span>
+                  <span class="menu-row-title invite-action-title">{{ t('chat.invitePeople', 'Invite People') }}</span>
+                  <span class="menu-row-sub">{{ t('drawer.invitePeopleSub', 'Send a group invitation or link') }}</span>
                 </span>
                 <span class="menu-row-chevron" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -246,7 +247,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
             </div>
           }
 
-          <div class="menu-section-title">Members ({{ members().length }})</div>
+          <div class="menu-section-title">{{ t('drawer.membersTitle', 'Members ({0})', members().length) }}</div>
           <div class="menu-group">
             @if (membersError()) {
               <div class="menu-row">
@@ -260,9 +261,9 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                     <div class="member-name-line">
                       <span class="menu-row-title truncate">{{ m.user.displayName }}</span>
                       @if (m.isOwner) {
-                        <span class="role-tag">Owner</span>
+                        <span class="role-tag">{{ t('common.owner', 'Owner') }}</span>
                       } @else if (m.role === 1) {
-                        <span class="role-tag">Admin</span>
+                        <span class="role-tag">{{ t('common.admin', 'Admin') }}</span>
                       }
                     </div>
                     <div class="menu-row-sub truncate">&#64;{{ m.user.userName }}</div>
@@ -271,10 +272,10 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                     <button
                       type="button"
                       class="btn btn-sm btn-ghost action-compact"
-                      title="Share contact card"
+                      [title]="t('chat.shareContactCard', 'Share Contact Card')"
                       (click)="shareContact.emit(m.user)"
                     >
-                      Card
+                      {{ t('drawer.cardBtn', 'Card') }}
                     </button>
                     @if (canManageMember(d, m)) {
                       @if (isOwner(d)) {
@@ -283,7 +284,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                           class="btn btn-sm btn-ghost action-compact"
                           (click)="toggleAdminRole(d.id, m)"
                         >
-                          {{ m.role === 1 ? 'Demote' : 'Admin' }}
+                          {{ m.role === 1 ? t('drawer.demote', 'Demote') : t('common.admin', 'Admin') }}
                         </button>
                       }
                       <button
@@ -291,7 +292,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                         class="btn btn-sm btn-ghost action-compact"
                         (click)="kick(d.id, m.user.id)"
                       >
-                        Kick
+                        {{ t('drawer.kick', 'Kick') }}
                       </button>
                     }
                   </div>
@@ -304,19 +305,19 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
             <div class="danger-zone">
               @if (!isOwner(d)) {
                 <button type="button" class="danger-full-btn" (click)="leave(d.id)">
-                  Leave Group
+                  {{ t('drawer.leaveGroup', 'Leave Group') }}
                 </button>
               } @else if (!confirmDissolve()) {
                 <button type="button" class="danger-full-btn" (click)="confirmDissolve.set(true)">
-                  Dissolve Group
+                  {{ t('drawer.dissolveGroup', 'Dissolve Group') }}
                 </button>
               } @else {
                 <div class="inline-row">
                   <button type="button" class="danger-full-btn" style="flex: 1;" (click)="dissolve(d.id)">
-                    Confirm Dissolve
+                    {{ t('drawer.confirmDissolve', 'Confirm Dissolve') }}
                   </button>
                   <button type="button" class="btn btn-sm" (click)="confirmDissolve.set(false)">
-                    Cancel
+                    {{ t('common.cancel', 'Cancel') }}
                   </button>
                 </div>
               }
@@ -548,6 +549,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
 export class ThreadDrawerComponent implements OnChanges {
   private readonly api = inject(KahlaApiService);
   readonly store = inject(KahlaStoreService);
+  readonly t = t;
 
   readonly threadId = input.required<number>();
   readonly closed = output<void>();
@@ -662,10 +664,10 @@ export class ThreadDrawerComponent implements OnChanges {
         this.members.set(m.items ?? []);
       } catch {
         this.members.set([]);
-        this.membersError.set('Member list is hidden by group settings.');
+        this.membersError.set(t('drawer.membersHidden', 'Member list is hidden by group settings.'));
       }
     } catch {
-      this.store.showToast('Unable to load thread details while offline.');
+      this.store.showToast(t('drawer.loadOfflineFailed', 'Unable to load thread details while offline.'));
     } finally {
       this.loading.set(false);
     }
@@ -704,9 +706,9 @@ export class ThreadDrawerComponent implements OnChanges {
       });
       this.detail.set(updated);
       await this.store.refreshThreads();
-      this.store.showToast('Group settings updated.');
+      this.store.showToast(t('drawer.settingsUpdated', 'Group settings updated.'));
     } catch {
-      this.store.showToast('Failed to save group settings.');
+      this.store.showToast(t('drawer.settingsFailed', 'Failed to save group settings.'));
     } finally {
       this.saving.set(false);
     }
@@ -725,9 +727,9 @@ export class ThreadDrawerComponent implements OnChanges {
       const updated = await this.api.updateThread(threadId, { iconFilePath: uploaded.path });
       this.detail.set(updated);
       await this.store.refreshThreads();
-      this.store.showToast('Group icon updated.');
+      this.store.showToast(t('drawer.iconUpdated', 'Group icon updated.'));
     } catch {
-      this.store.showToast('Failed to update group icon.');
+      this.store.showToast(t('drawer.iconFailed', 'Failed to update group icon.'));
     } finally {
       this.uploadingIcon.set(false);
     }
@@ -739,9 +741,9 @@ export class ThreadDrawerComponent implements OnChanges {
       const updated = await this.api.updateThread(threadId, { iconFilePath: 'avatar/default-avatar.jpg' });
       this.detail.set(updated);
       await this.store.refreshThreads();
-      this.store.showToast('Group icon reset to member grid.');
+      this.store.showToast(t('drawer.iconReset', 'Group icon reset to member grid.'));
     } catch {
-      this.store.showToast('Failed to reset group icon.');
+      this.store.showToast(t('drawer.iconResetFailed', 'Failed to reset group icon.'));
     } finally {
       this.uploadingIcon.set(false);
     }
@@ -752,9 +754,9 @@ export class ThreadDrawerComponent implements OnChanges {
       const nextRole = m.role === 1 ? 0 : 1;
       await this.api.setMemberRole(threadId, m.user.id, nextRole);
       await this.loadDetails(threadId);
-      this.store.showToast('Member role updated.');
+      this.store.showToast(t('drawer.roleUpdated', 'Member role updated.'));
     } catch {
-      this.store.showToast('Failed to update role.');
+      this.store.showToast(t('drawer.roleFailed', 'Failed to update role.'));
     }
   }
 
@@ -762,9 +764,9 @@ export class ThreadDrawerComponent implements OnChanges {
     try {
       await this.api.kickMember(threadId, userId);
       await this.loadDetails(threadId);
-      this.store.showToast('Member removed.');
+      this.store.showToast(t('drawer.memberRemoved', 'Member removed.'));
     } catch {
-      this.store.showToast('Failed to remove member.');
+      this.store.showToast(t('drawer.memberRemoveFailed', 'Failed to remove member.'));
     }
   }
 
@@ -773,9 +775,9 @@ export class ThreadDrawerComponent implements OnChanges {
       await this.api.leaveThread(threadId);
       await this.store.removeThreadLocally(threadId);
       this.threadRemoved.emit(threadId);
-      this.store.showToast('You left the group.');
+      this.store.showToast(t('drawer.leftGroup', 'You left the group.'));
     } catch {
-      this.store.showToast('Failed to leave group.');
+      this.store.showToast(t('drawer.leaveFailed', 'Failed to leave group.'));
     }
   }
 
@@ -784,15 +786,15 @@ export class ThreadDrawerComponent implements OnChanges {
       await this.api.dissolveThread(threadId);
       await this.store.removeThreadLocally(threadId);
       this.threadRemoved.emit(threadId);
-      this.store.showToast('Group dissolved.');
+      this.store.showToast(t('drawer.dissolved', 'Group dissolved.'));
     } catch {
-      this.store.showToast('Failed to dissolve group.');
+      this.store.showToast(t('drawer.dissolveFailed', 'Failed to dissolve group.'));
     }
   }
 
   formatDate(iso: string): string {
     try {
-      return new Date(iso).toLocaleString();
+      return new Date(iso).toLocaleString(getCurrentLocale());
     } catch {
       return iso;
     }

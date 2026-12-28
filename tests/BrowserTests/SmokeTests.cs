@@ -1175,6 +1175,61 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task AppLocalizationSwitchToChineseAndBackFlow()
+    {
+        var email = $"i18n-{Guid.NewGuid():N}@aiursoft.com";
+        await NavigateAsync("/Account/Register");
+        await Page.Locator("#Email").FillAsync(email);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        var initialLang = await Page.EvaluateAsync<string>("() => document.documentElement.lang");
+        Assert.AreEqual("en-US", initialLang);
+
+        await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
+        await Page.Locator("a[data-route='settings']").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/settings$", RegexOptions.IgnoreCase));
+
+        var langSelect = Page.Locator("#settings-language-select");
+        await Expect(langSelect).ToBeVisibleAsync();
+        var optionCount = await langSelect.Locator("option").CountAsync();
+        Assert.AreEqual(29, optionCount);
+        await Expect(langSelect).ToHaveValueAsync("en-US");
+
+        // Switch to Simplified Chinese via /Culture/Set and verify live #loc-data rendering across views
+        await langSelect.SelectOptionAsync("zh-CN");
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/settings$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "zh-CN");
+        await Expect(Page.Locator("#view-settings .kahla-topbar-title")).ToHaveTextAsync("高级设置");
+        await Expect(Page.Locator("#view-settings")).ToContainTextAsync("通用");
+        await Expect(Page.Locator("#view-settings")).ToContainTextAsync("语言");
+        await Expect(Page.Locator("#view-settings")).ToContainTextAsync("隐私");
+        await Expect(Page.Locator("#view-settings")).ToContainTextAsync("通知");
+        await Expect(Page.Locator("a.kahla-nav-link[data-route='contacts'] .nav-label")).ToHaveTextAsync("联系人");
+        await Expect(Page.Locator("a.kahla-nav-link[data-route='me'] .nav-label")).ToHaveTextAsync("我");
+
+        // Conversations welcome view
+        await Page.Locator("a.kahla-nav-link[data-route='conversations']").ClickAsync();
+        await Expect(Page.Locator(".welcome-title")).ToContainTextAsync("欢迎回来");
+
+        // About view
+        await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
+        await Page.Locator("a[data-route='about']").ClickAsync();
+        await Expect(Page.Locator("#view-about .kahla-topbar-title")).ToHaveTextAsync("关于 Kahla");
+
+        // Switch back to en-US and verify English restores cleanly
+        await Page.Locator("a[data-route='settings']").ClickAsync();
+        await Page.Locator("#settings-language-select").SelectOptionAsync("en-US");
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/settings$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "en-US");
+        await Expect(Page.Locator("#view-settings .kahla-topbar-title")).ToHaveTextAsync("Advanced Settings");
+        await Expect(Page.Locator("a.kahla-nav-link[data-route='contacts'] .nav-label")).ToHaveTextAsync("Contacts");
+        await Expect(Page.Locator("a.kahla-nav-link[data-route='me'] .nav-label")).ToHaveTextAsync("Me");
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();

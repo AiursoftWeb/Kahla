@@ -1,5 +1,10 @@
+using System.Globalization;
+using Aiursoft.Kahla.Configuration;
+using Aiursoft.Kahla.Models.AppViewModels;
+using Aiursoft.Kahla.Services;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
+using Aiursoft.WebTools.OfficialPlugins;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,7 +12,9 @@ namespace Aiursoft.Kahla.Controllers;
 
 [Authorize]
 [LimitPerMin]
-public class AppController(IWebHostEnvironment environment) : Controller
+public class AppController(
+    AppShellAssetService shellAssetService,
+    GlobalSettingsService globalSettingsService) : Controller
 {
     [HttpGet]
     [Route("app")]
@@ -19,20 +26,36 @@ public class AppController(IWebHostEnvironment environment) : Controller
         CascadedLinksOrder = 0,
         LinkText = "Open Kahla",
         LinkOrder = 1)]
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        var webRoot = environment.WebRootPath;
-        var indexPath = !string.IsNullOrWhiteSpace(webRoot)
-            ? Path.Combine(webRoot, "app", "index.html")
-            : Path.Combine(environment.ContentRootPath, "wwwroot", "app", "index.html");
-
-        if (!System.IO.File.Exists(indexPath))
+        var assets = shellAssetService.TryGetAssets();
+        if (assets == null)
         {
             return NotFound("Kahla consumer frontend assets are missing.");
         }
 
+        var projectName = await globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName);
+        if (string.IsNullOrWhiteSpace(projectName))
+        {
+            projectName = "Aiursoft Kahla";
+        }
+
+        var currentCulture = CultureInfo.CurrentUICulture.Name;
+        if (!LocalizationPlugin.SupportedCultures.ContainsKey(currentCulture))
+        {
+            currentCulture = "en-US";
+        }
+
         Response.Headers["Cache-Control"] = "no-cache";
-        return PhysicalFile(indexPath, "text/html; charset=utf-8");
+        Response.Headers.Vary = "Cookie, Accept-Language";
+
+        return View(new AppShellViewModel
+        {
+            HeadAssetsHtml = assets.HeadAssetsHtml,
+            BodyAssetsHtml = assets.BodyAssetsHtml,
+            ProjectName = projectName,
+            CurrentCulture = currentCulture
+        });
     }
 
     [HttpGet]

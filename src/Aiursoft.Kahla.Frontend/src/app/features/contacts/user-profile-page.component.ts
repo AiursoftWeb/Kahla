@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { getCurrentLocale, t } from '../../core/i18n/i18n';
 import { UserProfileResponse } from '../../core/models/api.models';
 import { MessageEnvelopeV2 } from '../../core/protocol/message-protocol';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
@@ -26,24 +27,24 @@ interface GroupInviteRowState {
           type="button"
           id="btn-profile-back"
           class="kahla-topbar-btn"
-          title="Back"
-          aria-label="Back"
+          [title]="t('common.back', 'Back')"
+          [attr.aria-label]="t('common.back', 'Back')"
           (click)="goBack()"
         >
           <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <span class="kahla-topbar-title">Profile</span>
+        <span class="kahla-topbar-title">{{ t('profile.title', 'Profile') }}</span>
         <span style="width: 34px;" aria-hidden="true"></span>
       </header>
 
       <div class="page-scroll">
         @if (loading()) {
-          <div class="empty-state profile-empty">Loading profile...</div>
+          <div class="empty-state profile-empty">{{ t('profile.loading', 'Loading profile...') }}</div>
         } @else if (error()) {
           <div class="empty-state profile-empty">
             <div style="font-weight: 500;">{{ error() }}</div>
-            <button type="button" class="btn btn-sm" (click)="goBack()">Return</button>
+            <button type="button" class="btn btn-sm" (click)="goBack()">{{ t('profile.return', 'Return') }}</button>
           </div>
         } @else if (profile(); as p) {
           <section class="profile-hero">
@@ -61,21 +62,21 @@ interface GroupInviteRowState {
             <div class="hero-handle">&#64;{{ p.user.userName }}</div>
             @if (!p.isBlockedByMe && !p.hasBlockedMe) {
               <div class="hero-status" [class.online]="isOnline(p)">
-                {{ isOnline(p) ? 'Online' : 'Offline' }}
+                {{ isOnline(p) ? t('presence.online', 'Online') : t('presence.offline', 'Offline') }}
               </div>
             }
             @if (p.user.bio) {
               <p class="hero-bio">{{ p.user.bio }}</p>
             }
-            <div class="hero-joined">Joined {{ formatDate(p.user.creationTime) }}</div>
+            <div class="hero-joined">{{ t('profile.joinedDate', 'Joined {0}', formatDate(p.user.creationTime)) }}</div>
           </section>
 
           @if (p.isBlockedByMe) {
-            <div class="profile-banner danger">You have blocked this user. Unblock to message or add as a contact.</div>
+            <div class="profile-banner danger">{{ t('profile.blockedByMeBanner', 'You have blocked this user. Unblock to message or add as a contact.') }}</div>
           } @else if (p.hasBlockedMe) {
-            <div class="profile-banner muted">You cannot send direct messages to this user.</div>
+            <div class="profile-banner muted">{{ t('profile.hasBlockedMeBanner', 'You cannot send direct messages to this user.') }}</div>
           } @else if (!isSelf() && !p.directThreadId && !p.allowHardInvitation) {
-            <div class="profile-banner muted">This user disabled direct invites from non-contacts.</div>
+            <div class="profile-banner muted">{{ t('profile.noDirectInvitesBanner', 'This user disabled direct invites from non-contacts.') }}</div>
           }
 
           @if (!isSelf()) {
@@ -88,7 +89,7 @@ interface GroupInviteRowState {
                 (click)="startDirect(p)"
               >
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>Message</span>
+                <span>{{ t('common.message', 'Message') }}</span>
               </button>
               <button
                 type="button"
@@ -98,9 +99,9 @@ interface GroupInviteRowState {
                 (click)="toggleContact(p)"
               >
                 @if (p.isKnownContact) {
-                  <span>Remove Contact</span>
+                  <span>{{ t('profile.removeContact', 'Remove Contact') }}</span>
                 } @else {
-                  <span>Add Contact</span>
+                  <span>{{ t('profile.addContact', 'Add Contact') }}</span>
                 }
               </button>
             </div>
@@ -117,7 +118,7 @@ interface GroupInviteRowState {
                 <span class="menu-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
                 </span>
-                <span class="menu-row-title">Invite to Group</span>
+                <span class="menu-row-title">{{ t('profile.inviteToGroup', 'Invite to Group') }}</span>
                 <span class="menu-row-chevron" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </span>
@@ -133,7 +134,7 @@ interface GroupInviteRowState {
               <span class="menu-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               </span>
-              <span class="menu-row-title">Share Contact</span>
+              <span class="menu-row-title">{{ t('profile.shareContact', 'Share Contact') }}</span>
               <span class="menu-row-chevron" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
               </span>
@@ -149,7 +150,7 @@ interface GroupInviteRowState {
                 <span class="menu-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </span>
-                <span class="menu-row-title">Common Groups ({{ p.commonGroups.length }})</span>
+                <span class="menu-row-title">{{ t('profile.commonGroups', 'Common Groups ({0})', p.commonGroups.length) }}</span>
                 <span class="menu-row-chevron" [class.expanded]="commonGroupsOpen()" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
@@ -158,7 +159,7 @@ interface GroupInviteRowState {
               @if (commonGroupsOpen()) {
                 @if (p.commonGroups.length === 0) {
                   <div class="menu-row nested-empty">
-                    <span class="muted">No common groups yet.</span>
+                    <span class="muted">{{ t('profile.noCommonGroups', 'No common groups yet.') }}</span>
                   </div>
                 } @else {
                   @for (g of p.commonGroups; track g.id) {
@@ -178,7 +179,7 @@ interface GroupInviteRowState {
                       />
                       <span class="menu-row-body">
                         <span class="menu-row-title truncate">{{ g.name }}</span>
-                        <span class="menu-row-sub">{{ g.memberCount }} members</span>
+                        <span class="menu-row-sub">{{ t('common.membersCount', '{0} members', g.memberCount) }}</span>
                       </span>
                     </button>
                   }
@@ -200,7 +201,7 @@ interface GroupInviteRowState {
                 <span class="menu-icon" [class.danger-icon]="!p.isBlockedByMe" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
                 </span>
-                <span class="menu-row-title">{{ p.isBlockedByMe ? 'Unblock User' : 'Block User' }}</span>
+                <span class="menu-row-title">{{ p.isBlockedByMe ? t('profile.unblockUser', 'Unblock User') : t('profile.blockUser', 'Block User') }}</span>
               </button>
 
               <button
@@ -212,7 +213,7 @@ interface GroupInviteRowState {
                 <span class="menu-icon danger-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
                 </span>
-                <span class="menu-row-title">Report User</span>
+                <span class="menu-row-title">{{ t('profile.reportUser', 'Report User') }}</span>
               </button>
             </div>
           }
@@ -224,13 +225,13 @@ interface GroupInviteRowState {
       <div class="modal-backdrop" (click)="inviteGroupModalOpen.set(false)">
         <div id="profile-invite-group-modal" class="modal-card popup-menu" (click)="$event.stopPropagation()">
           <div class="modal-head">
-            <h3 style="margin: 0; font-size: 16.5px;">Invite {{ p.user.displayName }} to a Group</h3>
+            <h3 style="margin: 0; font-size: 16.5px;">{{ t('profile.inviteModalTitle', 'Invite {0} to a Group', p.user.displayName) }}</h3>
             <button type="button" class="btn btn-sm btn-ghost" (click)="inviteGroupModalOpen.set(false)">&times;</button>
           </div>
           <div class="share-list" style="margin-top: 12px;">
             @if (invitableGroups().length === 0) {
               <div class="muted" style="padding: 18px 8px; text-align: center; font-size: 13px;">
-                No available groups to invite {{ p.user.displayName }} to.
+                {{ t('profile.noInvitableGroups', 'No available groups to invite {0} to.', p.user.displayName) }}
               </div>
             } @else {
               @for (g of invitableGroups(); track g.id) {
@@ -247,16 +248,16 @@ interface GroupInviteRowState {
                     <span class="truncate" style="flex: 1; text-align: left; font-weight: 500;">{{ g.name }}</span>
                     @if (getGroupInviteState(g.id); as st) {
                       @if (st.status === 'sending') {
-                        <button type="button" class="btn btn-sm" disabled>Inviting...</button>
+                        <button type="button" class="btn btn-sm" disabled>{{ t('invite.inviting', 'Inviting...') }}</button>
                       } @else if (st.status === 'sent') {
-                        <span class="sent-mini-pill">Invited &#10003;</span>
+                        <span class="sent-mini-pill">{{ t('invite.invitedBadge', 'Invited') }} &#10003;</span>
                         <button
                           type="button"
                           class="btn btn-sm btn-ghost"
                           style="font-size: 11.5px; padding: 4px 6px;"
                           (click)="copyGroupInviteLink(g.id, st.inviteUrl!)"
                         >
-                          {{ st.copied ? 'Copied' : 'Copy Link' }}
+                          {{ st.copied ? t('common.copied', 'Copied') : t('invite.copyLink', 'Copy Link') }}
                         </button>
                       } @else {
                         <button
@@ -264,7 +265,11 @@ interface GroupInviteRowState {
                           class="btn btn-sm btn-primary"
                           (click)="copyGroupInviteLink(g.id, st.inviteUrl!)"
                         >
-                          {{ st.copied ? 'Copied &#10003;' : 'Copy Invite Link' }}
+                          @if (st.copied) {
+                            {{ t('common.copied', 'Copied') }} &#10003;
+                          } @else {
+                            {{ t('invite.copyInviteLink', 'Copy Invite Link') }}
+                          }
                         </button>
                       }
                     } @else {
@@ -274,13 +279,13 @@ interface GroupInviteRowState {
                         [attr.data-profile-invite-group-id]="g.id"
                         (click)="inviteProfileToGroup(g.id, p)"
                       >
-                        Invite
+                        {{ t('common.invite', 'Invite') }}
                       </button>
                     }
                   </div>
                   @if (getGroupInviteState(g.id)?.status === 'link-only') {
                     <div class="link-note">
-                      {{ p.user.displayName }} restricts direct messages from non-contacts. Share the copied link directly.
+                      {{ t('profile.restrictsDmNote', '{0} restricts direct messages from non-contacts. Share the copied link directly.', p.user.displayName) }}
                     </div>
                   }
                 </div>
@@ -295,7 +300,7 @@ interface GroupInviteRowState {
       <div class="modal-backdrop" (click)="shareModalOpen.set(false)">
         <div class="modal-card popup-menu" (click)="$event.stopPropagation()">
           <div class="modal-head">
-            <h3 style="margin: 0; font-size: 16.5px;">Share {{ p.user.displayName }}</h3>
+            <h3 style="margin: 0; font-size: 16.5px;">{{ t('profile.shareModalTitle', 'Share {0}', p.user.displayName) }}</h3>
             <button type="button" class="btn btn-sm btn-ghost" (click)="shareModalOpen.set(false)">&times;</button>
           </div>
           <input
@@ -303,26 +308,26 @@ interface GroupInviteRowState {
             type="search"
             [ngModel]="shareFilter()"
             (ngModelChange)="shareFilter.set($event)"
-            placeholder="Search conversation..."
+            [placeholder]="t('profile.searchConversationPlaceholder', 'Search conversation...')"
             style="margin: 10px 0;"
           />
           <div class="share-list">
-            @for (t of shareThreads(); track t.id) {
+            @for (th of shareThreads(); track th.id) {
               <button
                 type="button"
                 class="share-row"
-                (click)="sendContactCard(t.id, t.name, p)"
+                (click)="sendContactCard(th.id, th.name, p)"
               >
                 <kahla-thread-avatar
-                  [iconUrl]="t.iconUrl"
-                  [name]="t.name"
-                  [isDirectMessage]="t.isDirectMessage"
-                  [hasCustomIcon]="!!t.hasCustomIcon"
-                  [memberAvatarUrls]="t.memberAvatarUrls ?? []"
+                  [iconUrl]="th.iconUrl"
+                  [name]="th.name"
+                  [isDirectMessage]="th.isDirectMessage"
+                  [hasCustomIcon]="!!th.hasCustomIcon"
+                  [memberAvatarUrls]="th.memberAvatarUrls ?? []"
                   [size]="36"
                 />
-                <span class="truncate" style="flex: 1; text-align: left; font-weight: 500;">{{ t.name }}</span>
-                <span class="btn btn-sm btn-primary">Send</span>
+                <span class="truncate" style="flex: 1; text-align: left; font-weight: 500;">{{ th.name }}</span>
+                <span class="btn btn-sm btn-primary">{{ t('common.send', 'Send') }}</span>
               </button>
             }
           </div>
@@ -334,7 +339,7 @@ interface GroupInviteRowState {
       <div class="modal-backdrop" (click)="reportModalOpen.set(false)">
         <div class="modal-card popup-menu" (click)="$event.stopPropagation()">
           <div class="modal-head">
-            <h3 style="margin: 0; font-size: 16.5px;">Report {{ p.user.displayName }}</h3>
+            <h3 style="margin: 0; font-size: 16.5px;">{{ t('profile.reportModalTitle', 'Report {0}', p.user.displayName) }}</h3>
             <button type="button" class="btn btn-sm btn-ghost" (click)="reportModalOpen.set(false)">&times;</button>
           </div>
           <form (submit)="submitReport($event, p.user.id)">
@@ -345,17 +350,17 @@ interface GroupInviteRowState {
               name="reportReason"
               maxlength="500"
               required
-              placeholder="Describe the issue..."
+              [placeholder]="t('profile.reportPlaceholder', 'Describe the issue...')"
               style="margin: 12px 0;"
             ></textarea>
             <div class="modal-actions">
-              <button type="button" class="btn" (click)="reportModalOpen.set(false)">Cancel</button>
+              <button type="button" class="btn" (click)="reportModalOpen.set(false)">{{ t('common.cancel', 'Cancel') }}</button>
               <button
                 type="submit"
                 class="btn btn-danger"
                 [disabled]="busy() || !reportReason.trim()"
               >
-                Submit Report
+                {{ t('profile.submitReport', 'Submit Report') }}
               </button>
             </div>
           </form>
@@ -612,6 +617,7 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly api = inject(KahlaApiService);
   readonly store = inject(KahlaStoreService);
+  readonly t = t;
 
   readonly loading = signal(true);
   readonly busy = signal(false);
@@ -682,7 +688,7 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
   formatDate(iso: string): string {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '';
-    return d.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
+    return d.toLocaleDateString(getCurrentLocale(), { year: 'numeric', month: 'short', day: 'numeric' });
   }
 
   private async loadProfile(userId: string): Promise<void> {
@@ -694,7 +700,7 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
       this.profile.set(res);
     } catch {
       this.profile.set(null);
-      this.error.set('User not found or unavailable.');
+      this.error.set(t('profile.notFound', 'User not found or unavailable.'));
     } finally {
       this.loading.set(false);
     }
@@ -711,7 +717,7 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
       await this.store.refreshThreads();
       await this.router.navigate(['/conversations', detail.id]);
     } catch {
-      this.store.showToast('Unable to start direct message (user may disable direct invites or blocked you).');
+      this.store.showToast(t('toast.directFailedRestricted', 'Unable to start direct message (user may disable direct invites or blocked you).'));
     } finally {
       this.busy.set(false);
     }
@@ -722,14 +728,18 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
     try {
       if (p.isKnownContact) {
         await this.api.removeContact(p.user.id);
-        this.store.showToast('Contact removed.');
+        this.store.showToast(t('profile.contactRemoved', 'Contact removed.'));
       } else {
         await this.api.addContact(p.user.id);
-        this.store.showToast('Contact added.');
+        this.store.showToast(t('profile.contactAdded', 'Contact added.'));
       }
       await Promise.all([this.store.refreshContactsAndBlocks(), this.reloadQuietly(p.user.id)]);
     } catch {
-      this.store.showToast(p.isKnownContact ? 'Unable to remove contact.' : 'Unable to add contact.');
+      this.store.showToast(
+        p.isKnownContact
+          ? t('profile.removeContactFailed', 'Unable to remove contact.')
+          : t('profile.addContactFailed', 'Unable to add contact.')
+      );
     } finally {
       this.busy.set(false);
     }
@@ -740,14 +750,18 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
     try {
       if (p.isBlockedByMe) {
         await this.api.removeBlock(p.user.id);
-        this.store.showToast('User unblocked.');
+        this.store.showToast(t('toast.userUnblocked', 'User unblocked.'));
       } else {
         await this.api.addBlock(p.user.id);
-        this.store.showToast('User blocked.');
+        this.store.showToast(t('profile.userBlocked', 'User blocked.'));
       }
       await Promise.all([this.store.refreshContactsAndBlocks(), this.reloadQuietly(p.user.id)]);
     } catch {
-      this.store.showToast(p.isBlockedByMe ? 'Unable to unblock user.' : 'Unable to block user.');
+      this.store.showToast(
+        p.isBlockedByMe
+          ? t('toast.unblockFailed', 'Unable to unblock user.')
+          : t('profile.blockFailed', 'Unable to block user.')
+      );
     } finally {
       this.busy.set(false);
     }
@@ -790,7 +804,7 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
       inviteUrl = buildInviteUrl(inv.token);
     } catch {
       this.setGroupInviteState(groupId, undefined);
-      this.store.showToast(`Unable to invite ${p.user.displayName} right now.`);
+      this.store.showToast(t('toast.inviteFailed', 'Unable to invite {0} right now.', p.user.displayName));
       return;
     }
 
@@ -804,7 +818,7 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
       await this.store.sendMessage(dm.id, buildGroupInviteEnvelope(inv, this.store.session()?.displayName));
       void this.store.refreshThreads();
       this.setGroupInviteState(groupId, { status: 'sent', inviteUrl });
-      this.store.showToast(`Invitation sent to ${p.user.displayName}.`);
+      this.store.showToast(t('toast.inviteSent', 'Invitation sent to {0}.', p.user.displayName));
     } catch {
       this.setGroupInviteState(groupId, { status: 'link-only', inviteUrl });
     }
@@ -813,7 +827,7 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
   async copyGroupInviteLink(groupId: number, inviteUrl: string): Promise<void> {
     const ok = await copyTextToClipboard(inviteUrl);
     if (!ok) {
-      this.store.showToast('Unable to copy invite link.');
+      this.store.showToast(t('toast.copyInviteLinkFailed', 'Unable to copy invite link.'));
       return;
     }
     const existing = this.groupInviteStates().get(groupId);
@@ -826,7 +840,7 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
         }
       }, 2000);
     }
-    this.store.showToast('Invite link copied.');
+    this.store.showToast(t('toast.inviteLinkCopied', 'Invite link copied.'));
   }
 
   openShareModal(): void {
@@ -853,9 +867,9 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
       };
       await this.store.sendMessage(threadId, envelope);
       this.shareModalOpen.set(false);
-      this.store.showToast(`Shared ${p.user.displayName} to ${threadName}.`);
+      this.store.showToast(t('toast.sharedTo', 'Shared {0} to {1}.', p.user.displayName, threadName));
     } catch {
-      this.store.showToast('Failed to share contact card.');
+      this.store.showToast(t('profile.shareCardFailed', 'Failed to share contact card.'));
     }
   }
 
@@ -873,9 +887,9 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
       await this.api.createReport({ targetUserId: userId, reason });
       this.reportModalOpen.set(false);
       this.reportReason = '';
-      this.store.showToast('Report submitted.');
+      this.store.showToast(t('profile.reportSubmitted', 'Report submitted.'));
     } catch {
-      this.store.showToast('Unable to submit report.');
+      this.store.showToast(t('profile.reportFailed', 'Unable to submit report.'));
     } finally {
       this.busy.set(false);
     }

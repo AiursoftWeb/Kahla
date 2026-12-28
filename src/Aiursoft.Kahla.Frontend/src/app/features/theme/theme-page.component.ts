@@ -1,5 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { t } from '../../core/i18n/i18n';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
 import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../core/theme/kahla-themes';
@@ -13,20 +14,20 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
         <button
           type="button"
           class="kahla-topbar-btn"
-          title="Close theme settings"
-          aria-label="Close theme settings"
+          [title]="t('theme.close', 'Close theme settings')"
+          [attr.aria-label]="t('theme.close', 'Close theme settings')"
           (click)="closePage()"
         >
           <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <span class="kahla-topbar-title">Theme</span>
+        <span class="kahla-topbar-title">{{ t('common.theme', 'Theme') }}</span>
         <span style="width: 34px;" aria-hidden="true"></span>
       </header>
 
       <div class="theme-canvas">
-        <div class="theme-section-title">Primary color</div>
-        <div class="chip-row" role="group" aria-label="Primary color">
+        <div class="theme-section-title">{{ t('theme.primaryColor', 'Primary color') }}</div>
+        <div class="chip-row" role="group" [attr.aria-label]="t('theme.primaryColor', 'Primary color')">
           @for (palette of palettes; track palette.index) {
             <button
               type="button"
@@ -36,7 +37,7 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
               (click)="selectColor(palette.index)"
             >
               <span class="chip-dot" [style.background]="palette.swatch"></span>
-              <span class="chip-label">{{ palette.label }}</span>
+              <span class="chip-label">{{ paletteLabel(palette.key, palette.label) }}</span>
               @if (selectedColorIndex() === palette.index) {
                 <svg class="chip-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
               }
@@ -44,8 +45,8 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
           }
         </div>
 
-        <div class="theme-section-title" style="margin-top: 22px;">Accent color</div>
-        <div class="chip-row" role="group" aria-label="Accent color">
+        <div class="theme-section-title" style="margin-top: 22px;">{{ t('theme.accentColor', 'Accent color') }}</div>
+        <div class="chip-row" role="group" [attr.aria-label]="t('theme.accentColor', 'Accent color')">
           <button
             type="button"
             class="theme-chip"
@@ -57,7 +58,7 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
               <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2" />
               <path d="M12 2.5a9.5 9.5 0 0 1 0 19z" fill="currentColor" />
             </svg>
-            <span class="chip-label">System</span>
+            <span class="chip-label">{{ t('theme.modeSystem', 'System') }}</span>
             @if (selectedMode() === 0) {
               <svg class="chip-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             }
@@ -71,7 +72,7 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
             (click)="selectMode(1)"
           >
             <span class="chip-dot chip-dot-light"></span>
-            <span class="chip-label">Light</span>
+            <span class="chip-label">{{ t('theme.modeLight', 'Light') }}</span>
             @if (selectedMode() === 1) {
               <svg class="chip-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             }
@@ -85,7 +86,7 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
             (click)="selectMode(2)"
           >
             <span class="chip-dot chip-dot-dark"></span>
-            <span class="chip-label">Dark</span>
+            <span class="chip-label">{{ t('theme.modeDark', 'Dark') }}</span>
             @if (selectedMode() === 2) {
               <svg class="chip-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             }
@@ -230,12 +231,30 @@ export class ThemePageComponent implements OnInit {
   private readonly api = inject(KahlaApiService);
   private readonly router = inject(Router);
   readonly store = inject(KahlaStoreService);
+  readonly t = t;
 
   readonly palettes = KAHLA_COLOR_PALETTES;
   readonly themeId = signal<number>(0);
 
   readonly selectedColorIndex = computed(() => Math.floor(this.themeId() / 3));
   readonly selectedMode = computed<KahlaThemeMode>(() => (this.themeId() % 3) as KahlaThemeMode);
+
+  paletteLabel(key: string, fallback: string): string {
+    switch (key) {
+      case 'sakura':
+        return t('theme.colorSakura', fallback);
+      case 'violet':
+        return t('theme.colorViolet', fallback);
+      case 'communist':
+        return t('theme.colorCommunist', fallback);
+      case 'grass':
+        return t('theme.colorGrass', fallback);
+      case 'yellow':
+        return t('theme.colorYellow', fallback);
+      default:
+        return fallback;
+    }
+  }
 
   ngOnInit(): void {
     this.themeId.set(this.store.themeId());

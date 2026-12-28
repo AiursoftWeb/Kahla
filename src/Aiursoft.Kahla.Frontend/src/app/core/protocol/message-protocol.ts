@@ -1,3 +1,5 @@
+import { t } from '../i18n/i18n';
+
 export interface MessageReplyTo {
   offset: number;
   senderId: string;
@@ -185,7 +187,7 @@ export function decodeMessageEnvelope(rawContent: string, fallbackPreview = ''):
               return {
                 type: 'unknown',
                 originalType: seg.type || 'unknown',
-                fallbackText: preview || '[Unsupported message segment]'
+                fallbackText: preview || t('msg.unsupportedSegment', '[Unsupported message segment]')
               };
           }
         });

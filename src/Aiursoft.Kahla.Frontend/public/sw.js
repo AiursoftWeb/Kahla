@@ -1,8 +1,8 @@
-const CACHE_NAME = 'kahla-app-shell-v4';
+const CACHE_NAME = 'kahla-app-shell-v5';
 const APP_SHELL_TIMEOUT_MS = 1500;
 const APP_SHELL_URLS = [
   '/app',
-  '/app/index.html',
+  '/app/theme-init.js',
   '/app/manifest.webmanifest',
   '/app/icons/192x192.png',
   '/favicon.ico',
@@ -41,6 +41,7 @@ self.addEventListener('fetch', (event) => {
 
   // Never intercept dynamic redirect routes that rely on auth cookies or query tokens
   if (
+    url.pathname === '/app/index.html' ||
     url.pathname === '/app/invite' ||
     url.pathname.startsWith('/app/invite/') ||
     url.pathname === '/app/share-target' ||
@@ -50,19 +51,18 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Strictly limit caching to /app and /app/* assets; never intercept ERP or /api/*
-  if (url.pathname === '/app' || url.pathname === '/app/' || url.pathname === '/app/index.html') {
+  if (url.pathname === '/app' || url.pathname === '/app/') {
     event.respondWith(
       (async () => {
         const cached =
-          (await caches.match(req)) ||
-          (await caches.match('/app/index.html')) ||
-          (await caches.match('/app'));
+          (await caches.match('/app')) ||
+          (await caches.match(req));
 
         const networkPromise = fetch(req).then((res) => {
           const contentType = res.headers.get('content-type') || '';
           if (res.ok && !res.redirected && contentType.includes('text/html')) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put('/app', copy));
           }
           return res;
         });

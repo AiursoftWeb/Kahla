@@ -1,4 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { t } from '../i18n/i18n';
 import {
   BlockView,
   ChatMessageCommit,
@@ -448,7 +449,7 @@ export class KahlaStoreService {
         this.hasMoreHistory.set(false);
       }
     } catch {
-      this.showToast('Unable to load earlier messages while offline.');
+      this.showToast(t('store.loadEarlierOffline', 'Unable to load earlier messages while offline.'));
     } finally {
       this.loadingHistory.set(false);
     }
@@ -924,13 +925,13 @@ export class KahlaStoreService {
 
   async enableWebPush(): Promise<boolean> {
     if (typeof window === 'undefined' || !('serviceWorker' in navigator) || !('PushManager' in window)) {
-      this.showToast('Web Push is not supported in this browser.');
+      this.showToast(t('store.webPushUnsupported', 'Web Push is not supported in this browser.'));
       return false;
     }
 
     const permission = await Notification.requestPermission();
     if (permission !== 'granted') {
-      this.showToast('Notification permission was denied.');
+      this.showToast(t('store.notifPermissionDenied', 'Notification permission was denied.'));
       return false;
     }
 
@@ -947,7 +948,7 @@ export class KahlaStoreService {
 
     const json = subscription.toJSON();
     if (!json.endpoint || !json.keys?.['p256dh'] || !json.keys?.['auth']) {
-      this.showToast('Failed to extract browser push keys.');
+      this.showToast(t('store.pushKeysFailed', 'Failed to extract browser push keys.'));
       return false;
     }
 
@@ -957,13 +958,13 @@ export class KahlaStoreService {
       pushP256Dh: json.keys['p256dh'],
       pushAuth: json.keys['auth']
     });
-    this.showToast('Browser push notifications enabled.');
+    this.showToast(t('store.pushEnabled', 'Browser push notifications enabled.'));
     return true;
   }
 
   async sendTestLocalNotification(): Promise<void> {
     if (typeof window === 'undefined' || !('Notification' in window)) {
-      this.showToast('Notifications are not supported in this browser.');
+      this.showToast(t('store.notifUnsupported', 'Notifications are not supported in this browser.'));
       return;
     }
     let permission = Notification.permission;
@@ -971,27 +972,27 @@ export class KahlaStoreService {
       permission = await Notification.requestPermission();
     }
     if (permission !== 'granted') {
-      this.showToast('Notification permission was denied.');
+      this.showToast(t('store.notifPermissionDenied', 'Notification permission was denied.'));
       return;
     }
     try {
       const reg = this.swRegistration ?? (await navigator.serviceWorker?.getRegistration('/app/'));
       if (reg && 'showNotification' in reg) {
-        await reg.showNotification('Kahla Test Notification', {
-          body: 'Push notifications are working on this device.',
+        await reg.showNotification(t('store.testNotifTitle', 'Kahla Test Notification'), {
+          body: t('store.testNotifBody', 'Push notifications are working on this device.'),
           icon: '/app/icons/192x192.png',
           badge: '/favicon.ico',
           tag: 'kahla-test'
         });
       } else {
-        new Notification('Kahla Test Notification', {
-          body: 'Push notifications are working on this device.',
+        new Notification(t('store.testNotifTitle', 'Kahla Test Notification'), {
+          body: t('store.testNotifBody', 'Push notifications are working on this device.'),
           icon: '/app/icons/192x192.png'
         });
       }
-      this.showToast('Test notification sent.');
+      this.showToast(t('store.testNotifSent', 'Test notification sent.'));
     } catch {
-      this.showToast('Unable to display test notification.');
+      this.showToast(t('store.testNotifFailed', 'Unable to display test notification.'));
     }
   }
 
@@ -1182,7 +1183,7 @@ export class KahlaStoreService {
         const expiresAt = Date.now() + 4500;
         const entry: TypingIndicatorEntry = {
           userId: frame.userId,
-          displayName: frame.displayName || 'Someone',
+          displayName: frame.displayName || t('common.someone', 'Someone'),
           expiresAt
         };
         this.typingByThread.update((map) => {
@@ -1245,7 +1246,7 @@ export class KahlaStoreService {
               const failed: OutboxCommit = {
                 ...item,
                 status: 'failed',
-                errorMessage: frame.message || 'Send failed'
+                errorMessage: frame.message || t('store.sendFailed', 'Send failed')
               };
               this.allOutbox.set(item.id, failed);
               await this.idb.putOutboxItem(failed);

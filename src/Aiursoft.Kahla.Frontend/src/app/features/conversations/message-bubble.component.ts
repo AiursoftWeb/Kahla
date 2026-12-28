@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
+import { getCurrentLocale, t } from '../../core/i18n/i18n';
 import { ChatMessageCommit, OutboxCommit } from '../../core/models/api.models';
 import {
   MessageEnvelopeV2,
@@ -45,10 +46,10 @@ interface TextChunk {
           @if (avatarMenuOpen() && !isMine() && senderId()) {
             <div class="popup-menu avatar-menu" (click)="$event.stopPropagation()">
               <button type="button" class="avatar-menu-item" (click)="onMentionClick()">
-                Mention &#64;{{ senderName() }}
+                {{ t('bubble.mention', 'Mention @{0}', senderName()) }}
               </button>
               <button type="button" class="avatar-menu-item" (click)="onDirectClick()">
-                Direct Message
+                {{ t('common.directMessage', 'Direct Message') }}
               </button>
             </div>
           }
@@ -77,7 +78,7 @@ interface TextChunk {
                 class="reply-quote"
                 (click)="jumpToOffset.emit(reply.offset)"
               >
-                <span class="reply-author">{{ reply.senderName || 'Message' }} #{{ reply.offset }}</span>
+                <span class="reply-author">{{ reply.senderName || t('common.message', 'Message') }} #{{ reply.offset }}</span>
                 <span class="reply-preview truncate">{{ reply.preview }}</span>
               </button>
             }
@@ -102,7 +103,7 @@ interface TextChunk {
 
                 @case ('image') {
                   @if (isMediaExpired(seg.content.file)) {
-                    <div class="media-placeholder">Expired · Removed after retention period</div>
+                    <div class="media-placeholder">{{ t('media.expiredRetention', 'Expired · Removed after retention period') }}</div>
                   } @else if (resolveSignedUrl(seg.content.file); as imgUrl) {
                     <button
                       type="button"
@@ -112,12 +113,12 @@ interface TextChunk {
                       <img
                         class="seg-image"
                         [src]="appendWidthParam(imgUrl, 512)"
-                        [alt]="seg.content.alt || seg.content.fileName || 'Image'"
+                        [alt]="seg.content.alt || seg.content.fileName || t('common.image', 'Image')"
                         loading="lazy"
                       />
                     </button>
                   } @else {
-                    <div class="media-placeholder">Image attachment ({{ seg.content.fileName || 'loading...' }})</div>
+                    <div class="media-placeholder">{{ t('bubble.imageAttachment', 'Image attachment ({0})', seg.content.fileName || t('common.loading', 'Loading...')) }}</div>
                   }
                 }
 
@@ -125,14 +126,14 @@ interface TextChunk {
                   <div class="voice-card">
                     <div class="media-label">
                       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-                      <span>{{ seg.content.fileName || 'Voice message' }}</span>
+                      <span>{{ seg.content.fileName || t('bubble.voiceMessage', 'Voice message') }}</span>
                     </div>
                     @if (isMediaExpired(seg.content.file)) {
-                      <div class="media-placeholder">Expired · Removed after retention period</div>
+                      <div class="media-placeholder">{{ t('media.expiredRetention', 'Expired · Removed after retention period') }}</div>
                     } @else if (resolveSignedUrl(seg.content.file); as audioUrl) {
                       <audio controls preload="metadata" [src]="audioUrl" class="seg-audio"></audio>
                     } @else {
-                      <div class="media-placeholder">Audio unavailable offline</div>
+                      <div class="media-placeholder">{{ t('bubble.audioOffline', 'Audio unavailable offline') }}</div>
                     }
                   </div>
                 }
@@ -140,11 +141,11 @@ interface TextChunk {
                 @case ('video') {
                   <div class="media-card">
                     @if (isMediaExpired(seg.content.file)) {
-                      <div class="media-placeholder">Expired · Removed after retention period</div>
+                      <div class="media-placeholder">{{ t('media.expiredRetention', 'Expired · Removed after retention period') }}</div>
                     } @else if (resolveSignedUrl(seg.content.file); as videoUrl) {
                       <video controls preload="metadata" [src]="videoUrl" class="seg-video"></video>
                     } @else {
-                      <div class="media-placeholder">Video unavailable offline ({{ seg.content.fileName || 'video' }})</div>
+                      <div class="media-placeholder">{{ t('bubble.videoOffline', 'Video unavailable offline ({0})', seg.content.fileName || t('common.video', 'Video')) }}</div>
                     }
                   </div>
                 }
@@ -155,13 +156,13 @@ interface TextChunk {
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                     </div>
                     <div class="file-info">
-                      <div class="file-name truncate">{{ seg.content.fileName || seg.content.alt || 'Attachment' }}</div>
+                      <div class="file-name truncate">{{ seg.content.fileName || seg.content.alt || t('bubble.attachment', 'Attachment') }}</div>
                       @if (seg.content.size) {
                         <div class="file-size">{{ formatFileSize(seg.content.size) }}</div>
                       }
                     </div>
                     @if (isMediaExpired(seg.content.file)) {
-                      <span class="file-size">Expired</span>
+                      <span class="file-size">{{ t('common.expired', 'Expired') }}</span>
                     } @else if (resolveSignedUrl(seg.content.file); as fileUrl) {
                       <a
                         [href]="fileUrl"
@@ -170,10 +171,10 @@ interface TextChunk {
                         class="file-download-btn"
                         [attr.download]="seg.content.fileName || null"
                       >
-                        Download
+                        {{ t('bubble.download', 'Download') }}
                       </a>
                     } @else {
-                      <span class="file-size">Signing...</span>
+                      <span class="file-size">{{ t('bubble.signing', 'Signing...') }}</span>
                     }
                   </div>
                 }
@@ -182,14 +183,14 @@ interface TextChunk {
                   <article class="standalone-rich-card contact-card-v2" data-card-type="contact">
                     <div class="card-eyebrow">
                       <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                      <span>CONTACT</span>
+                      <span>{{ t('common.contact', 'Contact') }}</span>
                     </div>
                     <div class="card-body">
                       <img [src]="seg.content.avatar || '/logo.svg'" [alt]="seg.content.name" class="contact-card-avatar" />
                       <div class="card-meta">
                         <div class="card-title truncate">{{ seg.content.name }}</div>
                         <div class="card-subtitle truncate">
-                          {{ seg.content.userName ? '@' + seg.content.userName : 'Kahla contact' }}
+                          {{ seg.content.userName ? '@' + seg.content.userName : t('bubble.kahlaContact', 'Kahla contact') }}
                         </div>
                       </div>
                     </div>
@@ -199,7 +200,7 @@ interface TextChunk {
                         class="card-split-btn"
                         (click)="viewUserProfile.emit(seg.content.userid)"
                       >
-                        View Profile
+                        {{ t('bubble.viewProfile', 'View Profile') }}
                       </button>
                       <span class="card-split-divider" aria-hidden="true"></span>
                       <button
@@ -207,7 +208,7 @@ interface TextChunk {
                         class="card-split-btn accent"
                         (click)="startDirectUser.emit(seg.content.userid)"
                       >
-                        Message
+                        {{ t('common.message', 'Message') }}
                       </button>
                     </div>
                   </article>
@@ -223,12 +224,12 @@ interface TextChunk {
                     <div class="card-eyebrow invite-eyebrow">
                       <span class="eyebrow-left">
                         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        <span>GROUP INVITATION</span>
+                        <span>{{ t('invite.groupInvitation', 'Group Invitation') }}</span>
                       </span>
                       @if (isMine()) {
-                        <span class="invite-pill sent">Sent</span>
+                        <span class="invite-pill sent">{{ t('bubble.sentBadge', 'Sent') }}</span>
                       } @else if (isJoinedThread(seg.content.id)) {
-                        <span class="invite-pill joined">Joined</span>
+                        <span class="invite-pill joined">{{ t('invite.joinedBadge', 'Joined') }}</span>
                       } @else if (getInviteMeta(seg.content.expiresAt); as meta) {
                         @if (meta.label) {
                           <span class="invite-pill" [class.expired]="meta.expired">{{ meta.label }}</span>
@@ -252,13 +253,13 @@ interface TextChunk {
                               data-invite-state="sent"
                               (click)="openThread.emit(tid)"
                             >
-                              Open Group &rarr;
+                              {{ t('invite.openGroup', 'Open Group') }} &rarr;
                             </button>
                           } @else {
-                            <div class="invite-sent-label" data-invite-state="sent">Invitation sent</div>
+                            <div class="invite-sent-label" data-invite-state="sent">{{ t('bubble.invitationSent', 'Invitation sent') }}</div>
                           }
                         } @else {
-                          <div class="invite-sent-label" data-invite-state="sent">Invitation sent</div>
+                          <div class="invite-sent-label" data-invite-state="sent">{{ t('bubble.invitationSent', 'Invitation sent') }}</div>
                         }
                       } @else if (isJoinedThread(seg.content.id)) {
                         <button
@@ -267,7 +268,7 @@ interface TextChunk {
                           data-invite-state="joined"
                           (click)="emitOpenThread(seg.content.id)"
                         >
-                          Joined &middot; Open Group &rarr;
+                          {{ t('invite.joinedBadge', 'Joined') }} &middot; {{ t('invite.openGroup', 'Open Group') }} &rarr;
                         </button>
                       } @else if (getInviteMeta(seg.content.expiresAt).expired) {
                         <button
@@ -276,7 +277,7 @@ interface TextChunk {
                           data-invite-state="expired"
                           disabled
                         >
-                          Invitation Expired
+                          {{ t('invite.expired', 'Invitation Expired') }}
                         </button>
                       } @else {
                         <button
@@ -287,7 +288,7 @@ interface TextChunk {
                           [disabled]="acceptingInviteTokens().has(seg.content.token)"
                           (click)="emitAcceptInvite(seg.content)"
                         >
-                          {{ acceptingInviteTokens().has(seg.content.token) ? 'Joining...' : 'Join Group' }}
+                          {{ acceptingInviteTokens().has(seg.content.token) ? t('invite.joining', 'Joining...') : t('invite.joinGroup', 'Join Group') }}
                         </button>
                       }
                     </div>
@@ -307,8 +308,8 @@ interface TextChunk {
                 <button
                   type="button"
                   class="side-reply-btn"
-                  title="Reply"
-                  aria-label="Reply to message"
+                  [title]="t('bubble.reply', 'Reply')"
+                  [attr.aria-label]="t('bubble.replyAria', 'Reply to message')"
                   (click)="emitReply(c)"
                 >
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
@@ -317,8 +318,8 @@ interface TextChunk {
                   <button
                     type="button"
                     class="side-reply-btn side-forward-btn"
-                    title="Forward"
-                    aria-label="Forward message"
+                    [title]="t('bubble.forward', 'Forward')"
+                    [attr.aria-label]="t('chat.forwardMessage', 'Forward message')"
                     (click)="forwardMessage.emit(c)"
                   >
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></svg>
@@ -328,8 +329,8 @@ interface TextChunk {
                   <button
                     type="button"
                     class="side-reply-btn side-copy-btn"
-                    title="Copy"
-                    aria-label="Copy message"
+                    [title]="t('common.copy', 'Copy')"
+                    [attr.aria-label]="t('bubble.copyAria', 'Copy message')"
                     (click)="copyMessage()"
                   >
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -350,16 +351,16 @@ interface TextChunk {
             } @else if (outbox(); as o) {
               @switch (o.status) {
                 @case ('pending') {
-                  <span class="side-status" title="Saved offline · will send when online">
+                  <span class="side-status" [title]="t('bubble.queuedTitle', 'Saved offline · will send when online')">
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span>Queued</span>
+                    <span>{{ t('bubble.queued', 'Queued') }}</span>
                   </span>
                 }
                 @case ('sending') {
-                  <span class="side-status">Sending...</span>
+                  <span class="side-status">{{ t('bubble.sending', 'Sending...') }}</span>
                 }
                 @case ('failed') {
-                  <span class="side-status failed" title="Failed to send">
+                  <span class="side-status failed" [title]="t('bubble.failedTitle', 'Failed to send')">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.2" fill="#ffffff"/></svg>
                   </span>
                 }
@@ -371,9 +372,9 @@ interface TextChunk {
         @if (outbox(); as o) {
           @if (o.status === 'failed') {
             <div class="outbox-failed-actions">
-              <span class="failed-reason">{{ o.errorMessage || 'Failed to deliver' }}</span>
-              <button type="button" class="action-link" (click)="retryOutbox.emit(o.id)">Retry</button>
-              <button type="button" class="action-link danger" (click)="discardOutbox.emit(o.id)">Discard</button>
+              <span class="failed-reason">{{ o.errorMessage || t('bubble.failedToDeliver', 'Failed to deliver') }}</span>
+              <button type="button" class="action-link" (click)="retryOutbox.emit(o.id)">{{ t('bubble.retry', 'Retry') }}</button>
+              <button type="button" class="action-link danger" (click)="discardOutbox.emit(o.id)">{{ t('bubble.discard', 'Discard') }}</button>
             </div>
           }
         }
@@ -785,6 +786,7 @@ interface TextChunk {
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--primary-3);
     }
 
@@ -808,6 +810,7 @@ interface TextChunk {
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0;
+      text-transform: none;
       white-space: nowrap;
     }
 
@@ -1105,6 +1108,7 @@ interface TextChunk {
 })
 export class MessageBubbleComponent {
   private readonly store = inject(KahlaStoreService);
+  readonly t = t;
 
   readonly commit = input<ChatMessageCommit | null>(null);
   readonly outbox = input<OutboxCommit | null>(null);
@@ -1146,7 +1150,7 @@ export class MessageBubbleComponent {
   readonly senderName = computed(() => {
     const c = this.commit();
     if (c) return c.senderDisplayName;
-    return this.store.session()?.displayName || 'You';
+    return this.store.session()?.displayName || t('common.you', 'You');
   });
 
   readonly senderAvatar = computed(() => {
@@ -1204,12 +1208,16 @@ export class MessageBubbleComponent {
   getInviteSubtitle(content: ThreadInvitationContent): string {
     const parts: string[] = [];
     if (typeof content.memberCount === 'number' && content.memberCount > 0) {
-      parts.push(`${content.memberCount} ${content.memberCount === 1 ? 'member' : 'members'}`);
+      parts.push(
+        content.memberCount === 1
+          ? t('common.memberCount', '{0} member', content.memberCount)
+          : t('common.membersCount', '{0} members', content.memberCount)
+      );
     }
     if (content.inviterName?.trim()) {
-      parts.push(`Invited by ${content.inviterName.trim()}`);
+      parts.push(t('invite.invitedBy', 'Invited by {0}', content.inviterName.trim()));
     }
-    return parts.length > 0 ? parts.join(' · ') : 'Tap below to join this group';
+    return parts.length > 0 ? parts.join(' · ') : t('bubble.tapToJoin', 'Tap below to join this group');
   }
 
   emitOpenThread(id: number | string): void {
@@ -1253,9 +1261,9 @@ export class MessageBubbleComponent {
         document.execCommand('copy');
         document.body.removeChild(ta);
       }
-      this.store.showToast('Copied to clipboard');
+      this.store.showToast(t('bubble.copiedToast', 'Copied to clipboard'));
     } catch {
-      this.store.showToast('Unable to copy text');
+      this.store.showToast(t('bubble.copyFailedToast', 'Unable to copy text'));
     }
   }
 
@@ -1264,7 +1272,7 @@ export class MessageBubbleComponent {
     if (!iso) return '';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '';
-    return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return d.toLocaleTimeString(getCurrentLocale(), { hour: 'numeric', minute: '2-digit' });
   });
 
   toggleAvatarMenu(event: Event): void {

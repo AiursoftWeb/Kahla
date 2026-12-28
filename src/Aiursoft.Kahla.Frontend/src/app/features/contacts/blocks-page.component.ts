@@ -1,5 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { t } from '../../core/i18n/i18n';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
 
@@ -13,24 +14,24 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
           type="button"
           id="btn-blocks-back"
           class="kahla-topbar-btn"
-          title="Back to Contacts"
-          aria-label="Back to Contacts"
+          [title]="t('common.backToContacts', 'Back to Contacts')"
+          [attr.aria-label]="t('common.backToContacts', 'Back to Contacts')"
           (click)="closePage()"
         >
           <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <span class="kahla-topbar-title">Blocked Users</span>
+        <span class="kahla-topbar-title">{{ t('blocks.title', 'Blocked Users') }}</span>
         <span style="width: 34px;" aria-hidden="true"></span>
       </header>
 
       <div class="page-scroll">
-        <div class="menu-section-title">Blocked Users ({{ store.blocks().length }})</div>
+        <div class="menu-section-title">{{ t('blocks.countTitle', 'Blocked Users ({0})', store.blocks().length) }}</div>
         @if (store.blocks().length === 0) {
           <div class="empty-state blocks-empty">
             <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.42;"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-            <div style="font-weight: 500;">No blocked users</div>
-            <div class="muted" style="font-size: 13px;">Users you block cannot message you directly or appear in search.</div>
+            <div style="font-weight: 500;">{{ t('blocks.empty', 'No blocked users') }}</div>
+            <div class="muted" style="font-size: 13px;">{{ t('blocks.emptyHint', 'Users you block cannot message you directly or appear in search.') }}</div>
           </div>
         } @else {
           <div class="menu-group">
@@ -53,7 +54,7 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
                   class="btn btn-sm"
                   (click)="unblockUser($event, blocked.user.id)"
                 >
-                  Unblock
+                  {{ t('blocks.unblock', 'Unblock') }}
                 </button>
               </div>
             }
@@ -121,6 +122,7 @@ export class BlocksPageComponent implements OnInit {
   private readonly api = inject(KahlaApiService);
   readonly store = inject(KahlaStoreService);
   private readonly router = inject(Router);
+  readonly t = t;
 
   ngOnInit(): void {
     void this.store.refreshContactsAndBlocks();
@@ -139,9 +141,9 @@ export class BlocksPageComponent implements OnInit {
     try {
       await this.api.removeBlock(userId);
       await this.store.refreshContactsAndBlocks();
-      this.store.showToast('User unblocked.');
+      this.store.showToast(t('toast.userUnblocked', 'User unblocked.'));
     } catch {
-      this.store.showToast('Unable to unblock user.');
+      this.store.showToast(t('toast.unblockFailed', 'Unable to unblock user.'));
     }
   }
 }

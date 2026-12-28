@@ -9,7 +9,7 @@ Kahla runs as a single ASP.NET Core web application and container image served u
 | Route | Experience | Purpose |
 | :--- | :--- | :--- |
 | `/` | Consumer Entry | Unauthenticated users see the Kahla login page (or trigger an OIDC challenge directly when `AppSettings:AuthProvider=OIDC`); authenticated users redirect `302` to `/app`. |
-| `/app#...` | Consumer IM SPA | Hash-routed Angular consumer messaging client with a `/app/`-scoped Service Worker and local IndexedDB offline store. Users holding any administrative permission (`AppPermissions`) see an **Admin** button in About linking to `/Dashboard`. |
+| `/app#...` | Consumer IM SPA | Hash-routed Angular consumer messaging client served through `Views/App/Index.cshtml` with company-standard `#loc-data` + `IViewLocalizer` localization across 29 languages via `/Culture/Set`, a `/app/`-scoped Service Worker, and local IndexedDB offline store. Users holding any administrative permission (`AppPermissions`) see an **Admin** button in About linking to `/Dashboard`. |
 | `/Dashboard`, `/Users`, `/Roles`, `/GlobalSettings`, `/Jobs`, `/System`, `/Manage`, `/Account` | Owner ERP | Standard `Aiursoft.Template` UiStack administration console for server owners, with a sidebar shortcut back to `/app`. |
 | `/api/*` | JSON & WebSocket API | `AiurProtocol` REST endpoints + single user-level multiplexed WebSocket (`/api/ws`). Unauthenticated API calls return HTTP `401`/`403` rather than HTML redirects. |
 | `/upload`, `/upload-private`, `/download`, `/download-private` | File Gateway | Template's generic, business-agnostic `FilesController` enforcing signed grants, EXIF stripping, thumbnails, and verified inline media playback. |

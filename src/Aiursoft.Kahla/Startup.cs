@@ -105,6 +105,17 @@ public partial class Startup : IWebStartup
     {
         app.UseExceptionHandler("/Error/Code500");
         app.UseStatusCodePagesWithReExecute("/Error/Code{0}");
+        app.Use(async (context, next) =>
+        {
+            if (context.Request.Path.Equals("/app/index.html", StringComparison.OrdinalIgnoreCase))
+            {
+                context.Response.Headers["Cache-Control"] = "no-cache";
+                context.Response.Redirect("/app" + context.Request.QueryString.ToUriComponent());
+                return;
+            }
+
+            await next();
+        });
         app.UseStaticFiles(new StaticFileOptions
         {
             OnPrepareResponse = ctx =>
@@ -112,6 +123,7 @@ public partial class Startup : IWebStartup
                 var path = ctx.Context.Request.Path.Value ?? string.Empty;
                 if (path.Equals("/app/index.html", StringComparison.OrdinalIgnoreCase) ||
                     path.Equals("/app/sw.js", StringComparison.OrdinalIgnoreCase) ||
+                    path.Equals("/app/theme-init.js", StringComparison.OrdinalIgnoreCase) ||
                     path.Equals("/app/manifest.webmanifest", StringComparison.OrdinalIgnoreCase))
                 {
                     ctx.Context.Response.Headers["Cache-Control"] = "no-cache";

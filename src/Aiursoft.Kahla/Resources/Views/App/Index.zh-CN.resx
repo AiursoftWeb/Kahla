@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>（已移除 {0} 个过期项）</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[不支持的消息片段]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} 正在输入...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} 正在输入...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} 个匹配</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} 个匹配项</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} 名成员</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} 名成员</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} 限制了非好友的直接消息。请直接分享复制的链接。</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} 限制了非联系人发送私信。请直接分享此个人链接：</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} 已送达{1} — 推送网关超时或服务器无法访问。</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>关于 Kahla</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>强调色</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>账户与个人资料</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>账户与安全</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>当前聊天</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>添加联系人</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>添加新项</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>添加队友，随时向他们发送消息。</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>管理员</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>管理控制台</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>管理面板</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>高级设置</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>允许任何人直接给我发消息</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>允许在搜索中找到群组</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>允许查看成员列表</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>允许成员发送</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>允许成员发送消息</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>允许成员查看成员列表</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>允许通过名称搜索</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>无需邀请即可加入</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>附加图片、视频或文件</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>附加媒体</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>附件</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>音频在离线状态下不可用</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>身份验证</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>头像已更新。</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>返回聊天</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>返回联系人</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>返回会话列表</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>简介 — 向他人介绍一下你自己...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>屏蔽用户</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>已屏蔽</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>已屏蔽的用户</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>已屏蔽的用户（{0}）</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>浏览器推送通知已启用。</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>相机</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>名片</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>更换头像</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>更换图标</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>正在检查群组详情和可用性。</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>检查中...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>选择会话</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>清除筛选</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>清除搜索</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>关闭关于</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>关闭对话</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>关闭会话信息</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>关闭邀请对话框</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>关闭搜索</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>关闭设置</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>关闭分享视图</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>关闭主题设置</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>共同群组（{0}）</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>确认解散</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>联系人</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>联系人已添加。</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>联系人已移除。</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>联系人</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>联系人快捷操作</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>联系人部分</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>会话信息</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>会话信息部分</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>会话菜单</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>已复制到剪贴板</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>复制邀请链接</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>复制链接</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>复制消息</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>创建群组或在联系人中发现队友。</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>创建群组</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>创建新群组</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>创建中...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>跨平台、离线优先的即时通讯，由 Aiursoft ArrayDb、AiurObserver WebSockets 和浏览器 IndexedDB 提供支持。</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>降级</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>请描述问题...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>设备已移除。</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>私信</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>丢弃</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>发现公开群组</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>发现部分</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>解散群组</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>拖放文件以发送到 {0}</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>例如：工程团队</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>表情符号</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>表情选择器</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>启用电子邮件通知</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>已过期</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>已过期 · 保留期结束后已删除</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>{0} 天后过期</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>{0}小时后过期</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>即将过期</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>创建群组失败。服务器策略可能已禁用群组创建功能。</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>发送失败</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>解散群组失败。</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>无法提取浏览器推送密钥。</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>转发消息失败。您可能没有目标会话的权限。</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>退出群组失败。</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>设备移除失败。</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>移除成员失败。</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>重置群组图标失败。</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>保存群组设置失败。</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>发送失败</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>分享名片失败。</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>消息分享失败。</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>更新群组图标失败。</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>无法更新静音状态。</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>更新置顶状态失败。</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>更新角色失败。</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>附件上传失败。</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>头像上传失败。</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>文件与语音（{0}）</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>筛选联系人和群组...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>筛选联系人和群组</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>筛选会话...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>查找联系人</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>查找用户和群组</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>在 Kahla 上找人</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>转发</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>转发消息</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>已转发至 {0}。</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>通用</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>群组已解散。</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>群组图标已重置为成员网格。</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>群组图标已更新。</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>群组邀请</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>群组名称</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>群组设置</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>群组设置已更新。</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>群组</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>图片附件（{0}）</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>支持图片、视频、音频和文档</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>已在群组中</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>邀请已过期</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>邀请已发送</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>已向 {0} 发送邀请。</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>邀请不可用</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>邀请</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>邀请 {0} 加入群组</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>邀请链接已复制。</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>仅限邀请</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>邀请人员</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>邀请加入 {0}</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>邀请加入群组</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>已邀请</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>由 {0} 邀请</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>邀请中...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>加入</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>通过邀请加入群组</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>通过邀请加入</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>加入群组</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>已加入</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>加入于 {0}</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>已加入 {0}。</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>加入中...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>跳转到最新消息</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Kahla 联系人</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Kahla 标志</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Kahla 导航和会话</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla 测试通知</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>最后阅读</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>退出群组</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>链接已就绪</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>链接</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>在搜索结果中显示我</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>加载更早的消息</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>正在加载邀请...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>正在加载个人资料...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>正在加载会话详情...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>加载中...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>本地</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>管理账户和密码</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>匹配联系人</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>我</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>媒体与文件</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>成员列表已根据群组设置隐藏。</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>成员已移除。</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>成员角色已更新。</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>成员（{0}）</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>成员可以邀请其他人</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>提及 @{0}</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>提及成员</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>@了你</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>消息</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>消息 #{0} 尚未加载 — 点击“加载更早的消息”。</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>发送消息给联系人</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>要分享的消息</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>消息通过 IndexedDB 在本地缓存，并通过 ArrayDb WebSockets 实时同步。</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>麦克风权限已被拒绝。</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>多路复用 WebSocket（{0}）</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>静音会话</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>已静音</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>新建群组</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>没有可用的群组可以邀请 {0} 加入。</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>没有已屏蔽的用户</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>暂无共同群组。</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>暂无联系人</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>没有会话符合您的筛选条件。</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>暂无会话</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>尚未加载任何文件或语音消息。</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>暂无群组</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>未找到匹配的缓存消息。</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>无匹配的联系人</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>没有匹配的群组</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>未找到匹配的公开群组</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>没有匹配的用户</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>未找到匹配的用户。请尝试使用不同的名称或用户名。</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>暂无消息，开始聊天吧！</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>尚未加载照片或视频。</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>暂不</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>通知权限已被拒绝。</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>此浏览器不支持通知。</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>离线 — 消息将在本地排队</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>离线存储</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>在线</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>打开群组</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>打开原文</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>打开 ERP 门户以管理用户、角色、作业和服务器配置</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>所有者</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>粘贴群成员分享的邀请链接或邀请码，即可在加入前预览该群。</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>粘贴邀请链接或代码...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Kahla 上的用户</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>照片和视频（{0}）</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>选择联系人或按名称搜索以发送邀请。</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>置顶会话</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>将 Kahla 固定到主屏幕</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>置顶</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>偏好设置已保存。</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>主色调</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>主要导航</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>隐私</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>私密群需要成员提供的邀请码。</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>个人资料</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>公开群组</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>推送通知设置</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>推送通知在此设备上运行正常。</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>推送已发送：{0}/{1} 已送达{2}。</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>已排队</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>实时传输</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>正在重新连接...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>录制语音消息</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>正在录制 {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>使用零配置 VAPID 密钥注册此浏览器</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>删除联系人</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>回复</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>回复消息</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>正在回复 {0} #{1}：</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>举报 {0}</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>举报已提交。</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>举报用户</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>重置为网格</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>保存偏好设置</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>保存设置</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>已离线保存 · 上线后发送</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>保存中...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>滚动到最新消息</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>通过显示名称或用户名搜索以邀请某人。</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>搜索缓存的消息...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>搜索联系人或查找任何人...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>搜索对话...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>搜索对话</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>搜索失败。</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>搜索消息</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>按名称或用户名搜索用户...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>按名称搜索公开群组...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>搜索可发现的群聊，一键加入。</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>搜索目标会话...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>搜索...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>正在搜索 Kahla 上的所有用户...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>搜索中...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>发送群组邀请或链接</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>发送失败</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>发送测试通知</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>发送语音</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>正在发送测试通知...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>正在向 {0} 个已注册设备发送...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>发送中...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>已发送</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>服务器管理</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>服务器测试推送请求失败。</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>会话与运行时</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>分享 {0}</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>分享联系人</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>分享名片</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>分享到 Kahla</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>已将 {0} 分享给 {1}。</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>已分享至 {0}。</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>显示我的在线状态</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>登录身份为</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>正在签名...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>某人</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>GitHub 上的源代码</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>立即开始聊天！</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>开始与 {0} 聊天</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>提交举报</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>正在订阅...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>点击以下按钮加入该群组</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>测试通知已发送。</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>朋友</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>此邀请无效、已过期，或已颁发给其他账户。</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>该邀请已失效或已过期。</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>该邀请可能已过期、已被撤销，或是为其他账户创建的。</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>该用户已禁用来自非好友的直接邀请。</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>尝试使用不同的关键词，或查看公开群组。</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>请尝试搜索全局目录。</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>输入昵称或用户名以开始搜索。</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>无法添加联系人。</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>无法屏蔽该用户。</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>无法复制邀请链接。</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>无法复制文本</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>无法显示测试通知。</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>暂时无法邀请 {0}。</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>无法加入群组。</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>离线时无法加载更早的消息。</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>离线时无法加载会话详情。</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>无法移除联系人。</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>暂时无法保存偏好设置。</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>无法发起私聊（对方可能已关闭私聊邀请或已将你拉黑）。</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>无法与该用户开始私信。</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>无法发起私聊。</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>无法提交举报。</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>无法取消屏蔽用户。</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>解除屏蔽</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>解除用户屏蔽</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>取消静音会话</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>取消置顶会话</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>上传中...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>按 Enter 键发送消息</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>用户已被屏蔽。</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>未找到用户或用户不可用。</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>已取消屏蔽用户。</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>你屏蔽的用户无法直接向你发送消息，也不会出现在搜索结果中。</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>视频离线不可用（{0}）</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>查看资料</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>语音</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>语音消息</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>此浏览器不支持语音录制。</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>此浏览器不支持 Web Push。</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>欢迎</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>欢迎回来，{0}。</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>输入消息...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>输入或编辑要分享的内容...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>你</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>您已离线；连接后将同步偏好设置。</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>您已离线；重新连接以更改语言。</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>启用后，您仍可使用 Shift+Enter 插入换行符。</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>您无法向该用户发送私信。</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>你已屏蔽该用户。取消屏蔽后即可发送消息或将其添加为联系人。</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>你已离开该群组。</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>你的联系人</value>
+  </data>
+
+</root>
