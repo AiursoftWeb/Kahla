@@ -112,4 +112,13 @@
     <value>およびそのArrayDbメッセージとVault添付ファイルが完全に削除されます。この操作は元に戻せません。</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>ページ</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>前へ</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
 </root>

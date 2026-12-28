@@ -15,6 +15,8 @@ namespace Aiursoft.Kahla.Controllers;
 [LimitPerMin]
 public class ReportsController(TemplateDbContext dbContext) : Controller
 {
+    public const int PageSize = 50;
+
     [RenderInNavBar(
         NavGroupName = "Moderation",
         NavGroupOrder = 10,
@@ -23,7 +25,7 @@ public class ReportsController(TemplateDbContext dbContext) : Controller
         CascadedLinksOrder = 1,
         LinkText = "Reports",
         LinkOrder = 1)]
-    public async Task<IActionResult> Index(string filter = "pending")
+    public async Task<IActionResult> Index(string filter = "pending", int page = 1)
     {
         var normalizedFilter = filter.Trim().ToLowerInvariant() switch
         {
@@ -42,13 +44,19 @@ public class ReportsController(TemplateDbContext dbContext) : Controller
         var pendingCount = counts.FirstOrDefault(c => c.Status == ReportStatus.Pending)?.Count ?? 0;
         var resolvedCount = counts.FirstOrDefault(c => c.Status == ReportStatus.Resolved)?.Count ?? 0;
         var dismissedCount = counts.FirstOrDefault(c => c.Status == ReportStatus.Dismissed)?.Count ?? 0;
+        var totalCount = pendingCount + resolvedCount + dismissedCount;
 
-        var query = dbContext.Reports
-            .AsNoTracking()
-            .Include(r => r.Trigger)
-            .Include(r => r.Target)
-            .Include(r => r.TargetThread)
-            .AsQueryable();
+        var filteredCount = normalizedFilter switch
+        {
+            "pending" => pendingCount,
+            "resolved" => resolvedCount,
+            "dismissed" => dismissedCount,
+            _ => totalCount
+        };
+        var totalPages = Math.Max(1, (int)Math.Ceiling(filteredCount / (double)PageSize));
+        var currentPage = Math.Clamp(page, 1, totalPages);
+
+        var query = dbContext.Reports.AsNoTracking().AsQueryable();
 
         query = normalizedFilter switch
         {
@@ -60,6 +68,9 @@ public class ReportsController(TemplateDbContext dbContext) : Controller
 
         var reports = await query
             .OrderByDescending(r => r.ReportTime)
+            .ThenByDescending(r => r.Id)
+            .Skip((currentPage - 1) * PageSize)
+            .Take(PageSize)
             .Select(r => new ReportItemViewModel
             {
                 Id = r.Id,
@@ -83,7 +94,10 @@ public class ReportsController(TemplateDbContext dbContext) : Controller
             PendingCount = pendingCount,
             ResolvedCount = resolvedCount,
             DismissedCount = dismissedCount,
-            TotalCount = pendingCount + resolvedCount + dismissedCount,
+            TotalCount = totalCount,
+            FilteredCount = filteredCount,
+            CurrentPage = currentPage,
+            TotalPages = totalPages,
             Reports = reports
         });
     }

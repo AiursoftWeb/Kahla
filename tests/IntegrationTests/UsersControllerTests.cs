@@ -12,11 +12,18 @@ public class UsersControllerTests : TestBase
     {
         await LoginAsAdmin();
 
-        // 1. Index
+        // 1. Index (paginated newest-first, so seeded 'admin' may live on the last page when earlier tests added users)
         var indexResponse = await Http.GetAsync("/Users/Index");
         indexResponse.EnsureSuccessStatusCode();
         var indexHtml = await indexResponse.Content.ReadAsStringAsync();
-        Assert.Contains("admin", indexHtml);
+        Assert.Contains("All Users", indexHtml);
+        if (!indexHtml.Contains("admin", StringComparison.Ordinal))
+        {
+            var pageMatch = System.Text.RegularExpressions.Regex.Match(indexHtml, @"Page \d+ / (\d+)");
+            Assert.IsTrue(pageMatch.Success, "Expected pagination footer when 'admin' is not on page 1.");
+            var lastPageHtml = await Http.GetStringAsync($"/Users/Index?page={pageMatch.Groups[1].Value}");
+            Assert.Contains("admin", lastPageHtml);
+        }
 
         // 2. Create
         var userName = "testuser-" + Guid.NewGuid();

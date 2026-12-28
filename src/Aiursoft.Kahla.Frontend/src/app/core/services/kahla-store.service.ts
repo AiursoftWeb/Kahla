@@ -83,9 +83,12 @@ export class KahlaStoreService {
   private static readonly MAX_PUSH_BATCH_CHARS = 48 * 1024;
   private static readonly CATCHUP_PAGE_SIZE = 80;
   private static readonly MAX_CONTIGUOUS_CATCHUP_GAP = 200;
+  private static readonly READ_MARK_DEBOUNCE_MS = 1500;
   private readonly signedUrlCache = new Map<string, SignedUrlEntry>();
   private readonly inFlightSigning = new Set<string>();
   private readonly persistedOutboxIds = new Set<string>();
+  private readonly pendingReadMarks = new Map<number, number>();
+  private readonly readMarkTimers = new Map<number, ReturnType<typeof setTimeout>>();
   private awaitingCatchUpThreadId: number | null = null;
   private catchUpSeq = 0;
   private lastThreadsRefreshAt = 0;
@@ -113,6 +116,18 @@ export class KahlaStoreService {
     this.realtime.disconnected$.subscribe(() => {
       this.onSocketDisconnected();
     });
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          this.flushAllPendingReadMarks();
+        }
+      });
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('pagehide', () => {
+        this.flushAllPendingReadMarks();
+      });
+    }
   }
 
   async initialize(): Promise<void> {
@@ -314,6 +329,10 @@ export class KahlaStoreService {
   }
 
   async selectThread(threadId: number | null): Promise<void> {
+    const prevId = this.activeThreadId();
+    if (prevId !== null && prevId !== threadId) {
+      void this.flushReadMark(prevId);
+    }
     const seq = ++this.catchUpSeq;
     this.awaitingCatchUpThreadId = null;
     this.activeThreadId.set(threadId);
@@ -490,7 +509,7 @@ export class KahlaStoreService {
     }
   }
 
-  async markThreadRead(threadId: number, readIndex?: number): Promise<void> {
+  async markThreadRead(threadId: number, readIndex?: number, immediate = true): Promise<void> {
     const thread = this.threads().find((t) => t.id === threadId);
     const target = readIndex ?? thread?.totalMessageCount ?? 0;
     if (target <= 0) return;
@@ -502,6 +521,37 @@ export class KahlaStoreService {
       unreadCount: Math.max(0, t.totalMessageCount - Math.max(t.readMessageIndex, target))
     }));
     this.syncDocumentBadge();
+
+    const prevPending = this.pendingReadMarks.get(threadId) ?? 0;
+    const mergedTarget = Math.max(prevPending, target);
+    this.pendingReadMarks.set(threadId, mergedTarget);
+
+    if (immediate) {
+      await this.flushReadMark(threadId);
+      return;
+    }
+
+    if (!this.readMarkTimers.has(threadId)) {
+      const timer = setTimeout(() => {
+        this.readMarkTimers.delete(threadId);
+        void this.flushReadMark(threadId);
+      }, KahlaStoreService.READ_MARK_DEBOUNCE_MS);
+      this.readMarkTimers.set(threadId, timer);
+    }
+  }
+
+  private async flushReadMark(threadId: number): Promise<void> {
+    const timer = this.readMarkTimers.get(threadId);
+    if (timer) {
+      clearTimeout(timer);
+      this.readMarkTimers.delete(threadId);
+    }
+
+    const target = this.pendingReadMarks.get(threadId);
+    if (target == null || target <= 0) {
+      return;
+    }
+    this.pendingReadMarks.delete(threadId);
 
     const sent = this.realtime.send({
       type: 'mark_read',
@@ -515,6 +565,13 @@ export class KahlaStoreService {
       } catch {
         // Retry on next reconnect.
       }
+    }
+  }
+
+  private flushAllPendingReadMarks(): void {
+    const ids = Array.from(this.pendingReadMarks.keys());
+    for (const tid of ids) {
+      void this.flushReadMark(tid);
     }
   }
 
@@ -827,6 +884,11 @@ export class KahlaStoreService {
     this.signedUrlCache.clear();
     this.inFlightSigning.clear();
     this.lastTypingSentAt.clear();
+    for (const timer of this.readMarkTimers.values()) {
+      clearTimeout(timer);
+    }
+    this.readMarkTimers.clear();
+    this.pendingReadMarks.clear();
     if (this.typingCleanupTimer) {
       clearTimeout(this.typingCleanupTimer);
       this.typingCleanupTimer = null;
@@ -936,6 +998,7 @@ export class KahlaStoreService {
   }
 
   private onSocketDisconnected(): void {
+    this.flushAllPendingReadMarks();
     this.catchUpSeq++;
     this.awaitingCatchUpThreadId = null;
     this.resetInFlightOutboxToPending();
@@ -1089,7 +1152,7 @@ export class KahlaStoreService {
         const total = frame.totalCount ?? (frame.messages[frame.messages.length - 1].offset + 1);
         await this.ingestConfirmedMessages(frame.threadId, frame.messages, total);
         if (this.activeThreadId() === frame.threadId) {
-          await this.markThreadRead(frame.threadId, total);
+          await this.markThreadRead(frame.threadId, total, false);
         }
         break;
       }

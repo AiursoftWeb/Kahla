@@ -112,4 +112,13 @@
     <value>μαζί με τα μηνύματα ArrayDb και τα συνημμένα Vault. Αυτό δεν μπορεί να αναιρεθεί.</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>Σελίδα</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Προηγούμενη</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
 </root>

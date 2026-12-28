@@ -112,4 +112,13 @@
     <value>вздовж із її повідомленнями ArrayDb та вкладеннями Vault. Цю дію неможливо скасувати.</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>Сторінка</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Попередня</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Далі</value>
+  </data>
 </root>

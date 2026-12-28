@@ -31,5 +31,8 @@ public class IndexViewModel : UiStackLayoutViewModel
     public int ResolvedCount { get; init; }
     public int DismissedCount { get; init; }
     public int TotalCount { get; init; }
+    public int FilteredCount { get; init; }
+    public int CurrentPage { get; init; } = 1;
+    public int TotalPages { get; init; } = 1;
     public List<ReportItemViewModel> Reports { get; init; } = [];
 }

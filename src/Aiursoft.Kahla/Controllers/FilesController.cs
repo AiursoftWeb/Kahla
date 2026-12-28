@@ -11,7 +11,7 @@ namespace Aiursoft.Kahla.Controllers;
 /// <summary>
 /// This controller is used to handle file operations like upload and download.
 /// </summary>
-[LimitPerMin]
+[LimitPerMin(300)]
 public class FilesController(
     ImageProcessingService imageCompressor,
     FileDeliveryPolicy deliveryPolicy,

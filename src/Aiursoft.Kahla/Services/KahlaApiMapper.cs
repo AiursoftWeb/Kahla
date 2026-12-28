@@ -9,7 +9,9 @@ using Aiursoft.Scanner.Abstractions;
 
 namespace Aiursoft.Kahla.Services;
 
-public class KahlaApiMapper(StorageService storageService) : IScopedDependency
+public class KahlaApiMapper(
+    StorageService storageService,
+    ReadIndexWriteBehindService readIndexBuffer) : IScopedDependency
 {
     public static string BuildDirectMessageKey(string userId1, string userId2) =>
         string.CompareOrdinal(userId1, userId2) <= 0
@@ -102,6 +104,7 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
             ? peerUser.DisplayName
             : thread.Name;
         var totalMessages = head?.TotalCount ?? 0;
+        var effectiveReadIndex = readIndexBuffer.GetEffectiveReadIndex(myRelation.UserId, thread.Id, myRelation.ReadMessageIndex);
 
         return new ThreadSummaryView
         {
@@ -118,9 +121,9 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
             Muted = myRelation.Muted,
             Pinned = myRelation.Pinned,
             Banned = myRelation.Banned,
-            ReadMessageIndex = myRelation.ReadMessageIndex,
+            ReadMessageIndex = effectiveReadIndex,
             TotalMessageCount = totalMessages,
-            UnreadCount = Math.Max(0, totalMessages - myRelation.ReadMessageIndex),
+            UnreadCount = Math.Max(0, totalMessages - effectiveReadIndex),
             LastMessagePreview = head?.LastMessage?.Preview,
             LastMessageTime = head?.LastMessage?.SendTime,
             LastMessageSenderId = head?.LastMessage?.SenderId,
@@ -149,6 +152,7 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
             ? peerUser.DisplayName
             : thread.Name;
         var totalMessages = head?.TotalCount ?? 0;
+        var effectiveReadIndex = readIndexBuffer.GetEffectiveReadIndex(myRelation.UserId, thread.Id, myRelation.ReadMessageIndex);
 
         return new ThreadDetailResponse
         {
@@ -171,9 +175,9 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
             Muted = myRelation.Muted,
             Pinned = myRelation.Pinned,
             Banned = myRelation.Banned,
-            ReadMessageIndex = myRelation.ReadMessageIndex,
+            ReadMessageIndex = effectiveReadIndex,
             TotalMessageCount = totalMessages,
-            UnreadCount = Math.Max(0, totalMessages - myRelation.ReadMessageIndex),
+            UnreadCount = Math.Max(0, totalMessages - effectiveReadIndex),
             MemberCount = memberCount,
             CreateTime = thread.CreateTime,
             PeerUser = peerView

@@ -16,7 +16,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Aiursoft.Kahla.Controllers.Api;
 
 [Authorize]
-[LimitPerMin]
+[LimitPerMin(120)]
 [Route("api/users")]
 [ApiController]
 [ApiExceptionHandler(PassthroughRemoteErrors = true, PassthroughAiurServerException = true)]

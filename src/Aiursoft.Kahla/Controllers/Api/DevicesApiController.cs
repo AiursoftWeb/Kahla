@@ -23,7 +23,8 @@ public class DevicesApiController(
     TemplateDbContext dbContext,
     UserManager<User> userManager,
     VapidKeyService vapidKeyService,
-    WebPushSenderService webPushSender) : ControllerBase
+    WebPushSenderService webPushSender,
+    PushDeviceRegistryService pushDeviceRegistry) : ControllerBase
 {
     [HttpGet("vapid-public-key")]
     public async Task<IActionResult> GetVapidPublicKey()
@@ -85,6 +86,7 @@ public class DevicesApiController(
             existing.PushP256Dh = request.PushP256Dh;
             existing.PushAuth = request.PushAuth;
             await dbContext.SaveChangesAsync();
+            pushDeviceRegistry.MarkUserHasDevice(currentUserId);
             return this.Protocol(new AiurValue<long>(existing.Id)
             {
                 Code = Code.JobDone,
@@ -103,6 +105,7 @@ public class DevicesApiController(
         };
         dbContext.Devices.Add(device);
         await dbContext.SaveChangesAsync();
+        pushDeviceRegistry.MarkUserHasDevice(currentUserId);
 
         return this.Protocol(new AiurValue<long>(device.Id)
         {
@@ -124,6 +127,7 @@ public class DevicesApiController(
 
         dbContext.Devices.Remove(device);
         await dbContext.SaveChangesAsync();
+        await pushDeviceRegistry.RefreshUserAsync(currentUserId, dbContext, HttpContext.RequestAborted);
         return this.Protocol(Code.JobDone, "Device removed.");
     }
 
@@ -174,6 +178,7 @@ public class DevicesApiController(
         {
             dbContext.Devices.RemoveRange(deadDevices);
             await dbContext.SaveChangesAsync(cancellationToken);
+            await pushDeviceRegistry.RefreshUserAsync(currentUserId, dbContext, cancellationToken);
         }
 
         return this.Protocol(new TestPushResponse

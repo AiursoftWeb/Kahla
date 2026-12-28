@@ -19,10 +19,12 @@ public class ThreadsController(
     TemplateDbContext dbContext,
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
+    ReadIndexWriteBehindService readIndexBuffer,
     KahlaRealtimeHub realtimeHub,
     ChatStorageCleanupService chatStorageCleanup) : Controller
 {
     public const int PageSize = 50;
+    public const int MembersPageSize = 50;
 
     [RenderInNavBar(
         NavGroupName = "Moderation",
@@ -129,13 +131,11 @@ public class ThreadsController(
         });
     }
 
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(int id, int page = 1)
     {
         var thread = await dbContext.ChatThreads
             .AsNoTracking()
             .Include(t => t.OwnerUser)
-            .Include(t => t.Members)
-            .ThenInclude(m => m.User)
             .FirstOrDefaultAsync(t => t.Id == id);
         if (thread == null)
         {
@@ -148,10 +148,22 @@ public class ThreadsController(
             .AsNoTracking()
             .CountAsync(r => r.TargetThreadId == thread.Id);
 
-        var members = thread.Members
-            .OrderByDescending(m => m.UserId == thread.OwnerUserId)
+        var totalMembers = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .CountAsync(r => r.ThreadId == id);
+        var membersTotalPages = Math.Max(1, (int)Math.Ceiling(totalMembers / (double)MembersPageSize));
+        var membersCurrentPage = Math.Clamp(page, 1, membersTotalPages);
+        var ownerUserId = thread.OwnerUserId;
+
+        var members = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .Where(r => r.ThreadId == id)
+            .OrderByDescending(m => m.UserId == ownerUserId)
             .ThenByDescending(m => m.UserThreadRole)
             .ThenBy(m => m.JoinTime)
+            .ThenBy(m => m.UserId)
+            .Skip((membersCurrentPage - 1) * MembersPageSize)
+            .Take(MembersPageSize)
             .Select(m => new ThreadMemberRow
             {
                 UserId = m.UserId,
@@ -160,15 +172,18 @@ public class ThreadsController(
                 Email = m.User.Email ?? string.Empty,
                 AvatarRelativePath = m.User.AvatarRelativePath,
                 Role = m.UserThreadRole,
-                IsOwner = m.UserId == thread.OwnerUserId,
+                IsOwner = m.UserId == ownerUserId,
                 Banned = m.Banned,
                 JoinTime = m.JoinTime
             })
-            .ToList();
+            .ToListAsync();
 
         return this.StackView(new DetailsViewModel
         {
             Thread = thread,
+            MemberCount = totalMembers,
+            MembersCurrentPage = membersCurrentPage,
+            MembersTotalPages = membersTotalPages,
             MessageCount = head.TotalCount,
             LastMessageTime = head.LastMessage?.SendTime,
             Members = members,
@@ -219,6 +234,7 @@ public class ThreadsController(
         await dbContext.SaveChangesAsync();
 
         memberCache.Invalidate(id);
+        readIndexBuffer.ClearForThread(id);
         realtimeHub.RemoveThreadChannel(id);
         await messageStorage.DeleteThreadPartitionAsync(id);
         chatStorageCleanup.DeleteThreadStorageDirectories(id);

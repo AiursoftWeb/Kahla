@@ -112,4 +112,13 @@
     <value>uz njegove ArrayDb poruke i Vault priložke. Ovo se ne može poništiti.</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>Stranica</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Prethodna</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sljedeća</value>
+  </data>
 </root>

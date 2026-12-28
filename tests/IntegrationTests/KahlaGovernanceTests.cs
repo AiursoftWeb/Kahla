@@ -339,4 +339,79 @@ public class KahlaGovernanceTests : TestBase
             });
         }
     }
+
+    [TestMethod]
+    public async Task ErpIndexAndThreadDetailsSupportPagination()
+    {
+        await LoginAsAdmin();
+
+        var group = await ReadProtocolAsync<ThreadDetailResponse>(
+            await Http.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "ERP Paginated Group" }));
+        Assert.AreEqual(Code.ResultShown, group.Code);
+
+        // Seed 55 extra users, reports, and group memberships so page 2 is non-empty on all 3 views.
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var admin = await db.Users.FirstAsync(u => u.UserName == "admin");
+            var now = DateTime.UtcNow;
+
+            var newUsers = new List<User>(55);
+            for (var i = 0; i < 55; i++)
+            {
+                var uname = $"pg{i:D2}-{Guid.NewGuid():N}"[..16];
+                newUsers.Add(new User
+                {
+                    UserName = uname,
+                    NormalizedUserName = uname.ToUpperInvariant(),
+                    Email = $"{uname}@aiursoft.com",
+                    NormalizedEmail = $"{uname}@aiursoft.com".ToUpperInvariant(),
+                    DisplayName = $"PageUser-{i:D2}",
+                    CreationTime = now.AddDays(1).AddSeconds(-i)
+                });
+            }
+
+            db.Users.AddRange(newUsers);
+            await db.SaveChangesAsync();
+
+            var relations = newUsers.Select((u, idx) => new UserThreadRelation
+            {
+                UserId = u.Id,
+                ThreadId = group.Id,
+                JoinTime = now.AddSeconds(idx + 1)
+            }).ToList();
+            db.UserThreadRelations.AddRange(relations);
+
+            var reports = newUsers.Select((u, idx) => new Report
+            {
+                TriggerId = admin.Id,
+                TargetId = u.Id,
+                TargetThreadId = group.Id,
+                Reason = $"Pagination report #{idx:D2}",
+                Status = ReportStatus.Pending,
+                ReportTime = now.AddDays(1).AddSeconds(-idx)
+            }).ToList();
+            db.Reports.AddRange(reports);
+            await db.SaveChangesAsync();
+        }
+
+        var usersPage1 = await Http.GetStringAsync("/Users/Index?page=1");
+        var usersPage2 = await Http.GetStringAsync("/Users/Index?page=2");
+        Assert.Contains("PageUser-00", usersPage1);
+        Assert.DoesNotContain("PageUser-54", usersPage1);
+        Assert.Contains("PageUser-54", usersPage2);
+
+        var reportsPage1 = await Http.GetStringAsync("/Reports/Index?filter=pending&page=1");
+        var reportsPage2 = await Http.GetStringAsync("/Reports/Index?filter=pending&page=2");
+        Assert.Contains("Pagination report #00", reportsPage1);
+        Assert.DoesNotContain("Pagination report #54", reportsPage1);
+        Assert.Contains("Pagination report #54", reportsPage2);
+
+        var detailsPage1 = await Http.GetStringAsync($"/Threads/Details/{group.Id}?page=1");
+        var detailsPage2 = await Http.GetStringAsync($"/Threads/Details/{group.Id}?page=2");
+        Assert.Contains(">56<", detailsPage1);
+        Assert.Contains("PageUser-00", detailsPage1);
+        Assert.DoesNotContain("PageUser-54", detailsPage1);
+        Assert.Contains("PageUser-54", detailsPage2);
+    }
 }

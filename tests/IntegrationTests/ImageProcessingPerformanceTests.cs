@@ -616,6 +616,28 @@ public class ImageProcessingPerformanceTests : TestBase
         return logicalPath;
     }
 
+    [TestMethod]
+    public async Task Compress_DownsampledJpegAndWebp_ProduceExactDimensions()
+    {
+        var jpegPath = await CreateTestImageAsync("downsample.jpg", SKEncodedImageFormat.Jpeg, 2400, 1800);
+        var jpegResult = await _service.CompressAsync(jpegPath, 320, 0);
+        AssertIsValidImage(jpegResult);
+        using (var bmp = SKBitmap.Decode(jpegResult))
+        {
+            Assert.AreEqual(320, bmp.Width);
+            Assert.AreEqual(240, bmp.Height);
+        }
+
+        var webpPath = await CreateTestImageAsync("downsample.webp", SKEncodedImageFormat.Webp, 2400, 1800);
+        var webpResult = await _service.CompressAsync(webpPath, 256, 256);
+        AssertIsValidImage(webpResult);
+        using (var bmp = SKBitmap.Decode(webpResult))
+        {
+            Assert.AreEqual(256, bmp.Width);
+            Assert.AreEqual(256, bmp.Height);
+        }
+    }
+
     private static void AssertIsValidImage(string path, string? message = null)
     {
         Assert.IsTrue(File.Exists(path), message ?? $"File should exist: {path}");
