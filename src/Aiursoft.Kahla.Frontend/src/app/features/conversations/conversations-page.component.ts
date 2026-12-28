@@ -13,7 +13,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ChatMessageCommit, ThreadMember, UserPublicView } from '../../core/models/api.models';
+import { ChatMessageCommit, ThreadMember, ThreadSummary, UserPublicView } from '../../core/models/api.models';
 import {
   MessageEnvelopeV2,
   MessageReplyTo,
@@ -26,11 +26,12 @@ import { COMMON_EMOJI_GROUPS, extractDroppedFiles } from '../../core/utils/kahla
 import { MessageBubbleComponent } from './message-bubble.component';
 import { ThreadDrawerComponent } from './thread-drawer.component';
 import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component';
+import { InvitePeopleModalComponent } from '../../shared/invite-people-modal.component';
 
 @Component({
   selector: 'kahla-conversations-page',
   standalone: true,
-  imports: [FormsModule, RouterLink, MessageBubbleComponent, ThreadDrawerComponent, KahlaThreadAvatarComponent],
+  imports: [FormsModule, RouterLink, MessageBubbleComponent, ThreadDrawerComponent, KahlaThreadAvatarComponent, InvitePeopleModalComponent],
   template: `
     <div
       id="view-conversations"
@@ -60,7 +61,20 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
               }
             </div>
 
-            <div class="chat-menu-anchor">
+            <div class="chat-header-actions">
+              @if (canInviteActive(active)) {
+                <button
+                  id="btn-chat-invite-people"
+                  type="button"
+                  class="kahla-topbar-btn"
+                  title="Invite people"
+                  aria-label="Invite people"
+                  (click)="openInvitePeopleModal(active.id)"
+                >
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                </button>
+              }
+              <div class="chat-menu-anchor">
               <button
                 id="btn-thread-menu"
                 type="button"
@@ -123,6 +137,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                   </button>
                 </div>
               }
+              </div>
             </div>
           </header>
 
@@ -216,6 +231,18 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 <div class="muted" style="font-size: 13px; max-width: 340px;">
                   Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets.
                 </div>
+                @if (canInviteActive(active)) {
+                  <button
+                    id="btn-empty-invite-people"
+                    type="button"
+                    class="btn btn-primary"
+                    style="margin-top: 8px;"
+                    (click)="openInvitePeopleModal(active.id)"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                    <span>Invite People</span>
+                  </button>
+                }
               </div>
             }
 
@@ -237,12 +264,15 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 [isGroupChat]="!active.isDirectMessage"
                 [highlighted]="highlightedOffset() === msg.offset"
                 [mobileActionsOpen]="selectedMessageOffset() === msg.offset"
+                [acceptingInviteTokens]="acceptingInviteTokens()"
                 (toggleMobileActions)="toggleMessageActions($event)"
                 (replyToMessage)="setReply($event)"
                 (forwardMessage)="openForwardModal($event)"
                 (jumpToOffset)="scrollToOffset($event)"
                 (openLightbox)="lightboxUrl.set($event)"
                 (startDirectUser)="startDirectWith($event)"
+                (viewUserProfile)="openUserProfile($event)"
+                (openThread)="openThread($event)"
                 (acceptInviteToken)="acceptInviteFromCard($event)"
                 (mentionSender)="insertMention($event.id, $event.name)"
               />
@@ -461,6 +491,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
             (threadRemoved)="onThreadRemoved()"
             (shareContact)="openShareContactModal($event)"
             (openMediaUrl)="lightboxUrl.set($event)"
+            (openInvitePeople)="openInvitePeopleModal(tid)"
           />
         }
       } @else {
@@ -529,6 +560,15 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
           </div>
         </div>
       </div>
+    }
+
+    @if (inviteModalOpen() && store.activeThread(); as active) {
+      <kahla-invite-people-modal
+        [threadId]="active.id"
+        [threadName]="active.name"
+        [existingMemberIds]="inviteModalMemberIds()"
+        (closed)="inviteModalOpen.set(false)"
+      />
     }
 
     @if (lightboxUrl(); as url) {
@@ -713,6 +753,13 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
 
     .back-icon-mobile {
       display: none;
+    }
+
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
     }
 
     .chat-menu-anchor {
@@ -1397,6 +1444,9 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   readonly shareContactCard = signal<UserPublicView | null>(null);
   readonly forwardFilter = signal('');
   readonly forwarding = signal(false);
+  readonly inviteModalOpen = signal(false);
+  readonly inviteModalMemberIds = signal<ReadonlySet<string>>(new Set());
+  readonly acceptingInviteTokens = signal<ReadonlySet<string>>(new Set());
 
   readonly forwardTargetThreads = computed(() => {
     const q = this.forwardFilter().trim().toLowerCase();
@@ -1471,6 +1521,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
         this.hasNewBelow.set(false);
         this.showScrollDown.set(false);
         this.selectedMessageOffset.set(null);
+        this.inviteModalOpen.set(false);
         this.closeSearchBar();
         queueMicrotask(() => {
           this.resizeComposerInput();
@@ -1524,6 +1575,8 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     }
     if (this.lightboxUrl()) {
       this.lightboxUrl.set(null);
+    } else if (this.inviteModalOpen()) {
+      this.inviteModalOpen.set(false);
     } else if (this.forwardCommit() || this.shareContactCard()) {
       this.closeForwardModal();
     } else if (this.searchOpen()) {
@@ -1779,13 +1832,14 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
       if (contact) {
         const envelope: MessageEnvelopeV2 = {
           version: 2,
-          preview: `[Contact] ${contact.displayName}`,
+          preview: `Contact: ${contact.displayName}`,
           segments: [
             {
               type: 'contact-card',
               content: {
                 userid: contact.id,
                 name: contact.displayName,
+                userName: contact.userName,
                 avatar: contact.avatarUrl
               }
             }
@@ -2160,14 +2214,57 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  async acceptInviteFromCard(token: string): Promise<void> {
+  canInviteActive(t: ThreadSummary): boolean {
+    const me = this.store.session()?.id;
+    return !t.isDirectMessage && !t.banned && (t.ownerUserId === me || t.myRole === 1 || !!t.allowMemberSoftInvitation);
+  }
+
+  async openInvitePeopleModal(threadId: number): Promise<void> {
+    this.inviteModalMemberIds.set(new Set());
+    this.inviteModalOpen.set(true);
     try {
-      const detail = await this.api.completeSoftInvite(token);
+      const m = await this.api.getThreadMembers(threadId);
+      this.inviteModalMemberIds.set(new Set((m.items ?? []).map((x) => x.user.id)));
+    } catch {
+      // Member list may be hidden by group settings; server still validates duplicate membership.
+    }
+  }
+
+  openThread(threadId: number): void {
+    void this.router.navigate(['/conversations', threadId]);
+  }
+
+  openUserProfile(userId: string): void {
+    const activeId = this.store.activeThreadId();
+    const returnTo = activeId ? `/conversations/${activeId}` : '/conversations';
+    void this.router.navigate(['/user', userId], { state: { returnTo } });
+  }
+
+  async acceptInviteFromCard(payload: { token: string; threadId?: number }): Promise<void> {
+    if (payload.threadId && this.store.threads().some((t) => t.id === payload.threadId)) {
+      await this.router.navigate(['/conversations', payload.threadId]);
+      return;
+    }
+
+    const next = new Set(this.acceptingInviteTokens());
+    next.add(payload.token);
+    this.acceptingInviteTokens.set(next);
+    try {
+      const detail = await this.api.completeSoftInvite(payload.token);
       await this.store.refreshThreads();
       await this.router.navigate(['/conversations', detail.id]);
       this.store.showToast(`Joined ${detail.name}.`);
     } catch {
-      this.store.showToast('This group invitation is invalid or has expired.');
+      await this.store.refreshThreads();
+      if (payload.threadId && this.store.threads().some((t) => t.id === payload.threadId)) {
+        await this.router.navigate(['/conversations', payload.threadId]);
+        return;
+      }
+      this.store.showToast('This invitation is no longer valid or has expired.');
+    } finally {
+      const after = new Set(this.acceptingInviteTokens());
+      after.delete(payload.token);
+      this.acceptingInviteTokens.set(after);
     }
   }
 

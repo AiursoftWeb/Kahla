@@ -792,7 +792,7 @@ public class SmokeTests : BrowserTestBase
         await Expect(Page.Locator("#view-discover")).ToBeVisibleAsync();
         await Page.Locator("#discover-search-input").FillAsync("Contacts Redesign Guild");
         await Page.Locator("#discover-tab-groups").ClickAsync();
-        var joinBtn = Page.Locator("#view-discover button:has-text('Join')").First;
+        var joinBtn = Page.Locator("#view-discover [data-discover-group-id] button:has-text('Join')").First;
         await Expect(joinBtn).ToBeVisibleAsync();
         await joinBtn.ClickAsync();
         await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Contacts Redesign Guild");
@@ -848,6 +848,150 @@ public class SmokeTests : BrowserTestBase
         await Expect(Page.Locator("#view-discover")).ToBeVisibleAsync();
         await Page.Locator("#btn-discover-back").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/contacts$", RegexOptions.IgnoreCase));
+    }
+
+    [TestMethod]
+    public async Task IntuitiveGroupInvitationCardAndInviteLinkFlow()
+    {
+        async Task<(HttpClient Client, string UserId, string UserName, string Email)> RegisterApiUserAsync(string prefix)
+        {
+            var handler = new HttpClientHandler { CookieContainer = new CookieContainer(), AllowAutoRedirect = false };
+            var client = new HttpClient(handler);
+            client.BaseAddress = Http.BaseAddress;
+            var regPage = await client.GetStringAsync("/Account/Register");
+            var tokenMatch = Regex.Match(regPage, @"<input name=""__RequestVerificationToken"" type=""hidden"" value=""([^""]+)"" />");
+            Assert.IsTrue(tokenMatch.Success);
+            var userName = $"{prefix}-{Guid.NewGuid():N}"[..16];
+            var email = $"{userName}@aiursoft.com";
+            var reg = await client.PostAsync("/Account/Register", new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["Email"] = email,
+                ["Password"] = "Test-Password-123",
+                ["ConfirmPassword"] = "Test-Password-123",
+                ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
+            }));
+            Assert.AreEqual(HttpStatusCode.Found, reg.StatusCode);
+            var me = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await client.GetStringAsync("/api/session/me"))!;
+            return (client, me["id"]!.ToString()!, userName, email);
+        }
+
+        var (aliceClient, _, _, aliceEmail) = await RegisterApiUserAsync("inva");
+        var (bobClient, bobId, _, bobEmail) = await RegisterApiUserAsync("invb");
+        var (charlieClient, charlieId, charlieUserName, charlieEmail) = await RegisterApiUserAsync("invc");
+        using var _a = aliceClient;
+        using var _b = bobClient;
+        using var _c = charlieClient;
+
+        // Alice adds Bob as a contact; Charlie disables direct messages from non-contacts.
+        Assert.IsTrue((await aliceClient.PostAsync($"/api/contacts/{bobId}", null)).IsSuccessStatusCode);
+        Assert.IsTrue((await charlieClient.PutAsJsonAsync("/api/session/preferences", new { allowHardInvitation = false })).IsSuccessStatusCode);
+
+        // Alice logs in through the browser and creates a private group.
+        await NavigateAsync("/Account/Login");
+        await Page.Locator("#EmailOrUserName").FillAsync(aliceEmail);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await Page.Locator("button:has-text('New Group')").First.ClickAsync();
+        await Page.Locator("#new-group-name-input").FillAsync("Weekend Hiking");
+        await Page.Locator("#btn-create-group-submit").ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Weekend Hiking");
+        await Expect(Page.Locator("#btn-empty-invite-people")).ToBeVisibleAsync();
+
+        var groupUrl = Page.Url;
+        var groupIdMatch = Regex.Match(groupUrl, @"/conversations/(\d+)");
+        Assert.IsTrue(groupIdMatch.Success);
+        var groupId = int.Parse(groupIdMatch.Groups[1].Value);
+
+        // Open Invite People modal: Bob appears immediately under Your Contacts without searching.
+        await Page.Locator("#btn-empty-invite-people").ClickAsync();
+        await Expect(Page.Locator("#invite-people-modal")).ToBeVisibleAsync();
+        var bodyText = await Page.Locator("#invite-people-modal").InnerTextAsync();
+        Assert.IsFalse(bodyText.Contains("Soft Invite", StringComparison.OrdinalIgnoreCase));
+        Assert.IsFalse(bodyText.Contains("Stateless", StringComparison.OrdinalIgnoreCase));
+
+        var bobInviteBtn = Page.Locator($"[data-invite-user-id='{bobId}']");
+        await Expect(bobInviteBtn).ToBeVisibleAsync();
+        await bobInviteBtn.ClickAsync();
+        await Expect(Page.Locator("#invite-people-modal")).ToContainTextAsync("Invited");
+
+        // Search Charlie (who restricts DMs) -> graceful Copy Invite Link fallback.
+        await Page.Locator("#invite-people-search-input").FillAsync(charlieUserName);
+        var charlieInviteBtn = Page.Locator($"[data-invite-user-id='{charlieId}']");
+        await Expect(charlieInviteBtn).ToBeVisibleAsync();
+        await charlieInviteBtn.ClickAsync();
+        await Expect(Page.Locator($"[data-copy-invite-user-id='{charlieId}']")).ToBeVisibleAsync();
+        await Page.Locator("#btn-invite-modal-close").ClickAsync();
+
+        // Alice checks her DM with Bob: card shows Open Group (sent), NO Join Group button, NO forward button.
+        var dmResp = await aliceClient.PostAsync($"/api/threads/direct/{bobId}", null);
+        dmResp.EnsureSuccessStatusCode();
+        var dmJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await dmResp.Content.ReadAsStringAsync())!;
+        var dmId = Convert.ToInt32(dmJson.GetValueOrDefault("id") ?? dmJson.GetValueOrDefault("Id"));
+
+        await Page.GotoAsync($"{Http.BaseAddress}app#/conversations/{dmId}");
+        var aliceInviteCard = Page.Locator("[data-card-type='group-invitation']").First;
+        await Expect(aliceInviteCard).ToBeVisibleAsync();
+        await Expect(aliceInviteCard.Locator("[data-invite-state='sent']")).ToBeVisibleAsync();
+        await Expect(aliceInviteCard.Locator("[data-invite-accept='true']")).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".bubble-row:has([data-card-type='group-invitation']) .side-forward-btn")).ToHaveCountAsync(0);
+
+        // Bob logs in via a fresh context, sees Join Group card, joins, and sees Joined state afterward.
+        var bobContext = await Context.Browser!.NewContextAsync();
+        try
+        {
+            var bobPage = await bobContext.NewPageAsync();
+            await bobPage.GotoAsync($"{Http.BaseAddress}Account/Login");
+            await bobPage.Locator("#EmailOrUserName").FillAsync(bobEmail);
+            await bobPage.Locator("#Password").FillAsync("Test-Password-123");
+            await bobPage.Locator("button[type=submit]").ClickAsync();
+            await Expect(bobPage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+            await bobPage.GotoAsync($"{Http.BaseAddress}app#/conversations/{dmId}");
+            var bobCard = bobPage.Locator("[data-card-type='group-invitation']").First;
+            await Expect(bobCard).ToBeVisibleAsync();
+            await Expect(bobCard).ToContainTextAsync("Weekend Hiking");
+            await Expect(bobCard).ToContainTextAsync("Invited by");
+            var joinBtn = bobCard.Locator("[data-invite-accept='true']");
+            await Expect(joinBtn).ToHaveTextAsync("Join Group");
+            await joinBtn.ClickAsync();
+            await Expect(bobPage.Locator("#active-thread-name")).ToHaveTextAsync("Weekend Hiking");
+
+            await bobPage.GotoAsync($"{Http.BaseAddress}app#/conversations/{dmId}");
+            await Expect(bobPage.Locator("[data-card-type='group-invitation'] [data-invite-state='joined']").First).ToBeVisibleAsync();
+        }
+        finally
+        {
+            await bobContext.CloseAsync();
+        }
+
+        // Charlie uses a clickable /app/invite?token=... link to join without DMs.
+        var charlieInviteResp = await aliceClient.PostAsJsonAsync($"/api/threads/{groupId}/soft-invite", new { invitedUserId = charlieId });
+        charlieInviteResp.EnsureSuccessStatusCode();
+        var charlieInviteJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await charlieInviteResp.Content.ReadAsStringAsync())!;
+        var charlieToken = (charlieInviteJson.GetValueOrDefault("token") ?? charlieInviteJson.GetValueOrDefault("Token"))!.ToString()!;
+
+        var charlieContext = await Context.Browser!.NewContextAsync();
+        try
+        {
+            var charliePage = await charlieContext.NewPageAsync();
+            await charliePage.GotoAsync($"{Http.BaseAddress}Account/Login");
+            await charliePage.Locator("#EmailOrUserName").FillAsync(charlieEmail);
+            await charliePage.Locator("#Password").FillAsync("Test-Password-123");
+            await charliePage.Locator("button[type=submit]").ClickAsync();
+            await Expect(charliePage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+            await charliePage.GotoAsync($"{Http.BaseAddress}app/invite?token={Uri.EscapeDataString(charlieToken)}");
+            await Expect(charliePage.Locator("#invite-landing-card")).ToBeVisibleAsync();
+            await Expect(charliePage.Locator("#invite-landing-card")).ToContainTextAsync("Weekend Hiking");
+            await charliePage.Locator("#btn-invite-landing-join").ClickAsync();
+            await Expect(charliePage.Locator("#active-thread-name")).ToHaveTextAsync("Weekend Hiking");
+        }
+        finally
+        {
+            await charlieContext.CloseAsync();
+        }
     }
 
     [TestMethod]

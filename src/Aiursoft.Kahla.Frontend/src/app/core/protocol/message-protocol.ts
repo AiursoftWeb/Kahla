@@ -67,6 +67,7 @@ export interface FileSegment {
 export interface ContactCardContent {
   userid: string;
   name: string;
+  userName?: string;
   avatar: string;
 }
 
@@ -80,6 +81,9 @@ export interface ThreadInvitationContent {
   id: number | string;
   name: string;
   avatar: string;
+  memberCount?: number;
+  inviterName?: string;
+  expiresAt?: string;
 }
 
 export interface ThreadInvitationSegment {

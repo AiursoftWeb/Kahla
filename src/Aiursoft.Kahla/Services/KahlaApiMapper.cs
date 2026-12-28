@@ -113,6 +113,7 @@ public class KahlaApiMapper(StorageService storageService) : IScopedDependency
             MemberAvatarUrls = memberAvatarUrls ?? [],
             IsDirectMessage = thread.IsDirectMessage,
             OwnerUserId = thread.OwnerUserId,
+            AllowMemberSoftInvitation = thread.AllowMemberSoftInvitation,
             MyRole = myRelation.UserThreadRole,
             Muted = myRelation.Muted,
             Pinned = myRelation.Pinned,

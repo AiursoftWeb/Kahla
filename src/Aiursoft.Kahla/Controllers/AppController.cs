@@ -61,4 +61,16 @@ public class AppController(IWebHostEnvironment environment) : Controller
         var query = queryParts.Count > 0 ? "?" + string.Join("&", queryParts) : string.Empty;
         return Redirect($"/app#/share{query}");
     }
+
+    [HttpGet]
+    [Route("app/invite")]
+    public IActionResult Invite([FromQuery] string? token)
+    {
+        if (string.IsNullOrWhiteSpace(token))
+        {
+            return Redirect("/app#/discover");
+        }
+
+        return Redirect($"/app#/invite?token={Uri.EscapeDataString(token.Trim())}");
+    }
 }
