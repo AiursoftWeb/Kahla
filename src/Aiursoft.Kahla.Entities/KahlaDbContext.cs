@@ -23,6 +23,7 @@ public abstract class TemplateDbContext(DbContextOptions options) : IdentityDbCo
         builder.Entity<ChatThread>(entity =>
         {
             entity.HasIndex(t => t.DirectMessageKey).IsUnique();
+            entity.HasIndex(t => new { t.IsDirectMessage, t.AllowSearchByName });
             entity.HasOne(t => t.OwnerUser)
                 .WithMany()
                 .HasForeignKey(t => t.OwnerUserId)
@@ -32,6 +33,7 @@ public abstract class TemplateDbContext(DbContextOptions options) : IdentityDbCo
         builder.Entity<UserThreadRelation>(entity =>
         {
             entity.HasIndex(r => new { r.UserId, r.ThreadId }).IsUnique();
+            entity.HasIndex(r => new { r.ThreadId, r.JoinTime });
             entity.HasOne(r => r.User)
                 .WithMany(u => u.ThreadsRelations)
                 .HasForeignKey(r => r.UserId)
