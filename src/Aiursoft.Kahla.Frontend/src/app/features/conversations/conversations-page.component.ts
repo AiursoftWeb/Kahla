@@ -369,6 +369,12 @@ interface RenderedMessageItem {
 
             @if (mediaPanelOpen()) {
               <div class="popup-menu floating-popover media-panel" (click)="$event.stopPropagation()">
+                <button type="button" class="media-tile" (click)="triggerCameraCapture()">
+                  <span class="media-tile-icon" style="background: rgba(236, 72, 153, 0.16); color: #ec4899;">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </span>
+                  <span>Camera</span>
+                </button>
                 <button type="button" class="media-tile" (click)="triggerTypedFilePicker('image/*')">
                   <span class="media-tile-icon" style="background: rgba(255, 152, 0, 0.16); color: #f59e0b;">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
@@ -409,6 +415,17 @@ interface RenderedMessageItem {
               hidden
               [disabled]="uploadingFile()"
               (change)="onAttachmentSelected($event, active.id)"
+            />
+
+            <input
+              #cameraInput
+              id="chat-camera-input"
+              type="file"
+              accept="image/*"
+              capture="environment"
+              hidden
+              [disabled]="uploadingFile()"
+              (change)="onCameraCaptured($event, active.id)"
             />
 
             <div class="composer-bar">
@@ -1069,6 +1086,7 @@ interface RenderedMessageItem {
 
     .media-panel {
       right: 12px;
+      max-width: calc(100vw - 24px);
       padding: 12px;
       display: flex;
       gap: 10px;
@@ -1087,6 +1105,18 @@ interface RenderedMessageItem {
       background: var(--bg-surface);
       font-size: 12px;
       font-weight: 500;
+    }
+
+    @media (max-width: 420px) {
+      .media-panel {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .media-tile {
+        width: 72px;
+        padding: 9px 4px;
+      }
     }
 
     .media-tile:hover {
@@ -1420,6 +1450,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
 
   @ViewChild('messageScroll') private messageScroll?: ElementRef<HTMLDivElement>;
   @ViewChild('fileInput') private fileInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('cameraInput') private cameraInput?: ElementRef<HTMLInputElement>;
   @ViewChild('composerInput') private composerInput?: ElementRef<HTMLTextAreaElement>;
   @ViewChild('chatSearchInput') private chatSearchInput?: ElementRef<HTMLInputElement>;
 
@@ -1993,6 +2024,13 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     this.mediaPanelOpen.update((v) => !v);
   }
 
+  triggerCameraCapture(): void {
+    this.mediaPanelOpen.set(false);
+    const inputEl = this.cameraInput?.nativeElement;
+    if (!inputEl) return;
+    inputEl.click();
+  }
+
   triggerTypedFilePicker(accept: string): void {
     this.mediaPanelOpen.set(false);
     const inputEl = this.fileInput?.nativeElement;
@@ -2063,6 +2101,14 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     const file = inputEl.files?.[0];
     inputEl.value = '';
     inputEl.removeAttribute('accept');
+    if (!file) return;
+    await this.uploadAndSendFile(threadId, file);
+  }
+
+  async onCameraCaptured(event: Event, threadId: number): Promise<void> {
+    const inputEl = event.target as HTMLInputElement;
+    const file = inputEl.files?.[0];
+    inputEl.value = '';
     if (!file) return;
     await this.uploadAndSendFile(threadId, file);
   }

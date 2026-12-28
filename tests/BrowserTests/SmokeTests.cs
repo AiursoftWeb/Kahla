@@ -589,8 +589,28 @@ public class SmokeTests : BrowserTestBase
             "() => document.documentElement.scrollWidth > document.documentElement.clientWidth");
         Assert.IsFalse(hasOverflow, "Unexpected horizontal overflow on 390px mobile viewport.");
 
-        // Verify mobile Thread Info drawer expands full-width without leaving a left gap
+        // Verify mobile media popover shows Camera as leftmost tile without clipping on 390px
         await Page.SetViewportSizeAsync(390, 844);
+        await Page.Locator("#chat-composer-input").FillAsync("");
+        var attachBtn = Page.Locator("button[aria-label='Attach media']");
+        await attachBtn.ClickAsync();
+        var mediaPanel = Page.Locator(".media-panel");
+        await Expect(mediaPanel).ToBeVisibleAsync();
+        var tileLabels = await mediaPanel.Locator(".media-tile").AllInnerTextsAsync();
+        CollectionAssert.AreEqual(
+            new[] { "Camera", "Image", "Video", "File" },
+            tileLabels.Select(t => t.Trim()).ToArray());
+        var mediaPanelBox = await mediaPanel.BoundingBoxAsync();
+        Assert.IsNotNull(mediaPanelBox);
+        Assert.IsTrue(mediaPanelBox.X >= 0 && mediaPanelBox.X + mediaPanelBox.Width <= 390,
+            $"Media panel overflowed 390px viewport: x={mediaPanelBox.X}, width={mediaPanelBox.Width}");
+        var cameraInput = Page.Locator("#chat-camera-input");
+        await Expect(cameraInput).ToHaveAttributeAsync("accept", "image/*");
+        await Expect(cameraInput).ToHaveAttributeAsync("capture", "environment");
+        await attachBtn.ClickAsync();
+        await Expect(mediaPanel).ToBeHiddenAsync();
+
+        // Verify mobile Thread Info drawer expands full-width without leaving a left gap
         await Page.Locator("#btn-thread-menu").ClickAsync();
         await Page.Locator("#btn-thread-info").ClickAsync();
         var drawer = Page.Locator("kahla-thread-drawer .drawer");
