@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Sockets;
@@ -33,6 +34,11 @@ public class WebPushSenderService(
     private static readonly byte[] CekInfo = "Content-Encoding: aes128gcm\0"u8.ToArray();
     private static readonly byte[] NonceInfo = "Content-Encoding: nonce\0"u8.ToArray();
     private static readonly byte[] JwtHeaderBytes = "{\"typ\":\"JWT\",\"alg\":\"ES256\"}"u8.ToArray();
+    private readonly record struct VapidJwtCacheKey(string Audience, string Subject, string PublicKey);
+    private sealed record CachedVapidJwt(string Jwt, DateTimeOffset RefreshAfterUtc);
+    private static readonly ConcurrentDictionary<VapidJwtCacheKey, CachedVapidJwt> VapidJwtCache = new();
+    private static readonly TimeSpan VapidJwtCacheTtl = TimeSpan.FromHours(1);
+    private const int MaxVapidJwtCacheEntries = 256;
 
     public static bool IsAllowedEndpoint(string endpoint) => ValidatePushEndpoint(endpoint, out _);
 
@@ -187,14 +193,44 @@ public class WebPushSenderService(
         string privateKeyBase64Url,
         DateTimeOffset? now = null)
     {
+        var audience = audienceUri.GetLeftPart(UriPartial.Authority);
+        if (!now.HasValue)
+        {
+            var utcNow = DateTimeOffset.UtcNow;
+            var cacheKey = new VapidJwtCacheKey(audience, subject, publicKeyBase64Url);
+            if (VapidJwtCache.TryGetValue(cacheKey, out var cached) && utcNow < cached.RefreshAfterUtc)
+            {
+                return cached.Jwt;
+            }
+
+            var signed = SignVapidJwt(audience, subject, publicKeyBase64Url, privateKeyBase64Url, utcNow);
+            if (VapidJwtCache.Count >= MaxVapidJwtCacheEntries)
+            {
+                VapidJwtCache.Clear();
+            }
+
+            VapidJwtCache[cacheKey] = new CachedVapidJwt(signed, utcNow.Add(VapidJwtCacheTtl));
+            return signed;
+        }
+
+        return SignVapidJwt(audience, subject, publicKeyBase64Url, privateKeyBase64Url, now.Value);
+    }
+
+    private static string SignVapidJwt(
+        string audience,
+        string subject,
+        string publicKeyBase64Url,
+        string privateKeyBase64Url,
+        DateTimeOffset now)
+    {
         var pubBytes = FromBase64Url(publicKeyBase64Url);
         var privBytes = FromBase64Url(privateKeyBase64Url);
         var parameters = CreateEcParametersFromKeys(pubBytes, privBytes);
 
-        var exp = (now ?? DateTimeOffset.UtcNow).AddHours(12).ToUnixTimeSeconds();
+        var exp = now.AddHours(12).ToUnixTimeSeconds();
         var payloadJson = JsonSerializer.SerializeToUtf8Bytes(new
         {
-            aud = audienceUri.GetLeftPart(UriPartial.Authority),
+            aud = audience,
             exp,
             sub = subject
         });

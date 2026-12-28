@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Net.WebSockets;
+using System.Text;
 using System.Threading.Channels;
 using Aiursoft.AiurObserver;
 using Aiursoft.AiurObserver.WebSocket;
@@ -11,7 +12,7 @@ using Newtonsoft.Json.Serialization;
 
 namespace Aiursoft.Kahla.Services.Push;
 
-public sealed record UserChannelEvent(int? SourceThreadId, string Json);
+public sealed record UserChannelEvent(int? SourceThreadId, ReadOnlyMemory<byte> Utf8Json);
 
 public sealed class KahlaWebSocketSession : IAsyncDisposable
 {
@@ -20,7 +21,7 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
     private readonly KahlaRealtimeHub _hub;
     private readonly ObservableWebSocket _socket;
     private readonly ILogger _logger;
-    private readonly Channel<string> _outbound;
+    private readonly Channel<ReadOnlyMemory<byte>> _outbound;
     private readonly CancellationTokenSource _cts = new();
     private readonly Task _drainTask;
     private int _disposed;
@@ -40,14 +41,14 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
         _socket = socket;
         _logger = logger;
 
-        _outbound = Channel.CreateBounded<string>(new BoundedChannelOptions(MaxOutboundQueueCapacity)
+        _outbound = Channel.CreateBounded<ReadOnlyMemory<byte>>(new BoundedChannelOptions(MaxOutboundQueueCapacity)
         {
             SingleReader = true,
             SingleWriter = false,
             FullMode = BoundedChannelFullMode.DropWrite
         });
 
-        ThreadConsumer = new Consumer<string>(frame =>
+        ThreadConsumer = new Consumer<ReadOnlyMemory<byte>>(frame =>
         {
             EnqueueRaw(frame);
             return Task.CompletedTask;
@@ -57,7 +58,7 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
         {
             if (evt.SourceThreadId == null || evt.SourceThreadId != ActiveThreadId)
             {
-                EnqueueRaw(evt.Json);
+                EnqueueRaw(evt.Utf8Json);
             }
 
             return Task.CompletedTask;
@@ -94,24 +95,24 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
         internal set => Volatile.Write(ref _activeThreadId, value ?? -1);
     }
 
-    internal IConsumer<string> ThreadConsumer { get; }
+    internal IConsumer<ReadOnlyMemory<byte>> ThreadConsumer { get; }
     internal IConsumer<UserChannelEvent> UserConsumer { get; }
     internal ISubscription? ThreadSubscription { get; set; }
     internal ISubscription? UserSubscription { get; set; }
 
     public void SendFrame(WsServerFrame frame)
     {
-        EnqueueRaw(KahlaRealtimeHub.SerializeFrame(frame));
+        EnqueueRaw(KahlaRealtimeHub.SerializeFrameUtf8(frame));
     }
 
-    internal void EnqueueRaw(string json)
+    internal void EnqueueRaw(ReadOnlyMemory<byte> utf8Json)
     {
         if (Volatile.Read(ref _disposed) != 0 || !_socket.Connected)
         {
             return;
         }
 
-        if (!_outbound.Writer.TryWrite(json))
+        if (!_outbound.Writer.TryWrite(utf8Json))
         {
             // Outbound buffer saturated by a stalled client; drop socket so client reconnects cleanly by offset.
             _logger.LogWarning("WebSocket outbound queue saturated for user {UserId}; closing slow connection.", UserId);
@@ -143,7 +144,7 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
                     break;
                 }
 
-                await _socket.Send(frame, _cts.Token);
+                await _socket.SendUtf8(frame, _cts.Token);
             }
         }
         catch (Exception ex) when (ex is WebSocketException or OperationCanceledException or ConnectionAbortedException)
@@ -205,7 +206,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
     {
         public readonly object Lock = new();
         public readonly HashSet<KahlaWebSocketSession> Sessions = [];
-        public readonly AsyncObservable<string> Channel = new();
+        public readonly AsyncObservable<ReadOnlyMemory<byte>> Channel = new();
         public bool Removed;
     }
 
@@ -250,6 +251,9 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
 
     public static string SerializeFrame(WsServerFrame frame) =>
         JsonConvert.SerializeObject(frame, WireJsonSettings);
+
+    public static ReadOnlyMemory<byte> SerializeFrameUtf8(WsServerFrame frame) =>
+        Encoding.UTF8.GetBytes(SerializeFrame(frame));
 
     public (KahlaWebSocketSession Session, bool TransitionedVisibleOnline) RegisterSession(
         string userId,
@@ -370,7 +374,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
 
         var evt = new UserChannelEvent(
             null,
-            SerializeFrame(new WsServerFrame
+            SerializeFrameUtf8(new WsServerFrame
             {
                 Type = WsFrameTypes.Presence,
                 UserId = userId,
@@ -398,14 +402,14 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
             return;
         }
 
-        var json = SerializeFrame(new WsServerFrame
+        var payload = SerializeFrameUtf8(new WsServerFrame
         {
             Type = WsFrameTypes.Typing,
             ThreadId = threadId,
             UserId = userId,
             DisplayName = displayName
         });
-        await bucket.Channel.BroadcastAsync(json);
+        await bucket.Channel.BroadcastAsync(payload);
     }
 
     public async Task BroadcastNewMessagesAsync(
@@ -422,7 +426,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
         }
 
         var last = commits[^1];
-        var messagesJson = SerializeFrame(new WsServerFrame
+        var messagesPayload = SerializeFrameUtf8(new WsServerFrame
         {
             Type = WsFrameTypes.Messages,
             ThreadId = threadId,
@@ -433,7 +437,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
 
         var normalUpdateEvent = new UserChannelEvent(
             threadId,
-            SerializeFrame(new WsServerFrame
+            SerializeFrameUtf8(new WsServerFrame
             {
                 Type = WsFrameTypes.ThreadUpdated,
                 ThreadId = threadId,
@@ -449,7 +453,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
         {
             atMeUpdateEvent = new UserChannelEvent(
                 threadId,
-                SerializeFrame(new WsServerFrame
+                SerializeFrameUtf8(new WsServerFrame
                 {
                     Type = WsFrameTypes.ThreadUpdated,
                     ThreadId = threadId,
@@ -463,7 +467,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
 
         if (_threads.TryGetValue(threadId, out var threadBucket))
         {
-            await threadBucket.Channel.BroadcastAsync(messagesJson);
+            await threadBucket.Channel.BroadcastAsync(messagesPayload);
         }
 
         foreach (var memberId in memberUserIds)
@@ -489,7 +493,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
             return;
         }
 
-        var json = SerializeFrame(new WsServerFrame
+        var payload = SerializeFrameUtf8(new WsServerFrame
         {
             Type = WsFrameTypes.ThreadUpdated,
             ThreadId = threadId,
@@ -499,7 +503,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
             SenderId = lastMessageSenderId,
             AtMe = false
         });
-        await bucket.Channel.BroadcastAsync(new UserChannelEvent(threadId, json));
+        await bucket.Channel.BroadcastAsync(new UserChannelEvent(threadId, payload));
     }
 
     public void DetachUserFromThread(string userId, int threadId)

@@ -1,4 +1,5 @@
 using Aiursoft.Scanner.Abstractions;
+using Microsoft.Extensions.Caching.Memory;
 using SkiaSharp;
 
 namespace Aiursoft.Kahla.Services.FileStorage;
@@ -6,6 +7,7 @@ namespace Aiursoft.Kahla.Services.FileStorage;
 public class ImageProcessingService(
     FeatureFoldersProvider folders,
     StorageService storageService,
+    IMemoryCache memoryCache,
     ILogger<ImageProcessingService> logger,
     FileLockProvider fileLockProvider) : ITransientDependency
 {
@@ -34,16 +36,14 @@ public class ImageProcessingService(
 
     public Task<bool> IsValidImageAsync(string imagePath)
     {
+        FileInfo fileInfo;
         try
         {
-            using var codec = SKCodec.Create(imagePath);
-            if (codec is not null &&
-                codec.Info.Width > 0 &&
-                codec.Info.Height > 0 &&
-                (long)codec.Info.Width * codec.Info.Height <= MaxDecodedImagePixels)
+            fileInfo = new FileInfo(imagePath);
+            if (!fileInfo.Exists || fileInfo.Length <= 0)
             {
-                logger.LogTrace("File with path {ImagePath} is a valid image", imagePath);
-                return Task.FromResult(true);
+                logger.LogWarning("File with path {ImagePath} is not a valid image", imagePath);
+                return Task.FromResult(false);
             }
         }
         catch (Exception e)
@@ -52,8 +52,112 @@ public class ImageProcessingService(
             return Task.FromResult(false);
         }
 
-        logger.LogWarning("File with path {ImagePath} is not a valid image", imagePath);
-        return Task.FromResult(false);
+        var cacheKey = $"img-valid:{Path.GetFullPath(imagePath)}:{fileInfo.LastWriteTimeUtc.Ticks}:{fileInfo.Length}";
+        if (memoryCache.TryGetValue(cacheKey, out bool cachedIsValid))
+        {
+            return Task.FromResult(cachedIsValid);
+        }
+
+        bool isValid;
+        try
+        {
+            using var codec = SKCodec.Create(imagePath);
+            isValid = codec is not null &&
+                      codec.Info.Width > 0 &&
+                      codec.Info.Height > 0 &&
+                      (long)codec.Info.Width * codec.Info.Height <= MaxDecodedImagePixels;
+        }
+        catch (Exception e)
+        {
+            logger.LogWarning(e, "File with path {ImagePath} is not a valid image", imagePath);
+            isValid = false;
+        }
+
+        if (isValid)
+        {
+            logger.LogTrace("File with path {ImagePath} is a valid image", imagePath);
+        }
+        else
+        {
+            logger.LogWarning("File with path {ImagePath} is not a valid image", imagePath);
+        }
+
+        memoryCache.Set(cacheKey, isValid, new MemoryCacheEntryOptions
+        {
+            SlidingExpiration = TimeSpan.FromMinutes(30),
+            AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(6)
+        });
+        return Task.FromResult(isValid);
+    }
+
+    public string? TryGetCachedClearExifPath(string logicalPath, bool isVault, string sourceAbsolute)
+    {
+        var targetAbsolute = ResolveClearExifTargetPath(logicalPath, isVault);
+        return IsFreshCachedDerivedFile(targetAbsolute, sourceAbsolute) ? targetAbsolute : null;
+    }
+
+    public string? TryGetCachedCompressedPath(string logicalPath, int width, int height, bool isVault, string sourceAbsolute)
+    {
+        var targetAbsolute = ResolveCompressedTargetPath(logicalPath, width, height, isVault);
+        return IsFreshCachedDerivedFile(targetAbsolute, sourceAbsolute) ? targetAbsolute : null;
+    }
+
+    private string ResolveClearExifTargetPath(string logicalPath, bool isVault)
+    {
+        var root = folders.GetClearExifFolder();
+        var folderName = isVault ? "Vault" : "Workspace";
+        var targetAbsolute = Path.Combine(root, folderName, logicalPath);
+        return EnsureWithinRoot(root, targetAbsolute);
+    }
+
+    private string ResolveCompressedTargetPath(string logicalPath, int width, int height, bool isVault)
+    {
+        var compressedRoot = folders.GetCompressedFolder();
+        var folderName = isVault ? "Vault" : "Workspace";
+        var dimensionSuffix = BuildDimensionSuffix(width, height);
+
+        // "avatar/2026/01/14/logo.png" -> "avatar/2026/01/14/" + "logo_w100.png"
+        var extension = Path.GetExtension(logicalPath);
+        var fileNameWithoutExt = Path.GetFileNameWithoutExtension(logicalPath);
+        var directoryInStore = Path.GetDirectoryName(logicalPath) ?? string.Empty;
+
+        var newFileName = $"{fileNameWithoutExt}{dimensionSuffix}{extension}";
+        var targetAbsolute = Path.Combine(compressedRoot, folderName, directoryInStore, newFileName);
+        return EnsureWithinRoot(compressedRoot, targetAbsolute);
+    }
+
+    private static string EnsureWithinRoot(string rootPath, string candidatePath)
+    {
+        var fullRoot = Path.GetFullPath(rootPath);
+        if (!fullRoot.EndsWith(Path.DirectorySeparatorChar))
+        {
+            fullRoot += Path.DirectorySeparatorChar;
+        }
+
+        var fullCandidate = Path.GetFullPath(candidatePath);
+        if (!fullCandidate.StartsWith(fullRoot, StringComparison.Ordinal))
+        {
+            throw new ArgumentException("Attempted to access a path outside the image cache root.");
+        }
+
+        return fullCandidate;
+    }
+
+    private static bool IsFreshCachedDerivedFile(string targetAbsolute, string sourceAbsolute)
+    {
+        var targetInfo = new FileInfo(targetAbsolute);
+        if (!targetInfo.Exists || targetInfo.Length <= 0)
+        {
+            return false;
+        }
+
+        var sourceInfo = new FileInfo(sourceAbsolute);
+        if (!sourceInfo.Exists)
+        {
+            return false;
+        }
+
+        return targetInfo.LastWriteTimeUtc >= sourceInfo.LastWriteTimeUtc;
     }
 
     /// <summary>
@@ -66,11 +170,10 @@ public class ImageProcessingService(
         var sourceAbsolute = storageService.GetFilePhysicalPath(logicalPath, isVault);
 
         // 2. Resolve target path (ClearExif/logicalPath)
-        var folderName = isVault ? "Vault" : "Workspace";
-        var targetAbsolute = Path.GetFullPath(Path.Combine(folders.GetClearExifFolder(), folderName, logicalPath));
+        var targetAbsolute = ResolveClearExifTargetPath(logicalPath, isVault);
 
         // 3. Check cache
-        if (File.Exists(targetAbsolute) && FileCanBeRead(targetAbsolute))
+        if (IsFreshCachedDerivedFile(targetAbsolute, sourceAbsolute))
         {
             logger.LogInformation("EXIF-cleared file already exists: {Target}", targetAbsolute);
             return targetAbsolute;
@@ -86,7 +189,7 @@ public class ImageProcessingService(
         try
         {
             // Double check inside lock
-            if (File.Exists(targetAbsolute) && FileCanBeRead(targetAbsolute))
+            if (IsFreshCachedDerivedFile(targetAbsolute, sourceAbsolute))
             {
                 return targetAbsolute;
             }
@@ -161,19 +264,9 @@ public class ImageProcessingService(
         var sourceAbsolute = storageService.GetFilePhysicalPath(logicalPath, isVault);
 
         // Calculate target path in Compressed folder
-        var compressedRoot = folders.GetCompressedFolder();
-        var folderName = isVault ? "Vault" : "Workspace";
-        var dimensionSuffix = BuildDimensionSuffix(width, height);
+        var targetAbsolute = ResolveCompressedTargetPath(logicalPath, width, height, isVault);
 
-        // "avatar/2026/01/14/logo.png" -> "avatar/2026/01/14/" + "logo_w100.png"
-        var extension = Path.GetExtension(logicalPath);
-        var fileNameWithoutExt = Path.GetFileNameWithoutExtension(logicalPath);
-        var directoryInStore = Path.GetDirectoryName(logicalPath) ?? string.Empty;
-
-        var newFileName = $"{fileNameWithoutExt}{dimensionSuffix}{extension}";
-        var targetAbsolute = Path.GetFullPath(Path.Combine(compressedRoot, folderName, directoryInStore, newFileName));
-
-        if (File.Exists(targetAbsolute) && FileCanBeRead(targetAbsolute))
+        if (IsFreshCachedDerivedFile(targetAbsolute, sourceAbsolute))
         {
             logger.LogInformation("Compressed file already exists: {Target}", targetAbsolute);
             return targetAbsolute;
@@ -186,7 +279,7 @@ public class ImageProcessingService(
         await lockOnCreatedFile.WaitAsync();
         try
         {
-            if (File.Exists(targetAbsolute) && FileCanBeRead(targetAbsolute)) return targetAbsolute;
+            if (IsFreshCachedDerivedFile(targetAbsolute, sourceAbsolute)) return targetAbsolute;
 
             await GlobalProcessingGate.WaitAsync();
             try
@@ -430,8 +523,33 @@ public class ImageProcessingService(
         // Fall back to PNG if the requested format encoding fails.
         using var data = image.Encode(format, format == SKEncodedImageFormat.Jpeg ? 90 : 100)
             ?? image.Encode(SKEncodedImageFormat.Png, 100);
-        using var stream = File.OpenWrite(path);
-        data.SaveTo(stream);
+        var tempPath = $"{path}.{Guid.NewGuid():N}.tmp";
+        try
+        {
+            using (var stream = new FileStream(tempPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                data.SaveTo(stream);
+                stream.Flush();
+            }
+
+            File.Move(tempPath, path, overwrite: true);
+        }
+        catch
+        {
+            try
+            {
+                if (File.Exists(tempPath))
+                {
+                    File.Delete(tempPath);
+                }
+            }
+            catch
+            {
+                // Ignore cleanup errors on failed temp writes.
+            }
+
+            throw;
+        }
     }
 
     private async Task WaitTillFileCanBeReadAsync(string path)
