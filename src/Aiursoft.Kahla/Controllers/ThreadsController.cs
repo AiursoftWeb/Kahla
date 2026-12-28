@@ -20,6 +20,7 @@ public class ThreadsController(
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
     ReadIndexWriteBehindService readIndexBuffer,
+    ThreadHeadWriteBehindService threadHeadBuffer,
     KahlaRealtimeHub realtimeHub,
     ChatStorageCleanupService chatStorageCleanup) : Controller
 {
@@ -93,10 +94,10 @@ public class ThreadsController(
                 .Select(g => new { ThreadId = g.Key, Count = g.Count() })
                 .ToDictionaryAsync(x => x.ThreadId, x => x.Count);
 
-        // Metadata-only governance: read cached ArrayDb head only so listing never evicts hot partitions or touches cold files.
+        // Metadata-only governance: resolve from write-behind overlay, hot cache, or SQL columns without touching cold files.
         var items = threads.Select(t =>
         {
-            var head = messageStorage.TryGetCachedThreadHead(t.Id);
+            var head = threadHeadBuffer.TryResolveHeadWithoutDisk(t, messageStorage);
             return new ThreadItemViewModel
             {
                 Id = t.Id,
@@ -143,7 +144,7 @@ public class ThreadsController(
         }
 
         // Metadata-only governance: expose count and last activity timestamp only, never message contents.
-        var head = messageStorage.GetThreadHead(thread.Id);
+        var head = threadHeadBuffer.ResolveThreadHead(thread, messageStorage);
         var relatedReportsCount = await dbContext.Reports
             .AsNoTracking()
             .CountAsync(r => r.TargetThreadId == thread.Id);
@@ -235,6 +236,7 @@ public class ThreadsController(
 
         memberCache.Invalidate(id);
         readIndexBuffer.ClearForThread(id);
+        threadHeadBuffer.ClearForThread(id);
         realtimeHub.RemoveThreadChannel(id);
         await messageStorage.DeleteThreadPartitionAsync(id);
         chatStorageCleanup.DeleteThreadStorageDirectories(id);

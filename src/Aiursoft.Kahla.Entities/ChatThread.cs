@@ -44,6 +44,16 @@ public class ChatThread
 
     public DateTime CreateTime { get; init; } = DateTime.UtcNow;
 
+    public int TotalMessageCount { get; set; }
+
+    [MaxLength(128)]
+    public string? LastMessagePreview { get; set; }
+
+    public DateTime? LastMessageTime { get; set; }
+
+    [MaxLength(64)]
+    public string? LastMessageSenderId { get; set; }
+
     [InverseProperty(nameof(UserThreadRelation.Thread))]
     public ICollection<UserThreadRelation> Members { get; init; } = new List<UserThreadRelation>();
 }

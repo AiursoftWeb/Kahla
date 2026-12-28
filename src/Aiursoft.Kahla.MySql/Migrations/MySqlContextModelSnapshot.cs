@@ -91,6 +91,17 @@ namespace Aiursoft.Kahla.MySql.Migrations
                     b.Property<bool>("IsDirectMessage")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("LastMessagePreview")
+                        .HasMaxLength(128)
+                        .HasColumnType("varchar(128)");
+
+                    b.Property<string>("LastMessageSenderId")
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<DateTime?>("LastMessageTime")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -99,6 +110,9 @@ namespace Aiursoft.Kahla.MySql.Migrations
                     b.Property<string>("OwnerUserId")
                         .HasMaxLength(64)
                         .HasColumnType("varchar(64)");
+
+                    b.Property<int>("TotalMessageCount")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

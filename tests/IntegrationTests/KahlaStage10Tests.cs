@@ -2,12 +2,15 @@ using System.Net;
 using System.Text.RegularExpressions;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.Kahla.Configuration;
+using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.BackgroundJobs;
 using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.Kahla.Services.Messages;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using Newtonsoft.Json;
 using SkiaSharp;
 
@@ -219,6 +222,171 @@ public class KahlaStage10Tests : TestBase
         foreach (var file in targets)
         {
             Assert.IsFalse(File.Exists(file), $"Expected '{file}' to be deleted when dissolving thread.");
+        }
+    }
+
+    [TestMethod]
+    public async Task GetMyThreadsServesColdPartitionMetadataFromSqlWithoutOpeningArrayDbHandles()
+    {
+        var (alice, aliceId) = await CreateUserSessionAsync("s10cold");
+        using (alice)
+        {
+            var group = await ReadProtocolAsync<ThreadDetailResponse>(
+                await alice.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest
+                {
+                    Name = "Cold Meta Guild"
+                }));
+
+            var sendResp = await ReadProtocolAsync<SendMessageResponse>(
+                await alice.PostAsJsonAsync($"/api/messages/{group.Id}", new SendMessagesRequest
+                {
+                    Commits =
+                    [
+                        new PushMessageCommitInput { Content = "First message" },
+                        new PushMessageCommitInput { Content = "Cold-head final preview" }
+                    ]
+                }));
+            Assert.AreEqual(Code.JobDone, sendResp.Code);
+            Assert.AreEqual(2, sendResp.TotalCount);
+
+            var headBuffer = GetService<ThreadHeadWriteBehindService>();
+            await headBuffer.FlushAsync();
+
+            ChatThread persistedThread;
+            using (var scope = Server!.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+                persistedThread = await db.ChatThreads.AsNoTracking().SingleAsync(t => t.Id == group.Id);
+                Assert.AreEqual(2, persistedThread.TotalMessageCount);
+                Assert.AreEqual("Cold-head final preview", persistedThread.LastMessagePreview);
+                Assert.IsNotNull(persistedThread.LastMessageTime);
+                Assert.AreEqual(aliceId, persistedThread.LastMessageSenderId);
+            }
+
+            // Fresh MessageStorageService on same folder has 0 open partitions and empty _headCache.
+            var storageRoot = Path.GetDirectoryName(GetService<MessageStorageService>().StorageDirectory)!;
+            var freshConfig = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string?> { ["Storage:Path"] = storageRoot })
+                .Build();
+            await using var freshStorage = new MessageStorageService(
+                new StorageRootPathProvider(freshConfig),
+                freshConfig,
+                NullLogger<MessageStorageService>.Instance);
+            Assert.AreEqual(0, freshStorage.OpenPartitionsCount);
+
+            // Overlay cleared + freshStorage cold -> ResolveThreadHead must serve SQL metadata with 0 handles opened.
+            headBuffer.ClearForThread(group.Id);
+            var resolved = headBuffer.ResolveThreadHead(persistedThread, freshStorage);
+            Assert.AreEqual(0, freshStorage.OpenPartitionsCount, "SQL-backed ResolveThreadHead must not open cold ArrayDb partitions.");
+            Assert.AreEqual(2, resolved.TotalCount);
+            Assert.IsNotNull(resolved.LastMessage);
+            Assert.AreEqual("Cold-head final preview", resolved.LastMessage.Preview);
+            Assert.AreEqual(aliceId, resolved.LastMessage.SenderId);
+
+            // GET /api/threads also stays consistent with evicted host head cache.
+            GetService<MessageStorageService>().EvictHeadCacheEntry(group.Id);
+            var mine = await ReadProtocolAsync<AiurCollection<ThreadSummaryView>>(await alice.GetAsync("/api/threads"));
+            Assert.IsNotNull(mine.Items);
+            var summary = mine.Items.Single(t => t.Id == group.Id);
+            Assert.AreEqual(2, summary.TotalMessageCount);
+            Assert.AreEqual("Cold-head final preview", summary.LastMessagePreview);
+            Assert.AreEqual(aliceId, summary.LastMessageSenderId);
+
+            // Legacy pre-migration thread (empty SQL metadata, existing .dat file) triggers one-time lazy backfill.
+            using (var scope = Server!.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+                var entity = await db.ChatThreads.SingleAsync(t => t.Id == group.Id);
+                entity.TotalMessageCount = 0;
+                entity.LastMessagePreview = null;
+                entity.LastMessageTime = null;
+                entity.LastMessageSenderId = null;
+                await db.SaveChangesAsync();
+                persistedThread = entity;
+            }
+
+            var backfilled = headBuffer.ResolveThreadHead(persistedThread, freshStorage);
+            Assert.AreEqual(2, backfilled.TotalCount);
+            Assert.AreEqual(1, freshStorage.OpenPartitionsCount, "Legacy backfill should open the cold partition once.");
+            await headBuffer.FlushAsync();
+
+            using (var scope = Server!.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+                var after = await db.ChatThreads.AsNoTracking().SingleAsync(t => t.Id == group.Id);
+                Assert.AreEqual(2, after.TotalMessageCount);
+                Assert.AreEqual("Cold-head final preview", after.LastMessagePreview);
+                Assert.AreEqual(aliceId, after.LastMessageSenderId);
+            }
+        }
+    }
+
+    [TestMethod]
+    public async Task StreamingCleanupSkipsRecentDateFoldersAndCleansUserScopedOrphanAvatarsAndIcons()
+    {
+        var (alice, aliceId) = await CreateUserSessionAsync("s10stream");
+        using (alice)
+        {
+            var group = await ReadProtocolAsync<ThreadDetailResponse>(
+                await alice.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Icon Stream Guild" }));
+
+            var oldUtc = DateTime.UtcNow.AddDays(-2);
+            var recentUtc = DateTime.UtcNow.AddDays(-1);
+            string oldUserAvatar, currentUserAvatar, oldThreadIcon, activeThreadIcon, recentVaultFile;
+
+            using (var scope = Server!.Services.CreateScope())
+            {
+                var folders = scope.ServiceProvider.GetRequiredService<FeatureFoldersProvider>();
+                var workspace = folders.GetWorkspaceFolder();
+                var vault = folders.GetVaultFolder();
+
+                var oldAvatarRel = $"avatar/{aliceId}/old-stream.png";
+                var currentAvatarRel = $"avatar/{aliceId}/current-stream.png";
+                oldUserAvatar = Path.Combine(workspace, oldAvatarRel);
+                currentUserAvatar = Path.Combine(workspace, currentAvatarRel);
+                Directory.CreateDirectory(Path.GetDirectoryName(oldUserAvatar)!);
+                await File.WriteAllBytesAsync(oldUserAvatar, MakePng(SKColors.Gray));
+                await File.WriteAllBytesAsync(currentUserAvatar, MakePng(SKColors.Blue));
+                File.SetLastWriteTimeUtc(oldUserAvatar, oldUtc);
+                File.SetLastWriteTimeUtc(currentUserAvatar, oldUtc);
+
+                var oldIconRel = $"thread-icons/{group.Id}/old-icon.png";
+                var activeIconRel = $"thread-icons/{group.Id}/active-icon.png";
+                oldThreadIcon = Path.Combine(workspace, oldIconRel);
+                activeThreadIcon = Path.Combine(workspace, activeIconRel);
+                Directory.CreateDirectory(Path.GetDirectoryName(oldThreadIcon)!);
+                await File.WriteAllBytesAsync(oldThreadIcon, MakePng(SKColors.Orange));
+                await File.WriteAllBytesAsync(activeThreadIcon, MakePng(SKColors.Green));
+                File.SetLastWriteTimeUtc(oldThreadIcon, oldUtc);
+                File.SetLastWriteTimeUtc(activeThreadIcon, oldUtc);
+
+                var recentRel = $"chat/{group.Id}/{recentUtc:yyyy/MM/dd}/keep.png";
+                recentVaultFile = Path.Combine(vault, recentRel);
+                Directory.CreateDirectory(Path.GetDirectoryName(recentVaultFile)!);
+                await File.WriteAllBytesAsync(recentVaultFile, MakePng(SKColors.Purple));
+                File.SetLastWriteTimeUtc(recentVaultFile, recentUtc);
+
+                var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+                var user = await db.Users.SingleAsync(u => u.Id == aliceId);
+                user.AvatarRelativePath = currentAvatarRel;
+                var thread = await db.ChatThreads.SingleAsync(t => t.Id == group.Id);
+                thread.IconFilePath = activeIconRel;
+                await db.SaveChangesAsync();
+
+                var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+                await settings.UpdateSettingAsync(SettingsMap.ChatAttachmentRetentionDays, "120");
+
+                var avatarJob = ActivatorUtilities.CreateInstance<OrphanAvatarCleanupJob>(scope.ServiceProvider);
+                await avatarJob.ExecuteAsync();
+                var chatJob = ActivatorUtilities.CreateInstance<OrphanChatStorageCleanupJob>(scope.ServiceProvider);
+                await chatJob.ExecuteAsync();
+            }
+
+            Assert.IsFalse(File.Exists(oldUserAvatar), "Old unreferenced user-scoped avatar must be removed.");
+            Assert.IsTrue(File.Exists(currentUserAvatar), "Active user-scoped avatar must be preserved.");
+            Assert.IsFalse(File.Exists(oldThreadIcon), "Old unreferenced thread icon must be removed.");
+            Assert.IsTrue(File.Exists(activeThreadIcon), "Active thread icon must be preserved.");
+            Assert.IsTrue(File.Exists(recentVaultFile), "Recent chat attachment inside skipped date folder must survive.");
         }
     }
 }

@@ -82,6 +82,17 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                     b.Property<bool>("IsDirectMessage")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("LastMessagePreview")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LastMessageSenderId")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("LastMessageTime")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -90,6 +101,9 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                     b.Property<string>("OwnerUserId")
                         .HasMaxLength(64)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("TotalMessageCount")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 

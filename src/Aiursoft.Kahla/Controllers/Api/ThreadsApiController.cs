@@ -36,6 +36,7 @@ public class ThreadsApiController(
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
     ReadIndexWriteBehindService readIndexBuffer,
+    ThreadHeadWriteBehindService threadHeadBuffer,
     KahlaRealtimeHub realtimeHub,
     GlobalSettingsService globalSettingsService) : ControllerBase
 {
@@ -79,7 +80,7 @@ public class ThreadsApiController(
             .Where(r => r.UserId == currentUserId)
             .Include(r => r.Thread)
             .OrderByDescending(r => r.Pinned)
-            .ThenByDescending(r => r.Thread.CreateTime)
+            .ThenByDescending(r => r.Thread.LastMessageTime ?? r.Thread.CreateTime)
             .ToListAsync();
 
         var threadIds = relations.Select(r => r.ThreadId).ToList();
@@ -140,7 +141,7 @@ public class ThreadsApiController(
         {
             var count = memberCounts.GetValueOrDefault(r.ThreadId, 1);
             dmPeers.TryGetValue(r.ThreadId, out var peer);
-            var head = messageStorage.GetThreadHead(r.ThreadId);
+            var head = threadHeadBuffer.ResolveThreadHead(r.Thread, messageStorage);
             var memberAvatars = groupMemberAvatars.TryGetValue(r.ThreadId, out var memberRows)
                 ? mapper.BuildGroupAvatarUrls(r.Thread, r, memberRows, HttpContext)
                 : [];
@@ -208,7 +209,7 @@ public class ThreadsApiController(
             var existingPeerOnline = !targetUser.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(targetUser.Id);
             return this.Protocol(mapper.ToThreadDetail(
                 existing, myRelation, existing.Members.Count, targetUser, HttpContext, "Direct message thread retrieved.",
-                messageStorage.GetThreadHead(existing.Id),
+                threadHeadBuffer.ResolveThreadHead(existing, messageStorage),
                 peerIsOnline: existingPeerOnline));
         }
 
@@ -353,7 +354,7 @@ public class ThreadsApiController(
             : null;
         return this.Protocol(mapper.ToThreadDetail(
             thread, myRelation, memberCount, peer, HttpContext, "Thread details retrieved.",
-            messageStorage.GetThreadHead(thread.Id),
+            threadHeadBuffer.ResolveThreadHead(thread, messageStorage),
             memberAvatars,
             peerIsOnline));
     }
@@ -491,7 +492,7 @@ public class ThreadsApiController(
         var memberAvatars = await LoadGroupCollageAvatarsAsync(thread, myRelation);
         return this.Protocol(mapper.ToThreadDetail(
             thread, myRelation, memberCount, peerUser: null, HttpContext, "Thread updated.",
-            messageStorage.GetThreadHead(thread.Id),
+            threadHeadBuffer.ResolveThreadHead(thread, messageStorage),
             memberAvatars));
     }
 
@@ -740,7 +741,7 @@ public class ThreadsApiController(
         await dbContext.SaveChangesAsync();
         memberCache.Invalidate(thread.Id);
 
-        var head = messageStorage.GetThreadHead(thread.Id);
+        var head = threadHeadBuffer.ResolveThreadHead(thread, messageStorage);
         await realtimeHub.NotifyUserThreadUpdatedAsync(
             currentUserId,
             thread.Id,
@@ -864,6 +865,7 @@ public class ThreadsApiController(
         if (dissolvedByLastMember)
         {
             readIndexBuffer.ClearForThread(threadId);
+            threadHeadBuffer.ClearForThread(threadId);
             realtimeHub.RemoveThreadChannel(threadId);
             await messageStorage.DeleteThreadPartitionAsync(threadId);
             chatStorageCleanup.DeleteThreadStorageDirectories(threadId);
@@ -1039,6 +1041,7 @@ public class ThreadsApiController(
         await dbContext.SaveChangesAsync();
         memberCache.Invalidate(threadId);
         readIndexBuffer.ClearForThread(threadId);
+        threadHeadBuffer.ClearForThread(threadId);
         realtimeHub.RemoveThreadChannel(threadId);
         await messageStorage.DeleteThreadPartitionAsync(threadId);
         chatStorageCleanup.DeleteThreadStorageDirectories(threadId);
