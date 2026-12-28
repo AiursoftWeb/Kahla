@@ -93,7 +93,11 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
 
     public int MaxOpenPartitions { get; }
 
+    public int OpenPartitionsCount => _bucket.OpenPartitionsCount;
+
     public string StorageDirectory => _storageDirectory;
+
+    public void EvictHeadCacheEntry(int threadId) => _headCache.TryRemove(threadId, out _);
 
     public IReadOnlyCollection<int> GetExistingPartitionIds() => _existingPartitions.Keys.ToArray();
 

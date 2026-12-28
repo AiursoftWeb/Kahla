@@ -133,8 +133,47 @@ public partial class ChatStorageCleanupService(
             return 0;
         }
 
+        return CleanupDerivedDirectoryRecursive(scanRoot, areaRoot, sourceRoot, isCompressed, cutoff, isRoot: true);
+    }
+
+    private int CleanupDerivedDirectoryRecursive(
+        string currentDir,
+        string areaRoot,
+        string sourceRoot,
+        bool isCompressed,
+        DateTime cutoff,
+        bool isRoot)
+    {
+        if (!isRoot)
+        {
+            var relativeDir = Path.GetRelativePath(areaRoot, currentDir);
+            var sourceDir = Path.Combine(sourceRoot, relativeDir);
+            if (!Directory.Exists(sourceDir))
+            {
+                try
+                {
+                    if (Directory.GetLastWriteTimeUtc(currentDir) < cutoff && !HasAnyRecentFile(currentDir, cutoff))
+                    {
+                        Directory.Delete(currentDir, recursive: true);
+                        return 1;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    logger.LogDebug(ex, "Skipped orphan derived cache directory {Dir}.", currentDir);
+                }
+
+                return 0;
+            }
+        }
+
         var deleted = 0;
-        foreach (var file in Directory.EnumerateFiles(scanRoot, "*", SearchOption.AllDirectories))
+        foreach (var subDir in Directory.EnumerateDirectories(currentDir))
+        {
+            deleted += CleanupDerivedDirectoryRecursive(subDir, areaRoot, sourceRoot, isCompressed, cutoff, isRoot: false);
+        }
+
+        foreach (var file in Directory.EnumerateFiles(currentDir))
         {
             try
             {
@@ -174,7 +213,11 @@ public partial class ChatStorageCleanupService(
             }
         }
 
-        PruneEmptyDirectories(scanRoot, cutoff);
+        if (!isRoot)
+        {
+            TryDeleteEmptyDirectory(currentDir, cutoff);
+        }
+
         return deleted;
     }
 
@@ -185,22 +228,57 @@ public partial class ChatStorageCleanupService(
             return;
         }
 
-        foreach (var dir in Directory.EnumerateDirectories(root, "*", SearchOption.AllDirectories)
-                     .OrderByDescending(d => d.Length))
+        PruneEmptySubdirectoriesRecursive(root, cutoff, isRoot: true);
+    }
+
+    private void PruneEmptySubdirectoriesRecursive(string directory, DateTime cutoff, bool isRoot)
+    {
+        try
         {
-            try
+            foreach (var subDir in Directory.EnumerateDirectories(directory))
             {
-                if (!Directory.EnumerateFileSystemEntries(dir).Any() &&
-                    Directory.GetLastWriteTimeUtc(dir) < cutoff)
-                {
-                    Directory.Delete(dir);
-                }
-            }
-            catch (Exception ex)
-            {
-                logger.LogDebug(ex, "Skipped pruning directory {Dir}.", dir);
+                PruneEmptySubdirectoriesRecursive(subDir, cutoff, isRoot: false);
             }
         }
+        catch (Exception ex)
+        {
+            logger.LogDebug(ex, "Skipped enumerating directory {Dir}.", directory);
+            return;
+        }
+
+        if (!isRoot)
+        {
+            TryDeleteEmptyDirectory(directory, cutoff);
+        }
+    }
+
+    private void TryDeleteEmptyDirectory(string dir, DateTime cutoff)
+    {
+        try
+        {
+            if (!Directory.EnumerateFileSystemEntries(dir).Any() &&
+                Directory.GetLastWriteTimeUtc(dir) < cutoff)
+            {
+                Directory.Delete(dir);
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogDebug(ex, "Skipped pruning directory {Dir}.", dir);
+        }
+    }
+
+    private static bool HasAnyRecentFile(string directory, DateTime cutoff)
+    {
+        foreach (var file in Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories))
+        {
+            if (File.GetLastWriteTimeUtc(file) >= cutoff)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void DeleteFileSafe(string physicalPath, string label)

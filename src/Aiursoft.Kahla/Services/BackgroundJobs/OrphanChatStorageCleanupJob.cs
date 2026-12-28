@@ -10,8 +10,9 @@ using Microsoft.EntityFrameworkCore;
 namespace Aiursoft.Kahla.Services.BackgroundJobs;
 
 /// <summary>
-/// Reclaims orphaned chat media directories in Vault, expired chat attachments past retention,
-/// orphaned ArrayDb message partitions, unreferenced thread icons, and stale derived image caches.
+/// Streams private chat Vault folders, expired chat attachments past retention, orphaned ArrayDb
+/// message partitions, unreferenced thread icons, and stale derived image caches in bounded batches
+/// so memory and DB load stay constant regardless of total threads or files.
 /// </summary>
 public class OrphanChatStorageCleanupJob(
     TemplateDbContext dbContext,
@@ -21,38 +22,28 @@ public class OrphanChatStorageCleanupJob(
     GlobalSettingsService globalSettingsService,
     ILogger<OrphanChatStorageCleanupJob> logger) : IBackgroundJob
 {
+    private const int BatchSize = 256;
     private static readonly TimeSpan GracePeriod = TimeSpan.FromHours(7);
 
     public string Name => "Orphan Chat Storage Cleanup";
 
     public string Description =>
-        "Scans private chat Vault folders, ArrayDb message partitions, and thread icons to remove " +
-        "files belonging to dissolved threads or replaced thread icons older than 7 hours.";
+        "Streams private chat Vault folders, ArrayDb message partitions, and thread icons in bounded batches " +
+        "to remove files belonging to dissolved threads or replaced thread icons older than 7 hours.";
 
     public async Task ExecuteAsync()
     {
         logger.LogInformation("OrphanChatStorageCleanupJob started.");
 
-        var activeThreads = await dbContext.ChatThreads
-            .AsNoTracking()
-            .Select(t => new { t.Id, t.IconFilePath })
-            .ToListAsync();
-
-        var activeThreadIds = activeThreads.Select(t => t.Id).ToHashSet();
-        var referencedIcons = activeThreads
-            .Select(t => t.IconFilePath)
-            .ToHashSet(StringComparer.Ordinal);
-        referencedIcons.Add(KahlaConsts.DefaultAvatarPath);
-
         var cutoff = DateTime.UtcNow - GracePeriod;
 
-        var deletedVaultDirs = CleanupOrphanVaultChatFolders(activeThreadIds, cutoff);
+        var deletedVaultDirs = await CleanupOrphanVaultChatFoldersAsync(cutoff);
         var retentionDays = Math.Max(0, await globalSettingsService.GetIntSettingAsync(SettingsMap.ChatAttachmentRetentionDays));
         var expiredAttachments = retentionDays > 0
             ? CleanupExpiredChatAttachments(retentionDays)
             : 0;
-        var deletedPartitions = await CleanupOrphanArrayDbPartitionsAsync(activeThreadIds, cutoff);
-        var deletedIcons = CleanupOrphanThreadIcons(referencedIcons, cutoff);
+        var deletedPartitions = await CleanupOrphanArrayDbPartitionsAsync(cutoff);
+        var deletedIcons = await CleanupOrphanThreadIconsAsync(cutoff);
         var deletedDerived =
             chatStorageCleanup.CleanupOrphanDerivedCaches("Vault", "chat", cutoff) +
             chatStorageCleanup.CleanupOrphanDerivedCaches("Workspace", "thread-icons", cutoff);
@@ -67,7 +58,7 @@ public class OrphanChatStorageCleanupJob(
             deletedDerived);
     }
 
-    private int CleanupOrphanVaultChatFolders(HashSet<int> activeThreadIds, DateTime cutoff)
+    private async Task<int> CleanupOrphanVaultChatFoldersAsync(DateTime cutoff)
     {
         var chatVaultRoot = Path.Combine(folders.GetVaultFolder(), "chat");
         if (!Directory.Exists(chatVaultRoot))
@@ -75,16 +66,48 @@ public class OrphanChatStorageCleanupJob(
             return 0;
         }
 
+        var batch = new List<(int ThreadId, string ThreadDir)>(BatchSize);
         var deleted = 0;
+
         foreach (var threadDir in Directory.EnumerateDirectories(chatVaultRoot))
         {
             var dirName = Path.GetFileName(threadDir);
-            if (!int.TryParse(dirName, out var threadId) || activeThreadIds.Contains(threadId))
+            if (!int.TryParse(dirName, out var threadId))
             {
                 continue;
             }
 
-            if (HasAnyRecentEntry(threadDir, cutoff))
+            batch.Add((threadId, threadDir));
+            if (batch.Count >= BatchSize)
+            {
+                deleted += await DeleteOrphanVaultBatchAsync(batch, cutoff);
+                batch.Clear();
+                await Task.Yield();
+            }
+        }
+
+        if (batch.Count > 0)
+        {
+            deleted += await DeleteOrphanVaultBatchAsync(batch, cutoff);
+            batch.Clear();
+        }
+
+        return deleted;
+    }
+
+    private async Task<int> DeleteOrphanVaultBatchAsync(List<(int ThreadId, string ThreadDir)> batch, DateTime cutoff)
+    {
+        var ids = batch.Select(x => x.ThreadId).Distinct().ToList();
+        var existingIds = (await dbContext.ChatThreads
+            .AsNoTracking()
+            .Where(t => ids.Contains(t.Id))
+            .Select(t => t.Id)
+            .ToListAsync()).ToHashSet();
+
+        var deleted = 0;
+        foreach (var (threadId, threadDir) in batch)
+        {
+            if (existingIds.Contains(threadId) || HasAnyRecentEntry(threadDir, cutoff))
             {
                 continue;
             }
@@ -104,40 +127,51 @@ public class OrphanChatStorageCleanupJob(
         return deleted;
     }
 
-    private async Task<int> CleanupOrphanArrayDbPartitionsAsync(HashSet<int> activeThreadIds, DateTime cutoff)
+    private async Task<int> CleanupOrphanArrayDbPartitionsAsync(DateTime cutoff)
     {
         var deleted = 0;
-        foreach (var threadId in messageStorage.GetExistingPartitionIds())
+        foreach (var chunk in messageStorage.GetExistingPartitionIds().Chunk(BatchSize))
         {
-            if (activeThreadIds.Contains(threadId))
+            var existingIds = (await dbContext.ChatThreads
+                .AsNoTracking()
+                .Where(t => chunk.Contains(t.Id))
+                .Select(t => t.Id)
+                .ToListAsync()).ToHashSet();
+
+            foreach (var threadId in chunk)
             {
-                continue;
+                if (existingIds.Contains(threadId))
+                {
+                    continue;
+                }
+
+                var structureFile = Path.Combine(
+                    messageStorage.StorageDirectory,
+                    $"{MessageStorageService.DatabaseName}_{threadId}_structure.dat");
+                if (File.Exists(structureFile) && File.GetLastWriteTimeUtc(structureFile) >= cutoff)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    await messageStorage.DeleteThreadPartitionAsync(threadId);
+                    deleted++;
+                    logger.LogInformation("OrphanChatStorageCleanupJob: deleted orphan ArrayDb partition for thread {ThreadId}.", threadId);
+                }
+                catch (Exception ex)
+                {
+                    logger.LogWarning(ex, "OrphanChatStorageCleanupJob: failed to delete orphan ArrayDb partition {ThreadId}.", threadId);
+                }
             }
 
-            var structureFile = Path.Combine(
-                messageStorage.StorageDirectory,
-                $"{MessageStorageService.DatabaseName}_{threadId}_structure.dat");
-            if (File.Exists(structureFile) && File.GetLastWriteTimeUtc(structureFile) >= cutoff)
-            {
-                continue;
-            }
-
-            try
-            {
-                await messageStorage.DeleteThreadPartitionAsync(threadId);
-                deleted++;
-                logger.LogInformation("OrphanChatStorageCleanupJob: deleted orphan ArrayDb partition for thread {ThreadId}.", threadId);
-            }
-            catch (Exception ex)
-            {
-                logger.LogWarning(ex, "OrphanChatStorageCleanupJob: failed to delete orphan ArrayDb partition {ThreadId}.", threadId);
-            }
+            await Task.Yield();
         }
 
         return deleted;
     }
 
-    private int CleanupOrphanThreadIcons(HashSet<string> referencedIcons, DateTime cutoff)
+    private async Task<int> CleanupOrphanThreadIconsAsync(DateTime cutoff)
     {
         var workspace = folders.GetWorkspaceFolder();
         var iconsRoot = Path.Combine(workspace, "thread-icons");
@@ -146,11 +180,13 @@ public class OrphanChatStorageCleanupJob(
             return 0;
         }
 
+        var batch = new List<(string PhysicalPath, string RelativePath, int? ScopedThreadId)>(BatchSize);
         var deleted = 0;
+
         foreach (var file in Directory.EnumerateFiles(iconsRoot, "*", SearchOption.AllDirectories))
         {
             var relativePath = Path.GetRelativePath(workspace, file).Replace('\\', '/');
-            if (referencedIcons.Contains(relativePath))
+            if (string.Equals(relativePath, KahlaConsts.DefaultAvatarPath, StringComparison.Ordinal))
             {
                 continue;
             }
@@ -161,8 +197,90 @@ public class OrphanChatStorageCleanupJob(
                 {
                     continue;
                 }
+            }
+            catch (Exception ex)
+            {
+                logger.LogDebug(ex, "OrphanChatStorageCleanupJob: skipped stat for thread icon '{RelativePath}'.", relativePath);
+                continue;
+            }
 
-                File.Delete(file);
+            var segments = relativePath.Split('/');
+            int? scopedThreadId = segments.Length == 3 &&
+                                  string.Equals(segments[0], "thread-icons", StringComparison.Ordinal) &&
+                                  int.TryParse(segments[1], out var parsedId)
+                ? parsedId
+                : null;
+            batch.Add((file, relativePath, scopedThreadId));
+
+            if (batch.Count >= BatchSize)
+            {
+                deleted += await DeleteOrphanIconBatchAsync(batch);
+                batch.Clear();
+                await Task.Yield();
+            }
+        }
+
+        if (batch.Count > 0)
+        {
+            deleted += await DeleteOrphanIconBatchAsync(batch);
+            batch.Clear();
+        }
+
+        chatStorageCleanup.PruneEmptyDirectories(iconsRoot, cutoff);
+        return deleted;
+    }
+
+    private async Task<int> DeleteOrphanIconBatchAsync(List<(string PhysicalPath, string RelativePath, int? ScopedThreadId)> batch)
+    {
+        var threadIds = batch
+            .Where(x => x.ScopedThreadId.HasValue)
+            .Select(x => x.ScopedThreadId!.Value)
+            .Distinct()
+            .ToList();
+        var flatPaths = batch
+            .Where(x => !x.ScopedThreadId.HasValue)
+            .Select(x => x.RelativePath)
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        var referencedIcons = new HashSet<string>(StringComparer.Ordinal);
+        if (threadIds.Count > 0)
+        {
+            var scopedRefs = await dbContext.ChatThreads
+                .AsNoTracking()
+                .Where(t => threadIds.Contains(t.Id))
+                .Select(t => t.IconFilePath)
+                .ToListAsync();
+            foreach (var r in scopedRefs)
+            {
+                referencedIcons.Add(r);
+            }
+        }
+
+        if (flatPaths.Count > 0)
+        {
+            var flatRefs = await dbContext.ChatThreads
+                .AsNoTracking()
+                .Where(t => flatPaths.Contains(t.IconFilePath))
+                .Select(t => t.IconFilePath)
+                .ToListAsync();
+            foreach (var r in flatRefs)
+            {
+                referencedIcons.Add(r);
+            }
+        }
+
+        var deleted = 0;
+        foreach (var (physicalPath, relativePath, _) in batch)
+        {
+            if (referencedIcons.Contains(relativePath))
+            {
+                continue;
+            }
+
+            try
+            {
+                File.Delete(physicalPath);
                 chatStorageCleanup.DeleteDerivedImageCachesForFile(relativePath, isVault: false);
                 deleted++;
                 logger.LogInformation("OrphanChatStorageCleanupJob: deleted orphan thread icon '{RelativePath}'.", relativePath);
@@ -170,23 +288,6 @@ public class OrphanChatStorageCleanupJob(
             catch (Exception ex)
             {
                 logger.LogWarning(ex, "OrphanChatStorageCleanupJob: failed to delete orphan thread icon '{RelativePath}'.", relativePath);
-            }
-        }
-
-        // Prune empty thread-icon subdirectories
-        foreach (var dir in Directory.EnumerateDirectories(iconsRoot))
-        {
-            try
-            {
-                if (!Directory.EnumerateFileSystemEntries(dir).Any() &&
-                    Directory.GetLastWriteTimeUtc(dir) < cutoff)
-                {
-                    Directory.Delete(dir);
-                }
-            }
-            catch (Exception ex)
-            {
-                logger.LogDebug(ex, "OrphanChatStorageCleanupJob: skipped pruning directory {Dir}.", dir);
             }
         }
 
@@ -217,11 +318,23 @@ public class OrphanChatStorageCleanupJob(
             foreach (var entry in Directory.EnumerateDirectories(threadDir))
             {
                 var yearName = Path.GetFileName(entry);
-                if (yearName.Length == 4 && int.TryParse(yearName, out _))
+                if (yearName.Length == 4 && int.TryParse(yearName, out var year))
                 {
+                    if (year > retentionCutoff.Year)
+                    {
+                        continue;
+                    }
+
                     foreach (var monthDir in Directory.EnumerateDirectories(entry))
                     {
                         var monthName = Path.GetFileName(monthDir);
+                        if (int.TryParse(monthName, out var month) &&
+                            year == retentionCutoff.Year &&
+                            month > retentionCutoff.Month)
+                        {
+                            continue;
+                        }
+
                         foreach (var dayDir in Directory.EnumerateDirectories(monthDir))
                         {
                             var dayName = Path.GetFileName(dayDir);
@@ -230,25 +343,32 @@ public class OrphanChatStorageCleanupJob(
                                     "yyyy-MM-dd",
                                     CultureInfo.InvariantCulture,
                                     DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
-                                    out var dayStartUtc) &&
-                                dayStartUtc.AddDays(1) < retentionCutoff &&
-                                !HasAnyRecentEntry(dayDir, retentionCutoff))
+                                    out var dayStartUtc))
                             {
-                                try
+                                if (dayStartUtc > retentionCutoff)
                                 {
-                                    Directory.Delete(dayDir, recursive: true);
-                                    chatStorageCleanup.DeleteDerivedVaultSubdirectory($"chat/{threadId}/{yearName}/{monthName}/{dayName}");
-                                    deleted++;
+                                    continue;
                                 }
-                                catch (Exception ex)
+
+                                if (dayStartUtc.AddDays(1) < retentionCutoff &&
+                                    !HasAnyRecentEntry(dayDir, retentionCutoff))
                                 {
-                                    logger.LogWarning(ex, "Failed to delete expired Vault day directory chat/{ThreadId}/{Y}/{M}/{D}.", threadId, yearName, monthName, dayName);
+                                    try
+                                    {
+                                        Directory.Delete(dayDir, recursive: true);
+                                        chatStorageCleanup.DeleteDerivedVaultSubdirectory($"chat/{threadId}/{yearName}/{monthName}/{dayName}");
+                                        deleted++;
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        logger.LogWarning(ex, "Failed to delete expired Vault day directory chat/{ThreadId}/{Y}/{M}/{D}.", threadId, yearName, monthName, dayName);
+                                    }
+
+                                    continue;
                                 }
                             }
-                            else
-                            {
-                                deleted += DeleteExpiredFilesIndividually(dayDir, vaultRoot, retentionCutoff);
-                            }
+
+                            deleted += DeleteExpiredFilesIndividually(dayDir, vaultRoot, retentionCutoff);
                         }
                     }
                 }

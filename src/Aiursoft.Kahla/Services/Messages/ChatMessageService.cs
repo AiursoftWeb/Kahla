@@ -50,6 +50,7 @@ public class ChatMessageService(
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
     ReadIndexWriteBehindService readIndexBuffer,
+    ThreadHeadWriteBehindService threadHeadBuffer,
     PushDeviceRegistryService pushDeviceRegistry,
     KahlaRealtimeHub realtimeHub,
     StorageService storageService,
@@ -323,6 +324,13 @@ public class ChatMessageService(
 
         if (newlyAppendedCommits.Count > 0)
         {
+            var lastCommit = newlyAppendedCommits[^1];
+            threadHeadBuffer.RecordHead(
+                threadId,
+                new ThreadHeadInfo(
+                    appendResult.TotalCount,
+                    new MessageHeadSnapshot(lastCommit.Preview, lastCommit.SendTime, currentUserId)));
+
             await realtimeHub.BroadcastNewMessagesAsync(
                 threadId,
                 memberUserIds,
