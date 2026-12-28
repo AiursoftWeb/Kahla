@@ -18,6 +18,7 @@ namespace Aiursoft.Kahla.Controllers;
 public class ThreadsController(
     TemplateDbContext dbContext,
     MessageStorageService messageStorage,
+    ThreadMemberCacheService memberCache,
     KahlaRealtimeHub realtimeHub,
     ChatStorageCleanupService chatStorageCleanup) : Controller
 {
@@ -217,6 +218,7 @@ public class ThreadsController(
         dbContext.ChatThreads.Remove(thread);
         await dbContext.SaveChangesAsync();
 
+        memberCache.Invalidate(id);
         realtimeHub.RemoveThreadChannel(id);
         await messageStorage.DeleteThreadPartitionAsync(id);
         chatStorageCleanup.DeleteThreadStorageDirectories(id);

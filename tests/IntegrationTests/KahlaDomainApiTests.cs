@@ -187,6 +187,13 @@ public class KahlaDomainApiTests : TestBase
         await bobWs.ConnectAsync(new Uri($"ws://localhost:{Http.BaseAddress!.Port}/api/ws"), wsCts.Token);
         try
         {
+            var pingBytes = System.Text.Encoding.UTF8.GetBytes("{\"type\":\"ping\"}");
+            await bobWs.SendAsync(pingBytes, System.Net.WebSockets.WebSocketMessageType.Text, true, wsCts.Token);
+            var pongBuffer = new byte[1024];
+            var pongResult = await bobWs.ReceiveAsync(pongBuffer, wsCts.Token);
+            Assert.AreEqual(System.Net.WebSockets.WebSocketMessageType.Text, pongResult.MessageType);
+            StringAssert.Contains(System.Text.Encoding.UTF8.GetString(pongBuffer, 0, pongResult.Count), "pong");
+
             var contactsOnline = await ReadProtocolAsync<AiurCollection<ContactView>>(await alice.Client.GetAsync("/api/contacts"));
             Assert.IsNotNull(contactsOnline.Items);
             Assert.AreEqual(true, contactsOnline.Items.Single(c => c.User.Id == bob.UserId).User.IsOnline);

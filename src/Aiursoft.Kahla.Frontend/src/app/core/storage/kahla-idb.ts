@@ -74,9 +74,11 @@ export class KahlaIndexedDbService {
   }
 
   async setMeta<T>(key: string, value: T): Promise<void> {
-    this.memMeta.set(key, value);
     const db = await this.open();
-    if (!db) return;
+    if (!db) {
+      this.memMeta.set(key, value);
+      return;
+    }
     await new Promise<void>((resolve) => {
       const tx = db.transaction(STORE_META, 'readwrite');
       tx.objectStore(STORE_META).put({ key, value });
@@ -99,12 +101,14 @@ export class KahlaIndexedDbService {
   }
 
   async replaceThreads(threads: ThreadSummary[]): Promise<void> {
-    this.memThreads.clear();
-    for (const t of threads) {
-      this.memThreads.set(t.id, t);
-    }
     const db = await this.open();
-    if (!db) return;
+    if (!db) {
+      this.memThreads.clear();
+      for (const t of threads) {
+        this.memThreads.set(t.id, t);
+      }
+      return;
+    }
     await new Promise<void>((resolve) => {
       const tx = db.transaction(STORE_THREADS, 'readwrite');
       const store = tx.objectStore(STORE_THREADS);
@@ -118,9 +122,11 @@ export class KahlaIndexedDbService {
   }
 
   async putThread(thread: ThreadSummary): Promise<void> {
-    this.memThreads.set(thread.id, thread);
     const db = await this.open();
-    if (!db) return;
+    if (!db) {
+      this.memThreads.set(thread.id, thread);
+      return;
+    }
     await new Promise<void>((resolve) => {
       const tx = db.transaction(STORE_THREADS, 'readwrite');
       tx.objectStore(STORE_THREADS).put(thread);
@@ -130,16 +136,17 @@ export class KahlaIndexedDbService {
   }
 
   async deleteThreadData(threadId: number): Promise<void> {
-    this.memThreads.delete(threadId);
-    this.memMessages.delete(threadId);
-    for (const [id, item] of this.memOutbox.entries()) {
-      if (item.threadId === threadId) {
-        this.memOutbox.delete(id);
-      }
-    }
-
     const db = await this.open();
-    if (!db) return;
+    if (!db) {
+      this.memThreads.delete(threadId);
+      this.memMessages.delete(threadId);
+      for (const [id, item] of this.memOutbox.entries()) {
+        if (item.threadId === threadId) {
+          this.memOutbox.delete(id);
+        }
+      }
+      return;
+    }
     await new Promise<void>((resolve) => {
       const tx = db.transaction([STORE_THREADS, STORE_MESSAGES, STORE_OUTBOX], 'readwrite');
       tx.objectStore(STORE_THREADS).delete(threadId);
@@ -163,17 +170,18 @@ export class KahlaIndexedDbService {
   async putMessagesBatch(commits: ChatMessageCommit[]): Promise<void> {
     if (commits.length === 0) return;
 
-    for (const c of commits) {
-      let bucket = this.memMessages.get(c.threadId);
-      if (!bucket) {
-        bucket = new Map();
-        this.memMessages.set(c.threadId, bucket);
-      }
-      bucket.set(c.offset, c);
-    }
-
     const db = await this.open();
-    if (!db) return;
+    if (!db) {
+      for (const c of commits) {
+        let bucket = this.memMessages.get(c.threadId);
+        if (!bucket) {
+          bucket = new Map();
+          this.memMessages.set(c.threadId, bucket);
+        }
+        bucket.set(c.offset, c);
+      }
+      return;
+    }
 
     await new Promise<void>((resolve) => {
       const tx = db.transaction(STORE_MESSAGES, 'readwrite');
@@ -347,9 +355,11 @@ export class KahlaIndexedDbService {
   }
 
   async putOutboxItem(item: OutboxCommit): Promise<void> {
-    this.memOutbox.set(item.id, item);
     const db = await this.open();
-    if (!db) return;
+    if (!db) {
+      this.memOutbox.set(item.id, item);
+      return;
+    }
     await new Promise<void>((resolve) => {
       const tx = db.transaction(STORE_OUTBOX, 'readwrite');
       tx.objectStore(STORE_OUTBOX).put(item);
@@ -360,11 +370,13 @@ export class KahlaIndexedDbService {
 
   async deleteOutboxItems(ids: string[]): Promise<void> {
     if (ids.length === 0) return;
-    for (const id of ids) {
-      this.memOutbox.delete(id);
-    }
     const db = await this.open();
-    if (!db) return;
+    if (!db) {
+      for (const id of ids) {
+        this.memOutbox.delete(id);
+      }
+      return;
+    }
     await new Promise<void>((resolve) => {
       const tx = db.transaction(STORE_OUTBOX, 'readwrite');
       const store = tx.objectStore(STORE_OUTBOX);

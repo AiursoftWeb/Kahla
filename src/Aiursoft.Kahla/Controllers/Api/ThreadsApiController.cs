@@ -34,9 +34,41 @@ public class ThreadsApiController(
     ChatStorageCleanupService chatStorageCleanup,
     SoftInviteTokenService softInviteTokens,
     MessageStorageService messageStorage,
+    ThreadMemberCacheService memberCache,
     KahlaRealtimeHub realtimeHub,
     GlobalSettingsService globalSettingsService) : ControllerBase
 {
+    private async Task<IReadOnlyList<string>> LoadGroupCollageAvatarsAsync(
+        ChatThread thread,
+        UserThreadRelation myRelation)
+    {
+        if (thread.IsDirectMessage || KahlaApiMapper.HasCustomGroupIcon(thread))
+        {
+            return [];
+        }
+
+        var isAdminOrOwner = myRelation.UserThreadRole == UserThreadRole.Admin || thread.OwnerUserId == myRelation.UserId;
+        if (!thread.AllowMembersEnlistAllMembers && !isAdminOrOwner)
+        {
+            return [];
+        }
+
+        var topMembers = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .Where(r => r.ThreadId == thread.Id)
+            .OrderByDescending(m => m.UserId == thread.OwnerUserId)
+            .ThenBy(m => m.JoinTime)
+            .ThenBy(m => m.UserId)
+            .Take(9)
+            .Select(m => new { m.UserId, m.JoinTime, m.User.AvatarRelativePath })
+            .ToListAsync();
+
+        return mapper.BuildGroupAvatarUrls(
+            thread,
+            myRelation,
+            topMembers.Select(m => (m.UserId, m.JoinTime, m.AvatarRelativePath)),
+            HttpContext);
+    }
     [HttpGet]
     public async Task<IActionResult> Mine()
     {
@@ -169,6 +201,7 @@ public class ThreadsApiController(
                 };
                 dbContext.UserThreadRelations.Add(myRelation);
                 await dbContext.SaveChangesAsync();
+                memberCache.Invalidate(existing.Id);
             }
 
             var existingPeerOnline = !targetUser.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(targetUser.Id);
@@ -218,6 +251,7 @@ public class ThreadsApiController(
         };
         dbContext.UserThreadRelations.AddRange(myNewRelation, targetRelation);
         await dbContext.SaveChangesAsync();
+        memberCache.Invalidate(thread.Id);
 
         var newPeerOnline = !targetUser.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(targetUser.Id);
         return this.Protocol(mapper.ToThreadDetail(
@@ -264,6 +298,7 @@ public class ThreadsApiController(
         };
         dbContext.UserThreadRelations.Add(ownerRelation);
         await dbContext.SaveChangesAsync();
+        memberCache.Invalidate(thread.Id);
 
         var ownerAvatar = await dbContext.Users
             .AsNoTracking()
@@ -287,69 +322,86 @@ public class ThreadsApiController(
         var currentUserId = userManager.GetUserId(User)!;
         var thread = await dbContext.ChatThreads
             .AsNoTracking()
-            .Include(t => t.Members)
-            .ThenInclude(m => m.User)
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
             return this.Protocol(Code.NotFound, "Thread not found.");
         }
 
-        var myRelation = thread.Members.FirstOrDefault(m => m.UserId == currentUserId);
+        var myRelation = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
         if (myRelation == null)
         {
             return this.Protocol(Code.Unauthorized, "You are not a member of this thread.");
         }
 
+        var memberCount = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .CountAsync(r => r.ThreadId == threadId);
         var peer = thread.IsDirectMessage
-            ? thread.Members.FirstOrDefault(m => m.UserId != currentUserId)?.User
+            ? await dbContext.UserThreadRelations
+                .AsNoTracking()
+                .Where(r => r.ThreadId == threadId && r.UserId != currentUserId)
+                .Select(r => r.User)
+                .FirstOrDefaultAsync()
             : null;
-        var memberAvatars = mapper.BuildGroupAvatarUrls(
-            thread,
-            myRelation,
-            thread.Members.Select(m => (m.UserId, m.JoinTime, m.User.AvatarRelativePath)),
-            HttpContext);
+        var memberAvatars = await LoadGroupCollageAvatarsAsync(thread, myRelation);
         bool? peerIsOnline = peer != null
             ? !peer.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(peer.Id)
             : null;
         return this.Protocol(mapper.ToThreadDetail(
-            thread, myRelation, thread.Members.Count, peer, HttpContext, "Thread details retrieved.",
+            thread, myRelation, memberCount, peer, HttpContext, "Thread details retrieved.",
             messageStorage.GetThreadHead(thread.Id),
             memberAvatars,
             peerIsOnline));
     }
 
     [HttpGet("{threadId:int}/members")]
-    public async Task<IActionResult> Members([FromRoute] int threadId)
+    public async Task<IActionResult> Members(
+        [FromRoute] int threadId,
+        [FromQuery] int skip = 0,
+        [FromQuery] int take = 100)
     {
         var currentUserId = userManager.GetUserId(User)!;
         var thread = await dbContext.ChatThreads
             .AsNoTracking()
-            .Include(t => t.Members)
-            .ThenInclude(m => m.User)
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
             return this.Protocol(Code.NotFound, "Thread not found.");
         }
 
-        var myRelation = thread.Members.FirstOrDefault(m => m.UserId == currentUserId);
+        var myRelation = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
         if (myRelation == null)
         {
             return this.Protocol(Code.Unauthorized, "You are not a member of this thread.");
         }
 
+        var clampedSkip = Math.Max(0, skip);
+        var clampedTake = Math.Clamp(take, 1, 200);
         var isAdminOrOwner = myRelation.UserThreadRole == UserThreadRole.Admin || thread.OwnerUserId == currentUserId;
-        IEnumerable<UserThreadRelation> visibleRelations = thread.Members;
+        var query = dbContext.UserThreadRelations
+            .AsNoTracking()
+            .Where(r => r.ThreadId == threadId);
         if (!thread.AllowMembersEnlistAllMembers && !isAdminOrOwner)
         {
-            visibleRelations = thread.Members.Where(m => m.UserId == currentUserId || m.UserId == thread.OwnerUserId);
+            query = query.Where(m => m.UserId == currentUserId || m.UserId == thread.OwnerUserId);
         }
 
-        var members = visibleRelations
+        var memberRows = await query
             .OrderByDescending(m => m.UserId == thread.OwnerUserId)
             .ThenBy(m => m.UserThreadRole)
             .ThenBy(m => m.JoinTime)
+            .ThenBy(m => m.UserId)
+            .Skip(clampedSkip)
+            .Take(clampedTake)
+            .Include(m => m.User)
+            .ToListAsync();
+
+        var members = memberRows
             .Select(m => new ThreadMemberView
             {
                 User = mapper.ToPublicUser(m.User, HttpContext),
@@ -372,8 +424,6 @@ public class ThreadsApiController(
     {
         var currentUserId = userManager.GetUserId(User)!;
         var thread = await dbContext.ChatThreads
-            .Include(t => t.Members)
-            .ThenInclude(m => m.User)
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
@@ -385,7 +435,9 @@ public class ThreadsApiController(
             return this.Protocol(Code.InvalidInput, "Direct message threads cannot be edited.");
         }
 
-        var myRelation = thread.Members.FirstOrDefault(m => m.UserId == currentUserId);
+        var myRelation = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
         if (myRelation == null || (myRelation.UserThreadRole != UserThreadRole.Admin && thread.OwnerUserId != currentUserId))
         {
             return this.Protocol(Code.Unauthorized, "Only thread administrators can update thread settings.");
@@ -432,13 +484,12 @@ public class ThreadsApiController(
             thread.AllowMembersEnlistAllMembers = request.AllowMembersEnlistAllMembers.Value;
 
         await dbContext.SaveChangesAsync();
-        var memberAvatars = mapper.BuildGroupAvatarUrls(
-            thread,
-            myRelation,
-            thread.Members.Select(m => (m.UserId, m.JoinTime, m.User.AvatarRelativePath)),
-            HttpContext);
+        var memberCount = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .CountAsync(r => r.ThreadId == threadId);
+        var memberAvatars = await LoadGroupCollageAvatarsAsync(thread, myRelation);
         return this.Protocol(mapper.ToThreadDetail(
-            thread, myRelation, thread.Members.Count, peerUser: null, HttpContext, "Thread updated.",
+            thread, myRelation, memberCount, peerUser: null, HttpContext, "Thread updated.",
             messageStorage.GetThreadHead(thread.Id),
             memberAvatars));
     }
@@ -462,6 +513,11 @@ public class ThreadsApiController(
         }
 
         await dbContext.SaveChangesAsync();
+        if (request.Muted.HasValue)
+        {
+            memberCache.Invalidate(threadId);
+        }
+
         return this.Protocol(Code.JobDone, "Updated thread state.");
     }
 
@@ -470,8 +526,7 @@ public class ThreadsApiController(
     {
         var currentUserId = userManager.GetUserId(User)!;
         var thread = await dbContext.ChatThreads
-            .Include(t => t.Members)
-            .ThenInclude(m => m.User)
+            .AsNoTracking()
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
@@ -483,7 +538,10 @@ public class ThreadsApiController(
             return this.Protocol(Code.Unauthorized, "This thread does not allow direct joining without an invitation.");
         }
 
-        if (thread.Members.Any(m => m.UserId == currentUserId))
+        var alreadyMember = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .AnyAsync(r => r.ThreadId == thread.Id && r.UserId == currentUserId);
+        if (alreadyMember)
         {
             return this.Protocol(Code.NoActionTaken, "You are already a member of this thread.");
         }
@@ -495,6 +553,7 @@ public class ThreadsApiController(
             UserThreadRole = UserThreadRole.Member
         });
         await dbContext.SaveChangesAsync();
+        memberCache.Invalidate(thread.Id);
         return this.Protocol(Code.JobDone, "Successfully joined thread.");
     }
 
@@ -512,7 +571,6 @@ public class ThreadsApiController(
 
         var thread = await dbContext.ChatThreads
             .AsNoTracking()
-            .Include(t => t.Members)
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
@@ -524,7 +582,9 @@ public class ThreadsApiController(
             return this.Protocol(Code.InvalidInput, "Cannot issue soft invites for a direct message thread.");
         }
 
-        var myRelation = thread.Members.FirstOrDefault(m => m.UserId == currentUserId);
+        var myRelation = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
         if (myRelation == null)
         {
             return this.Protocol(Code.Unauthorized, "You are not a member of this thread.");
@@ -542,7 +602,10 @@ public class ThreadsApiController(
             return this.Protocol(Code.NotFound, "Target user not found.");
         }
 
-        if (thread.Members.Any(m => m.UserId == invitedUserId))
+        var targetAlreadyMember = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .AnyAsync(r => r.ThreadId == threadId && r.UserId == invitedUserId);
+        if (targetAlreadyMember)
         {
             return this.Protocol(Code.Conflict, "User is already a member of this thread.");
         }
@@ -565,6 +628,9 @@ public class ThreadsApiController(
             .Where(u => u.Id == currentUserId)
             .Select(u => u.DisplayName)
             .FirstOrDefaultAsync() ?? string.Empty;
+        var memberCount = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .CountAsync(r => r.ThreadId == threadId);
 
         var (token, expireTimeUtc) = softInviteTokens.CreateToken(thread.Id, currentUserId, invitedUserId);
         return this.Protocol(new CreateSoftInviteResponse
@@ -575,7 +641,7 @@ public class ThreadsApiController(
             ThreadId = thread.Id,
             ThreadName = thread.Name,
             ThreadIconUrl = $"{storageService.RelativePathToInternetUrl(thread.IconFilePath, HttpContext)}?w=128&square=true",
-            MemberCount = thread.Members.Count,
+            MemberCount = memberCount,
             InviterId = currentUserId,
             InviterDisplayName = inviterDisplayName,
             InvitedUserId = invitedUserId,
@@ -594,7 +660,12 @@ public class ThreadsApiController(
             return this.Protocol(validation.Code, validation.Message);
         }
 
-        var alreadyJoined = validation.Thread.Members.Any(m => m.UserId == currentUserId);
+        var alreadyJoined = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .AnyAsync(r => r.ThreadId == validation.Thread.Id && r.UserId == currentUserId);
+        var memberCount = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .CountAsync(r => r.ThreadId == validation.Thread.Id);
         return this.Protocol(new SoftInvitePreviewResponse
         {
             Code = Code.ResultShown,
@@ -602,7 +673,7 @@ public class ThreadsApiController(
             ThreadId = validation.Thread.Id,
             ThreadName = validation.Thread.Name,
             ThreadIconUrl = $"{storageService.RelativePathToInternetUrl(validation.Thread.IconFilePath, HttpContext)}?w=128&square=true",
-            MemberCount = validation.Thread.Members.Count,
+            MemberCount = memberCount,
             Inviter = mapper.ToPublicUser(validation.Inviter, HttpContext),
             ExpireTime = validation.ExpireTimeUtc,
             AlreadyJoined = alreadyJoined
@@ -620,7 +691,10 @@ public class ThreadsApiController(
         }
 
         var thread = validation.Thread;
-        if (thread.Members.Any(m => m.UserId == currentUserId))
+        var alreadyJoined = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .AnyAsync(r => r.ThreadId == thread.Id && r.UserId == currentUserId);
+        if (alreadyJoined)
         {
             return this.Protocol(Code.Conflict, "You are already a member of this thread.");
         }
@@ -633,6 +707,7 @@ public class ThreadsApiController(
         };
         dbContext.UserThreadRelations.Add(newRelation);
         await dbContext.SaveChangesAsync();
+        memberCache.Invalidate(thread.Id);
 
         var head = messageStorage.GetThreadHead(thread.Id);
         await realtimeHub.NotifyUserThreadUpdatedAsync(
@@ -643,23 +718,15 @@ public class ThreadsApiController(
             head.LastMessage?.SendTime,
             head.LastMessage?.SenderId);
 
-        var myAvatar = await dbContext.Users
+        var memberCount = await dbContext.UserThreadRelations
             .AsNoTracking()
-            .Where(u => u.Id == currentUserId)
-            .Select(u => u.AvatarRelativePath)
-            .FirstOrDefaultAsync() ?? Entities.User.DefaultAvatarPath;
-        var memberAvatars = mapper.BuildGroupAvatarUrls(
-            thread,
-            newRelation,
-            thread.Members
-                .Select(m => (m.UserId, m.JoinTime, m.User.AvatarRelativePath))
-                .Append((currentUserId, newRelation.JoinTime, myAvatar)),
-            HttpContext);
+            .CountAsync(r => r.ThreadId == thread.Id);
+        var memberAvatars = await LoadGroupCollageAvatarsAsync(thread, newRelation);
 
         return this.Protocol(mapper.ToThreadDetail(
             thread,
             newRelation,
-            thread.Members.Count + 1,
+            memberCount,
             peerUser: null,
             HttpContext,
             "Successfully accepted soft invitation and joined thread.",
@@ -683,8 +750,6 @@ public class ThreadsApiController(
 
         var thread = await dbContext.ChatThreads
             .AsNoTracking()
-            .Include(t => t.Members)
-            .ThenInclude(m => m.User)
             .FirstOrDefaultAsync(t => t.Id == grant.ThreadId);
         if (thread == null)
         {
@@ -696,7 +761,10 @@ public class ThreadsApiController(
             return (Code.InvalidInput, "Direct message threads do not support soft invites.", null, null, default);
         }
 
-        var inviterRelation = thread.Members.FirstOrDefault(m => m.UserId == grant.InviterId);
+        var inviterRelation = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .Include(r => r.User)
+            .FirstOrDefaultAsync(r => r.ThreadId == grant.ThreadId && r.UserId == grant.InviterId);
         if (inviterRelation == null || inviterRelation.Banned)
         {
             return (Code.Unauthorized, "The inviter is no longer authorized to invite members to this thread.", null, null, default);
@@ -724,7 +792,6 @@ public class ThreadsApiController(
     {
         var currentUserId = userManager.GetUserId(User)!;
         var thread = await dbContext.ChatThreads
-            .Include(t => t.Members)
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
@@ -736,18 +803,22 @@ public class ThreadsApiController(
             return this.Protocol(Code.InvalidInput, "You cannot leave a direct message thread.");
         }
 
-        var myRelation = thread.Members.FirstOrDefault(m => m.UserId == currentUserId);
+        var myRelation = await dbContext.UserThreadRelations
+            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
         if (myRelation == null)
         {
             return this.Protocol(Code.NotFound, "You are not a member of this thread.");
         }
 
-        if (thread.OwnerUserId == currentUserId && thread.Members.Count > 1)
+        var memberCount = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .CountAsync(r => r.ThreadId == threadId);
+        if (thread.OwnerUserId == currentUserId && memberCount > 1)
         {
             return this.Protocol(Code.Conflict, "Transfer thread ownership or dissolve the thread before leaving.");
         }
 
-        var dissolvedByLastMember = thread.Members.Count == 1;
+        var dissolvedByLastMember = memberCount == 1;
         if (dissolvedByLastMember)
         {
             dbContext.ChatThreads.Remove(thread);
@@ -758,6 +829,7 @@ public class ThreadsApiController(
         }
 
         await dbContext.SaveChangesAsync();
+        memberCache.Invalidate(threadId);
         if (dissolvedByLastMember)
         {
             realtimeHub.RemoveThreadChannel(threadId);
@@ -782,7 +854,7 @@ public class ThreadsApiController(
         }
 
         var thread = await dbContext.ChatThreads
-            .Include(t => t.Members)
+            .AsNoTracking()
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
@@ -794,8 +866,11 @@ public class ThreadsApiController(
             return this.Protocol(Code.InvalidInput, "Cannot kick members from a direct message thread.");
         }
 
-        var myRelation = thread.Members.FirstOrDefault(m => m.UserId == currentUserId);
-        var targetRelation = thread.Members.FirstOrDefault(m => m.UserId == targetUserId);
+        var myRelation = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
+        var targetRelation = await dbContext.UserThreadRelations
+            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == targetUserId);
         if (myRelation == null)
         {
             return this.Protocol(Code.Unauthorized, "You are not a member of this thread.");
@@ -820,6 +895,7 @@ public class ThreadsApiController(
 
         dbContext.UserThreadRelations.Remove(targetRelation);
         await dbContext.SaveChangesAsync();
+        memberCache.Invalidate(threadId);
         realtimeHub.DetachUserFromThread(targetUserId, threadId);
         return this.Protocol(Code.JobDone, "Successfully removed member from thread.");
     }
@@ -832,7 +908,7 @@ public class ThreadsApiController(
     {
         var currentUserId = userManager.GetUserId(User)!;
         var thread = await dbContext.ChatThreads
-            .Include(t => t.Members)
+            .AsNoTracking()
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
@@ -854,7 +930,8 @@ public class ThreadsApiController(
             return this.Protocol(Code.InvalidInput, "You cannot change the owner's role directly.");
         }
 
-        var targetRelation = thread.Members.FirstOrDefault(m => m.UserId == targetUserId);
+        var targetRelation = await dbContext.UserThreadRelations
+            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == targetUserId);
         if (targetRelation == null)
         {
             return this.Protocol(Code.NotFound, "Target user is not a member of this thread.");
@@ -870,7 +947,6 @@ public class ThreadsApiController(
     {
         var currentUserId = userManager.GetUserId(User)!;
         var thread = await dbContext.ChatThreads
-            .Include(t => t.Members)
             .FirstOrDefaultAsync(t => t.Id == threadId);
         if (thread == null)
         {
@@ -892,7 +968,8 @@ public class ThreadsApiController(
             return this.Protocol(Code.NoActionTaken, "You are already the owner of this thread.");
         }
 
-        var targetRelation = thread.Members.FirstOrDefault(m => m.UserId == targetUserId);
+        var targetRelation = await dbContext.UserThreadRelations
+            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == targetUserId);
         if (targetRelation == null)
         {
             return this.Protocol(Code.NotFound, "Target user is not a member of this thread.");
@@ -926,6 +1003,7 @@ public class ThreadsApiController(
 
         dbContext.ChatThreads.Remove(thread);
         await dbContext.SaveChangesAsync();
+        memberCache.Invalidate(threadId);
         realtimeHub.RemoveThreadChannel(threadId);
         await messageStorage.DeleteThreadPartitionAsync(threadId);
         chatStorageCleanup.DeleteThreadStorageDirectories(threadId);

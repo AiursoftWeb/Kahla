@@ -995,6 +995,166 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task WeakNetworkZombieHeartbeatAndLargeCatchUpGapFlow()
+    {
+        // Part A: Zombie WebSocket heartbeat timeout & auto-reconnect + SW bypass check
+        await Page.AddInitScriptAsync("""
+            (() => {
+              window.__kahlaWsHeartbeatMs = { pingIntervalMs: 350, pongTimeoutMs: 450 };
+              window.__kahlaDropPong = false;
+              window.__kahlaWsConnectCount = 0;
+              const OriginalWebSocket = window.WebSocket;
+              const nativeOnMessage = Object.getOwnPropertyDescriptor(OriginalWebSocket.prototype, 'onmessage');
+
+              class HeartbeatTestWebSocket extends OriginalWebSocket {
+                constructor(url, protocols) {
+                  super(url, protocols);
+                  if (typeof url === 'string' && url.includes('/api/ws')) {
+                    window.__kahlaWsConnectCount++;
+                    const socket = this;
+                    socket.__origOnMessage = null;
+                    Object.defineProperty(socket, 'onmessage', {
+                      configurable: true,
+                      get() {
+                        return socket.__origOnMessage;
+                      },
+                      set(fn) {
+                        socket.__origOnMessage = fn;
+                        nativeOnMessage.set.call(socket, (event) => {
+                          if (window.__kahlaDropPong && typeof event.data === 'string') {
+                            try {
+                              const parsed = JSON.parse(event.data);
+                              if (parsed.type === 'pong') {
+                                return;
+                              }
+                            } catch {}
+                          }
+                          if (typeof fn === 'function') {
+                            fn(event);
+                          }
+                        });
+                      }
+                    });
+                  }
+                }
+              }
+
+              window.WebSocket = HeartbeatTestWebSocket;
+            })();
+            """);
+
+        // Register Alice via API so she can blast 95 + 230 messages into a shared group
+        var aliceHandler = new HttpClientHandler { CookieContainer = new CookieContainer(), AllowAutoRedirect = false };
+        using var aliceClient = new HttpClient(aliceHandler);
+        aliceClient.BaseAddress = Http.BaseAddress;
+        var regPage = await aliceClient.GetStringAsync("/Account/Register");
+        var tokenMatch = Regex.Match(regPage, @"<input name=""__RequestVerificationToken"" type=""hidden"" value=""([^""]+)"" />");
+        Assert.IsTrue(tokenMatch.Success);
+        var aliceEmail = $"wn-a-{Guid.NewGuid():N}"[..16] + "@aiursoft.com";
+        var aliceReg = await aliceClient.PostAsync("/Account/Register", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["Email"] = aliceEmail,
+            ["Password"] = "Test-Password-123",
+            ["ConfirmPassword"] = "Test-Password-123",
+            ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
+        }));
+        Assert.AreEqual(HttpStatusCode.Found, aliceReg.StatusCode);
+
+        var grpResp = await aliceClient.PostAsJsonAsync("/api/threads/group", new
+        {
+            name = "Tunnel Gap Guild",
+            allowDirectJoinWithoutInvitation = true,
+            allowSearchByName = true,
+            allowMemberSoftInvitation = true,
+            allowMembersSendMessages = true,
+            allowMembersEnlistAllMembers = true
+        });
+        grpResp.EnsureSuccessStatusCode();
+        var grpJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await grpResp.Content.ReadAsStringAsync())!;
+        var groupId = Convert.ToInt32(grpJson.GetValueOrDefault("id") ?? grpJson.GetValueOrDefault("Id"));
+
+        // Alice sends 95 messages (Msg 0..94) before Bob opens the group
+        async Task SendBatchAsync(HttpClient sender, int startIndex, int count)
+        {
+            var remaining = count;
+            var cursor = startIndex;
+            while (remaining > 0)
+            {
+                var batchSize = Math.Min(50, remaining);
+                var commits = Enumerable.Range(cursor, batchSize).Select(i => new
+                {
+                    content = JsonConvert.SerializeObject(new
+                    {
+                        version = 2,
+                        preview = $"Msg {i}",
+                        segments = new object[] { new { type = "text", content = $"Msg {i}" } }
+                    }),
+                    preview = $"Msg {i}"
+                }).ToArray();
+                var sendResp = await sender.PostAsJsonAsync($"/api/messages/{groupId}", new { commits });
+                sendResp.EnsureSuccessStatusCode();
+                cursor += batchSize;
+                remaining -= batchSize;
+            }
+        }
+
+        // Bob registers in the browser (starts on /app#/conversations)
+        await NavigateAsync("/");
+        var bobEmail = $"wn-b-{Guid.NewGuid():N}"[..16] + "@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(bobEmail);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await Page.WaitForFunctionAsync("() => window.__kahlaWsConnectCount >= 1");
+
+        // Trigger silent zombie socket (drop pong frames) -> client must detect timeout and reconnect automatically
+        var initialConnects = await Page.EvaluateAsync<int>("() => window.__kahlaWsConnectCount");
+        await Page.EvaluateAsync("() => { window.__kahlaDropPong = true; }");
+        await Page.WaitForFunctionAsync($"() => window.__kahlaWsConnectCount >= {initialConnects + 1}", new PageWaitForFunctionOptions { Timeout = 10000 });
+        await Page.EvaluateAsync("() => { window.__kahlaDropPong = false; }");
+        await Expect(Page.Locator("#kahla-conn-status")).ToHaveAttributeAsync("data-state", "connected");
+
+        // Fetch Bob's userId and issue a valid soft-invite token before Bob joins (so /app/invite returns HTTP 200)
+        var bobId = await Page.EvaluateAsync<string>("async () => (await (await fetch('/api/session/me')).json()).id");
+        var bobInviteResp = await aliceClient.PostAsJsonAsync($"/api/threads/{groupId}/soft-invite", new { invitedUserId = bobId });
+        bobInviteResp.EnsureSuccessStatusCode();
+        var bobInviteJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await bobInviteResp.Content.ReadAsStringAsync())!;
+        var bobInviteToken = (bobInviteJson.GetValueOrDefault("token") ?? bobInviteJson.GetValueOrDefault("Token"))!.ToString()!;
+
+        // Join the group via browser fetch using Bob's cookie session
+        await Page.EvaluateAsync($"async () => {{ await fetch('/api/threads/{groupId}/join', {{ method: 'POST' }}); }}");
+
+        // Seed 5 messages so Bob has pulledOffset = 5 cached in IndexedDB
+        await SendBatchAsync(aliceClient, 0, 5);
+        await Page.GotoAsync($"{Http.BaseAddress}app#/conversations/{groupId}");
+        await Expect(Page.Locator("[data-offset='4']")).ToContainTextAsync("Msg 4", new() { Timeout = 10000 });
+
+        // Gap = 95 (> 80 page size, <= 200): must contiguously catch up Msg 5..99 with zero black hole
+        await Page.GotoAsync($"{Http.BaseAddress}app#/contacts");
+        await SendBatchAsync(aliceClient, 5, 95);
+        await Page.GotoAsync($"{Http.BaseAddress}app#/conversations/{groupId}");
+        await Expect(Page.Locator("[data-offset='99']")).ToContainTextAsync("Msg 99", new() { Timeout = 10000 });
+        await Expect(Page.Locator("[data-offset='85']")).ToContainTextAsync("Msg 85", new() { Timeout = 10000 });
+
+        // Gap = 230 (> 200): must jump cleanly to tail (Msg 250..329) and load contiguous older page (Msg 200..249)
+        await Page.GotoAsync($"{Http.BaseAddress}app#/contacts");
+        await SendBatchAsync(aliceClient, 100, 230);
+        await Page.GotoAsync($"{Http.BaseAddress}app#/conversations/{groupId}");
+        await Expect(Page.Locator("[data-offset='329']")).ToContainTextAsync("Msg 329", new() { Timeout = 10000 });
+        await Page.Locator("button:has-text('Load earlier messages')").ClickAsync();
+        await Expect(Page.Locator("[data-offset='249']")).ToContainTextAsync("Msg 249", new() { Timeout = 10000 });
+
+        // Verify /app/invite?token=... bypasses SW shell interception cleanly
+        await NavigateAsync($"/app/invite?token={Uri.EscapeDataString(bobInviteToken)}");
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/invite\\?token=", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("#invite-landing-card")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#invite-landing-card")).ToContainTextAsync("Tunnel Gap Guild");
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();

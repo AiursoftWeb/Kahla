@@ -37,19 +37,14 @@ public class SearchApiController(
         var clampedTake = Math.Clamp(take, 1, 50);
         var currentUserId = userManager.GetUserId(User)!;
 
-        var blockedUserIds = await dbContext.BlockRecords
-            .AsNoTracking()
-            .Where(b => b.CreatorId == currentUserId || b.TargetId == currentUserId)
-            .Select(b => b.CreatorId == currentUserId ? b.TargetId : b.CreatorId)
-            .ToListAsync();
-        var blockedSet = blockedUserIds.ToHashSet();
-
         var lowerTerm = term.ToLowerInvariant();
         var matchedUsers = await dbContext.Users
             .AsNoTracking()
             .Where(u => u.AllowSearchByName &&
                         u.Id != currentUserId &&
-                        !blockedSet.Contains(u.Id) &&
+                        !dbContext.BlockRecords.Any(b =>
+                            (b.CreatorId == currentUserId && b.TargetId == u.Id) ||
+                            (b.CreatorId == u.Id && b.TargetId == currentUserId)) &&
                         ((u.UserName != null && u.UserName.ToLower().Contains(lowerTerm)) ||
                          u.DisplayName.ToLower().Contains(lowerTerm)))
             .OrderBy(u => u.DisplayName)
