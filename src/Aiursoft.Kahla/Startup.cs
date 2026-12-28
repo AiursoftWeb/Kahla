@@ -59,7 +59,7 @@ public partial class Startup : IWebStartup
         services.AddHttpClient();
         services.AddHttpClient("WebPush", client =>
         {
-            client.Timeout = TimeSpan.FromSeconds(10);
+            client.Timeout = TimeSpan.FromSeconds(5);
         }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
         {
             AllowAutoRedirect = false

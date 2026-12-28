@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
@@ -160,23 +161,27 @@ public class DevicesApiController(
         });
 
         var delivered = 0;
-        var deadDevices = new List<Device>();
-        foreach (var device in devices)
-        {
-            var outcome = await webPushSender.SendAsync(device, payload, publicKey, privateKey, cancellationToken);
-            if (outcome == WebPushSendOutcome.Delivered)
+        var deadDevices = new ConcurrentBag<Device>();
+        await Parallel.ForEachAsync(
+            devices,
+            new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = cancellationToken },
+            async (device, token) =>
             {
-                delivered++;
-            }
-            else if (outcome == WebPushSendOutcome.Gone)
-            {
-                deadDevices.Add(device);
-            }
-        }
+                var outcome = await webPushSender.SendAsync(device, payload, publicKey, privateKey, token);
+                if (outcome == WebPushSendOutcome.Delivered)
+                {
+                    Interlocked.Increment(ref delivered);
+                }
+                else if (outcome == WebPushSendOutcome.Gone)
+                {
+                    deadDevices.Add(device);
+                }
+            });
 
-        if (deadDevices.Count > 0)
+        var deadList = deadDevices.ToList();
+        if (deadList.Count > 0)
         {
-            dbContext.Devices.RemoveRange(deadDevices);
+            dbContext.Devices.RemoveRange(deadList);
             await dbContext.SaveChangesAsync(cancellationToken);
             await pushDeviceRegistry.RefreshUserAsync(currentUserId, dbContext, cancellationToken);
         }
@@ -187,7 +192,7 @@ public class DevicesApiController(
             Message = $"Delivered {delivered} of {devices.Count} push notification(s).",
             Attempted = devices.Count,
             Delivered = delivered,
-            Pruned = deadDevices.Count
+            Pruned = deadList.Count
         });
     }
 }
