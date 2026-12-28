@@ -1,3 +1,4 @@
+using System.Globalization;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
@@ -11,6 +12,7 @@ using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
+using Aiursoft.WebTools.OfficialPlugins;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -54,6 +56,10 @@ public class SessionApiController(
         AppPermissionNames.CanManageThreads
     ];
 
+    private static readonly object[] SupportedCulturesPayload = LocalizationPlugin.SupportedCultures
+        .Select(c => (object)new { code = c.Key, name = c.Value })
+        .ToArray();
+
     [HttpGet("me")]
     public async Task<IActionResult> Me()
     {
@@ -69,6 +75,11 @@ public class SessionApiController(
 
         var projectName = await globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName);
         var avatarUrl = $"{storageService.RelativePathToInternetUrl(user.AvatarRelativePath, HttpContext)}?w=128&square=true";
+        var culture = CultureInfo.CurrentUICulture.Name;
+        if (!LocalizationPlugin.SupportedCultures.ContainsKey(culture))
+        {
+            culture = "en-US";
+        }
 
         return Ok(new
         {
@@ -80,7 +91,9 @@ public class SessionApiController(
             avatarUrl,
             canAccessAdmin,
             authProvider = appSettings.Value.AuthProvider,
-            projectName
+            projectName,
+            culture,
+            supportedCultures = SupportedCulturesPayload
         });
     }
 

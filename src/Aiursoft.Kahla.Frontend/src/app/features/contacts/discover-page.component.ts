@@ -1,6 +1,7 @@
 import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { t } from '../../core/i18n/i18n';
 import {
   SoftInvitePreviewResponse,
   ThreadPublicView,
@@ -23,19 +24,19 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
           type="button"
           id="btn-discover-back"
           class="kahla-topbar-btn"
-          title="Back to Contacts"
-          aria-label="Back to Contacts"
+          [title]="t('common.backToContacts', 'Back to Contacts')"
+          [attr.aria-label]="t('common.backToContacts', 'Back to Contacts')"
           (click)="closePage()"
         >
           <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <span class="kahla-topbar-title">Add New</span>
+        <span class="kahla-topbar-title">{{ t('common.addNew', 'Add New') }}</span>
         <span style="width: 34px;" aria-hidden="true"></span>
       </header>
 
       <div class="page-scroll">
-        <div class="subtab-bar" role="tablist" aria-label="Discover sections">
+        <div class="subtab-bar" role="tablist" [attr.aria-label]="t('discover.sectionsAria', 'Discover sections')">
           <button
             type="button"
             id="discover-tab-users"
@@ -45,7 +46,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
             [attr.aria-selected]="activeTab() === 'users'"
             (click)="activeTab.set('users')"
           >
-            <span>Users</span>
+            <span>{{ t('discover.tabUsers', 'Users') }}</span>
             @if (searchedOnce()) {
               <span class="subtab-count">{{ searchUsers().length }}</span>
             }
@@ -59,7 +60,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
             [attr.aria-selected]="activeTab() === 'groups'"
             (click)="activeTab.set('groups')"
           >
-            <span>Public Groups</span>
+            <span>{{ t('discover.tabGroups', 'Public Groups') }}</span>
             @if (searchedOnce()) {
               <span class="subtab-count">{{ searchThreads().length }}</span>
             }
@@ -73,7 +74,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
             [attr.aria-selected]="activeTab() === 'invite'"
             (click)="activeTab.set('invite')"
           >
-            <span>Join by Invite</span>
+            <span>{{ t('discover.tabInvite', 'Join by Invite') }}</span>
           </button>
         </div>
 
@@ -89,14 +90,14 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                   [ngModel]="searchQuery()"
                   (ngModelChange)="onQueryChange($event)"
                   name="searchQuery"
-                  [placeholder]="activeTab() === 'users' ? 'Search people by name or username...' : 'Search public groups by name...'"
+                  [placeholder]="activeTab() === 'users' ? t('discover.searchUsersPlaceholder', 'Search people by name or username...') : t('discover.searchGroupsPlaceholder', 'Search public groups by name...')"
                   autocomplete="off"
                 />
                 @if (searchQuery()) {
                   <button
                     type="button"
                     class="clear-btn"
-                    aria-label="Clear search"
+                    [attr.aria-label]="t('common.clearSearch', 'Clear search')"
                     (click)="clearSearch()"
                   >
                     &times;
@@ -109,7 +110,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                 class="btn btn-primary"
                 [disabled]="searching() || !searchQuery().trim()"
               >
-                {{ searching() ? 'Searching...' : 'Search' }}
+                {{ searching() ? t('common.searching', 'Searching...') : t('common.search', 'Search') }}
               </button>
             </form>
           </div>
@@ -118,13 +119,13 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
             @if (!searchedOnce() && !searching()) {
               <div class="empty-state discover-empty">
                 <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.42;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-                <div style="font-weight: 500;">Find people on Kahla</div>
-                <div class="muted" style="font-size: 13px;">Type a display name or username to start searching.</div>
+                <div style="font-weight: 500;">{{ t('discover.findPeopleTitle', 'Find people on Kahla') }}</div>
+                <div class="muted" style="font-size: 13px;">{{ t('discover.findPeopleHint', 'Type a display name or username to start searching.') }}</div>
               </div>
             } @else if (searchUsers().length === 0 && !searching()) {
               <div class="empty-state discover-empty">
-                <div style="font-weight: 500;">No matching users</div>
-                <div class="muted" style="font-size: 13px;">Try a different keyword or check Public Groups.</div>
+                <div style="font-weight: 500;">{{ t('discover.noUsersTitle', 'No matching users') }}</div>
+                <div class="muted" style="font-size: 13px;">{{ t('discover.noUsersHint', 'Try a different keyword or check Public Groups.') }}</div>
               </div>
             } @else if (searchUsers().length > 0) {
               <div class="menu-group">
@@ -149,7 +150,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                       <div class="result-name-line">
                         <span class="person-name truncate">{{ user.displayName }}</span>
                         @if (contactIds().has(user.id)) {
-                          <span class="badge badge-muted">Contact</span>
+                          <span class="badge badge-muted">{{ t('common.contact', 'Contact') }}</span>
                         }
                       </div>
                       <div class="menu-row-sub truncate">&#64;{{ user.userName }}</div>
@@ -159,7 +160,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                       class="btn btn-sm btn-primary"
                       (click)="startDirect($event, user.id)"
                     >
-                      Message
+                      {{ t('common.message', 'Message') }}
                     </button>
                   </div>
                 }
@@ -169,13 +170,13 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
             @if (!searchedOnce() && !searching()) {
               <div class="empty-state discover-empty">
                 <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.42;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                <div style="font-weight: 500;">Discover public groups</div>
-                <div class="muted" style="font-size: 13px;">Search searchable group chats and join in one click.</div>
+                <div style="font-weight: 500;">{{ t('discover.findGroupsTitle', 'Discover public groups') }}</div>
+                <div class="muted" style="font-size: 13px;">{{ t('discover.findGroupsHint', 'Search searchable group chats and join in one click.') }}</div>
               </div>
             } @else if (searchThreads().length === 0 && !searching()) {
               <div class="empty-state discover-empty">
-                <div style="font-weight: 500;">No matching public groups</div>
-                <div class="muted" style="font-size: 13px;">Private groups require an invite code from a member.</div>
+                <div style="font-weight: 500;">{{ t('discover.noGroupsTitle', 'No matching public groups') }}</div>
+                <div class="muted" style="font-size: 13px;">{{ t('discover.noGroupsHint', 'Private groups require an invite code from a member.') }}</div>
               </div>
             } @else if (searchThreads().length > 0) {
               <div class="menu-group">
@@ -184,14 +185,14 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                     <img [src]="group.iconUrl" [alt]="group.name" class="avatar" />
                     <div class="menu-row-body">
                       <div class="person-name truncate">{{ group.name }}</div>
-                      <div class="menu-row-sub">{{ group.memberCount }} members</div>
+                      <div class="menu-row-sub">{{ t('common.membersCount', '{0} members', group.memberCount) }}</div>
                     </div>
                     @if (group.joined) {
-                      <button type="button" class="btn btn-sm" (click)="openThread(group.id)">Open</button>
+                      <button type="button" class="btn btn-sm" (click)="openThread(group.id)">{{ t('common.open', 'Open') }}</button>
                     } @else if (group.allowDirectJoinWithoutInvitation) {
-                      <button type="button" class="btn btn-sm btn-primary" (click)="joinGroup(group.id)">Join</button>
+                      <button type="button" class="btn btn-sm btn-primary" (click)="joinGroup(group.id)">{{ t('common.join', 'Join') }}</button>
                     } @else {
-                      <span class="badge badge-muted">Invite only</span>
+                      <span class="badge badge-muted">{{ t('discover.inviteOnly', 'Invite only') }}</span>
                     }
                   </div>
                 }
@@ -199,7 +200,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
             }
           }
         } @else {
-          <div class="menu-section-title">Join a Group with an Invite</div>
+          <div class="menu-section-title">{{ t('discover.joinWithInviteTitle', 'Join a Group with an Invite') }}</div>
           <div class="menu-group">
             <div class="menu-row invite-form-row">
               <form class="search-form" (submit)="inspectInvite($event)">
@@ -209,7 +210,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                   type="text"
                   [(ngModel)]="inviteToken"
                   name="inviteToken"
-                  placeholder="Paste invite link or code..."
+                  [placeholder]="t('discover.invitePlaceholder', 'Paste invite link or code...')"
                 />
                 <button
                   type="submit"
@@ -217,7 +218,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                   class="btn btn-primary"
                   [disabled]="inspectingInvite() || !inviteToken.trim()"
                 >
-                  {{ inspectingInvite() ? 'Checking...' : 'Preview' }}
+                  {{ inspectingInvite() ? t('discover.checking', 'Checking...') : t('discover.preview', 'Preview') }}
                 </button>
               </form>
             </div>
@@ -227,9 +228,9 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
             <article class="invite-preview-card">
               <div class="invite-preview-bar" [class.joined]="preview.alreadyJoined"></div>
               <div class="invite-preview-eyebrow">
-                <span>GROUP INVITATION</span>
+                <span class="eyebrow-text">{{ t('invite.groupInvitation', 'Group Invitation') }}</span>
                 @if (preview.alreadyJoined) {
-                  <span class="preview-pill joined">Joined</span>
+                  <span class="preview-pill joined">{{ t('invite.joinedBadge', 'Joined') }}</span>
                 } @else if (expiryLabel(preview.expireTime); as exp) {
                   <span class="preview-pill" [class.expired]="exp.expired">{{ exp.label }}</span>
                 }
@@ -239,11 +240,11 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                 <div class="invite-preview-meta">
                   <div class="invite-preview-name truncate">{{ preview.threadName }}</div>
                   <div class="invite-preview-sub">
-                    {{ preview.memberCount }} {{ preview.memberCount === 1 ? 'member' : 'members' }}
+                    {{ preview.memberCount === 1 ? t('common.memberCount', '{0} member', preview.memberCount) : t('common.membersCount', '{0} members', preview.memberCount) }}
                   </div>
                   <div class="invite-preview-inviter">
                     <img [src]="preview.inviter.avatarUrl" [alt]="preview.inviter.displayName" class="mini-inviter-avatar" />
-                    <span class="truncate">Invited by {{ preview.inviter.displayName }}</span>
+                    <span class="truncate">{{ t('invite.invitedBy', 'Invited by {0}', preview.inviter.displayName) }}</span>
                   </div>
                 </div>
               </div>
@@ -255,13 +256,13 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                   [disabled]="completingInvite() || (!preview.alreadyJoined && expiryLabel(preview.expireTime).expired)"
                   (click)="acceptInvite()"
                 >
-                  {{ preview.alreadyJoined ? 'Open Group' : completingInvite() ? 'Joining...' : expiryLabel(preview.expireTime).expired ? 'Invitation Expired' : 'Join Group' }}
+                  {{ preview.alreadyJoined ? t('invite.openGroup', 'Open Group') : completingInvite() ? t('invite.joining', 'Joining...') : expiryLabel(preview.expireTime).expired ? t('invite.expired', 'Invitation Expired') : t('invite.joinGroup', 'Join Group') }}
                 </button>
               </div>
             </article>
           }
 
-          <p class="menu-hint">Paste an invite link or code shared by a group member to preview the group before joining.</p>
+          <p class="menu-hint">{{ t('discover.inviteHint', 'Paste an invite link or code shared by a group member to preview the group before joining.') }}</p>
         }
       </div>
     </div>
@@ -479,6 +480,10 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
       color: var(--primary-3);
     }
 
+    .eyebrow-text {
+      text-transform: uppercase;
+    }
+
     .preview-pill {
       padding: 2px 8px;
       border-radius: 999px;
@@ -588,6 +593,7 @@ export class DiscoverPageComponent implements OnDestroy {
   private readonly api = inject(KahlaApiService);
   readonly store = inject(KahlaStoreService);
   private readonly router = inject(Router);
+  readonly t = t;
 
   readonly activeTab = signal<DiscoverTab>('users');
   readonly searchQuery = signal('');
@@ -662,7 +668,7 @@ export class DiscoverPageComponent implements OnDestroy {
       this.searchedOnce.set(true);
     } catch {
       if (seq !== this.searchSeq) return;
-      this.store.showToast('Search failed.');
+      this.store.showToast(t('discover.searchFailed', 'Search failed.'));
     } finally {
       if (seq === this.searchSeq) {
         this.searching.set(false);
@@ -681,7 +687,7 @@ export class DiscoverPageComponent implements OnDestroy {
       await this.store.refreshThreads();
       await this.router.navigate(['/conversations', detail.id]);
     } catch {
-      this.store.showToast('Unable to start direct message (user may disable direct invites or blocked you).');
+      this.store.showToast(t('toast.directFailedRestricted', 'Unable to start direct message (user may disable direct invites or blocked you).'));
     }
   }
 
@@ -691,7 +697,7 @@ export class DiscoverPageComponent implements OnDestroy {
       await this.store.refreshThreads();
       await this.router.navigate(['/conversations', threadId]);
     } catch {
-      this.store.showToast('Unable to join group.');
+      this.store.showToast(t('discover.joinFailed', 'Unable to join group.'));
     }
   }
 
@@ -714,7 +720,7 @@ export class DiscoverPageComponent implements OnDestroy {
       this.invitePreview.set(preview);
     } catch {
       this.invitePreview.set(null);
-      this.store.showToast('This invitation is invalid, expired, or was issued for another account.');
+      this.store.showToast(t('discover.inviteInspectFailed', 'This invitation is invalid, expired, or was issued for another account.'));
     } finally {
       this.inspectingInvite.set(false);
     }
@@ -736,7 +742,7 @@ export class DiscoverPageComponent implements OnDestroy {
       this.inviteToken = '';
       this.invitePreview.set(null);
       await this.store.refreshThreads();
-      this.store.showToast(`Joined ${detail.name}.`);
+      this.store.showToast(t('toast.joinedGroup', 'Joined {0}.', detail.name));
       await this.router.navigate(['/conversations', detail.id]);
     } catch {
       await this.store.refreshThreads();
@@ -744,7 +750,7 @@ export class DiscoverPageComponent implements OnDestroy {
         await this.router.navigate(['/conversations', preview.threadId]);
         return;
       }
-      this.store.showToast('This invitation is no longer valid or has expired.');
+      this.store.showToast(t('toast.inviteInvalid', 'This invitation is no longer valid or has expired.'));
     } finally {
       this.completingInvite.set(false);
     }

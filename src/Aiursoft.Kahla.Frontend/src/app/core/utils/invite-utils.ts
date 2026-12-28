@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n';
 import { CreateSoftInviteResponse } from '../models/api.models';
 import { MessageEnvelopeV2 } from '../protocol/message-protocol';
 
@@ -63,18 +64,18 @@ export function formatInviteRemaining(expiresAt?: string): { expired: boolean; l
   }
   const diffMs = expMs - Date.now();
   if (diffMs <= 0) {
-    return { expired: true, label: 'Expired' };
+    return { expired: true, label: t('common.expired', 'Expired') };
   }
   const diffHours = diffMs / (1000 * 60 * 60);
   if (diffHours >= 24) {
     const days = Math.ceil(diffHours / 24);
-    return { expired: false, label: `Expires in ${days}d` };
+    return { expired: false, label: t('invite.expiresInDays', 'Expires in {0}d', days) };
   }
   if (diffHours >= 1) {
     const hours = Math.ceil(diffHours);
-    return { expired: false, label: `Expires in ${hours}h` };
+    return { expired: false, label: t('invite.expiresInHours', 'Expires in {0}h', hours) };
   }
-  return { expired: false, label: 'Expires soon' };
+  return { expired: false, label: t('invite.expiresSoon', 'Expires soon') };
 }
 
 export async function copyTextToClipboard(text: string): Promise<boolean> {

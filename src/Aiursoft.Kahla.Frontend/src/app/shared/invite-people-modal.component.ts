@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, computed, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { t } from '../core/i18n/i18n';
 import { UserPublicView } from '../core/models/api.models';
 import { KahlaApiService } from '../core/services/kahla-api.service';
 import { KahlaStoreService } from '../core/services/kahla-store.service';
@@ -22,19 +23,19 @@ interface InviteRowState {
         class="modal-card invite-modal"
         role="dialog"
         aria-modal="true"
-        [attr.aria-label]="'Invite to ' + threadName()"
+        [attr.aria-label]="t('inviteModal.title', 'Invite to {0}', threadName())"
         (click)="$event.stopPropagation()"
       >
         <div class="invite-modal-head">
           <div class="invite-modal-title-wrap">
-            <h3 class="invite-modal-title truncate">Invite to {{ threadName() }}</h3>
-            <p class="invite-modal-sub">Pick a contact or search by name to send an invitation.</p>
+            <h3 class="invite-modal-title truncate">{{ t('inviteModal.title', 'Invite to {0}', threadName()) }}</h3>
+            <p class="invite-modal-sub">{{ t('inviteModal.subtitle', 'Pick a contact or search by name to send an invitation.') }}</p>
           </div>
           <button
             id="btn-invite-modal-close"
             type="button"
             class="btn btn-sm btn-ghost close-btn"
-            aria-label="Close invite dialog"
+            [attr.aria-label]="t('inviteModal.close', 'Close invite dialog')"
             (click)="closed.emit()"
           >
             &times;
@@ -49,14 +50,14 @@ interface InviteRowState {
             type="search"
             [ngModel]="searchQuery()"
             (ngModelChange)="onQueryChange($event)"
-            placeholder="Search contacts or find anyone..."
+            [placeholder]="t('inviteModal.searchPlaceholder', 'Search contacts or find anyone...')"
             autocomplete="off"
           />
           @if (searchQuery()) {
             <button
               type="button"
               class="clear-btn"
-              aria-label="Clear search"
+              [attr.aria-label]="t('common.clearSearch', 'Clear search')"
               (click)="onQueryChange('')"
             >
               &times;
@@ -67,7 +68,7 @@ interface InviteRowState {
         <div class="invite-list">
           @if (filteredContacts().length > 0) {
             <div class="section-label">
-              {{ searchQuery().trim() ? 'Matching Contacts' : 'Your Contacts' }}
+              {{ searchQuery().trim() ? t('inviteModal.matchingContacts', 'Matching Contacts') : t('inviteModal.yourContacts', 'Your Contacts') }}
             </div>
             @for (user of filteredContacts(); track user.id) {
               <div class="candidate-block">
@@ -85,23 +86,23 @@ interface InviteRowState {
                     <div class="candidate-sub truncate">&#64;{{ user.userName }}</div>
                   </div>
                   @if (existingMemberIds().has(user.id)) {
-                    <span class="state-pill muted-pill">In group</span>
+                    <span class="state-pill muted-pill">{{ t('inviteModal.inGroup', 'In group') }}</span>
                   } @else if (getRowState(user.id); as st) {
                     @if (st.status === 'sending') {
-                      <button type="button" class="btn btn-sm" disabled>Inviting...</button>
+                      <button type="button" class="btn btn-sm" disabled>{{ t('invite.inviting', 'Inviting...') }}</button>
                     } @else if (st.status === 'sent') {
                       <div class="sent-actions">
-                        <span class="state-pill sent-pill">Invited &#10003;</span>
+                        <span class="state-pill sent-pill">{{ t('invite.invitedBadge', 'Invited') }} &#10003;</span>
                         <button
                           type="button"
                           class="btn btn-sm btn-ghost copy-mini-btn"
                           (click)="copyLink(user.id, st.inviteUrl!)"
                         >
-                          {{ st.copied ? 'Copied' : 'Copy Link' }}
+                          {{ st.copied ? t('common.copied', 'Copied') : t('invite.copyLink', 'Copy Link') }}
                         </button>
                       </div>
                     } @else {
-                      <span class="state-pill link-pill">Link Ready</span>
+                      <span class="state-pill link-pill">{{ t('inviteModal.linkReady', 'Link Ready') }}</span>
                     }
                   } @else {
                     <button
@@ -110,7 +111,7 @@ interface InviteRowState {
                       [attr.data-invite-user-id]="user.id"
                       (click)="inviteUser(user)"
                     >
-                      Invite
+                      {{ t('common.invite', 'Invite') }}
                     </button>
                   }
                 </div>
@@ -119,7 +120,7 @@ interface InviteRowState {
                   @if (st.status === 'link-only' && st.inviteUrl) {
                     <div class="link-fallback-box">
                       <p class="link-fallback-text">
-                        {{ user.displayName }} restricts direct messages from non-contacts. Share this personal link directly:
+                        {{ t('inviteModal.linkFallback', '{0} restricts direct messages from non-contacts. Share this personal link directly:', user.displayName) }}
                       </p>
                       <button
                         type="button"
@@ -127,7 +128,11 @@ interface InviteRowState {
                         [attr.data-copy-invite-user-id]="user.id"
                         (click)="copyLink(user.id, st.inviteUrl)"
                       >
-                        {{ st.copied ? 'Copied &#10003;' : 'Copy Invite Link' }}
+                        @if (st.copied) {
+                          {{ t('common.copied', 'Copied') }} &#10003;
+                        } @else {
+                          {{ t('invite.copyInviteLink', 'Copy Invite Link') }}
+                        }
                       </button>
                     </div>
                   }
@@ -138,9 +143,9 @@ interface InviteRowState {
 
           @if (searchQuery().trim()) {
             @if (searching()) {
-              <div class="list-hint">Searching everyone on Kahla...</div>
+              <div class="list-hint">{{ t('inviteModal.searchingEveryone', 'Searching everyone on Kahla...') }}</div>
             } @else if (remoteUsers().length > 0) {
-              <div class="section-label">People on Kahla</div>
+              <div class="section-label">{{ t('inviteModal.peopleOnKahla', 'People on Kahla') }}</div>
               @for (user of remoteUsers(); track user.id) {
                 <div class="candidate-block">
                   <div class="candidate-row">
@@ -157,23 +162,23 @@ interface InviteRowState {
                       <div class="candidate-sub truncate">&#64;{{ user.userName }}</div>
                     </div>
                     @if (existingMemberIds().has(user.id)) {
-                      <span class="state-pill muted-pill">In group</span>
+                      <span class="state-pill muted-pill">{{ t('inviteModal.inGroup', 'In group') }}</span>
                     } @else if (getRowState(user.id); as st) {
                       @if (st.status === 'sending') {
-                        <button type="button" class="btn btn-sm" disabled>Inviting...</button>
+                        <button type="button" class="btn btn-sm" disabled>{{ t('invite.inviting', 'Inviting...') }}</button>
                       } @else if (st.status === 'sent') {
                         <div class="sent-actions">
-                          <span class="state-pill sent-pill">Invited &#10003;</span>
+                          <span class="state-pill sent-pill">{{ t('invite.invitedBadge', 'Invited') }} &#10003;</span>
                           <button
                             type="button"
                             class="btn btn-sm btn-ghost copy-mini-btn"
                             (click)="copyLink(user.id, st.inviteUrl!)"
                           >
-                            {{ st.copied ? 'Copied' : 'Copy Link' }}
+                            {{ st.copied ? t('common.copied', 'Copied') : t('invite.copyLink', 'Copy Link') }}
                           </button>
                         </div>
                       } @else {
-                        <span class="state-pill link-pill">Link Ready</span>
+                        <span class="state-pill link-pill">{{ t('inviteModal.linkReady', 'Link Ready') }}</span>
                       }
                     } @else {
                       <button
@@ -182,7 +187,7 @@ interface InviteRowState {
                         [attr.data-invite-user-id]="user.id"
                         (click)="inviteUser(user)"
                       >
-                        Invite
+                        {{ t('common.invite', 'Invite') }}
                       </button>
                     }
                   </div>
@@ -191,7 +196,7 @@ interface InviteRowState {
                     @if (st.status === 'link-only' && st.inviteUrl) {
                       <div class="link-fallback-box">
                         <p class="link-fallback-text">
-                          {{ user.displayName }} restricts direct messages from non-contacts. Share this personal link directly:
+                          {{ t('inviteModal.linkFallback', '{0} restricts direct messages from non-contacts. Share this personal link directly:', user.displayName) }}
                         </p>
                         <button
                           type="button"
@@ -199,7 +204,11 @@ interface InviteRowState {
                           [attr.data-copy-invite-user-id]="user.id"
                           (click)="copyLink(user.id, st.inviteUrl)"
                         >
-                          {{ st.copied ? 'Copied &#10003;' : 'Copy Invite Link' }}
+                          @if (st.copied) {
+                            {{ t('common.copied', 'Copied') }} &#10003;
+                          } @else {
+                            {{ t('invite.copyInviteLink', 'Copy Invite Link') }}
+                          }
                         </button>
                       </div>
                     }
@@ -207,11 +216,11 @@ interface InviteRowState {
                 </div>
               }
             } @else if (filteredContacts().length === 0) {
-              <div class="list-hint">No matching users found. Try a different name or username.</div>
+              <div class="list-hint">{{ t('inviteModal.noMatches', 'No matching users found. Try a different name or username.') }}</div>
             }
           } @else if (filteredContacts().length === 0) {
             <div class="list-hint">
-              Search by display name or username to invite someone.
+              {{ t('inviteModal.emptyHint', 'Search by display name or username to invite someone.') }}
             </div>
           }
         </div>
@@ -480,6 +489,7 @@ interface InviteRowState {
 export class InvitePeopleModalComponent implements OnInit, OnDestroy {
   private readonly api = inject(KahlaApiService);
   readonly store = inject(KahlaStoreService);
+  readonly t = t;
 
   readonly threadId = input.required<number>();
   readonly threadName = input.required<string>();
@@ -587,7 +597,7 @@ export class InvitePeopleModalComponent implements OnInit, OnDestroy {
       inviteUrl = buildInviteUrl(inv.token);
     } catch {
       this.setRowState(user.id, undefined);
-      this.store.showToast(`Unable to invite ${user.displayName} right now.`);
+      this.store.showToast(t('toast.inviteFailed', 'Unable to invite {0} right now.', user.displayName));
       return;
     }
 
@@ -602,7 +612,7 @@ export class InvitePeopleModalComponent implements OnInit, OnDestroy {
       await this.store.sendMessage(dm.id, envelope);
       void this.store.refreshThreads();
       this.setRowState(user.id, { status: 'sent', inviteUrl });
-      this.store.showToast(`Invitation sent to ${user.displayName}.`);
+      this.store.showToast(t('toast.inviteSent', 'Invitation sent to {0}.', user.displayName));
     } catch {
       this.setRowState(user.id, { status: 'link-only', inviteUrl });
     }
@@ -611,7 +621,7 @@ export class InvitePeopleModalComponent implements OnInit, OnDestroy {
   async copyLink(userId: string, inviteUrl: string): Promise<void> {
     const ok = await copyTextToClipboard(inviteUrl);
     if (!ok) {
-      this.store.showToast('Unable to copy invite link.');
+      this.store.showToast(t('toast.copyInviteLinkFailed', 'Unable to copy invite link.'));
       return;
     }
     const existing = this.resultsMap().get(userId);
@@ -630,6 +640,6 @@ export class InvitePeopleModalComponent implements OnInit, OnDestroy {
         }, 2000)
       );
     }
-    this.store.showToast('Invite link copied.');
+    this.store.showToast(t('toast.inviteLinkCopied', 'Invite link copied.'));
   }
 }

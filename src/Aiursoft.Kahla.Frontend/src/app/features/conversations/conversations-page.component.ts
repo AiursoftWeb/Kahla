@@ -14,6 +14,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { getCurrentLocale, t } from '../../core/i18n/i18n';
 import { ChatMessageCommit, ThreadMember, ThreadSummary, UserPublicView } from '../../core/models/api.models';
 import {
   MessageEnvelopeV2,
@@ -51,13 +52,13 @@ interface RenderedMessageItem {
       (drop)="onDrop($event)"
     >
       @if (store.activeThread(); as active) {
-        <section class="chat-pane" aria-label="Active chat">
+        <section class="chat-pane" [attr.aria-label]="t('chat.activeAria', 'Active chat')">
           <header class="kahla-topbar kahla-topbar-float">
             <button
               type="button"
               class="kahla-topbar-btn"
-              title="Close conversation"
-              aria-label="Back to conversations"
+              [title]="t('chat.closeConversation', 'Close conversation')"
+              [attr.aria-label]="t('chat.backToConversations', 'Back to conversations')"
               (click)="closeActiveThread()"
             >
               <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -77,8 +78,8 @@ interface RenderedMessageItem {
                   id="btn-chat-invite-people"
                   type="button"
                   class="kahla-topbar-btn"
-                  title="Invite people"
-                  aria-label="Invite people"
+                  [title]="t('chat.invitePeople', 'Invite People')"
+                  [attr.aria-label]="t('chat.invitePeople', 'Invite People')"
                   (click)="openInvitePeopleModal(active.id)"
                 >
                   <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
@@ -89,8 +90,8 @@ interface RenderedMessageItem {
                 id="btn-thread-menu"
                 type="button"
                 class="kahla-topbar-btn"
-                title="Conversation menu"
-                aria-label="Conversation menu"
+                [title]="t('chat.menuTitle', 'Conversation menu')"
+                [attr.aria-label]="t('chat.menuTitle', 'Conversation menu')"
                 [attr.aria-expanded]="headerMenuOpen()"
                 (click)="toggleHeaderMenu($event)"
               >
@@ -107,7 +108,7 @@ interface RenderedMessageItem {
                     (click)="openDrawerFromMenu()"
                   >
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <span>Conversation Info</span>
+                    <span>{{ t('chat.conversationInfo', 'Conversation Info') }}</span>
                   </button>
 
                   <button
@@ -118,7 +119,7 @@ interface RenderedMessageItem {
                     (click)="openSearchBar()"
                   >
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <span>Search messages</span>
+                    <span>{{ t('chat.searchMessages', 'Search messages') }}</span>
                   </button>
 
                   <button
@@ -128,7 +129,7 @@ interface RenderedMessageItem {
                     (click)="togglePin(active.id, active.pinned); headerMenuOpen.set(false)"
                   >
                     <svg viewBox="0 0 24 24" width="16" height="16" [attr.fill]="active.pinned ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-                    <span>{{ active.pinned ? 'Unpin conversation' : 'Pin conversation' }}</span>
+                    <span>{{ active.pinned ? t('chat.unpin', 'Unpin conversation') : t('chat.pin', 'Pin conversation') }}</span>
                   </button>
 
                   <button
@@ -139,10 +140,10 @@ interface RenderedMessageItem {
                   >
                     @if (active.muted) {
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                      <span>Unmute conversation</span>
+                      <span>{{ t('chat.unmute', 'Unmute conversation') }}</span>
                     } @else {
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
-                      <span>Mute conversation</span>
+                      <span>{{ t('chat.mute', 'Mute conversation') }}</span>
                     }
                   </button>
                 </div>
@@ -160,28 +161,28 @@ interface RenderedMessageItem {
                   id="chat-search-input"
                   type="text"
                   class="chat-search-input"
-                  placeholder="Search cached messages..."
+                  [placeholder]="t('chat.searchPlaceholder', 'Search cached messages...')"
                   [ngModel]="searchQuery()"
                   (ngModelChange)="onSearchQueryChanged($event)"
                 />
                 @if (searchQuery().trim()) {
                   <span class="chat-search-count">
-                    {{ searchResults().length }} {{ searchResults().length === 1 ? 'match' : 'matches' }}
+                    {{ searchResults().length === 1 ? t('chat.matchCount', '{0} match', searchResults().length) : t('chat.matchesCount', '{0} matches', searchResults().length) }}
                   </span>
                 }
                 <button
                   type="button"
                   class="btn btn-sm btn-ghost chat-search-close"
-                  aria-label="Close search"
+                  [attr.aria-label]="t('chat.closeSearch', 'Close search')"
                   (click)="closeSearchBar()"
                 >
-                  Close
+                  {{ t('common.close', 'Close') }}
                 </button>
               </div>
               @if (searchQuery().trim()) {
                 <div class="chat-search-results">
                   @if (searchResults().length === 0) {
-                    <div class="chat-search-empty">No matching cached messages.</div>
+                    <div class="chat-search-empty">{{ t('chat.noSearchMatches', 'No matching cached messages.') }}</div>
                   } @else {
                     @for (hit of searchResults(); track hit.offset) {
                       <button
@@ -218,7 +219,7 @@ interface RenderedMessageItem {
                   [disabled]="store.loadingHistory()"
                   (click)="store.loadOlderMessages()"
                 >
-                  {{ store.loadingHistory() ? 'Loading...' : 'Load earlier messages' }}
+                  {{ store.loadingHistory() ? t('common.loading', 'Loading...') : t('chat.loadEarlier', 'Load earlier messages') }}
                 </button>
               </div>
             }
@@ -236,10 +237,10 @@ interface RenderedMessageItem {
                   />
                 </div>
                 <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">
-                  Start talking with {{ active.name }}
+                  {{ t('chat.startTalkingWith', 'Start talking with {0}', active.name) }}
                 </div>
                 <div class="muted" style="font-size: 13px; max-width: 340px;">
-                  Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets.
+                  {{ t('chat.localCacheNote', 'Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets.') }}
                 </div>
                 @if (canInviteActive(active)) {
                   <button
@@ -250,7 +251,7 @@ interface RenderedMessageItem {
                     (click)="openInvitePeopleModal(active.id)"
                   >
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-                    <span>Invite People</span>
+                    <span>{{ t('chat.invitePeople', 'Invite People') }}</span>
                   </button>
                 }
               </div>
@@ -264,7 +265,7 @@ interface RenderedMessageItem {
               }
               @if (row.showLastRead) {
                 <div class="divider-row">
-                  <span class="last-read-bar">LAST READ</span>
+                  <span class="last-read-bar">{{ t('chat.lastRead', 'LAST READ') }}</span>
                 </div>
               }
               <kahla-message-bubble
@@ -303,8 +304,8 @@ interface RenderedMessageItem {
             <div class="drop-overlay">
               <div class="drop-box">
                 <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <div style="font-size: 16px; font-weight: 600;">Drop files to send in {{ active.name }}</div>
-                <div style="font-size: 12.5px; opacity: 0.8;">Images, videos, audio, and documents supported</div>
+                <div style="font-size: 16px; font-weight: 600;">{{ t('chat.dropFilesTitle', 'Drop files to send in {0}', active.name) }}</div>
+                <div style="font-size: 12.5px; opacity: 0.8;">{{ t('chat.dropFilesHint', 'Images, videos, audio, and documents supported') }}</div>
               </div>
             </div>
           }
@@ -316,8 +317,8 @@ interface RenderedMessageItem {
                 type="button"
                 class="scroll-fab"
                 [class.emphasis]="hasNewBelow()"
-                aria-label="Scroll to latest message"
-                title="Jump to latest"
+                [attr.aria-label]="t('chat.scrollLatestAria', 'Scroll to latest message')"
+                [title]="t('chat.jumpLatestTitle', 'Jump to latest')"
                 (click)="scrollToBottom(true)"
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -327,7 +328,7 @@ interface RenderedMessageItem {
               </button>
             }
             @if (mentionOpen() && mentionSuggestions().length > 0) {
-              <div class="popup-menu floating-popover mention-popover" role="listbox" aria-label="Mention member">
+              <div class="popup-menu floating-popover mention-popover" role="listbox" [attr.aria-label]="t('chat.mentionAria', 'Mention member')">
                 @for (m of mentionSuggestions(); track m.user.id; let idx = $index) {
                   <button
                     type="button"
@@ -353,7 +354,7 @@ interface RenderedMessageItem {
                       [class.active]="activeEmojiTab() === group.id"
                       (click)="activeEmojiTab.set(group.id)"
                     >
-                      {{ group.label }}
+                      {{ emojiGroupLabel(group.id, group.label) }}
                     </button>
                   }
                 </div>
@@ -373,25 +374,25 @@ interface RenderedMessageItem {
                   <span class="media-tile-icon" style="background: rgba(236, 72, 153, 0.16); color: #ec4899;">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                   </span>
-                  <span>Camera</span>
+                  <span>{{ t('media.camera', 'Camera') }}</span>
                 </button>
                 <button type="button" class="media-tile" (click)="triggerTypedFilePicker('image/*')">
                   <span class="media-tile-icon" style="background: rgba(255, 152, 0, 0.16); color: #f59e0b;">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                   </span>
-                  <span>Image</span>
+                  <span>{{ t('common.image', 'Image') }}</span>
                 </button>
                 <button type="button" class="media-tile" (click)="triggerTypedFilePicker('video/*')">
                   <span class="media-tile-icon" style="background: rgba(16, 185, 129, 0.16); color: #10b981;">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
                   </span>
-                  <span>Video</span>
+                  <span>{{ t('common.video', 'Video') }}</span>
                 </button>
                 <button type="button" class="media-tile" (click)="triggerTypedFilePicker('*/*')">
                   <span class="media-tile-icon" style="background: rgba(59, 130, 246, 0.16); color: #3b82f6;">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                   </span>
-                  <span>File</span>
+                  <span>{{ t('media.file', 'File') }}</span>
                 </button>
               </div>
             }
@@ -399,7 +400,7 @@ interface RenderedMessageItem {
             @if (replyingTo(); as rep) {
               <div class="reply-banner">
                 <div class="truncate">
-                  <strong>Replying to {{ rep.senderName || 'message' }} #{{ rep.offset }}:</strong>
+                  <strong>{{ t('chat.replyingTo', 'Replying to {0} #{1}:', rep.senderName || t('common.message', 'Message'), rep.offset) }}</strong>
                   {{ rep.preview }}
                 </div>
                 <button type="button" class="btn btn-sm btn-ghost" (click)="replyingTo.set(null)">
@@ -432,20 +433,20 @@ interface RenderedMessageItem {
               @if (recording()) {
                 <div class="recording-bar">
                   <span class="rec-dot"></span>
-                  <span class="rec-text">Recording {{ formatRecordingTime(recordingSeconds()) }}</span>
+                  <span class="rec-text">{{ t('chat.recordingTime', 'Recording {0}', formatRecordingTime(recordingSeconds())) }}</span>
                   <button type="button" class="btn btn-sm btn-ghost" (click)="cancelVoiceRecording()">
-                    Cancel
+                    {{ t('common.cancel', 'Cancel') }}
                   </button>
                   <button type="button" class="btn btn-sm btn-primary" (click)="stopAndSendVoiceRecording(active.id)">
-                    Send Voice
+                    {{ t('chat.sendVoice', 'Send Voice') }}
                   </button>
                 </div>
               } @else {
                 <button
                   type="button"
                   class="composer-icon-btn"
-                  title="Emoji"
-                  aria-label="Emoji picker"
+                  [title]="t('chat.emojiTitle', 'Emoji')"
+                  [attr.aria-label]="t('chat.emojiAria', 'Emoji picker')"
                   [class.active]="emojiOpen()"
                   (click)="toggleEmoji($event)"
                 >
@@ -461,7 +462,7 @@ interface RenderedMessageItem {
                     rows="1"
                     [attr.enterkeyhint]="enterToSendEnabled() ? 'send' : 'enter'"
                     [ngModel]="draftText()"
-                    placeholder="Write a message..."
+                    [placeholder]="t('chat.composerPlaceholder', 'Write a message...')"
                     (ngModelChange)="onDraftChanged($event)"
                     (paste)="onComposerPaste($event, active.id)"
                     (keydown)="onComposerKeydown($event, active.id)"
@@ -478,7 +479,7 @@ interface RenderedMessageItem {
                       @if (uploadingFile()) {
                         <span>...</span>
                       } @else {
-                        <span>Send</span>
+                        <span>{{ t('common.send', 'Send') }}</span>
                       }
                     </button>
                   }
@@ -488,8 +489,8 @@ interface RenderedMessageItem {
                   type="button"
                   class="composer-icon-btn"
                   [class.mobile-auto-hide]="draftText().trim().length > 0"
-                  title="Record voice message"
-                  aria-label="Record voice message"
+                  [title]="t('chat.recordVoiceAria', 'Record voice message')"
+                  [attr.aria-label]="t('chat.recordVoiceAria', 'Record voice message')"
                   (click)="startVoiceRecording(active.id)"
                 >
                   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
@@ -499,8 +500,8 @@ interface RenderedMessageItem {
                   type="button"
                   class="composer-icon-btn"
                   [class.mobile-auto-hide]="draftText().trim().length > 0"
-                  title="Attach image, video, or file"
-                  aria-label="Attach media"
+                  [title]="t('chat.attachTitle', 'Attach image, video, or file')"
+                  [attr.aria-label]="t('chat.attachAria', 'Attach media')"
                   [class.active]="mediaPanelOpen()"
                   (click)="toggleMediaPanel($event)"
                 >
@@ -522,24 +523,24 @@ interface RenderedMessageItem {
           />
         }
       } @else {
-        <section class="welcome-stage" aria-label="Welcome">
+        <section class="welcome-stage" [attr.aria-label]="t('welcome.aria', 'Welcome')">
           <div class="welcome-body">
-            <h2 class="welcome-title">Welcome back, {{ store.session()?.displayName || 'there' }}.</h2>
+            <h2 class="welcome-title">{{ t('welcome.title', 'Welcome back, {0}.', store.session()?.displayName || t('welcome.defaultName', 'there')) }}</h2>
             <img
               [src]="store.session()?.avatarUrl || '/logo.svg'"
               alt="Kahla"
               class="welcome-avatar"
             />
-            <p class="welcome-sub">Start talking now!</p>
+            <p class="welcome-sub">{{ t('welcome.sub', 'Start talking now!') }}</p>
             <div class="welcome-actions">
               <button
                 type="button"
                 class="welcome-pill welcome-pill-primary"
                 (click)="store.newGroupModalOpen.set(true)"
               >
-                New Group
+                {{ t('common.newGroup', 'New Group') }}
               </button>
-              <a routerLink="/discover" class="welcome-pill">Find Contacts</a>
+              <a routerLink="/discover" class="welcome-pill">{{ t('welcome.findContacts', 'Find Contacts') }}</a>
             </div>
           </div>
         </section>
@@ -551,7 +552,7 @@ interface RenderedMessageItem {
         <div id="forward-modal" class="modal-card popup-menu" (click)="$event.stopPropagation()">
           <div class="forward-header">
             <h3 style="margin: 0; font-size: 16.5px;">
-              {{ shareContactCard() ? 'Share Contact Card' : 'Forward Message' }}
+              {{ shareContactCard() ? t('chat.shareContactCard', 'Share Contact Card') : t('chat.forwardMessage', 'Forward message') }}
             </h3>
             <button type="button" class="btn btn-sm btn-ghost" (click)="closeForwardModal()">&times;</button>
           </div>
@@ -560,7 +561,7 @@ interface RenderedMessageItem {
             type="search"
             [ngModel]="forwardFilter()"
             (ngModelChange)="forwardFilter.set($event)"
-            placeholder="Search target conversation..."
+            [placeholder]="t('chat.searchTargetPlaceholder', 'Search target conversation...')"
             style="margin: 10px 0;"
           />
           <div class="forward-list">
@@ -581,7 +582,7 @@ interface RenderedMessageItem {
                   [size]="36"
                 />
                 <span class="truncate" style="flex: 1; text-align: left; font-weight: 500;">{{ target.name }}</span>
-                <span class="btn btn-sm btn-primary">{{ forwarding() ? '...' : 'Send' }}</span>
+                <span class="btn btn-sm btn-primary">{{ forwarding() ? '...' : t('common.send', 'Send') }}</span>
               </button>
             }
           </div>
@@ -601,10 +602,10 @@ interface RenderedMessageItem {
     @if (lightboxUrl(); as url) {
       <div class="modal-backdrop" (click)="lightboxUrl.set(null)">
         <div class="lightbox-wrap" (click)="$event.stopPropagation()">
-          <img [src]="url" alt="Preview" class="lightbox-img" />
+          <img [src]="url" [alt]="t('discover.preview', 'Preview')" class="lightbox-img" />
           <div class="lightbox-bar">
-            <a [href]="url" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Open Original</a>
-            <button type="button" class="btn btn-sm btn-primary" (click)="lightboxUrl.set(null)">Close</button>
+            <a [href]="url" target="_blank" rel="noopener noreferrer" class="btn btn-sm">{{ t('chat.openOriginal', 'Open Original') }}</a>
+            <button type="button" class="btn btn-sm btn-primary" (click)="lightboxUrl.set(null)">{{ t('common.close', 'Close') }}</button>
           </div>
         </div>
       </div>
@@ -1459,20 +1460,36 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   readonly searchOpen = signal(false);
   readonly searchQuery = signal('');
   readonly searchResults = signal<ChatMessageCommit[]>([]);
+  readonly t = t;
   private searchSeq = 0;
+
+  emojiGroupLabel(id: string, fallback: string): string {
+    switch (id) {
+      case 'smileys':
+        return t('emoji.smileys', fallback);
+      case 'gestures':
+        return t('emoji.gestures', fallback);
+      case 'hearts':
+        return t('emoji.hearts', fallback);
+      case 'work':
+        return t('emoji.work', fallback);
+      default:
+        return fallback;
+    }
+  }
 
   readonly headerSubtitle = computed<string | null>(() => {
     const active = this.store.activeThread();
     if (!active) return null;
     const typing = this.store.typingByThread()[active.id] ?? [];
     if (typing.length === 1) {
-      return `${typing[0].displayName} is typing...`;
+      return t('chat.isTyping', '{0} is typing...', typing[0].displayName);
     }
     if (typing.length >= 2) {
-      return `${typing.map((t) => t.displayName).slice(0, 2).join(', ')} are typing...`;
+      return t('chat.areTyping', '{0} are typing...', typing.map((x) => x.displayName).slice(0, 2).join(', '));
     }
     if (active.isDirectMessage) {
-      return this.store.isPeerOnline(active) ? 'Online' : 'Offline';
+      return this.store.isPeerOnline(active) ? t('presence.online', 'Online') : t('presence.offline', 'Offline');
     }
     return null;
   });
@@ -1555,11 +1572,11 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
         if (!validTime) {
           dateDividerLabel = null;
         } else if (dayKey === todayKey) {
-          dateDividerLabel = 'Today';
+          dateDividerLabel = t('date.today', 'Today');
         } else if (dayKey === yesterdayKey) {
-          dateDividerLabel = 'Yesterday';
+          dateDividerLabel = t('date.yesterday', 'Yesterday');
         } else {
-          dateDividerLabel = d.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
+          dateDividerLabel = d.toLocaleDateString(getCurrentLocale(), { year: 'numeric', month: 'short', day: 'numeric' });
         }
       }
 
@@ -1732,7 +1749,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   formatHitTime(iso: string): string {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '';
-    return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return d.toLocaleTimeString(getCurrentLocale(), { hour: 'numeric', minute: '2-digit' });
   }
 
   ngOnInit(): void {
@@ -1852,14 +1869,14 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     if (tid !== null) {
       const ok = await this.store.ensureOffsetLoaded(tid, offset);
       if (!ok) {
-        this.store.showToast(`Message #${offset} is not loaded yet — click "Load earlier messages".`);
+        this.store.showToast(t('chat.messageNotLoaded', 'Message #{0} is not loaded yet — click "Load earlier messages".', offset));
         return;
       }
       await new Promise((r) => setTimeout(r, 30));
     }
     const el = this.messageScroll?.nativeElement?.querySelector(`[data-offset="${offset}"]`);
     if (!el) {
-      this.store.showToast(`Message #${offset} is not loaded yet — click "Load earlier messages".`);
+      this.store.showToast(t('chat.messageNotLoaded', 'Message #{0} is not loaded yet — click "Load earlier messages".', offset));
       return;
     }
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1920,7 +1937,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
         };
         await this.store.sendMessage(targetThreadId, envelope);
         this.closeForwardModal();
-        this.store.showToast(`Shared ${contact.displayName} to ${targetThreadName}.`);
+        this.store.showToast(t('toast.sharedTo', 'Shared {0} to {1}.', contact.displayName, targetThreadName));
         return;
       }
 
@@ -1945,10 +1962,10 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
         };
         await this.store.sendMessage(targetThreadId, forwarded);
         this.closeForwardModal();
-        this.store.showToast(`Forwarded to ${targetThreadName}.`);
+        this.store.showToast(t('chat.forwardedTo', 'Forwarded to {0}.', targetThreadName));
       }
     } catch {
-      this.store.showToast('Failed to forward message. You may not have permission in the target conversation.');
+      this.store.showToast(t('chat.forwardFailed', 'Failed to forward message. You may not have permission in the target conversation.'));
     } finally {
       this.forwarding.set(false);
     }
@@ -2186,7 +2203,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
       this.stickToBottom = true;
       await this.store.sendMessage(threadId, envelope);
     } catch {
-      this.store.showToast('Failed to upload attachment.');
+      this.store.showToast(t('chat.uploadFailed', 'Failed to upload attachment.'));
     } finally {
       this.uploadingFile.set(false);
     }
@@ -2194,7 +2211,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
 
   async startVoiceRecording(threadId: number): Promise<void> {
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
-      this.store.showToast('Voice recording is not supported in this browser.');
+      this.store.showToast(t('chat.voiceUnsupported', 'Voice recording is not supported in this browser.'));
       return;
     }
     try {
@@ -2237,7 +2254,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
       }, 1000);
     } catch {
       this.cleanupRecorder();
-      this.store.showToast('Microphone permission was denied.');
+      this.store.showToast(t('chat.micDenied', 'Microphone permission was denied.'));
     }
   }
 
@@ -2279,7 +2296,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
       await this.api.updateMyThreadState(threadId, { pinned: !current });
       await this.store.refreshThreads();
     } catch {
-      this.store.showToast('Failed to update pin status.');
+      this.store.showToast(t('chat.pinFailed', 'Failed to update pin status.'));
     }
   }
 
@@ -2288,7 +2305,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
       await this.api.updateMyThreadState(threadId, { muted: !current });
       await this.store.refreshThreads();
     } catch {
-      this.store.showToast('Failed to update mute status.');
+      this.store.showToast(t('chat.muteFailed', 'Failed to update mute status.'));
     }
   }
 
@@ -2298,7 +2315,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
       await this.store.refreshThreads();
       await this.router.navigate(['/conversations', detail.id]);
     } catch {
-      this.store.showToast('Unable to start direct message with this user.');
+      this.store.showToast(t('chat.directWithUserFailed', 'Unable to start direct message with this user.'));
     }
   }
 
@@ -2341,14 +2358,14 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
       const detail = await this.api.completeSoftInvite(payload.token);
       await this.store.refreshThreads();
       await this.router.navigate(['/conversations', detail.id]);
-      this.store.showToast(`Joined ${detail.name}.`);
+      this.store.showToast(t('toast.joinedGroup', 'Joined {0}.', detail.name));
     } catch {
       await this.store.refreshThreads();
       if (payload.threadId && this.store.threads().some((t) => t.id === payload.threadId)) {
         await this.router.navigate(['/conversations', payload.threadId]);
         return;
       }
-      this.store.showToast('This invitation is no longer valid or has expired.');
+      this.store.showToast(t('toast.inviteInvalid', 'This invitation is no longer valid or has expired.'));
     } finally {
       const after = new Set(this.acceptingInviteTokens());
       after.delete(payload.token);

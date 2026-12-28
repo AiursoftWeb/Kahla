@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { t } from '../../core/i18n/i18n';
 import { buildTextEnvelope } from '../../core/protocol/message-protocol';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
 import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component';
@@ -15,19 +16,19 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
         <button
           type="button"
           class="kahla-topbar-btn"
-          title="Close share view"
-          aria-label="Close share view"
+          [title]="t('share.close', 'Close share view')"
+          [attr.aria-label]="t('share.close', 'Close share view')"
           (click)="close()"
         >
           <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <span class="kahla-topbar-title">Share to Kahla</span>
+        <span class="kahla-topbar-title">{{ t('share.title', 'Share to Kahla') }}</span>
         <span style="width: 34px;" aria-hidden="true"></span>
       </header>
 
       <div class="page-scroll">
-        <div class="menu-section-title">Message to Share</div>
+        <div class="menu-section-title">{{ t('share.messageTitle', 'Message to Share') }}</div>
         <div class="menu-group">
           <div class="menu-row share-editor-row">
             <textarea
@@ -35,12 +36,12 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
               class="textarea"
               rows="4"
               [(ngModel)]="shareText"
-              placeholder="Write or edit the content to share..."
+              [placeholder]="t('share.placeholder', 'Write or edit the content to share...')"
             ></textarea>
           </div>
         </div>
 
-        <div class="menu-section-title">Choose a Conversation</div>
+        <div class="menu-section-title">{{ t('share.chooseConversation', 'Choose a Conversation') }}</div>
         <div class="menu-group">
           <div class="menu-row search-row">
             <input
@@ -49,13 +50,13 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
               type="search"
               [ngModel]="filterQuery()"
               (ngModelChange)="filterQuery.set($event)"
-              placeholder="Filter conversations..."
+              [placeholder]="t('share.filterPlaceholder', 'Filter conversations...')"
             />
           </div>
 
           @if (filteredThreads().length === 0) {
             <div class="menu-row">
-              <span class="muted">No conversations match your filter.</span>
+              <span class="muted">{{ t('share.noMatches', 'No conversations match your filter.') }}</span>
             </div>
           } @else {
             @for (thread of filteredThreads(); track thread.id) {
@@ -77,10 +78,10 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 <span class="menu-row-body">
                   <span class="menu-row-title truncate">{{ thread.name }}</span>
                   <span class="menu-row-sub">
-                    {{ thread.isDirectMessage ? 'Direct Message' : thread.memberCount + ' members' }}
+                    {{ thread.isDirectMessage ? t('common.directMessage', 'Direct Message') : t('common.membersCount', '{0} members', thread.memberCount) }}
                   </span>
                 </span>
-                <span class="btn btn-sm btn-primary">Send</span>
+                <span class="btn btn-sm btn-primary">{{ t('common.send', 'Send') }}</span>
               </button>
             }
           }
@@ -139,6 +140,7 @@ export class SharePageComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   readonly store = inject(KahlaStoreService);
+  readonly t = t;
 
   shareText = '';
   readonly filterQuery = signal('');
@@ -173,10 +175,10 @@ export class SharePageComponent implements OnInit {
     this.sending.set(true);
     try {
       await this.store.sendMessage(threadId, buildTextEnvelope(content));
-      this.store.showToast(`Shared to ${threadName}.`);
+      this.store.showToast(t('share.sharedToast', 'Shared to {0}.', threadName));
       await this.router.navigate(['/conversations', threadId]);
     } catch {
-      this.store.showToast('Failed to share message.');
+      this.store.showToast(t('share.failedToast', 'Failed to share message.'));
     } finally {
       this.sending.set(false);
     }
