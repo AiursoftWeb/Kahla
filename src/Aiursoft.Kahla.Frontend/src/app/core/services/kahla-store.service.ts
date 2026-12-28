@@ -1,6 +1,8 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import {
+  BlockView,
   ChatMessageCommit,
+  ContactView,
   OutboxCommit,
   SessionMe,
   ThreadSummary,
@@ -46,6 +48,8 @@ export class KahlaStoreService {
   readonly session = signal<SessionMe | null>(null);
   readonly preferences = signal<UserPreferences | null>(null);
   readonly threads = signal<ThreadSummary[]>([]);
+  readonly contacts = signal<ContactView[]>([]);
+  readonly blocks = signal<BlockView[]>([]);
   readonly activeThreadId = signal<number | null>(null);
   readonly activeMessages = signal<ChatMessageCommit[]>([]);
   readonly activeOutbox = signal<OutboxCommit[]>([]);
@@ -182,7 +186,31 @@ export class KahlaStoreService {
       // Ignore while offline.
     }
 
-    await this.refreshThreads();
+    await Promise.all([this.refreshThreads(), this.refreshContactsAndBlocks()]);
+  }
+
+  async refreshContactsAndBlocks(): Promise<void> {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return;
+    }
+    try {
+      const [contactsRes, blocksRes] = await Promise.all([
+        this.api.getContacts(),
+        this.api.getBlocks()
+      ]);
+      const contactsList = contactsRes.items ?? [];
+      const presenceSeed: Record<string, boolean> = { ...this.peerPresence() };
+      for (const c of contactsList) {
+        if (typeof c.user.isOnline === 'boolean') {
+          presenceSeed[c.user.id] = c.user.isOnline;
+        }
+      }
+      this.peerPresence.set(presenceSeed);
+      this.contacts.set(contactsList);
+      this.blocks.set(blocksRes.items ?? []);
+    } catch {
+      // Keep existing cached lists while offline.
+    }
   }
 
   async refreshThreads(): Promise<void> {
@@ -503,11 +531,18 @@ export class KahlaStoreService {
     if (!thread?.isDirectMessage || !thread.peerUser) {
       return false;
     }
-    const live = this.peerPresence()[thread.peerUser.id];
+    return this.isUserOnline(thread.peerUser.id, thread.peerUser.isOnline);
+  }
+
+  isUserOnline(userId: string | null | undefined, fallback?: boolean | null): boolean {
+    if (!userId) {
+      return false;
+    }
+    const live = this.peerPresence()[userId];
     if (typeof live === 'boolean') {
       return live;
     }
-    return Boolean(thread.peerUser.isOnline);
+    return Boolean(fallback);
   }
 
   sendTyping(threadId: number): void {
@@ -712,6 +747,8 @@ export class KahlaStoreService {
     this.peerPresence.set({});
     this.typingByThread.set({});
     this.threads.set([]);
+    this.contacts.set([]);
+    this.blocks.set([]);
     this.activeThreadId.set(null);
     this.activeMessages.set([]);
     this.activeOutbox.set([]);

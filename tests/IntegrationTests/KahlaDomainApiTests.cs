@@ -14,9 +14,10 @@ namespace Aiursoft.Kahla.Tests.IntegrationTests;
 [TestClass]
 public class KahlaDomainApiTests : TestBase
 {
-    private sealed class UserSession(HttpClient client, string userId, string userName) : IDisposable
+    private sealed class UserSession(HttpClient client, CookieContainer cookies, string userId, string userName) : IDisposable
     {
         public HttpClient Client { get; } = client;
+        public CookieContainer Cookies { get; } = cookies;
         public string UserId { get; } = userId;
         public string UserName { get; } = userName;
 
@@ -25,9 +26,10 @@ public class KahlaDomainApiTests : TestBase
 
     private async Task<UserSession> CreateUserSessionAsync(string prefix)
     {
+        var cookies = new CookieContainer();
         var handler = new HttpClientHandler
         {
-            CookieContainer = new CookieContainer(),
+            CookieContainer = cookies,
             AllowAutoRedirect = false
         };
         var client = new HttpClient(handler) { BaseAddress = Http.BaseAddress };
@@ -55,7 +57,7 @@ public class KahlaDomainApiTests : TestBase
         meResp.EnsureSuccessStatusCode();
         var meJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await meResp.Content.ReadAsStringAsync())!;
         var userId = meJson["id"]!.ToString()!;
-        return new UserSession(client, userId, userName);
+        return new UserSession(client, cookies, userId, userName);
     }
 
     private static async Task<T> ReadProtocolAsync<T>(HttpResponseMessage response) where T : AiurResponse
@@ -147,6 +149,86 @@ public class KahlaDomainApiTests : TestBase
         // Unblock restores ability to interact
         var unblock = await ReadProtocolAsync<AiurResponse>(await alice.Client.DeleteAsync($"/api/blocks/{bob.UserId}"));
         Assert.AreEqual(Code.JobDone, unblock.Code);
+    }
+
+    [TestMethod]
+    public async Task ContactsExposeLiveOnlineStatusAndUserProfileReturnsRelationAndCommonGroups()
+    {
+        using var alice = await CreateUserSessionAsync("prof_a");
+        using var bob = await CreateUserSessionAsync("prof_b");
+
+        // 404 on unknown user
+        var missing = await ReadProtocolAsync<AiurResponse>(await alice.Client.GetAsync("/api/users/does-not-exist-user"));
+        Assert.AreEqual(Code.NotFound, missing.Code);
+
+        // Set bio on Bob and add Bob as contact
+        await bob.Client.PutAsJsonAsync("/api/session/preferences", new UpdateChatPreferencesRequest
+        {
+            Bio = "Realtime IM architect",
+            EnableHideMyOnlineStatus = false
+        });
+        Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.PostAsync($"/api/contacts/{bob.UserId}", null))).Code);
+
+        // Initially offline -> ContactsApiController reports IsOnline == false
+        var contactsOffline = await ReadProtocolAsync<AiurCollection<ContactView>>(await alice.Client.GetAsync("/api/contacts"));
+        Assert.IsNotNull(contactsOffline.Items);
+        Assert.AreEqual(false, contactsOffline.Items.Single(c => c.User.Id == bob.UserId).User.IsOnline);
+
+        // Connect Bob over a real WebSocket -> Contacts, Search, and Profile report IsOnline == true
+        using var bobWs = new System.Net.WebSockets.ClientWebSocket();
+        var cookieHeader = bob.Cookies.GetCookieHeader(Http.BaseAddress!);
+        if (!string.IsNullOrEmpty(cookieHeader))
+        {
+            bobWs.Options.SetRequestHeader("Cookie", cookieHeader);
+        }
+
+        using var wsCts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        await bobWs.ConnectAsync(new Uri($"ws://localhost:{Http.BaseAddress!.Port}/api/ws"), wsCts.Token);
+        try
+        {
+            var contactsOnline = await ReadProtocolAsync<AiurCollection<ContactView>>(await alice.Client.GetAsync("/api/contacts"));
+            Assert.IsNotNull(contactsOnline.Items);
+            Assert.AreEqual(true, contactsOnline.Items.Single(c => c.User.Id == bob.UserId).User.IsOnline);
+
+            var searchOnline = await ReadProtocolAsync<SearchResponse>(await alice.Client.GetAsync($"/api/search?query={bob.UserName}"));
+            Assert.AreEqual(true, searchOnline.Users.Single(u => u.Id == bob.UserId).IsOnline);
+
+            // Create DM and a shared group with Bob
+            var dm = await ReadProtocolAsync<ThreadDetailResponse>(await alice.Client.PostAsync($"/api/threads/direct/{bob.UserId}", null));
+            var group = await ReadProtocolAsync<ThreadDetailResponse>(
+                await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Common Engineers" }));
+            await SoftInviteAndJoinAsync(alice, bob, group.Id);
+
+            var profile = await ReadProtocolAsync<UserProfileResponse>(await alice.Client.GetAsync($"/api/users/{bob.UserId}"));
+            Assert.AreEqual(Code.ResultShown, profile.Code);
+            Assert.AreEqual(bob.UserId, profile.User.Id);
+            Assert.AreEqual("Realtime IM architect", profile.User.Bio);
+            Assert.AreEqual(true, profile.User.IsOnline);
+            Assert.IsTrue(profile.IsKnownContact);
+            Assert.IsFalse(profile.IsBlockedByMe);
+            Assert.IsFalse(profile.HasBlockedMe);
+            Assert.AreEqual(dm.Id, profile.DirectThreadId);
+            Assert.HasCount(1, profile.CommonGroups);
+            Assert.AreEqual(group.Id, profile.CommonGroups[0].Id);
+            Assert.AreEqual("Common Engineers", profile.CommonGroups[0].Name);
+            Assert.AreEqual(2, profile.CommonGroups[0].MemberCount);
+
+            // Blocking hides presence and clears IsKnownContact
+            Assert.AreEqual(Code.JobDone, (await ReadProtocolAsync<AiurResponse>(
+                await alice.Client.PostAsync($"/api/blocks/{bob.UserId}", null))).Code);
+            var blockedProfile = await ReadProtocolAsync<UserProfileResponse>(await alice.Client.GetAsync($"/api/users/{bob.UserId}"));
+            Assert.IsTrue(blockedProfile.IsBlockedByMe);
+            Assert.IsFalse(blockedProfile.IsKnownContact);
+            Assert.IsNull(blockedProfile.User.IsOnline);
+        }
+        finally
+        {
+            if (bobWs.State == System.Net.WebSockets.WebSocketState.Open)
+            {
+                await bobWs.CloseAsync(System.Net.WebSockets.WebSocketCloseStatus.NormalClosure, "done", CancellationToken.None);
+            }
+        }
     }
 
     [TestMethod]
