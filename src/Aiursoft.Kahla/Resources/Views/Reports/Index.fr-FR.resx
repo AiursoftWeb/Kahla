@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>Aucun rapport trouvé pour ce filtre.</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>En attente</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Précédent</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>Motif</value>
@@ -79,13 +88,4 @@
     <value>Fil</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Page</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Précédent</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Suivant</value>
-  </data>
 </root>

@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Muted</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Owner</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Permanently Dissolve</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Related Reports</value>
@@ -112,13 +121,4 @@
     <value>along with its ArrayDb messages and Vault attachments. This cannot be undone.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Page</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Previous</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Next</value>
-  </data>
 </root>

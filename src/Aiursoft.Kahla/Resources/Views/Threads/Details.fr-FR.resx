@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Muet</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Propriétaire</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Dissoudre définitivement</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Précédent</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Rapports associés</value>
@@ -112,13 +121,4 @@
     <value>ainsi que ses messages ArrayDb et pièces jointes Vault. Cette action est irréversible.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Page</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Précédent</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Suivant</value>
-  </data>
 </root>

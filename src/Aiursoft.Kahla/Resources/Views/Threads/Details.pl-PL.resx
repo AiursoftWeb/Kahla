@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Wyciszony</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Następna</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Właściciel</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Strona</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Trwale rozwiąż</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Poprzednia</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Powiązane raporty</value>
@@ -112,13 +121,4 @@
     <value>wraz z jego wiadomościami ArrayDb i załącznikami Vault. Tej operacji nie można cofnąć.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Strona</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Poprzednia</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Następna</value>
-  </data>
 </root>

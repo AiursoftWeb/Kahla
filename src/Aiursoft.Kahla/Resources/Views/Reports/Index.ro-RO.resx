@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Următorul</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>Nu s-au găsit rapoarte pentru acest filtru.</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Pagina</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>În așteptare</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Anterior</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>Motiv</value>
@@ -79,13 +88,4 @@
     <value>Subiect</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Pagina</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Anterior</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Următorul</value>
-  </data>
 </root>

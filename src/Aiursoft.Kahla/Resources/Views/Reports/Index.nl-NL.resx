@@ -39,11 +39,20 @@
   <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Volgende</value>
+  </data>
   <data name="No reports found for this filter." xml:space="preserve">
     <value>Geen meldingen gevonden voor deze filter.</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Pagina</value>
+  </data>
   <data name="Pending" xml:space="preserve">
     <value>Openstaand</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Vorige</value>
   </data>
   <data name="Reason" xml:space="preserve">
     <value>Reden</value>
@@ -79,13 +88,4 @@
     <value>Thread</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Pagina</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Vorige</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Volgende</value>
-  </data>
 </root>

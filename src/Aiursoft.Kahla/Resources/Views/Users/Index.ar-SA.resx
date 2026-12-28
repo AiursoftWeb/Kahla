@@ -51,6 +51,15 @@
   <data name="Name" xml:space="preserve">
     <value>الاسم</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>صفحة</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
   <data name="Roles" xml:space="preserve">
     <value>الأدوار</value>
   </data>
@@ -58,13 +67,4 @@
     <value>اسم المستخدم</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>صفحة</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>السابق</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>التالي</value>
-  </data>
 </root>

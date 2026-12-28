@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Susturuldu</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Sahip</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Sayfa</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Kalıcı olarak Dağıt</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Önceki</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>İlgili Raporlar</value>
@@ -112,13 +121,4 @@
     <value>ArrayDb mesajları ve Vault ekleriyle birlikte. Bu işlem geri alınamaz.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Sayfa</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Önceki</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Sonraki</value>
-  </data>
 </root>

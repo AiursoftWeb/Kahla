@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Kielletty</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Omistaja</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Sivu</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Tuhota pysyvästi</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Edellinen</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Liittyvät raportit</value>
@@ -112,13 +121,4 @@
     <value>yhdessä sen ArrayDb-viestien ja Vault-liitteiden kanssa. Tätä ei voi kumota.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Sivu</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Edellinen</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Seuraava</value>
-  </data>
 </root>

@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Σε σίγαση</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Ιδιοκτήτης</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Σελίδα</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Οριστική Διάλυση</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Προηγούμενη</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Σχετικές Αναφορές</value>
@@ -112,13 +121,4 @@
     <value>μαζί με τα μηνύματα ArrayDb και τα συνημμένα Vault. Αυτό δεν μπορεί να αναιρεθεί.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Σελίδα</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Προηγούμενη</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Επόμενο</value>
-  </data>
 </root>

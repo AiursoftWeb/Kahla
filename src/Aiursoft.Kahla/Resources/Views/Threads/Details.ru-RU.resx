@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Без звука</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Далее</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Владелец</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Страница</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Удалить навсегда</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Предыдущая</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Связанные отчёты</value>
@@ -112,13 +121,4 @@
     <value>вместе с его сообщениями ArrayDb и вложениями Vault. Это действие необратимо.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Страница</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Предыдущая</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Далее</value>
-  </data>
 </root>

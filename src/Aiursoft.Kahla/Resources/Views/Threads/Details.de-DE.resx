@@ -87,11 +87,20 @@
   <data name="Muted" xml:space="preserve">
     <value>Stummgeschaltet</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Nächste</value>
+  </data>
   <data name="Owner" xml:space="preserve">
     <value>Inhaber</value>
   </data>
+  <data name="Page" xml:space="preserve">
+    <value>Seite</value>
+  </data>
   <data name="Permanently Dissolve" xml:space="preserve">
     <value>Endgültig auflösen</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Zurück</value>
   </data>
   <data name="Related Reports" xml:space="preserve">
     <value>Zugehörige Berichte</value>
@@ -112,13 +121,4 @@
     <value>zusammen mit seinen ArrayDb-Nachrichten und Vault-Anhängen. Dies kann nicht rückgängig gemacht werden.</value>
   </data>
 
-  <data name="Page" xml:space="preserve">
-    <value>Seite</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Zurück</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Nächste</value>
-  </data>
 </root>
