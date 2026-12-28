@@ -24,6 +24,7 @@ import {
   ThreadMessagesResponse,
   ThreadSummary,
   UserPreferences,
+  UserProfileResponse,
   UserThreadRole,
   VapidPublicKeyResponse
 } from '../models/api.models';
@@ -216,6 +217,10 @@ export class KahlaApiService {
 
   search(query: string): Promise<SearchResponse> {
     return this.get<SearchResponse>(`/api/search?query=${encodeURIComponent(query)}`);
+  }
+
+  getUserProfile(userId: string): Promise<UserProfileResponse> {
+    return this.get<UserProfileResponse>(`/api/users/${encodeURIComponent(userId)}`);
   }
 
   // Storage & Media

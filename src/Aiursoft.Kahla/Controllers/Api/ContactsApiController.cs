@@ -4,6 +4,7 @@ using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
+using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -21,7 +22,8 @@ namespace Aiursoft.Kahla.Controllers.Api;
 public class ContactsApiController(
     TemplateDbContext dbContext,
     UserManager<User> userManager,
-    KahlaApiMapper mapper) : ControllerBase
+    KahlaApiMapper mapper,
+    KahlaRealtimeHub realtimeHub) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> List()
@@ -37,7 +39,7 @@ public class ContactsApiController(
         var items = contacts
             .Select(c => new ContactView
             {
-                User = mapper.ToPublicUser(c.Target, HttpContext),
+                User = mapper.ToPublicUser(c.Target, HttpContext, realtimeHub.IsUserVisiblyOnline(c.TargetId)),
                 AddTime = c.AddTime
             })
             .ToList();

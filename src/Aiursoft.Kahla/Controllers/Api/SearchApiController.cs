@@ -4,6 +4,7 @@ using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
+using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -21,7 +22,8 @@ namespace Aiursoft.Kahla.Controllers.Api;
 public class SearchApiController(
     TemplateDbContext dbContext,
     UserManager<User> userManager,
-    KahlaApiMapper mapper) : ControllerBase
+    KahlaApiMapper mapper,
+    KahlaRealtimeHub realtimeHub) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> Search([FromQuery] string? query, [FromQuery] int take = 20)
@@ -78,7 +80,9 @@ public class SearchApiController(
         {
             Code = Code.ResultShown,
             Message = "Search completed.",
-            Users = matchedUsers.Select(u => mapper.ToPublicUser(u, HttpContext)).ToList(),
+            Users = matchedUsers
+                .Select(u => mapper.ToPublicUser(u, HttpContext, realtimeHub.IsUserVisiblyOnline(u.Id)))
+                .ToList(),
             Threads = matchedThreads
                 .Select(x => mapper.ToPublicThread(x.Thread, x.MemberCount, myThreadIds.Contains(x.Thread.Id), HttpContext))
                 .ToList()

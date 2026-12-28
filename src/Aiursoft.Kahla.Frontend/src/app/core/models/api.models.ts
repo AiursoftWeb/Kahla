@@ -44,6 +44,25 @@ export interface UserPreferences extends AiurResponse {
   enableHideMyOnlineStatus: boolean;
 }
 
+export interface CommonThreadView {
+  id: number;
+  name: string;
+  iconUrl: string;
+  hasCustomIcon: boolean;
+  memberAvatarUrls: string[];
+  memberCount: number;
+}
+
+export interface UserProfileResponse extends AiurResponse {
+  user: UserPublicView;
+  isKnownContact: boolean;
+  isBlockedByMe: boolean;
+  hasBlockedMe: boolean;
+  allowHardInvitation: boolean;
+  directThreadId: number | null;
+  commonGroups: CommonThreadView[];
+}
+
 export type UserThreadRole = 0 | 1; // 0 = Member, 1 = Admin
 
 export interface ThreadSummary {

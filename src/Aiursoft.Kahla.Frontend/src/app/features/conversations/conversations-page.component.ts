@@ -481,7 +481,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
               >
                 New Group
               </button>
-              <a routerLink="/contacts" class="welcome-pill">Find Contacts</a>
+              <a routerLink="/discover" class="welcome-pill">Find Contacts</a>
             </div>
           </div>
         </section>

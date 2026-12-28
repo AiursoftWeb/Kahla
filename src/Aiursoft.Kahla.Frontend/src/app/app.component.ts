@@ -8,6 +8,7 @@ import { BeforeInstallPromptEvent, KahlaStoreService } from './core/services/kah
 import { KahlaThreadAvatarComponent } from './shared/thread-avatar.component';
 
 type LeftTab = 'kahla' | 'contacts' | 'me';
+type ContactsSubTab = 'people' | 'groups';
 
 @Component({
   selector: 'kahla-root',
@@ -160,25 +161,188 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
               }
             </div>
           } @else if (leftTab() === 'contacts') {
-            <div class="menu-group" style="margin-top: 12px;">
-              <a class="menu-row" routerLink="/contacts" routerLinkActive="active-row">
-                <span class="menu-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                </span>
-                <span class="menu-row-body">
-                  <span class="menu-row-title">Discover People &amp; Groups</span>
-                  <span class="menu-row-sub">Search directory or redeem soft invites</span>
-                </span>
-              </a>
-              <button type="button" id="btn-new-group" class="menu-row" (click)="openNewGroupModal()">
-                <span class="menu-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-                </span>
-                <span class="menu-row-body">
-                  <span class="menu-row-title">New Group</span>
-                  <span class="menu-row-sub">Start a multi-person conversation</span>
-                </span>
-              </button>
+            <div class="contacts-hub">
+              <div class="contacts-quick-bar" aria-label="Contacts quick actions">
+                <a
+                  id="btn-contacts-add-new"
+                  class="quick-tile"
+                  routerLink="/discover"
+                  routerLinkActive="active-tile"
+                >
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                  </span>
+                  <span class="quick-label">Add New</span>
+                </a>
+
+                <button
+                  type="button"
+                  id="btn-contacts-new-group"
+                  class="quick-tile"
+                  (click)="openNewGroupModal()"
+                >
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span class="quick-label">New Group</span>
+                </button>
+
+                <a
+                  id="btn-contacts-blocked"
+                  class="quick-tile"
+                  routerLink="/blocks"
+                  routerLinkActive="active-tile"
+                >
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                    @if (store.blocks().length > 0) {
+                      <span class="quick-badge">{{ store.blocks().length > 99 ? '99+' : store.blocks().length }}</span>
+                    }
+                  </span>
+                  <span class="quick-label">Blocked</span>
+                </a>
+              </div>
+
+              <div class="left-search-row">
+                <div class="search-box">
+                  <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input
+                    id="contacts-filter-input"
+                    class="search-input"
+                    type="search"
+                    [ngModel]="contactsFilterText()"
+                    (ngModelChange)="contactsFilterText.set($event)"
+                    placeholder="Filter contacts & groups..."
+                    aria-label="Filter contacts and groups"
+                  />
+                  @if (contactsFilterText()) {
+                    <button
+                      type="button"
+                      class="search-clear"
+                      aria-label="Clear filter"
+                      (click)="contactsFilterText.set('')"
+                    >
+                      &times;
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <div class="contacts-subtabs" role="tablist" aria-label="Contacts sections">
+                <button
+                  type="button"
+                  id="tab-contacts-people"
+                  role="tab"
+                  class="contacts-subtab"
+                  [class.active]="contactsSubTab() === 'people'"
+                  [attr.aria-selected]="contactsSubTab() === 'people'"
+                  (click)="contactsSubTab.set('people')"
+                >
+                  <span>Contacts</span>
+                  <span class="contacts-subtab-count">{{ filteredContacts().length }}</span>
+                </button>
+                <button
+                  type="button"
+                  id="tab-contacts-groups"
+                  role="tab"
+                  class="contacts-subtab"
+                  [class.active]="contactsSubTab() === 'groups'"
+                  [attr.aria-selected]="contactsSubTab() === 'groups'"
+                  (click)="contactsSubTab.set('groups')"
+                >
+                  <span>Groups</span>
+                  <span class="contacts-subtab-count">{{ filteredGroups().length }}</span>
+                </button>
+              </div>
+
+              @if (contactsSubTab() === 'people') {
+                <div class="thread-items" role="list">
+                  @if (filteredContacts().length === 0) {
+                    <div class="empty-state list-empty">
+                      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.42;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                      <div style="font-weight: 500;">
+                        {{ contactsFilterText().trim() ? 'No matching contacts' : 'No contacts yet' }}
+                      </div>
+                      <div class="muted" style="font-size: 12.5px;">
+                        {{ contactsFilterText().trim() ? 'Try searching the global directory.' : 'Add teammates to message them anytime.' }}
+                      </div>
+                      <a routerLink="/discover" class="btn btn-primary btn-sm" style="margin-top: 6px;">Find People &amp; Groups</a>
+                    </div>
+                  } @else {
+                    @for (contact of filteredContacts(); track contact.user.id) {
+                      <div
+                        class="contact-item"
+                        role="listitem"
+                        [attr.data-contact-user-id]="contact.user.id"
+                        [class.active]="isProfileSelected(contact.user.id)"
+                        tabindex="0"
+                        (click)="openUserProfile(contact.user.id)"
+                        (keydown.enter)="openUserProfile(contact.user.id)"
+                      >
+                        <div class="contact-avatar-wrap">
+                          <img [src]="contact.user.avatarUrl" [alt]="contact.user.displayName" class="contact-avatar" />
+                          <span
+                            class="presence-dot"
+                            [class.online]="store.isUserOnline(contact.user.id, contact.user.isOnline)"
+                            [title]="store.isUserOnline(contact.user.id, contact.user.isOnline) ? 'Online' : 'Offline'"
+                            aria-hidden="true"
+                          ></span>
+                        </div>
+                        <div class="thread-item-body">
+                          <div class="contact-name truncate">{{ contact.user.displayName }}</div>
+                          <div class="contact-handle truncate">&#64;{{ contact.user.userName }}</div>
+                        </div>
+                        <button
+                          type="button"
+                          class="contact-msg-btn"
+                          title="Message"
+                          aria-label="Message contact"
+                          (click)="messageContact($event, contact.user.id)"
+                        >
+                          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </button>
+                      </div>
+                    }
+                  }
+                </div>
+              } @else {
+                <div class="thread-items" role="list">
+                  @if (filteredGroups().length === 0) {
+                    <div class="empty-state list-empty">
+                      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.42;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                      <div style="font-weight: 500;">
+                        {{ contactsFilterText().trim() ? 'No matching groups' : 'No groups yet' }}
+                      </div>
+                      <button type="button" class="btn btn-primary btn-sm" style="margin-top: 6px;" (click)="openNewGroupModal()">
+                        Create Group
+                      </button>
+                    </div>
+                  } @else {
+                    @for (group of filteredGroups(); track group.id) {
+                      <button
+                        type="button"
+                        role="listitem"
+                        class="contact-item"
+                        [attr.data-group-thread-id]="group.id"
+                        (click)="openThread(group.id)"
+                      >
+                        <kahla-thread-avatar
+                          [iconUrl]="group.iconUrl"
+                          [name]="group.name"
+                          [isDirectMessage]="false"
+                          [hasCustomIcon]="!!group.hasCustomIcon"
+                          [memberAvatarUrls]="group.memberAvatarUrls ?? []"
+                          [size]="44"
+                        />
+                        <div class="thread-item-body">
+                          <div class="contact-name truncate">{{ group.name }}</div>
+                          <div class="contact-handle">{{ group.memberCount }} members</div>
+                        </div>
+                      </button>
+                    }
+                  }
+                </div>
+              }
             </div>
           } @else {
             <div class="me-hub">
@@ -695,6 +859,182 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
       opacity: 0.75;
     }
 
+    /* Classic Kahla Contacts Hub */
+    .contacts-hub {
+      padding-bottom: 16px;
+    }
+
+    .contacts-quick-bar {
+      display: flex;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .quick-tile {
+      flex: 1;
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-right: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--primary-2);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .quick-tile:last-child {
+      border-right: none;
+    }
+
+    .quick-tile:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .quick-tile.active-tile {
+      background: var(--bg-surface-active);
+      color: var(--primary-3);
+    }
+
+    .quick-icon {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-badge {
+      position: absolute;
+      top: -6px;
+      right: -12px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 16px;
+      text-align: center;
+    }
+
+    .quick-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .contacts-subtabs {
+      display: flex;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .contacts-subtab {
+      flex: 1;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .contacts-subtab:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .contacts-subtab.active {
+      color: var(--primary-3);
+      border-bottom-color: var(--primary-3);
+      font-weight: 600;
+    }
+
+    .contacts-subtab-count {
+      font-size: 11.5px;
+      opacity: 0.78;
+    }
+
+    .contact-item {
+      width: 100%;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .contact-item:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .contact-item.active {
+      background: var(--bg-surface-active);
+    }
+
+    .contact-avatar-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .contact-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--accent-soft);
+      display: block;
+    }
+
+    .contact-name {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .contact-handle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .contact-msg-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--primary-2);
+      transition: background 0.12s ease;
+    }
+
+    .contact-msg-btn:hover {
+      background: var(--accent-soft);
+      color: var(--primary-3);
+    }
+
     /* Classic Kahla Me Hub */
     .me-hub {
       padding-bottom: 24px;
@@ -907,17 +1247,6 @@ type LeftTab = 'kahla' | 'contacts' | 'me';
         height: 100%;
       }
 
-      .shell[data-mobile-view='tab'] .left-pane {
-        height: calc(54px + env(safe-area-inset-bottom, 0px));
-        flex-shrink: 0;
-      }
-
-      .shell[data-mobile-view='tab'] .left-topbar,
-      .shell[data-mobile-view='tab'] .left-scroll,
-      .shell[data-mobile-view='tab'] .conn-banner {
-        display: none;
-      }
-
       .toast {
         top: calc(52px + env(safe-area-inset-top, 0px));
         right: 12px;
@@ -931,6 +1260,8 @@ export class AppComponent implements OnInit, OnDestroy {
   readonly store = inject(KahlaStoreService);
 
   readonly filterText = signal('');
+  readonly contactsFilterText = signal('');
+  readonly contactsSubTab = signal<ContactsSubTab>('people');
   readonly currentUrl = signal('/conversations');
   readonly leftTab = signal<LeftTab>('kahla');
   readonly creatingGroup = signal(false);
@@ -959,6 +1290,24 @@ export class AppComponent implements OnInit, OnDestroy {
     );
   });
 
+  readonly filteredContacts = computed(() => {
+    const q = this.contactsFilterText().trim().toLowerCase();
+    const list = this.store.contacts();
+    if (!q) return list;
+    return list.filter(
+      (c) =>
+        c.user.displayName.toLowerCase().includes(q) ||
+        c.user.userName.toLowerCase().includes(q)
+    );
+  });
+
+  readonly filteredGroups = computed(() => {
+    const q = this.contactsFilterText().trim().toLowerCase();
+    const list = this.store.threads().filter((t) => !t.isDirectMessage);
+    if (!q) return list;
+    return list.filter((g) => g.name.toLowerCase().includes(q));
+  });
+
   readonly leftHeaderTitle = computed(() => {
     switch (this.leftTab()) {
       case 'contacts':
@@ -975,21 +1324,21 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   });
 
-  readonly mobileView = computed<'list' | 'chat' | 'detail' | 'tab'>(() => {
+  readonly mobileView = computed<'list' | 'chat' | 'detail'>(() => {
     const url = this.currentUrl();
     if (/^\/conversations\/\d+/.test(url)) {
       return 'chat';
     }
     if (
+      url.startsWith('/discover') ||
+      url.startsWith('/blocks') ||
+      url.startsWith('/user/') ||
       url.startsWith('/theme') ||
       url.startsWith('/settings') ||
       url.startsWith('/about') ||
       url.startsWith('/share')
     ) {
       return 'detail';
-    }
-    if (url.startsWith('/contacts')) {
-      return 'tab';
     }
     return 'list';
   });
@@ -1061,7 +1410,12 @@ export class AppComponent implements OnInit, OnDestroy {
       url.startsWith('/about')
     ) {
       this.leftTab.set('me');
-    } else if (url.startsWith('/contacts')) {
+    } else if (
+      url.startsWith('/contacts') ||
+      url.startsWith('/discover') ||
+      url.startsWith('/blocks') ||
+      url.startsWith('/user/')
+    ) {
       this.leftTab.set('contacts');
     } else {
       this.leftTab.set('kahla');
@@ -1074,6 +1428,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (tab === 'kahla') {
       void this.router.navigate(['/conversations']);
     } else if (tab === 'contacts') {
+      void this.store.refreshContactsAndBlocks();
       void this.router.navigate(['/contacts']);
     } else {
       const url = this.currentUrl();
@@ -1110,6 +1465,25 @@ export class AppComponent implements OnInit, OnDestroy {
 
   openThread(threadId: number): void {
     void this.router.navigate(['/conversations', threadId]);
+  }
+
+  isProfileSelected(userId: string): boolean {
+    return this.currentUrl() === `/user/${encodeURIComponent(userId)}` || this.currentUrl() === `/user/${userId}`;
+  }
+
+  openUserProfile(userId: string): void {
+    void this.router.navigate(['/user', userId], { state: { returnTo: '/contacts' } });
+  }
+
+  async messageContact(event: Event, userId: string): Promise<void> {
+    event.stopPropagation();
+    try {
+      const detail = await this.api.createOrGetDirect(userId);
+      await this.store.refreshThreads();
+      await this.router.navigate(['/conversations', detail.id]);
+    } catch {
+      this.store.showToast('Unable to start direct message.');
+    }
   }
 
   openNewGroupModal(): void {

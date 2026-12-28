@@ -733,6 +733,124 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task ContactsTabHubDiscoverProfileCommonGroupsAndBlocksFlow()
+    {
+        // Register Bob via API and create a shared group with Alice later
+        var bobHandler = new HttpClientHandler { CookieContainer = new CookieContainer(), AllowAutoRedirect = false };
+        using var bobClient = new HttpClient(bobHandler);
+        bobClient.BaseAddress = Http.BaseAddress;
+        var regPage = await bobClient.GetStringAsync("/Account/Register");
+        var tokenMatch = Regex.Match(regPage, @"<input name=""__RequestVerificationToken"" type=""hidden"" value=""([^""]+)"" />");
+        Assert.IsTrue(tokenMatch.Success);
+        var bobUserName = $"ctbob-{Guid.NewGuid():N}"[..16];
+        var bobEmail = $"{bobUserName}@aiursoft.com";
+        var bobReg = await bobClient.PostAsync("/Account/Register", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["Email"] = bobEmail,
+            ["Password"] = "Test-Password-123",
+            ["ConfirmPassword"] = "Test-Password-123",
+            ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
+        }));
+        Assert.AreEqual(HttpStatusCode.Found, bobReg.StatusCode);
+        var bobMe = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await bobClient.GetStringAsync("/api/session/me"))!;
+        var bobId = bobMe["id"]!.ToString()!;
+        await bobClient.PutAsJsonAsync("/api/session/preferences", new { bio = "Classic Kahla teammate" });
+
+        // Bob creates a searchable public group
+        var grpResp = await bobClient.PostAsJsonAsync("/api/threads/group", new
+        {
+            name = "Contacts Redesign Guild",
+            allowDirectJoinWithoutInvitation = true,
+            allowSearchByName = true,
+            allowMemberSoftInvitation = true,
+            allowMembersSendMessages = true,
+            allowMembersEnlistAllMembers = true
+        });
+        grpResp.EnsureSuccessStatusCode();
+
+        // Alice registers in browser
+        await NavigateAsync("/");
+        var aliceEmail = $"ctalice-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(aliceEmail);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        // Open Tab 2 (Contacts Hub)
+        await Page.Locator("a.kahla-nav-link[data-route='contacts']").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/contacts$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("#btn-contacts-add-new")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#btn-contacts-new-group")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#btn-contacts-blocked")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#tab-contacts-people")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#tab-contacts-groups")).ToBeVisibleAsync();
+
+        // Navigate to Discover, search Bob & public group, join group
+        await Page.Locator("#btn-contacts-add-new").ClickAsync();
+        await Expect(Page.Locator("#view-discover")).ToBeVisibleAsync();
+        await Page.Locator("#discover-search-input").FillAsync("Contacts Redesign Guild");
+        await Page.Locator("#discover-tab-groups").ClickAsync();
+        var joinBtn = Page.Locator("#view-discover button:has-text('Join')").First;
+        await Expect(joinBtn).ToBeVisibleAsync();
+        await joinBtn.ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Contacts Redesign Guild");
+
+        // Return to Contacts -> Groups tab shows the joined group
+        await Page.Locator("a.kahla-nav-link[data-route='contacts']").ClickAsync();
+        await Page.Locator("#tab-contacts-groups").ClickAsync();
+        await Expect(Page.Locator(".contact-item", new() { HasTextString = "Contacts Redesign Guild" })).ToBeVisibleAsync();
+
+        // Discover Bob -> open User Profile -> verify bio + Common Groups + Add Contact
+        await Page.Locator("#btn-contacts-add-new").ClickAsync();
+        await Page.Locator("#discover-search-input").FillAsync(bobUserName);
+        var bobRow = Page.Locator($"[data-discover-user-id='{bobId}']");
+        await Expect(bobRow).ToBeVisibleAsync();
+        await bobRow.ClickAsync();
+
+        await Expect(Page.Locator("#view-user-profile")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#view-user-profile")).ToContainTextAsync("Classic Kahla teammate");
+        await Page.Locator("#btn-profile-common-groups").ClickAsync();
+        await Expect(Page.Locator(".common-group-row", new() { HasTextString = "Contacts Redesign Guild" })).ToBeVisibleAsync();
+
+        await Page.Locator("#btn-profile-toggle-contact").ClickAsync();
+        await Expect(Page.Locator("#btn-profile-toggle-contact")).ToHaveTextAsync("Remove Contact");
+
+        // Bob appears inside left Contacts Hub immediately
+        await Page.Locator("#tab-contacts-people").ClickAsync();
+        await Expect(Page.Locator($".contact-item[data-contact-user-id='{bobId}']")).ToBeVisibleAsync();
+
+        // Block Bob -> disappears from Contacts, appears in Blocks -> Unblock
+        await Page.Locator("#btn-profile-toggle-block").ClickAsync();
+        await Expect(Page.Locator("#btn-profile-toggle-block")).ToHaveTextAsync("Unblock User");
+        await Expect(Page.Locator($".contact-item[data-contact-user-id='{bobId}']")).ToHaveCountAsync(0);
+
+        await Page.Locator("#btn-contacts-blocked").ClickAsync();
+        await Expect(Page.Locator("#view-blocks")).ToBeVisibleAsync();
+        var blockedRow = Page.Locator($"[data-blocked-user-id='{bobId}']");
+        await Expect(blockedRow).ToBeVisibleAsync();
+        await blockedRow.Locator("button:has-text('Unblock')").ClickAsync();
+        await Expect(Page.Locator("#view-blocks")).ToContainTextAsync("No blocked users");
+
+        // Mobile 390x844 check: /contacts shows full hub with bottom nav and NO back arrow; /discover opens full-screen
+        await Page.SetViewportSizeAsync(390, 844);
+        await Page.Locator("#btn-blocks-back").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/contacts$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("#btn-contacts-add-new")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#btn-contacts-new-group")).ToBeVisibleAsync();
+        await Expect(Page.Locator("nav.bottom-nav")).ToBeVisibleAsync();
+        var hasOverflow = await Page.EvaluateAsync<bool>(
+            "() => document.documentElement.scrollWidth > document.documentElement.clientWidth");
+        Assert.IsFalse(hasOverflow, "Mobile /contacts hub should have zero horizontal overflow.");
+
+        await Page.Locator("#btn-contacts-add-new").ClickAsync();
+        await Expect(Page.Locator("#view-discover")).ToBeVisibleAsync();
+        await Page.Locator("#btn-discover-back").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/contacts$", RegexOptions.IgnoreCase));
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();
