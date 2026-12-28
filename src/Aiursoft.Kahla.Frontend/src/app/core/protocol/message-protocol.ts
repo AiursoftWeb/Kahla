@@ -128,11 +128,28 @@ export function encodeMessageEnvelope(envelope: MessageEnvelopeV2): string {
   return JSON.stringify(envelope);
 }
 
+const DECODE_CACHE_MAX = 512;
+const DECODE_CACHE_MAX_RAW_LEN = 32_768;
+const decodeEnvelopeCache = new Map<string, MessageEnvelopeV2>();
+
 export function decodeMessageEnvelope(rawContent: string, fallbackPreview = ''): MessageEnvelopeV2 {
   if (!rawContent) {
     return { version: 2, preview: fallbackPreview, segments: [{ type: 'text', content: '' }] };
   }
 
+  const useCache = rawContent.length <= DECODE_CACHE_MAX_RAW_LEN;
+  const cacheKey = useCache ? `${rawContent}\u0000${fallbackPreview}` : '';
+  if (useCache) {
+    const cached = decodeEnvelopeCache.get(cacheKey);
+    if (cached) {
+      // Refresh LRU recency.
+      decodeEnvelopeCache.delete(cacheKey);
+      decodeEnvelopeCache.set(cacheKey, cached);
+      return cached;
+    }
+  }
+
+  let result: MessageEnvelopeV2 | null = null;
   const trimmed = rawContent.trim();
   if (trimmed.startsWith('{')) {
     try {
@@ -173,7 +190,7 @@ export function decodeMessageEnvelope(rawContent: string, fallbackPreview = ''):
           }
         });
 
-        return {
+        result = {
           version: typeof parsed.version === 'number' ? parsed.version : 2,
           preview,
           replyTo: parsed.replyTo,
@@ -185,11 +202,25 @@ export function decodeMessageEnvelope(rawContent: string, fallbackPreview = ''):
     }
   }
 
-  return {
-    version: 2,
-    preview: fallbackPreview || rawContent.slice(0, 96),
-    segments: [{ type: 'text', content: rawContent }]
-  };
+  if (!result) {
+    result = {
+      version: 2,
+      preview: fallbackPreview || rawContent.slice(0, 96),
+      segments: [{ type: 'text', content: rawContent }]
+    };
+  }
+
+  if (useCache) {
+    if (decodeEnvelopeCache.size >= DECODE_CACHE_MAX) {
+      const oldestKey = decodeEnvelopeCache.keys().next().value;
+      if (oldestKey !== undefined) {
+        decodeEnvelopeCache.delete(oldestKey);
+      }
+    }
+    decodeEnvelopeCache.set(cacheKey, result);
+  }
+
+  return result;
 }
 
 export function extractVaultPaths(envelope: MessageEnvelopeV2): string[] {

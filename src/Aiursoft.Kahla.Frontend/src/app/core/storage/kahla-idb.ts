@@ -122,14 +122,25 @@ export class KahlaIndexedDbService {
   }
 
   async putThread(thread: ThreadSummary): Promise<void> {
+    await this.putThreadsBatch([thread]);
+  }
+
+  async putThreadsBatch(threads: ThreadSummary[]): Promise<void> {
+    if (threads.length === 0) return;
+
     const db = await this.open();
     if (!db) {
-      this.memThreads.set(thread.id, thread);
+      for (const thread of threads) {
+        this.memThreads.set(thread.id, thread);
+      }
       return;
     }
     await new Promise<void>((resolve) => {
       const tx = db.transaction(STORE_THREADS, 'readwrite');
-      tx.objectStore(STORE_THREADS).put(thread);
+      const store = tx.objectStore(STORE_THREADS);
+      for (const thread of threads) {
+        store.put(thread);
+      }
       tx.oncomplete = () => resolve();
       tx.onerror = () => resolve();
     });

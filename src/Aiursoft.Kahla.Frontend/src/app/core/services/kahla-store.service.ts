@@ -78,17 +78,22 @@ export class KahlaStoreService {
     this.threads().reduce((sum, t) => sum + (t.muted ? 0 : Math.max(0, t.unreadCount)), 0)
   );
 
+  readonly joinedThreadIds = computed(() => new Set(this.threads().map((t) => t.id)));
+
   private static readonly MAX_LIVE_MESSAGES_WINDOW = 300;
   private static readonly MAX_PUSH_BATCH_COMMITS = 50;
   private static readonly MAX_PUSH_BATCH_CHARS = 48 * 1024;
   private static readonly CATCHUP_PAGE_SIZE = 80;
   private static readonly MAX_CONTIGUOUS_CATCHUP_GAP = 200;
   private static readonly READ_MARK_DEBOUNCE_MS = 1500;
+  private static readonly THREAD_PERSIST_DEBOUNCE_MS = 150;
   private readonly signedUrlCache = new Map<string, SignedUrlEntry>();
   private readonly inFlightSigning = new Set<string>();
   private readonly persistedOutboxIds = new Set<string>();
   private readonly pendingReadMarks = new Map<number, number>();
   private readonly readMarkTimers = new Map<number, ReturnType<typeof setTimeout>>();
+  private readonly pendingThreadWrites = new Map<number, ThreadSummary>();
+  private threadWriteTimer: ReturnType<typeof setTimeout> | null = null;
   private awaitingCatchUpThreadId: number | null = null;
   private catchUpSeq = 0;
   private lastThreadsRefreshAt = 0;
@@ -120,12 +125,14 @@ export class KahlaStoreService {
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
           this.flushAllPendingReadMarks();
+          void this.flushPendingThreadWrites();
         }
       });
     }
     if (typeof window !== 'undefined') {
       window.addEventListener('pagehide', () => {
         this.flushAllPendingReadMarks();
+        void this.flushPendingThreadWrites();
       });
     }
   }
@@ -262,6 +269,7 @@ export class KahlaStoreService {
         this.threads.set(sorted);
         this.lastThreadsRefreshAt = Date.now();
         this.syncDocumentBadge();
+        this.clearPendingThreadWrites();
         await this.idb.replaceThreads(sorted);
       } catch {
         // Keep cached threads when offline.
@@ -576,6 +584,7 @@ export class KahlaStoreService {
   }
 
   async removeThreadLocally(threadId: number): Promise<void> {
+    this.pendingThreadWrites.delete(threadId);
     await this.idb.deleteThreadData(threadId);
     if (this.awaitingCatchUpThreadId === threadId) {
       this.awaitingCatchUpThreadId = null;
@@ -889,6 +898,7 @@ export class KahlaStoreService {
     }
     this.readMarkTimers.clear();
     this.pendingReadMarks.clear();
+    this.clearPendingThreadWrites();
     if (this.typingCleanupTimer) {
       clearTimeout(this.typingCleanupTimer);
       this.typingCleanupTimer = null;
@@ -1362,16 +1372,48 @@ export class KahlaStoreService {
     const next = [...current];
     const updated = updater(next[idx]);
     next[idx] = updated;
-    this.threads.set(this.sortThreads(next));
-    void this.idb.putThread(updated);
+    const needsReorder =
+      (idx > 0 && this.compareThreads(next[idx - 1], updated) > 0) ||
+      (idx < next.length - 1 && this.compareThreads(updated, next[idx + 1]) > 0);
+    this.threads.set(needsReorder ? this.sortThreads(next) : next);
+    this.scheduleThreadPersist(updated);
+  }
+
+  private scheduleThreadPersist(thread: ThreadSummary): void {
+    this.pendingThreadWrites.set(thread.id, thread);
+    if (this.threadWriteTimer !== null) return;
+    this.threadWriteTimer = setTimeout(() => {
+      void this.flushPendingThreadWrites();
+    }, KahlaStoreService.THREAD_PERSIST_DEBOUNCE_MS);
+  }
+
+  private async flushPendingThreadWrites(): Promise<void> {
+    if (this.threadWriteTimer !== null) {
+      clearTimeout(this.threadWriteTimer);
+      this.threadWriteTimer = null;
+    }
+    if (this.pendingThreadWrites.size === 0) return;
+    const batch = Array.from(this.pendingThreadWrites.values());
+    this.pendingThreadWrites.clear();
+    await this.idb.putThreadsBatch(batch);
+  }
+
+  private clearPendingThreadWrites(): void {
+    if (this.threadWriteTimer !== null) {
+      clearTimeout(this.threadWriteTimer);
+      this.threadWriteTimer = null;
+    }
+    this.pendingThreadWrites.clear();
+  }
+
+  private compareThreads(a: ThreadSummary, b: ThreadSummary): number {
+    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+    const ta = a.lastMessageTime || a.createTime;
+    const tb = b.lastMessageTime || b.createTime;
+    return tb.localeCompare(ta);
   }
 
   private sortThreads(list: ThreadSummary[]): ThreadSummary[] {
-    return [...list].sort((a, b) => {
-      if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-      const ta = a.lastMessageTime || a.createTime;
-      const tb = b.lastMessageTime || b.createTime;
-      return tb.localeCompare(ta);
-    });
+    return [...list].sort((a, b) => this.compareThreads(a, b));
   }
 }

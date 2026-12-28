@@ -389,7 +389,40 @@ public class StorageApiController(
             Directory.CreateDirectory(destDir);
         }
 
-        System.IO.File.Copy(sourcePhysical, destPhysical, overwrite: false);
+        try
+        {
+            await using var sourceStream = new FileStream(
+                sourcePhysical,
+                FileMode.Open,
+                FileAccess.Read,
+                FileShare.Read,
+                bufferSize: 81920,
+                FileOptions.Asynchronous | FileOptions.SequentialScan);
+            await using var destStream = new FileStream(
+                destPhysical,
+                FileMode.CreateNew,
+                FileAccess.Write,
+                FileShare.None,
+                bufferSize: 81920,
+                FileOptions.Asynchronous | FileOptions.SequentialScan);
+            await sourceStream.CopyToAsync(destStream, 81920, HttpContext.RequestAborted);
+        }
+        catch
+        {
+            try
+            {
+                if (System.IO.File.Exists(destPhysical))
+                {
+                    System.IO.File.Delete(destPhysical);
+                }
+            }
+            catch
+            {
+                // Ignore cleanup errors for partial copy.
+            }
+
+            throw;
+        }
 
         return this.Protocol(new CopyChatAttachmentResponse
         {

@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { ChatMessageCommit, OutboxCommit } from '../../core/models/api.models';
 import {
   MessageEnvelopeV2,
@@ -19,6 +19,7 @@ interface TextChunk {
 @Component({
   selector: 'kahla-message-bubble',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
       class="bubble-row"
@@ -1185,8 +1186,6 @@ export class MessageBubbleComponent {
     return !this.envelope().segments.some((s) => s.type === 'thread-invitation');
   });
 
-  readonly joinedThreadIds = computed(() => new Set(this.store.threads().map((t) => t.id)));
-
   parseThreadId(id: number | string): number | null {
     const num = typeof id === 'number' ? id : Number(id);
     return Number.isInteger(num) && num > 0 ? num : null;
@@ -1194,7 +1193,7 @@ export class MessageBubbleComponent {
 
   isJoinedThread(id: number | string): boolean {
     const tid = this.parseThreadId(id);
-    return tid !== null && this.joinedThreadIds().has(tid);
+    return tid !== null && this.store.joinedThreadIds().has(tid);
   }
 
   getInviteMeta(expiresAt?: string): { expired: boolean; label: string } {

@@ -95,6 +95,9 @@ public static class Extensions
     {
         var (etag, length) = GetFileHttpProperties(path);
         controller.Response.Headers["ETag"] = etag;
+        controller.Response.Headers["Cache-Control"] = isPrivate
+            ? "private, max-age=3600, immutable"
+            : $"public, max-age={TimeSpan.FromDays(7).TotalSeconds}";
         if (controller.Request.Headers.IfNoneMatch.Any(value => value?.Trim('"') == etag))
         {
             return new StatusCodeResult(StatusCodes.Status304NotModified);
@@ -110,9 +113,6 @@ public static class Extensions
         {
             controller.Response.Headers["Content-Security-Policy"] = contentSecurityPolicy;
         }
-        controller.Response.Headers["Cache-Control"] = isPrivate
-            ? "private, no-store"
-            : $"public, max-age={TimeSpan.FromDays(7).TotalSeconds}";
 
         return controller.PhysicalFile(path, contentType, enableRangeProcessing: true);
     }

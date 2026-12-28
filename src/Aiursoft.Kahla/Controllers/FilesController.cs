@@ -180,9 +180,35 @@ public class FilesController(
             return this.WebFile(physicalPath, isPrivate: isVault);
         }
 
-        if (physicalPath.IsStaticImage() && await imageCompressor.IsValidImageAsync(physicalPath))
+        if (physicalPath.IsStaticImage())
         {
-            return await FileWithImageCompressor(folderNames, isVault, physicalPath);
+            var passedWidth = int.TryParse(Request.Query["w"], out var width);
+            var passedSquare = bool.TryParse(Request.Query["square"], out var square);
+            string? cachedPath;
+            if (passedWidth && width > 0)
+            {
+                var ceiledWidth = SizeCalculator.Ceiling(width);
+                var targetHeight = passedSquare && square ? ceiledWidth : 0;
+                cachedPath = imageCompressor.TryGetCachedCompressedPath(folderNames, ceiledWidth, targetHeight, isVault, physicalPath);
+            }
+            else
+            {
+                cachedPath = imageCompressor.TryGetCachedClearExifPath(folderNames, isVault, physicalPath);
+            }
+
+            if (cachedPath is not null)
+            {
+                var cachedExt = Path.GetExtension(cachedPath).TrimStart('.');
+                return this.VerifiedInlineFile(
+                    cachedPath,
+                    Mime.GetContentType(cachedExt),
+                    isPrivate: isVault);
+            }
+
+            if (await imageCompressor.IsValidImageAsync(physicalPath))
+            {
+                return await FileWithImageCompressor(folderNames, isVault, physicalPath, passedWidth, width, passedSquare, square);
+            }
         }
 
         if (deliveryPolicy.TryGetVerifiedInlineMediaType(folderNames, physicalPath, out var mediaType))
@@ -201,10 +227,12 @@ public class FilesController(
     private async Task<IActionResult> FileWithImageCompressor(
         string logicalPath,
         bool isVault,
-        string originalPhysicalPath)
+        string originalPhysicalPath,
+        bool passedWidth,
+        int width,
+        bool passedSquare,
+        bool square)
     {
-        var passedWidth = int.TryParse(Request.Query["w"], out var width);
-        var passedSquare = bool.TryParse(Request.Query["square"], out var square);
         string processedPath;
         if (width > 0 && passedWidth)
         {

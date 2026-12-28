@@ -10,9 +10,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Aiursoft.AiurObserver.WebSocket.Server" Version="10.0.19" />
+    <PackageReference Include="Aiursoft.AiurObserver.WebSocket.Server" Version="10.0.20" />
     <PackageReference Include="Aiursoft.AiurProtocol.Server" Version="10.0.45" />
-    <PackageReference Include="Aiursoft.ArrayDb.Partitions" Version="10.0.3" />
+    <PackageReference Include="Aiursoft.ArrayDb.Partitions" Version="10.0.5" />
     <PackageReference Include="Aiursoft.ClickhouseLoggerProvider" Version="10.0.32" />
     <PackageReference Include="Aiursoft.DbTools.Switchable" Version="10.0.33" />
     <PackageReference Include="Aiursoft.Dotlang.Analyzers" Version="10.0.79">
