@@ -8,6 +8,7 @@ using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
+using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -26,6 +27,7 @@ public class StorageApiController(
     TemplateDbContext dbContext,
     UserManager<User> userManager,
     StorageService storageService,
+    ThreadMemberCacheService memberCache,
     GlobalSettingsService globalSettingsService) : ControllerBase
 {
     private const int AvatarMaxSizeInMb = 5;
@@ -212,16 +214,13 @@ public class StorageApiController(
         [FromBody] SignChatDownloadsRequest request)
     {
         var currentUserId = userManager.GetUserId(User)!;
-        var threadExists = await dbContext.ChatThreads.AsNoTracking().AnyAsync(t => t.Id == threadId);
-        if (!threadExists)
+        var snapshot = await memberCache.GetAccessSnapshotAsync(threadId, dbContext, HttpContext.RequestAborted);
+        if (snapshot == null)
         {
             return this.Protocol(Code.NotFound, "Thread not found.");
         }
 
-        var isMember = await dbContext.UserThreadRelations
-            .AsNoTracking()
-            .AnyAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
-        if (!isMember)
+        if (!snapshot.MembersByUserId.ContainsKey(currentUserId))
         {
             return this.Protocol(Code.Unauthorized, "You are not a member of this thread.");
         }

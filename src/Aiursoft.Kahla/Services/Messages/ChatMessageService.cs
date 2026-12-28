@@ -49,6 +49,7 @@ public class ChatMessageService(
     TemplateDbContext dbContext,
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
+    UserDisplayCacheService userDisplayCache,
     ReadIndexWriteBehindService readIndexBuffer,
     ThreadHeadWriteBehindService threadHeadBuffer,
     PushDeviceRegistryService pushDeviceRegistry,
@@ -65,18 +66,13 @@ public class ChatMessageService(
         int threadId,
         CancellationToken cancellationToken = default)
     {
-        var threadExists = await dbContext.ChatThreads
-            .AsNoTracking()
-            .AnyAsync(t => t.Id == threadId, cancellationToken);
-        if (!threadExists)
+        var snapshot = await memberCache.GetAccessSnapshotAsync(threadId, dbContext, cancellationToken);
+        if (snapshot == null)
         {
             return (Code.NotFound, "Thread not found.");
         }
 
-        var isMember = await dbContext.UserThreadRelations
-            .AsNoTracking()
-            .AnyAsync(r => r.ThreadId == threadId && r.UserId == currentUserId, cancellationToken);
-        if (!isMember)
+        if (!snapshot.MembersByUserId.ContainsKey(currentUserId))
         {
             return (Code.Unauthorized, "You are not a member of this thread.");
         }
@@ -148,51 +144,35 @@ public class ChatMessageService(
             return new SendMessagesResult(Code.InvalidInput, $"Cannot send more than {MaxBatchCommits} messages in a single batch.", 0, 0, []);
         }
 
-        var thread = await dbContext.ChatThreads
-            .AsNoTracking()
-            .FirstOrDefaultAsync(t => t.Id == threadId, cancellationToken);
-        if (thread == null)
+        var snapshot = await memberCache.GetAccessSnapshotAsync(threadId, dbContext, cancellationToken);
+        if (snapshot == null)
         {
             return new SendMessagesResult(Code.NotFound, "Thread not found.", 0, 0, []);
         }
 
-        var myRelation = await dbContext.UserThreadRelations
-            .AsNoTracking()
-            .Include(r => r.User)
-            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId, cancellationToken);
-        if (myRelation == null)
+        if (!snapshot.MembersByUserId.TryGetValue(currentUserId, out var myMember))
         {
             return new SendMessagesResult(Code.Unauthorized, "You are not a member of this thread.", 0, 0, []);
         }
 
-        if (myRelation.Banned)
+        if (myMember.Banned)
         {
             return new SendMessagesResult(Code.Unauthorized, "You are muted in this thread.", 0, 0, []);
         }
 
-        var isAdminOrOwner = myRelation.UserThreadRole == UserThreadRole.Admin || thread.OwnerUserId == currentUserId;
-        if (!thread.AllowMembersSendMessages && !isAdminOrOwner)
+        var isAdminOrOwner = myMember.Role == UserThreadRole.Admin || snapshot.OwnerUserId == currentUserId;
+        if (!snapshot.AllowMembersSendMessages && !isAdminOrOwner)
         {
             return new SendMessagesResult(Code.Unauthorized, "Only thread administrators can send messages in this thread.", 0, 0, []);
         }
 
-        var memberRelations = await memberCache.GetMembersAsync(threadId, dbContext, cancellationToken);
-        var memberUserIds = memberRelations.Select(r => r.UserId).ToList();
-
-        if (thread.IsDirectMessage)
+        if (snapshot.IsDirectMessage && snapshot.HasDirectMessageBlock)
         {
-            var peerId = memberUserIds.FirstOrDefault(id => id != currentUserId);
-            if (peerId != null)
-            {
-                var isBlocked = await dbContext.BlockRecords.AnyAsync(b =>
-                    (b.CreatorId == currentUserId && b.TargetId == peerId) ||
-                    (b.CreatorId == peerId && b.TargetId == currentUserId), cancellationToken);
-                if (isBlocked)
-                {
-                    return new SendMessagesResult(Code.Unauthorized, "Cannot send messages to a blocked user.", 0, 0, []);
-                }
-            }
+            return new SendMessagesResult(Code.Unauthorized, "Cannot send messages to a blocked user.", 0, 0, []);
         }
+
+        var memberRelations = snapshot.Members;
+        var memberUserIds = snapshot.MemberUserIds;
 
         var senderBytes = MessageInDatabaseEntity.EncodeSenderId(currentUserId);
         var entities = new MessageInDatabaseEntity[inputs.Count];
@@ -276,14 +256,15 @@ public class ChatMessageService(
         // lock is released before broadcasting over network.
         var appendResult = await messageStorage.AppendIdempotentAsync(threadId, currentUserId, entities, cancellationToken);
 
-        var effectiveRead = readIndexBuffer.GetEffectiveReadIndex(currentUserId, threadId, myRelation.ReadMessageIndex);
+        var effectiveRead = readIndexBuffer.GetEffectiveReadIndex(currentUserId, threadId, myMember.InitialReadMessageIndex);
         if (appendResult.TotalCount > effectiveRead)
         {
             readIndexBuffer.RecordRead(currentUserId, threadId, appendResult.TotalCount);
         }
 
-        var sender = myRelation.User;
-        var senderAvatarUrl = $"{storageService.RelativePathToInternetUrl(sender.AvatarRelativePath, httpContext)}?w=128&square=true";
+        var senderInfo = await userDisplayCache.GetUserAsync(currentUserId, dbContext, cancellationToken)
+                         ?? new UserDisplayEntry("Deleted User", User.DefaultAvatarPath);
+        var senderAvatarUrl = $"{storageService.RelativePathToInternetUrl(senderInfo.AvatarRelativePath, httpContext)}?w=128&square=true";
         var allCommits = new List<ChatMessageCommit>(appendResult.Outcomes.Count);
         var newlyAppendedCommits = new List<ChatMessageCommit>(appendResult.NewlyAppendedCount);
         var deduplicatedCommits = new List<ChatMessageCommit>(appendResult.DeduplicatedCount);
@@ -299,7 +280,7 @@ public class ChatMessageService(
                 Offset = outcome.Offset,
                 ThreadId = threadId,
                 SenderId = currentUserId,
-                SenderDisplayName = sender.DisplayName,
+                SenderDisplayName = senderInfo.DisplayName,
                 SenderAvatarUrl = senderAvatarUrl,
                 Content = e.Content,
                 Preview = e.GetPreview(),
@@ -350,11 +331,11 @@ public class ChatMessageService(
                 .ToList();
             if (offlineRecipientIds.Count > 0)
             {
-                var pushTitle = thread.IsDirectMessage ? sender.DisplayName : thread.Name;
+                var pushTitle = snapshot.IsDirectMessage ? senderInfo.DisplayName : snapshot.Name;
                 var pushPreview = newlyAppendedCommits[^1].Preview;
-                var pushBody = thread.IsDirectMessage
+                var pushBody = snapshot.IsDirectMessage
                     ? pushPreview
-                    : $"{sender.DisplayName}: {pushPreview}";
+                    : $"{senderInfo.DisplayName}: {pushPreview}";
                 DispatchOfflinePush(offlineRecipientIds, threadId, pushTitle, pushBody);
             }
         }
@@ -444,18 +425,14 @@ public class ChatMessageService(
         int? readMessageIndex,
         CancellationToken cancellationToken = default)
     {
-        var relation = await dbContext.UserThreadRelations
-            .AsNoTracking()
-            .Where(r => r.ThreadId == threadId && r.UserId == currentUserId)
-            .Select(r => new { r.ReadMessageIndex })
-            .FirstOrDefaultAsync(cancellationToken);
-        if (relation == null)
+        var snapshot = await memberCache.GetAccessSnapshotAsync(threadId, dbContext, cancellationToken);
+        if (snapshot == null || !snapshot.MembersByUserId.TryGetValue(currentUserId, out var myMember))
         {
             return new MarkReadResult(Code.NotFound, "You are not a member of this thread.", 0, 0, 0);
         }
 
         var totalCount = messageStorage.GetCount(threadId);
-        var effectiveCurrent = readIndexBuffer.GetEffectiveReadIndex(currentUserId, threadId, relation.ReadMessageIndex);
+        var effectiveCurrent = readIndexBuffer.GetEffectiveReadIndex(currentUserId, threadId, myMember.InitialReadMessageIndex);
         var requested = readMessageIndex ?? totalCount;
         var clampedTarget = Math.Clamp(requested, 0, totalCount);
         if (clampedTarget > effectiveCurrent)
@@ -492,14 +469,8 @@ public class ChatMessageService(
         }
 
         var users = senderIds.Count == 0
-            ? new Dictionary<string, (string DisplayName, string AvatarRelativePath)>()
-            : await dbContext.Users
-                .AsNoTracking()
-                .Where(u => senderIds.Contains(u.Id))
-                .ToDictionaryAsync(
-                    u => u.Id,
-                    u => (u.DisplayName, u.AvatarRelativePath),
-                    cancellationToken);
+            ? new Dictionary<string, UserDisplayEntry>(StringComparer.Ordinal)
+            : await userDisplayCache.GetUsersAsync(senderIds, dbContext, cancellationToken);
 
         var defaultAvatarUrl = $"{storageService.RelativePathToInternetUrl(User.DefaultAvatarPath, httpContext)}?w=128&square=true";
         var avatarUrlCache = new Dictionary<string, string>(StringComparer.Ordinal);

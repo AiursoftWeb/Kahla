@@ -388,6 +388,7 @@ interface TextChunk {
       margin-top: 12px;
       padding: 1px 4px;
       border-radius: 10px;
+      contain: layout style;
       transition: background 0.35s ease;
     }
 

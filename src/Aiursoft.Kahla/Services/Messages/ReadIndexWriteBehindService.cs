@@ -199,15 +199,6 @@ public sealed class ReadIndexWriteBehindService(
                     {
                         await dbContext.SaveChangesAsync(cancellationToken);
                     }
-
-                    foreach (var item in chunk)
-                    {
-                        if (!_pending.ContainsKey(item.Key))
-                        {
-                            ((ICollection<KeyValuePair<(string UserId, int ThreadId), int>>)_overlay)
-                                .Remove(item);
-                        }
-                    }
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {

@@ -35,6 +35,7 @@ public class ThreadsApiController(
     SoftInviteTokenService softInviteTokens,
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
+    UserDisplayCacheService userDisplayCache,
     ReadIndexWriteBehindService readIndexBuffer,
     ThreadHeadWriteBehindService threadHeadBuffer,
     KahlaRealtimeHub realtimeHub,
@@ -84,14 +85,35 @@ public class ThreadsApiController(
             .ToListAsync();
 
         var threadIds = relations.Select(r => r.ThreadId).ToList();
-        var memberCounts = threadIds.Count == 0
-            ? new Dictionary<int, int>()
-            : await dbContext.UserThreadRelations
+        var memberCounts = new Dictionary<int, int>(threadIds.Count);
+        List<int>? coldCountThreadIds = null;
+        foreach (var tid in threadIds)
+        {
+            var cachedSnap = memberCache.TryGetCachedSnapshot(tid);
+            if (cachedSnap != null)
+            {
+                memberCounts[tid] = cachedSnap.Members.Count;
+            }
+            else
+            {
+                coldCountThreadIds ??= [];
+                coldCountThreadIds.Add(tid);
+            }
+        }
+
+        if (coldCountThreadIds is { Count: > 0 })
+        {
+            var fetchedCounts = await dbContext.UserThreadRelations
                 .AsNoTracking()
-                .Where(r => threadIds.Contains(r.ThreadId))
+                .Where(r => coldCountThreadIds.Contains(r.ThreadId))
                 .GroupBy(r => r.ThreadId)
                 .Select(g => new { ThreadId = g.Key, Count = g.Count() })
-                .ToDictionaryAsync(x => x.ThreadId, x => x.Count);
+                .ToListAsync();
+            foreach (var row in fetchedCounts)
+            {
+                memberCounts[row.ThreadId] = row.Count;
+            }
+        }
 
         var dmThreadIds = relations
             .Where(r => r.Thread.IsDirectMessage)
@@ -116,11 +138,56 @@ public class ThreadsApiController(
                  r.Thread.OwnerUserId == currentUserId))
             .Select(r => r.ThreadId)
             .ToList();
-        var groupMemberAvatars = collageGroupIds.Count == 0
-            ? new Dictionary<int, List<(string UserId, DateTime JoinTime, string AvatarRelativePath)>>()
-            : (await dbContext.ChatThreads
+        var groupMemberAvatars = new Dictionary<int, List<(string UserId, DateTime JoinTime, string AvatarRelativePath)>>(collageGroupIds.Count);
+        List<ThreadAccessSnapshot>? warmCollageSnapshots = null;
+        List<int>? coldCollageIds = null;
+        foreach (var gid in collageGroupIds)
+        {
+            var cachedSnap = memberCache.TryGetCachedSnapshot(gid);
+            if (cachedSnap != null)
+            {
+                warmCollageSnapshots ??= [];
+                warmCollageSnapshots.Add(cachedSnap);
+            }
+            else
+            {
+                coldCollageIds ??= [];
+                coldCollageIds.Add(gid);
+            }
+        }
+
+        if (warmCollageSnapshots is { Count: > 0 })
+        {
+            var warmUserIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var snap in warmCollageSnapshots)
+            {
+                foreach (var (uid, _) in snap.CollageTopMemberKeys)
+                {
+                    warmUserIds.Add(uid);
+                }
+            }
+
+            var displayUsers = await userDisplayCache.GetUsersAsync(warmUserIds, dbContext);
+            foreach (var snap in warmCollageSnapshots)
+            {
+                var rows = new List<(string UserId, DateTime JoinTime, string AvatarRelativePath)>(snap.CollageTopMemberKeys.Count);
+                foreach (var (uid, joinTime) in snap.CollageTopMemberKeys)
+                {
+                    var avatar = displayUsers.TryGetValue(uid, out var info)
+                        ? info.AvatarRelativePath
+                        : Entities.User.DefaultAvatarPath;
+                    rows.Add((uid, joinTime, avatar));
+                }
+
+                groupMemberAvatars[snap.ThreadId] = rows;
+            }
+        }
+
+        if (coldCollageIds is { Count: > 0 })
+        {
+            var fetchedCollages = await dbContext.ChatThreads
                 .AsNoTracking()
-                .Where(t => collageGroupIds.Contains(t.Id))
+                .Where(t => coldCollageIds.Contains(t.Id))
                 .Select(t => new
                 {
                     t.Id,
@@ -132,10 +199,14 @@ public class ThreadsApiController(
                         .Select(m => new { m.UserId, m.JoinTime, m.User.AvatarRelativePath })
                         .ToList()
                 })
-                .ToListAsync())
-                .ToDictionary(
-                    x => x.Id,
-                    x => x.Members.Select(m => (m.UserId, m.JoinTime, m.AvatarRelativePath)).ToList());
+                .ToListAsync();
+            foreach (var item in fetchedCollages)
+            {
+                groupMemberAvatars[item.Id] = item.Members
+                    .Select(m => (m.UserId, m.JoinTime, m.AvatarRelativePath))
+                    .ToList();
+            }
+        }
 
         var items = relations.Select(r =>
         {
@@ -486,6 +557,7 @@ public class ThreadsApiController(
             thread.AllowMembersEnlistAllMembers = request.AllowMembersEnlistAllMembers.Value;
 
         await dbContext.SaveChangesAsync();
+        memberCache.Invalidate(threadId);
         var memberCount = await dbContext.UserThreadRelations
             .AsNoTracking()
             .CountAsync(r => r.ThreadId == threadId);
@@ -503,10 +575,8 @@ public class ThreadsApiController(
         var hasMetadataUpdate = request.Muted.HasValue || request.Pinned.HasValue;
         if (!hasMetadataUpdate)
         {
-            var exists = await dbContext.UserThreadRelations
-                .AsNoTracking()
-                .AnyAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
-            if (!exists)
+            var snapshot = await memberCache.GetAccessSnapshotAsync(threadId, dbContext);
+            if (snapshot == null || !snapshot.MembersByUserId.ContainsKey(currentUserId))
             {
                 return this.Protocol(Code.NotFound, "You are not a member of this thread.");
             }
@@ -975,6 +1045,7 @@ public class ThreadsApiController(
 
         targetRelation.UserThreadRole = request.Role;
         await dbContext.SaveChangesAsync();
+        memberCache.Invalidate(threadId);
         return this.Protocol(Code.JobDone, "Member role updated.");
     }
 
@@ -1014,6 +1085,7 @@ public class ThreadsApiController(
         thread.OwnerUserId = targetUserId;
         targetRelation.UserThreadRole = UserThreadRole.Admin;
         await dbContext.SaveChangesAsync();
+        memberCache.Invalidate(threadId);
         return this.Protocol(Code.JobDone, "Thread ownership transferred.");
     }
 

@@ -20,12 +20,15 @@ using Aiursoft.ClickhouseLoggerProvider;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using System.Diagnostics.CodeAnalysis;
+using System.Text.RegularExpressions;
 
 namespace Aiursoft.Kahla;
 
 [ExcludeFromCodeCoverage]
-public class Startup : IWebStartup
+public partial class Startup : IWebStartup
 {
+    [GeneratedRegex(@"^/app/.+-[A-Z0-9_-]{8}\.(?:js|css)$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+    private static partial Regex HashedAppAssetRegex();
     public void ConfigureServices(IConfiguration configuration, IWebHostEnvironment environment, IServiceCollection services)
     {
         // AppSettings.
@@ -102,7 +105,28 @@ public class Startup : IWebStartup
     {
         app.UseExceptionHandler("/Error/Code500");
         app.UseStatusCodePagesWithReExecute("/Error/Code{0}");
-        app.UseStaticFiles();
+        app.UseStaticFiles(new StaticFileOptions
+        {
+            OnPrepareResponse = ctx =>
+            {
+                var path = ctx.Context.Request.Path.Value ?? string.Empty;
+                if (path.Equals("/app/index.html", StringComparison.OrdinalIgnoreCase) ||
+                    path.Equals("/app/sw.js", StringComparison.OrdinalIgnoreCase) ||
+                    path.Equals("/app/manifest.webmanifest", StringComparison.OrdinalIgnoreCase))
+                {
+                    ctx.Context.Response.Headers["Cache-Control"] = "no-cache";
+                }
+                else if (HashedAppAssetRegex().IsMatch(path))
+                {
+                    ctx.Context.Response.Headers["Cache-Control"] = "public, max-age=31536000, immutable";
+                }
+                else if (path.StartsWith("/app/icons/", StringComparison.OrdinalIgnoreCase) ||
+                         path.StartsWith("/node_modules/@aiursoft/uistack/dist/", StringComparison.OrdinalIgnoreCase))
+                {
+                    ctx.Context.Response.Headers["Cache-Control"] = "public, max-age=604800";
+                }
+            }
+        });
         app.UseRouting();
         app.UseAuthentication();
         app.UseAuthorization();
