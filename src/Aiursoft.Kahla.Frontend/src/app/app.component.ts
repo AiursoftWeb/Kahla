@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Subscription, filter } from 'rxjs';
@@ -13,6 +13,7 @@ type ContactsSubTab = 'people' | 'groups';
 @Component({
   selector: 'kahla-root',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterOutlet, RouterLink, RouterLinkActive, KahlaThreadAvatarComponent],
   template: `
     <div class="shell" [attr.data-mobile-view]="mobileView()">
@@ -85,35 +86,35 @@ type ContactsSubTab = 'people' | 'groups';
                   </div>
                 </div>
               } @else {
-                @for (thread of filteredThreads(); track thread.id) {
+                @for (row of filteredThreadRows(); track row.thread.id) {
                   <button
                     type="button"
                     role="listitem"
                     class="thread-item"
-                    [attr.data-thread-id]="thread.id"
-                    [class.active]="isThreadSelected(thread.id)"
-                    [class.pinned]="thread.pinned"
-                    (click)="openThread(thread.id)"
+                    [attr.data-thread-id]="row.thread.id"
+                    [class.active]="isThreadSelected(row.thread.id)"
+                    [class.pinned]="row.thread.pinned"
+                    (click)="openThread(row.thread.id)"
                   >
                     <div class="thread-avatar-wrap">
                       <kahla-thread-avatar
-                        [iconUrl]="thread.iconUrl"
-                        [name]="thread.name"
-                        [isDirectMessage]="thread.isDirectMessage"
-                        [hasCustomIcon]="!!thread.hasCustomIcon"
-                        [memberAvatarUrls]="thread.memberAvatarUrls ?? []"
+                        [iconUrl]="row.thread.iconUrl"
+                        [name]="row.thread.name"
+                        [isDirectMessage]="row.thread.isDirectMessage"
+                        [hasCustomIcon]="!!row.thread.hasCustomIcon"
+                        [memberAvatarUrls]="row.thread.memberAvatarUrls ?? []"
                         [size]="48"
                       />
-                      @if (thread.unreadCount > 0) {
-                        <span class="avatar-unread-badge" [class.muted]="thread.muted">
-                          {{ thread.unreadCount > 99 ? '99+' : thread.unreadCount }}
+                      @if (row.thread.unreadCount > 0) {
+                        <span class="avatar-unread-badge" [class.muted]="row.thread.muted">
+                          {{ row.thread.unreadCount > 99 ? '99+' : row.thread.unreadCount }}
                         </span>
                       }
-                      @if (thread.isDirectMessage) {
+                      @if (row.thread.isDirectMessage) {
                         <span
                           class="presence-dot"
-                          [class.online]="store.isPeerOnline(thread)"
-                          [title]="store.isPeerOnline(thread) ? 'Online' : 'Offline'"
+                          [class.online]="store.isPeerOnline(row.thread)"
+                          [title]="store.isPeerOnline(row.thread) ? 'Online' : 'Offline'"
                           aria-hidden="true"
                         ></span>
                       }
@@ -122,35 +123,35 @@ type ContactsSubTab = 'people' | 'groups';
                     <div class="thread-item-body">
                       <div class="thread-top">
                         <span class="thread-name truncate">
-                          @if (thread.pinned) {
+                          @if (row.thread.pinned) {
                             <span class="pin-icon" title="Pinned" aria-label="Pinned">
                               <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .707 1.707L15 6.414V11l2.293 2.293A1 1 0 0 1 16.586 15H13v6a1 1 0 1 1-2 0v-6H7.414a1 1 0 0 1-.707-1.707L9 11V6.414L7.293 4.707A1 1 0 0 1 8 3h8z"/></svg>
                             </span>
                           }
-                          {{ thread.name }}
+                          {{ row.thread.name }}
                         </span>
-                        <span class="thread-time">{{ formatShortTime(thread.lastMessageTime || thread.createTime) }}</span>
+                        <span class="thread-time">{{ row.shortTime }}</span>
                       </div>
 
                       <div class="thread-bottom">
                         <span class="thread-preview truncate">
-                          @if (thread.lastMessagePreview) {
-                            <span class="dir-arrow" [class.outgoing]="isMyLastMessage(thread)">
-                              {{ isMyLastMessage(thread) ? '›' : '‹' }}
+                          @if (row.thread.lastMessagePreview) {
+                            <span class="dir-arrow" [class.outgoing]="row.isMine">
+                              {{ row.isMine ? '›' : '‹' }}
                             </span>
-                            <span>{{ thread.lastMessagePreview }}</span>
+                            <span>{{ row.thread.lastMessagePreview }}</span>
                           } @else {
                             <span class="preview-empty">No messages yet. Start talking!</span>
                           }
                         </span>
 
                         <div class="thread-badges">
-                          @if (thread.muted) {
+                          @if (row.thread.muted) {
                             <span class="muted-icon" title="Muted" aria-label="Muted">
                               <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
                             </span>
                           }
-                          @if (store.atMeThreads()[thread.id]) {
+                          @if (store.atMeThreads()[row.thread.id]) {
                             <span class="badge badge-at" title="Mentioned you">&#64;</span>
                           }
                         </div>
@@ -719,6 +720,8 @@ type ContactsSubTab = 'people' | 'groups';
       border-bottom: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       text-align: left;
+      content-visibility: auto;
+      contain-intrinsic-size: 68px;
       transition: background 0.12s ease;
     }
 
@@ -1288,6 +1291,31 @@ export class AppComponent implements OnInit, OnDestroy {
         t.name.toLowerCase().includes(q) ||
         (t.lastMessagePreview ?? '').toLowerCase().includes(q)
     );
+  });
+
+  readonly filteredThreadRows = computed(() => {
+    const list = this.filteredThreads();
+    const me = this.store.session()?.id;
+    const now = new Date();
+    const todayKey = now.getFullYear() * 10000 + now.getMonth() * 100 + now.getDate();
+    return list.map((thread) => {
+      const iso = thread.lastMessageTime || thread.createTime;
+      let shortTime = '';
+      if (iso) {
+        const d = new Date(iso);
+        if (!Number.isNaN(d.getTime())) {
+          const dayKey = d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate();
+          shortTime = dayKey === todayKey
+            ? d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            : d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        }
+      }
+      return {
+        thread,
+        shortTime,
+        isMine: !!me && thread.lastMessageSenderId === me
+      };
+    });
   });
 
   readonly filteredContacts = computed(() => {

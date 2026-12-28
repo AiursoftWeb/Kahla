@@ -2,6 +2,7 @@ using Aiursoft.Kahla.Authorization;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.Models.UsersViewModels;
 using Aiursoft.Kahla.Services;
+using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Mvc;
@@ -21,6 +22,8 @@ public class UsersController(
     RoleManager<IdentityRole> roleManager,
     UserManager<User> userManager,
     TemplateDbContext context,
+    UserDisplayCacheService userDisplayCache,
+    ThreadMemberCacheService memberCache,
     IStringLocalizer<AppPermissions> permissionLocalizer)
     : Controller
 {
@@ -201,6 +204,7 @@ public class UsersController(
         userInDb.DisplayName = model.DisplayName;
         userInDb.AvatarRelativePath = model.AvatarUrl;
         await userManager.UpdateAsync(userInDb);
+        userDisplayCache.Invalidate(userInDb.Id);
 
         if (!string.IsNullOrWhiteSpace(model.Password))
         {
@@ -269,6 +273,8 @@ public class UsersController(
             return NotFound();
         }
         await userManager.DeleteAsync(user);
+        userDisplayCache.Invalidate(user.Id);
+        memberCache.InvalidateAllForUser(user.Id);
         return RedirectToAction(nameof(Index));
     }
 }

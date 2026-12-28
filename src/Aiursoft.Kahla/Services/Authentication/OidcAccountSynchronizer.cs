@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Aiursoft.Scanner.Abstractions;
 using Aiursoft.Kahla.Entities;
+using Aiursoft.Kahla.Services.Messages;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,6 +20,7 @@ public class OidcAccountSynchronizer(
     UserManager<User> userManager,
     RoleManager<IdentityRole> roleManager,
     TemplateDbContext dbContext,
+    UserDisplayCacheService userDisplayCache,
     ILogger<OidcAccountSynchronizer> logger) : IScopedDependency
 {
     public async Task<IdentityResult> SynchronizeAsync(
@@ -93,6 +95,7 @@ public class OidcAccountSynchronizer(
             {
                 return updateResult;
             }
+            userDisplayCache.Invalidate(localUser.Id);
         }
 
         if (needsLoginBinding)

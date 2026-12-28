@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Aiursoft.Scanner.Abstractions;
 using Microsoft.AspNetCore.DataProtection;
@@ -14,6 +15,12 @@ public class StorageService(
     IConfiguration? configuration = null) : ITransientDependency
 {
     private const string ProtectorPurpose = "FileOperation/v2";
+    private static readonly ConditionalWeakTable<IDataProtectionProvider, ITimeLimitedDataProtector> ProtectorCache = new();
+
+    private ITimeLimitedDataProtector GetProtector() =>
+        ProtectorCache.GetValue(
+            dataProtectionProvider,
+            static provider => provider.CreateProtector(ProtectorPurpose).ToTimeLimitedDataProtector());
 
     public async Task<string> Save(
         string logicalPath,
@@ -98,9 +105,7 @@ public class StorageService(
             AllowDescendants: permission == FilePermission.Upload,
             UploadPolicy: uploadPolicy);
 
-        var protector = dataProtectionProvider
-            .CreateProtector(ProtectorPurpose)
-            .ToTimeLimitedDataProtector();
+        var protector = GetProtector();
         return protector.Protect(JsonSerializer.Serialize(grant), TimeSpan.FromMinutes(60));
     }
 
@@ -129,9 +134,7 @@ public class StorageService(
         try
         {
             var normalizedRequestPath = NormalizeLogicalPath(requestPath);
-            var protector = dataProtectionProvider
-                .CreateProtector(ProtectorPurpose)
-                .ToTimeLimitedDataProtector();
+            var protector = GetProtector();
             var tokenData = protector.Unprotect(tokenString);
             var parsedGrant = JsonSerializer.Deserialize<FileOperationGrant>(tokenData);
 

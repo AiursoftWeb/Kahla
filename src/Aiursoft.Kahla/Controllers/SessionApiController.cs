@@ -8,6 +8,7 @@ using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
+using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -29,6 +30,7 @@ public class SessionApiController(
     UserManager<User> userManager,
     StorageService storageService,
     GlobalSettingsService globalSettingsService,
+    UserDisplayCacheService userDisplayCache,
     KahlaRealtimeHub realtimeHub,
     IOptions<AppSettings> appSettings) : ControllerBase
 {
@@ -142,6 +144,10 @@ public class SessionApiController(
         if (request.EnableHideMyOnlineStatus.HasValue) user.EnableHideMyOnlineStatus = request.EnableHideMyOnlineStatus.Value;
 
         await userManager.UpdateAsync(user);
+        if (request.AvatarRelativePath != null)
+        {
+            userDisplayCache.Invalidate(user.Id);
+        }
 
         if (request.EnableHideMyOnlineStatus.HasValue && oldHideOnline != user.EnableHideMyOnlineStatus)
         {

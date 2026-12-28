@@ -3,6 +3,7 @@ using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.Models.ManageViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
+using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.UiStack.Layout;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
@@ -28,6 +29,8 @@ public class ManageController(
     UserManager<User> userManager,
     SignInManager<User> signInManager,
     GlobalSettingsService settingsService,
+    UserDisplayCacheService userDisplayCache,
+    ThreadMemberCacheService memberCache,
     ILogger<ManageController> logger)
     : Controller
 {
@@ -140,6 +143,7 @@ public class ManageController(
         {
             user.DisplayName = model.Name;
             await userManager.UpdateAsync(user);
+            userDisplayCache.Invalidate(user.Id);
             await signInManager.SignInAsync(user, isPersistent: false);
             return RedirectToAction(nameof(Index), new { Message = ManageMessageId.ChangeProfileSuccess });
         }
@@ -183,6 +187,7 @@ public class ManageController(
         {
             user.AvatarRelativePath = model.AvatarUrl;
             await userManager.UpdateAsync(user);
+            userDisplayCache.Invalidate(user.Id);
 
             // Sign in the user to refresh the avatar.
             await signInManager.SignInAsync(user, isPersistent: false);
@@ -211,6 +216,8 @@ public class ManageController(
         {
             await signInManager.SignOutAsync();
             await userManager.DeleteAsync(user);
+            userDisplayCache.Invalidate(user.Id);
+            memberCache.InvalidateAllForUser(user.Id);
             logger.LogInformation(3, "User deleted their account successfully");
             return Redirect("/");
         }

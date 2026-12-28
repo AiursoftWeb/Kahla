@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   HostListener,
@@ -28,9 +29,18 @@ import { ThreadDrawerComponent } from './thread-drawer.component';
 import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component';
 import { InvitePeopleModalComponent } from '../../shared/invite-people-modal.component';
 
+interface RenderedMessageItem {
+  commit: ChatMessageCommit;
+  dateDividerLabel: string | null;
+  showLastRead: boolean;
+  grouped: boolean;
+  isLastInGroup: boolean;
+}
+
 @Component({
   selector: 'kahla-conversations-page',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterLink, MessageBubbleComponent, ThreadDrawerComponent, KahlaThreadAvatarComponent, InvitePeopleModalComponent],
   template: `
     <div
@@ -246,24 +256,24 @@ import { InvitePeopleModalComponent } from '../../shared/invite-people-modal.com
               </div>
             }
 
-            @for (msg of store.activeMessages(); track msg.offset; let i = $index) {
-              @if (shouldShowDateDivider(i)) {
+            @for (row of renderedMessages(); track row.commit.offset) {
+              @if (row.dateDividerLabel) {
                 <div class="divider-row">
-                  <span class="date-bar">{{ formatDateDivider(msg.sendTime) }}</span>
+                  <span class="date-bar">{{ row.dateDividerLabel }}</span>
                 </div>
               }
-              @if (shouldShowLastReadDivider(msg)) {
+              @if (row.showLastRead) {
                 <div class="divider-row">
                   <span class="last-read-bar">LAST READ</span>
                 </div>
               }
               <kahla-message-bubble
-                [commit]="msg"
-                [grouped]="isGroupedWithPrevious(i)"
-                [isLastInGroup]="isLastInGroup(i)"
+                [commit]="row.commit"
+                [grouped]="row.grouped"
+                [isLastInGroup]="row.isLastInGroup"
                 [isGroupChat]="!active.isDirectMessage"
-                [highlighted]="highlightedOffset() === msg.offset"
-                [mobileActionsOpen]="selectedMessageOffset() === msg.offset"
+                [highlighted]="highlightedOffset() === row.commit.offset"
+                [mobileActionsOpen]="selectedMessageOffset() === row.commit.offset"
                 [acceptingInviteTokens]="acceptingInviteTokens()"
                 (toggleMobileActions)="toggleMessageActions($event)"
                 (replyToMessage)="setReply($event)"
@@ -1478,10 +1488,77 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
 
   readonly draftText = signal('');
   private routeSub?: Subscription;
+  private scrollRafId: number | null = null;
   private lastMessageCount = 0;
   private lastThreadId: number | null = null;
   private lastViewportHeight = 0;
   private stickToBottom = true;
+
+  readonly renderedMessages = computed<RenderedMessageItem[]>(() => {
+    const list = this.store.activeMessages();
+    if (list.length === 0) return [];
+    const tid = this.store.activeThreadId();
+    const cutoff = tid !== null ? this.store.lastReadCutoff()[tid] : undefined;
+    const hasCutoff = typeof cutoff === 'number' && cutoff > 0;
+
+    const now = new Date();
+    const todayKey = now.getFullYear() * 10000 + now.getMonth() * 100 + now.getDate();
+    const yesterday = new Date(now);
+    yesterday.setDate(now.getDate() - 1);
+    const yesterdayKey = yesterday.getFullYear() * 10000 + yesterday.getMonth() * 100 + yesterday.getDate();
+
+    const rows: RenderedMessageItem[] = new Array(list.length);
+    let prevSenderId = '';
+    let prevDayKey = -1;
+    let prevTimeMs = NaN;
+
+    for (let i = 0; i < list.length; i++) {
+      const msg = list[i];
+      const d = new Date(msg.sendTime);
+      const timeMs = d.getTime();
+      const validTime = !Number.isNaN(timeMs);
+      const dayKey = validTime ? d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate() : -2 - i;
+
+      let dateDividerLabel: string | null = null;
+      if (i === 0 || dayKey !== prevDayKey) {
+        if (!validTime) {
+          dateDividerLabel = null;
+        } else if (dayKey === todayKey) {
+          dateDividerLabel = 'Today';
+        } else if (dayKey === yesterdayKey) {
+          dateDividerLabel = 'Yesterday';
+        } else {
+          dateDividerLabel = d.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+      }
+
+      const grouped =
+        i > 0 &&
+        prevSenderId === msg.senderId &&
+        validTime &&
+        !Number.isNaN(prevTimeMs) &&
+        dayKey === prevDayKey &&
+        timeMs - prevTimeMs < 60_000;
+
+      if (grouped) {
+        rows[i - 1].isLastInGroup = false;
+      }
+
+      rows[i] = {
+        commit: msg,
+        dateDividerLabel,
+        showLastRead: hasCutoff && msg.offset === cutoff,
+        grouped,
+        isLastInGroup: true
+      };
+
+      prevSenderId = msg.senderId;
+      prevDayKey = dayKey;
+      prevTimeMs = timeMs;
+    }
+
+    return rows;
+  });
 
   readonly enterToSendEnabled = computed(
     () => this.store.preferences()?.enableEnterToSendMessage ?? true
@@ -1646,6 +1723,10 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routeSub?.unsubscribe();
+    if (typeof window !== 'undefined' && this.scrollRafId !== null) {
+      window.cancelAnimationFrame(this.scrollRafId);
+      this.scrollRafId = null;
+    }
     this.cleanupRecorder();
   }
 
@@ -1702,63 +1783,24 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     void this.router.navigate(['/conversations']);
   }
 
-  isGroupedWithPrevious(index: number): boolean {
-    if (index <= 0) return false;
-    const list = this.store.activeMessages();
-    const prev = list[index - 1];
-    const curr = list[index];
-    if (!prev || !curr || prev.senderId !== curr.senderId) return false;
-    const pt = new Date(prev.sendTime);
-    const ct = new Date(curr.sendTime);
-    if (pt.toDateString() !== ct.toDateString()) return false;
-    return ct.getTime() - pt.getTime() < 60_000;
-  }
-
-  isLastInGroup(index: number): boolean {
-    const list = this.store.activeMessages();
-    if (index >= list.length - 1) return true;
-    return !this.isGroupedWithPrevious(index + 1);
-  }
-
-  shouldShowDateDivider(index: number): boolean {
-    const list = this.store.activeMessages();
-    const curr = list[index];
-    if (!curr) return false;
-    if (index === 0) return true;
-    const prev = list[index - 1];
-    return new Date(prev.sendTime).toDateString() !== new Date(curr.sendTime).toDateString();
-  }
-
-  formatDateDivider(iso: string): string {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '';
-    const now = new Date();
-    if (d.toDateString() === now.toDateString()) return 'Today';
-    const yesterday = new Date(now);
-    yesterday.setDate(now.getDate() - 1);
-    if (d.toDateString() === yesterday.toDateString()) return 'Yesterday';
-    return d.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
-  }
-
-  shouldShowLastReadDivider(msg: ChatMessageCommit): boolean {
-    const tid = this.store.activeThreadId();
-    if (tid === null) return false;
-    const cutoff = this.store.lastReadCutoff()[tid];
-    return typeof cutoff === 'number' && cutoff > 0 && msg.offset === cutoff;
-  }
-
   onMessageScroll(): void {
-    const el = this.messageScroll?.nativeElement;
-    if (!el) return;
-    const distFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
-    this.stickToBottom = distFromBottom < 140;
-    this.showScrollDown.set(distFromBottom > 180);
-    if (this.stickToBottom) {
-      this.hasNewBelow.set(false);
+    if (typeof window === 'undefined' || this.scrollRafId !== null) {
+      return;
     }
-    if (this.selectedMessageOffset() !== null) {
-      this.selectedMessageOffset.set(null);
-    }
+    this.scrollRafId = window.requestAnimationFrame(() => {
+      this.scrollRafId = null;
+      const el = this.messageScroll?.nativeElement;
+      if (!el) return;
+      const distFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+      this.stickToBottom = distFromBottom < 140;
+      this.showScrollDown.set(distFromBottom > 180);
+      if (this.stickToBottom) {
+        this.hasNewBelow.set(false);
+      }
+      if (this.selectedMessageOffset() !== null) {
+        this.selectedMessageOffset.set(null);
+      }
+    });
   }
 
   scrollToBottom(smooth: boolean): void {

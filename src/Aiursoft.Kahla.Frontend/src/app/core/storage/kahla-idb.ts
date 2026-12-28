@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ChatMessageCommit, OutboxCommit, ThreadSummary } from '../models/api.models';
+import { decodeMessageEnvelope } from '../protocol/message-protocol';
 
 const DB_NAME = 'kahla-offline-v1';
 const DB_VERSION = 1;
@@ -267,30 +268,33 @@ export class KahlaIndexedDbService {
       if (commit.preview?.toLowerCase().includes(q)) return true;
       if (commit.senderDisplayName?.toLowerCase().includes(q)) return true;
       if (!commit.content) return false;
-      try {
-        const parsed = JSON.parse(commit.content) as { segments?: Array<{ type?: string; content?: unknown }> };
-        if (Array.isArray(parsed.segments)) {
-          for (const seg of parsed.segments) {
-            if (seg.type === 'text' && typeof seg.content === 'string' && seg.content.toLowerCase().includes(q)) {
-              return true;
-            }
-            if (seg.content && typeof seg.content === 'object') {
-              const obj = seg.content as { fileName?: string; alt?: string; name?: string };
-              if (
-                obj.fileName?.toLowerCase().includes(q) ||
-                obj.alt?.toLowerCase().includes(q) ||
-                obj.name?.toLowerCase().includes(q)
-              ) {
-                return true;
-              }
-            }
-          }
-          return false;
+      // Fast raw substring pre-filter skips JSON parsing for almost all non-matching commits.
+      if (!commit.content.toLowerCase().includes(q)) return false;
+      const env = decodeMessageEnvelope(commit.content, commit.preview);
+      for (const seg of env.segments) {
+        if (seg.type === 'text' && seg.content.toLowerCase().includes(q)) {
+          return true;
         }
-      } catch {
-        // Plain-text fallback
+        if (
+          seg.type === 'image' ||
+          seg.type === 'voice' ||
+          seg.type === 'video' ||
+          seg.type === 'file'
+        ) {
+          if (
+            seg.content?.fileName?.toLowerCase().includes(q) ||
+            seg.content?.alt?.toLowerCase().includes(q)
+          ) {
+            return true;
+          }
+        }
+        if (seg.type === 'contact-card' || seg.type === 'thread-invitation') {
+          if (seg.content?.name?.toLowerCase().includes(q)) {
+            return true;
+          }
+        }
       }
-      return commit.content.toLowerCase().includes(q);
+      return false;
     };
 
     const db = await this.open();
@@ -330,6 +334,28 @@ export class KahlaIndexedDbService {
         }
       };
       req.onerror = () => resolve([]);
+    });
+  }
+
+  async pruneOldMessages(threadId: number, keepFromOffsetInclusive: number): Promise<void> {
+    if (keepFromOffsetInclusive <= 0) return;
+    const db = await this.open();
+    if (!db) {
+      const bucket = this.memMessages.get(threadId);
+      if (!bucket) return;
+      for (const offset of bucket.keys()) {
+        if (offset < keepFromOffsetInclusive) {
+          bucket.delete(offset);
+        }
+      }
+      return;
+    }
+
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE_MESSAGES, 'readwrite');
+      tx.objectStore(STORE_MESSAGES).delete(IDBKeyRange.bound([threadId, 0], [threadId, keepFromOffsetInclusive - 1]));
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
     });
   }
 

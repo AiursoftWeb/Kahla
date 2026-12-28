@@ -81,6 +81,7 @@ export class KahlaStoreService {
   readonly joinedThreadIds = computed(() => new Set(this.threads().map((t) => t.id)));
 
   private static readonly MAX_LIVE_MESSAGES_WINDOW = 300;
+  private static readonly MAX_IDB_MESSAGES_PER_THREAD = 2500;
   private static readonly MAX_PUSH_BATCH_COMMITS = 50;
   private static readonly MAX_PUSH_BATCH_CHARS = 48 * 1024;
   private static readonly CATCHUP_PAGE_SIZE = 80;
@@ -1309,6 +1310,15 @@ export class KahlaStoreService {
       this.activeMessages.set(merged);
       this.syncActiveOutboxSignal(threadId);
       void this.signMediaInCommits(threadId, commits);
+    }
+
+    if (totalCount > KahlaStoreService.MAX_IDB_MESSAGES_PER_THREAD + 500) {
+      const keepFrom = totalCount - KahlaStoreService.MAX_IDB_MESSAGES_PER_THREAD;
+      const isNotActive = this.activeThreadId() !== threadId;
+      const earliestActive = this.activeMessages()[0]?.offset ?? keepFrom;
+      if (isNotActive || earliestActive >= keepFrom) {
+        void this.idb.pruneOldMessages(threadId, keepFrom);
+      }
     }
 
     const last = commits[commits.length - 1];

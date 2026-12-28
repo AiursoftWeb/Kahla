@@ -1,4 +1,4 @@
-import { Component, OnChanges, SimpleChanges, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, SimpleChanges, computed, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   ChatMessageCommit,
@@ -14,6 +14,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
 @Component({
   selector: 'kahla-thread-drawer',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, KahlaThreadAvatarComponent],
   template: `
     <aside class="drawer" aria-label="Conversation info">

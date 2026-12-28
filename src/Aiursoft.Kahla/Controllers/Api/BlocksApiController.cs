@@ -4,6 +4,7 @@ using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
+using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -21,6 +22,7 @@ namespace Aiursoft.Kahla.Controllers.Api;
 public class BlocksApiController(
     TemplateDbContext dbContext,
     UserManager<User> userManager,
+    ThreadMemberCacheService memberCache,
     KahlaApiMapper mapper) : ControllerBase
 {
     [HttpGet]
@@ -84,6 +86,7 @@ public class BlocksApiController(
             TargetId = targetUserId
         });
         await dbContext.SaveChangesAsync();
+        memberCache.InvalidateDirectMessageBetween(currentUserId, targetUserId);
         return this.Protocol(Code.JobDone, "Successfully blocked user.");
     }
 
@@ -100,6 +103,7 @@ public class BlocksApiController(
 
         dbContext.BlockRecords.Remove(record);
         await dbContext.SaveChangesAsync();
+        memberCache.InvalidateDirectMessageBetween(currentUserId, targetUserId);
         return this.Protocol(Code.JobDone, "Successfully unblocked user.");
     }
 }

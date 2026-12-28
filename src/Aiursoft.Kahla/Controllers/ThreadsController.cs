@@ -216,6 +216,7 @@ public class ThreadsController(
             thread.AllowMembersSendMessages = allowMembersSendMessages;
             thread.AllowMembersEnlistAllMembers = allowMembersEnlistAllMembers;
             await dbContext.SaveChangesAsync();
+            memberCache.Invalidate(id);
         }
 
         return RedirectToAction(nameof(Details), new { id });
