@@ -112,4 +112,13 @@
     <value>along with its ArrayDb messages and Vault attachments. This cannot be undone.</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
 </root>

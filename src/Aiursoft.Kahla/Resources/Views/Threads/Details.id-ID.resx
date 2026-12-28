@@ -112,4 +112,13 @@
     <value>beserta pesan ArrayDb dan lampiran Vault-nya. Hal ini tidak dapat dibatalkan.</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>Halaman</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Sebelumnya</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
 </root>

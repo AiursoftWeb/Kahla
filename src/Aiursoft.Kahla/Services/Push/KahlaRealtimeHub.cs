@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Net.WebSockets;
 using System.Threading.Channels;
 using Aiursoft.AiurObserver;
 using Aiursoft.AiurObserver.WebSocket;
@@ -6,7 +8,6 @@ using Aiursoft.Scanner.Abstractions;
 using Microsoft.AspNetCore.Connections;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
-using System.Net.WebSockets;
 
 namespace Aiursoft.Kahla.Services.Push;
 
@@ -68,6 +69,8 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
     public string UserId { get; }
     public string DisplayName { get; }
     public bool TransitionedVisibleOffline { get; private set; }
+
+    internal readonly object ThreadSwitchLock = new();
 
     internal bool TryConsumeTypingQuota(long minIntervalMs = 2000)
     {
@@ -179,10 +182,33 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
 
 /// <summary>
 /// Single user-level multiplexed WebSocket routing hub powered by Aiursoft.AiurObserver.
-/// Maintains O(1) active-thread subscriptions and user-level summary notifications without blocking publishers.
+/// Uses sharded per-user and per-thread buckets with lock-free online/broadcast lookups so
+/// traffic in one thread never stalls unrelated connections.
+/// Lock order discipline:
+/// - Per-user mutations hold only UserPresenceBucket.Lock.
+/// - Per-session thread switches hold session.ThreadSwitchLock -> ThreadPresenceBucket.Lock.
+/// - UserPresenceBucket.Lock and ThreadPresenceBucket.Lock are never nested.
 /// </summary>
 public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDependency
 {
+    private sealed class UserPresenceBucket
+    {
+        public readonly object Lock = new();
+        public readonly HashSet<KahlaWebSocketSession> Sessions = [];
+        public readonly AsyncObservable<UserChannelEvent> Channel = new();
+        public bool Removed;
+        public int SessionCount;
+        public bool HideOnlineStatus;
+    }
+
+    private sealed class ThreadPresenceBucket
+    {
+        public readonly object Lock = new();
+        public readonly HashSet<KahlaWebSocketSession> Sessions = [];
+        public readonly AsyncObservable<string> Channel = new();
+        public bool Removed;
+    }
+
     public static readonly JsonSerializerSettings WireJsonSettings = new()
     {
         ContractResolver = new CamelCasePropertyNamesContractResolver(),
@@ -190,52 +216,34 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
         NullValueHandling = NullValueHandling.Ignore
     };
 
-    private readonly object _routingLock = new();
-    private readonly Dictionary<int, AsyncObservable<string>> _threadChannels = new();
-    private readonly Dictionary<string, AsyncObservable<UserChannelEvent>> _userChannels = new();
-    private readonly Dictionary<string, HashSet<KahlaWebSocketSession>> _sessionsByUser = new();
-    private readonly Dictionary<int, HashSet<KahlaWebSocketSession>> _sessionsByThread = new();
-    private readonly HashSet<string> _hiddenPresenceUsers = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, UserPresenceBucket> _users = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<int, ThreadPresenceBucket> _threads = new();
 
-    public bool IsUserOnline(string userId)
-    {
-        lock (_routingLock)
-        {
-            return _sessionsByUser.TryGetValue(userId, out var sessions) && sessions.Count > 0;
-        }
-    }
+    public bool IsUserOnline(string userId) =>
+        _users.TryGetValue(userId, out var bucket) && Volatile.Read(ref bucket.SessionCount) > 0;
 
-    public bool IsUserVisiblyOnline(string userId)
-    {
-        lock (_routingLock)
-        {
-            return _sessionsByUser.TryGetValue(userId, out var sessions) &&
-                   sessions.Count > 0 &&
-                   !_hiddenPresenceUsers.Contains(userId);
-        }
-    }
+    public bool IsUserVisiblyOnline(string userId) =>
+        _users.TryGetValue(userId, out var bucket) &&
+        Volatile.Read(ref bucket.SessionCount) > 0 &&
+        !Volatile.Read(ref bucket.HideOnlineStatus);
 
     public bool? SetUserHideOnlineStatus(string userId, bool hideOnlineStatus)
     {
-        lock (_routingLock)
+        if (!_users.TryGetValue(userId, out var bucket))
         {
-            var hasSessions = _sessionsByUser.TryGetValue(userId, out var sessions) && sessions.Count > 0;
-            if (!hasSessions)
+            return null;
+        }
+
+        lock (bucket.Lock)
+        {
+            if (bucket.Removed || bucket.Sessions.Count == 0)
             {
                 return null;
             }
 
-            var wasVisiblyOnline = !_hiddenPresenceUsers.Contains(userId);
-            if (hideOnlineStatus)
-            {
-                _hiddenPresenceUsers.Add(userId);
-            }
-            else
-            {
-                _hiddenPresenceUsers.Remove(userId);
-            }
-
-            var isVisiblyOnline = !_hiddenPresenceUsers.Contains(userId);
+            var wasVisiblyOnline = !bucket.HideOnlineStatus;
+            Volatile.Write(ref bucket.HideOnlineStatus, hideOnlineStatus);
+            var isVisiblyOnline = !hideOnlineStatus;
             return wasVisiblyOnline == isVisiblyOnline ? null : isVisiblyOnline;
         }
     }
@@ -250,47 +258,30 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
         bool hideOnlineStatus = false)
     {
         var session = new KahlaWebSocketSession(this, userId, displayName, socket, logger);
-        bool transitionedVisibleOnline;
-        lock (_routingLock)
+        while (true)
         {
-            var wasVisiblyOnline =
-                _sessionsByUser.TryGetValue(userId, out var existingSessions) &&
-                existingSessions.Count > 0 &&
-                !_hiddenPresenceUsers.Contains(userId);
-
-            if (hideOnlineStatus)
+            var bucket = _users.GetOrAdd(userId, static _ => new UserPresenceBucket());
+            lock (bucket.Lock)
             {
-                _hiddenPresenceUsers.Add(userId);
-            }
-            else
-            {
-                _hiddenPresenceUsers.Remove(userId);
-            }
+                if (bucket.Removed)
+                {
+                    continue;
+                }
 
-            if (!_userChannels.TryGetValue(userId, out var userChannel))
-            {
-                userChannel = new AsyncObservable<UserChannelEvent>();
-                _userChannels[userId] = userChannel;
+                var wasVisiblyOnline = bucket.Sessions.Count > 0 && !bucket.HideOnlineStatus;
+                Volatile.Write(ref bucket.HideOnlineStatus, hideOnlineStatus);
+                session.UserSubscription = bucket.Channel.Subscribe(session.UserConsumer);
+                bucket.Sessions.Add(session);
+                Volatile.Write(ref bucket.SessionCount, bucket.Sessions.Count);
+                var isVisiblyOnline = !hideOnlineStatus;
+                return (session, !wasVisiblyOnline && isVisiblyOnline);
             }
-
-            session.UserSubscription = userChannel.Subscribe(session.UserConsumer);
-            if (!_sessionsByUser.TryGetValue(userId, out var userSessions))
-            {
-                userSessions = [];
-                _sessionsByUser[userId] = userSessions;
-            }
-
-            userSessions.Add(session);
-            var isVisiblyOnline = !_hiddenPresenceUsers.Contains(userId);
-            transitionedVisibleOnline = !wasVisiblyOnline && isVisiblyOnline;
         }
-
-        return (session, transitionedVisibleOnline);
     }
 
     public void SetActiveThread(KahlaWebSocketSession session, int? newThreadId)
     {
-        lock (_routingLock)
+        lock (session.ThreadSwitchLock)
         {
             var oldThreadId = session.ActiveThreadId;
             if (oldThreadId == newThreadId)
@@ -301,68 +292,70 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
             if (oldThreadId.HasValue)
             {
                 DetachSessionFromThreadLocked(session, oldThreadId.Value);
+                session.ActiveThreadId = null;
             }
 
             if (newThreadId.HasValue)
             {
-                if (!_threadChannels.TryGetValue(newThreadId.Value, out var threadChannel))
+                var targetThreadId = newThreadId.Value;
+                while (true)
                 {
-                    threadChannel = new AsyncObservable<string>();
-                    _threadChannels[newThreadId.Value] = threadChannel;
+                    var bucket = _threads.GetOrAdd(targetThreadId, static _ => new ThreadPresenceBucket());
+                    lock (bucket.Lock)
+                    {
+                        if (bucket.Removed)
+                        {
+                            continue;
+                        }
+
+                        session.ThreadSubscription = bucket.Channel.Subscribe(session.ThreadConsumer);
+                        bucket.Sessions.Add(session);
+                        break;
+                    }
                 }
 
-                session.ThreadSubscription = threadChannel.Subscribe(session.ThreadConsumer);
-                if (!_sessionsByThread.TryGetValue(newThreadId.Value, out var threadSessions))
-                {
-                    threadSessions = [];
-                    _sessionsByThread[newThreadId.Value] = threadSessions;
-                }
-
-                threadSessions.Add(session);
+                session.ActiveThreadId = targetThreadId;
             }
-
-            session.ActiveThreadId = newThreadId;
         }
     }
 
     internal bool UnregisterSession(KahlaWebSocketSession session)
     {
-        lock (_routingLock)
+        lock (session.ThreadSwitchLock)
         {
-            var wasVisiblyOnline =
-                _sessionsByUser.TryGetValue(session.UserId, out var beforeSessions) &&
-                beforeSessions.Count > 0 &&
-                !_hiddenPresenceUsers.Contains(session.UserId);
-
             var oldThreadId = session.ActiveThreadId;
             if (oldThreadId.HasValue)
             {
                 DetachSessionFromThreadLocked(session, oldThreadId.Value);
                 session.ActiveThreadId = null;
             }
+        }
 
+        if (!_users.TryGetValue(session.UserId, out var bucket))
+        {
             session.UserSubscription?.Unsubscribe();
             session.UserSubscription = null;
-            if (_sessionsByUser.TryGetValue(session.UserId, out var userSessions))
-            {
-                userSessions.Remove(session);
-                if (userSessions.Count == 0)
-                {
-                    _sessionsByUser.Remove(session.UserId);
-                    _hiddenPresenceUsers.Remove(session.UserId);
-                }
-            }
+            return false;
+        }
 
-            if (_userChannels.TryGetValue(session.UserId, out var userChannel) &&
-                userChannel.GetListenerCount() == 0)
-            {
-                _userChannels.Remove(session.UserId);
-            }
+        lock (bucket.Lock)
+        {
+            var wasVisiblyOnline = bucket.Sessions.Count > 0 && !bucket.HideOnlineStatus;
+            session.UserSubscription?.Unsubscribe();
+            session.UserSubscription = null;
 
-            var isVisiblyOnline =
-                _sessionsByUser.TryGetValue(session.UserId, out var afterSessions) &&
-                afterSessions.Count > 0 &&
-                !_hiddenPresenceUsers.Contains(session.UserId);
+            bucket.Sessions.Remove(session);
+            Volatile.Write(ref bucket.SessionCount, bucket.Sessions.Count);
+
+            var isVisiblyOnline = bucket.Sessions.Count > 0 && !bucket.HideOnlineStatus;
+            if (bucket.Sessions.Count == 0 && !bucket.Removed)
+            {
+                bucket.Removed = true;
+                Volatile.Write(ref bucket.HideOnlineStatus, false);
+                bucket.Channel.RemoveAllListeners();
+                ((ICollection<KeyValuePair<string, UserPresenceBucket>>)_users)
+                    .Remove(new KeyValuePair<string, UserPresenceBucket>(session.UserId, bucket));
+            }
 
             return wasVisiblyOnline && !isVisiblyOnline;
         }
@@ -384,42 +377,23 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
                 IsOnline = isOnline
             }));
 
-        List<AsyncObservable<UserChannelEvent>>? channels = null;
-        lock (_routingLock)
+        foreach (var targetId in targetUserIds)
         {
-            foreach (var targetId in targetUserIds)
+            if (targetId == userId)
             {
-                if (targetId == userId)
-                {
-                    continue;
-                }
-
-                if (_userChannels.TryGetValue(targetId, out var channel))
-                {
-                    channels ??= [];
-                    channels.Add(channel);
-                }
+                continue;
             }
-        }
 
-        if (channels != null)
-        {
-            foreach (var channel in channels)
+            if (_users.TryGetValue(targetId, out var bucket))
             {
-                await channel.BroadcastAsync(evt);
+                await bucket.Channel.BroadcastAsync(evt);
             }
         }
     }
 
     public async Task BroadcastTypingAsync(int threadId, string userId, string displayName)
     {
-        AsyncObservable<string>? threadChannel;
-        lock (_routingLock)
-        {
-            _threadChannels.TryGetValue(threadId, out threadChannel);
-        }
-
-        if (threadChannel == null)
+        if (!_threads.TryGetValue(threadId, out var bucket))
         {
             return;
         }
@@ -431,7 +405,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
             UserId = userId,
             DisplayName = displayName
         });
-        await threadChannel.BroadcastAsync(json);
+        await bucket.Channel.BroadcastAsync(json);
     }
 
     public async Task BroadcastNewMessagesAsync(
@@ -487,32 +461,17 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
                 }));
         }
 
-        AsyncObservable<string>? threadChannel;
-        List<(AsyncObservable<UserChannelEvent> Channel, bool AtMe)>? onlineUsers = null;
-
-        lock (_routingLock)
+        if (_threads.TryGetValue(threadId, out var threadBucket))
         {
-            _threadChannels.TryGetValue(threadId, out threadChannel);
-            foreach (var memberId in memberUserIds)
-            {
-                if (_userChannels.TryGetValue(memberId, out var userChannel))
-                {
-                    onlineUsers ??= [];
-                    onlineUsers.Add((userChannel, mentionedUserIds.Contains(memberId)));
-                }
-            }
+            await threadBucket.Channel.BroadcastAsync(messagesJson);
         }
 
-        if (threadChannel != null)
+        foreach (var memberId in memberUserIds)
         {
-            await threadChannel.BroadcastAsync(messagesJson);
-        }
-
-        if (onlineUsers != null)
-        {
-            foreach (var (channel, atMe) in onlineUsers)
+            if (_users.TryGetValue(memberId, out var userBucket))
             {
-                await channel.BroadcastAsync(atMe && atMeUpdateEvent != null ? atMeUpdateEvent : normalUpdateEvent);
+                var atMe = mentionedUserIds.Contains(memberId);
+                await userBucket.Channel.BroadcastAsync(atMe && atMeUpdateEvent != null ? atMeUpdateEvent : normalUpdateEvent);
             }
         }
     }
@@ -525,13 +484,7 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
         DateTime? lastMessageTime,
         string? lastMessageSenderId)
     {
-        AsyncObservable<UserChannelEvent>? userChannel;
-        lock (_routingLock)
-        {
-            _userChannels.TryGetValue(userId, out userChannel);
-        }
-
-        if (userChannel == null)
+        if (!_users.TryGetValue(userId, out var bucket))
         {
             return;
         }
@@ -546,19 +499,30 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
             SenderId = lastMessageSenderId,
             AtMe = false
         });
-        await userChannel.BroadcastAsync(new UserChannelEvent(threadId, json));
+        await bucket.Channel.BroadcastAsync(new UserChannelEvent(threadId, json));
     }
 
     public void DetachUserFromThread(string userId, int threadId)
     {
-        lock (_routingLock)
+        if (!_users.TryGetValue(userId, out var userBucket))
         {
-            if (!_sessionsByUser.TryGetValue(userId, out var userSessions))
+            return;
+        }
+
+        KahlaWebSocketSession[] sessions;
+        lock (userBucket.Lock)
+        {
+            if (userBucket.Sessions.Count == 0)
             {
                 return;
             }
 
-            foreach (var session in userSessions)
+            sessions = userBucket.Sessions.ToArray();
+        }
+
+        foreach (var session in sessions)
+        {
+            lock (session.ThreadSwitchLock)
             {
                 if (session.ActiveThreadId == threadId)
                 {
@@ -571,51 +535,61 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
 
     public void RemoveThreadChannel(int threadId)
     {
-        lock (_routingLock)
+        if (!_threads.TryGetValue(threadId, out var bucket))
         {
-            if (_sessionsByThread.Remove(threadId, out var threadSessions))
+            return;
+        }
+
+        KahlaWebSocketSession[] sessions;
+        lock (bucket.Lock)
+        {
+            if (bucket.Removed)
             {
-                foreach (var session in threadSessions)
+                return;
+            }
+
+            bucket.Removed = true;
+            sessions = bucket.Sessions.ToArray();
+            bucket.Sessions.Clear();
+            bucket.Channel.RemoveAllListeners();
+            ((ICollection<KeyValuePair<int, ThreadPresenceBucket>>)_threads)
+                .Remove(new KeyValuePair<int, ThreadPresenceBucket>(threadId, bucket));
+        }
+
+        foreach (var session in sessions)
+        {
+            lock (session.ThreadSwitchLock)
+            {
+                if (session.ActiveThreadId == threadId)
                 {
                     session.ThreadSubscription?.Unsubscribe();
                     session.ThreadSubscription = null;
-                    if (session.ActiveThreadId == threadId)
-                    {
-                        session.ActiveThreadId = null;
-                    }
+                    session.ActiveThreadId = null;
                 }
-            }
-
-            if (_threadChannels.Remove(threadId, out var channel))
-            {
-                channel.RemoveAllListeners();
             }
         }
     }
 
+    // Caller must hold session.ThreadSwitchLock.
     private void DetachSessionFromThreadLocked(KahlaWebSocketSession session, int threadId)
     {
         session.ThreadSubscription?.Unsubscribe();
         session.ThreadSubscription = null;
 
-        if (_sessionsByThread.TryGetValue(threadId, out var threadSessions))
+        if (!_threads.TryGetValue(threadId, out var bucket))
         {
-            threadSessions.Remove(session);
-            if (threadSessions.Count == 0)
-            {
-                _sessionsByThread.Remove(threadId);
-            }
+            return;
         }
 
-        PruneThreadChannelLocked(threadId);
-    }
-
-    private void PruneThreadChannelLocked(int threadId)
-    {
-        if (_threadChannels.TryGetValue(threadId, out var channel) &&
-            channel.GetListenerCount() == 0)
+        lock (bucket.Lock)
         {
-            _threadChannels.Remove(threadId);
+            bucket.Sessions.Remove(session);
+            if (bucket.Sessions.Count == 0 && !bucket.Removed && bucket.Channel.GetListenerCount() == 0)
+            {
+                bucket.Removed = true;
+                ((ICollection<KeyValuePair<int, ThreadPresenceBucket>>)_threads)
+                    .Remove(new KeyValuePair<int, ThreadPresenceBucket>(threadId, bucket));
+            }
         }
     }
 }

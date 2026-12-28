@@ -1,3 +1,4 @@
+using System.Data.Common;
 using System.Diagnostics.CodeAnalysis;
 using Aiursoft.DbTools;
 using Aiursoft.DbTools.Sqlite;
@@ -15,12 +16,20 @@ public class SqliteSupportedDb(bool allowCache, bool splitQuery) : SupportedData
     {
         return services.AddAiurSqliteWithCache<SqliteContext>(
             connectionString,
+            allowCache: allowCache,
             splitQuery: splitQuery,
-            allowCache: allowCache);
+            onConnectionOpen: ConfigureSqliteConnection);
     }
 
     public override TemplateDbContext ContextResolver(IServiceProvider serviceProvider)
     {
         return serviceProvider.GetRequiredService<SqliteContext>();
+    }
+
+    private static void ConfigureSqliteConnection(DbConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;";
+        command.ExecuteNonQuery();
     }
 }

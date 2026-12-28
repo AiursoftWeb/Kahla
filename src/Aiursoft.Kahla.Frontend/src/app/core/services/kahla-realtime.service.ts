@@ -233,7 +233,9 @@ export class KahlaRealtimeService implements OnDestroy {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       return;
     }
-    const delayMs = Math.min(15000, 1000 * Math.pow(2, this.reconnectAttempt));
+    const baseDelayMs = Math.min(15000, 1000 * Math.pow(2, this.reconnectAttempt));
+    const jitterFactor = 0.75 + Math.random() * 0.5;
+    const delayMs = Math.min(18000, Math.round(baseDelayMs * jitterFactor));
     this.reconnectAttempt = Math.min(this.reconnectAttempt + 1, 5);
     this.reconnectTimer = setTimeout(() => this.connect(), delayMs);
   }

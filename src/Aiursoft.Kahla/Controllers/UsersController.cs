@@ -24,6 +24,8 @@ public class UsersController(
     IStringLocalizer<AppPermissions> permissionLocalizer)
     : Controller
 {
+    public const int PageSize = 50;
+
     [Authorize(Policy = AppPermissionNames.CanReadUsers)]
     [RenderInNavBar(
         NavGroupName = "Administration",
@@ -33,23 +35,37 @@ public class UsersController(
         CascadedLinksOrder = 9998,
         LinkText = "Users",
         LinkOrder = 1)]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int page = 1)
     {
-        // Fetch all users, roles, and the user-role mapping in 2 queries to avoid N+1.
-        var allUsers = await context.Users.ToListAsync();
+        var totalCount = await context.Users.AsNoTracking().CountAsync();
+        var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)PageSize));
+        var currentPage = Math.Clamp(page, 1, totalPages);
 
-        var userRoleNames = await context.UserRoles
-            .Join(context.Roles,
-                ur => ur.RoleId,
-                r => r.Id,
-                (ur, r) => new { ur.UserId, RoleName = r.Name! })
+        var pageUsers = await context.Users
+            .AsNoTracking()
+            .OrderByDescending(u => u.CreationTime)
+            .ThenBy(u => u.Id)
+            .Skip((currentPage - 1) * PageSize)
+            .Take(PageSize)
             .ToListAsync();
+
+        var pageUserIds = pageUsers.Select(u => u.Id).ToList();
+        var userRoleNames = pageUserIds.Count == 0
+            ? []
+            : await context.UserRoles
+                .AsNoTracking()
+                .Where(ur => pageUserIds.Contains(ur.UserId))
+                .Join(context.Roles.AsNoTracking(),
+                    ur => ur.RoleId,
+                    r => r.Id,
+                    (ur, r) => new { ur.UserId, RoleName = r.Name! })
+                .ToListAsync();
 
         var rolesByUserId = userRoleNames
             .GroupBy(x => x.UserId)
             .ToDictionary(g => g.Key, g => (IList<string>)g.Select(x => x.RoleName).ToList());
 
-        var usersWithRoles = allUsers.Select(user => new UserWithRolesViewModel
+        var usersWithRoles = pageUsers.Select(user => new UserWithRolesViewModel
         {
             Id = user.Id,
             UserName = user.UserName!,
@@ -61,7 +77,10 @@ public class UsersController(
 
         return this.StackView(new IndexViewModel
         {
-            Users = usersWithRoles
+            Users = usersWithRoles,
+            CurrentPage = currentPage,
+            TotalPages = totalPages,
+            TotalCount = totalCount
         });
     }
 

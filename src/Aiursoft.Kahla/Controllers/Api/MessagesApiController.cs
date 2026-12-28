@@ -13,7 +13,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Aiursoft.Kahla.Controllers.Api;
 
 [Authorize]
-[LimitPerMin]
+[LimitPerMin(240)]
 [Route("api/messages")]
 [ApiController]
 [ApiExceptionHandler(PassthroughRemoteErrors = true, PassthroughAiurServerException = true)]

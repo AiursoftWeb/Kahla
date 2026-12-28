@@ -4,11 +4,13 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.ArrayDb.Partitions;
+using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Services.Push;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Newtonsoft.Json;
 
@@ -813,5 +815,99 @@ public class KahlaMessagesAndWebSocketTests : TestBase
         Assert.IsTrue(coldRetry.Outcomes[0].WasDeduplicated);
         Assert.AreEqual(0, coldRetry.Outcomes[0].Offset);
         Assert.AreEqual("Original G1", coldRetry.Outcomes[0].Entity.Content);
+    }
+
+    [TestMethod]
+    public async Task WriteBehindReadIndexPushDeviceRegistryAndShardedHubWorkCleanly()
+    {
+        var readIndexBuffer = GetService<ReadIndexWriteBehindService>();
+        var pushRegistry = GetService<PushDeviceRegistryService>();
+        var hub = GetService<KahlaRealtimeHub>();
+
+        using var alice = await CreateUserSessionAsync("wb_a");
+        using var bob = await CreateUserSessionAsync("wb_b");
+        var aliceId = alice.UserId;
+        var bobId = bob.UserId;
+
+        var group = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Wave2 Hub" }));
+        await SoftInviteAndJoinAsync(alice, bob, group.Id);
+
+        // Send 3 messages -> Bob marks read via WS -> overlay returns 3 immediately before DB flush
+        var sendResp = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{group.Id}", new SendMessagesRequest
+            {
+                Commits =
+                [
+                    new PushMessageCommitInput { Content = "M1" },
+                    new PushMessageCommitInput { Content = "M2" },
+                    new PushMessageCommitInput { Content = "M3" }
+                ]
+            }));
+        Assert.AreEqual(Code.JobDone, sendResp.Code);
+        Assert.AreEqual(3, sendResp.TotalCount);
+
+        using var bobWs = await ConnectWebSocketAsync(bob);
+        await SendWsFrameAsync(bobWs, new WsClientFrame { Type = WsFrameTypes.MarkRead, ThreadId = group.Id, ReadMessageIndex = 2 });
+        var readAck1 = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(WsFrameTypes.ReadUpdated, readAck1.Type);
+        Assert.AreEqual(2, readAck1.ReadMessageIndex);
+        Assert.AreEqual(1, readAck1.UnreadCount);
+
+        // Monotonic coalescing: lower index cannot regress, higher index advances overlay immediately
+        await SendWsFrameAsync(bobWs, new WsClientFrame { Type = WsFrameTypes.MarkRead, ThreadId = group.Id, ReadMessageIndex = 1 });
+        var readAckLower = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(2, readAckLower.ReadMessageIndex);
+
+        await SendWsFrameAsync(bobWs, new WsClientFrame { Type = WsFrameTypes.MarkRead, ThreadId = group.Id, ReadMessageIndex = 3 });
+        var readAck2 = await ReceiveWsFrameAsync(bobWs);
+        Assert.AreEqual(3, readAck2.ReadMessageIndex);
+        Assert.AreEqual(0, readAck2.UnreadCount);
+
+        // Read-through consistency on /api/threads BEFORE periodic flush
+        var bobThreadsBeforeFlush = await ReadProtocolAsync<AiurCollection<ThreadSummaryView>>(
+            await bob.Client.GetAsync("/api/threads"));
+        Assert.IsNotNull(bobThreadsBeforeFlush.Items);
+        var bobSummary = bobThreadsBeforeFlush.Items.Single(t => t.Id == group.Id);
+        Assert.AreEqual(3, bobSummary.ReadMessageIndex);
+        Assert.AreEqual(0, bobSummary.UnreadCount);
+
+        // Explicit flush persists coalesced ReadMessageIndex into relational DB
+        await readIndexBuffer.FlushAsync();
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var bobRel = await db.UserThreadRelations.AsNoTracking()
+                .SingleAsync(r => r.ThreadId == group.Id && r.UserId == bobId);
+            Assert.AreEqual(3, bobRel.ReadMessageIndex);
+        }
+
+        // PushDeviceRegistryService tracks Register and Delete accurately
+        var regResp = await ReadProtocolAsync<AiurValue<long>>(
+            await alice.Client.PostAsJsonAsync("/api/devices", new RegisterDeviceRequest
+            {
+                Name = "Wave2 Test Browser",
+                PushEndpoint = "https://fcm.googleapis.com/fcm/send/wave2-test-endpoint",
+                PushP256Dh = "BOrTestP256DhKey",
+                PushAuth = "TestAuthSecret"
+            }));
+        Assert.AreEqual(Code.JobDone, regResp.Code);
+        Assert.IsTrue(pushRegistry.UserMayHaveDevices(aliceId));
+
+        var delResp = await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.DeleteAsync($"/api/devices/{regResp.Value}"));
+        Assert.AreEqual(Code.JobDone, delResp.Code);
+        Assert.IsFalse(pushRegistry.UserMayHaveDevices(aliceId));
+
+        // Sharded KahlaRealtimeHub handles concurrent multi-thread broadcasts & detach cleanly
+        var stressTasks = Enumerable.Range(1, 8).Select(async idx =>
+        {
+            var tid = group.Id + 2000 + idx;
+            await hub.BroadcastTypingAsync(tid, aliceId, "Alice");
+            await hub.BroadcastPresenceAsync([bobId, aliceId], aliceId, true);
+            hub.DetachUserFromThread(bobId, tid);
+            hub.RemoveThreadChannel(tid);
+        });
+        await Task.WhenAll(stressTasks);
     }
 }

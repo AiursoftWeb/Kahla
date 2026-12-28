@@ -25,6 +25,9 @@ public class DetailsViewModel : UiStackLayoutViewModel
     }
 
     public required ChatThread Thread { get; init; }
+    public int MemberCount { get; init; }
+    public int MembersCurrentPage { get; init; } = 1;
+    public int MembersTotalPages { get; init; } = 1;
     public int MessageCount { get; init; }
     public DateTime? LastMessageTime { get; init; }
     public List<ThreadMemberRow> Members { get; init; } = [];

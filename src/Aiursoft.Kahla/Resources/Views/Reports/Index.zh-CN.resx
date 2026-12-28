@@ -79,4 +79,13 @@
     <value>会话</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>页码</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>上一页</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一页</value>
+  </data>
 </root>

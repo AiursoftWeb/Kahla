@@ -9,7 +9,10 @@ public class ImageProcessingService(
     ILogger<ImageProcessingService> logger,
     FileLockProvider fileLockProvider) : ITransientDependency
 {
-    private const long MaxDecodedImagePixels = 100_000_000;
+    private const long MaxDecodedImagePixels = 50_000_000;
+    private static readonly SemaphoreSlim GlobalProcessingGate = new(
+        Math.Clamp(Environment.ProcessorCount, 2, 4),
+        Math.Clamp(Environment.ProcessorCount, 2, 4));
 
     public Task<bool> IsValidImageAsync(IFormFile file)
     {
@@ -88,26 +91,53 @@ public class ImageProcessingService(
                 return targetAbsolute;
             }
 
-            await WaitTillFileCanBeReadAsync(sourceAbsolute);
-
-            using var codec = SKCodec.Create(sourceAbsolute);
-            if (codec == null)
+            await GlobalProcessingGate.WaitAsync();
+            try
             {
-                logger.LogWarning("Not a known image format; skipping EXIF clear for {Source}", sourceAbsolute);
-                return sourceAbsolute;
-            }
+                await WaitTillFileCanBeReadAsync(sourceAbsolute);
 
-            var origin = codec.EncodedOrigin;
-            using var bitmap = SKBitmap.Decode(sourceAbsolute);
-            if (bitmap == null)
+                using var codec = SKCodec.Create(sourceAbsolute);
+                if (codec == null)
+                {
+                    logger.LogWarning("Not a known image format; skipping EXIF clear for {Source}", sourceAbsolute);
+                    return sourceAbsolute;
+                }
+
+                if (codec.Info.Width <= 0 ||
+                    codec.Info.Height <= 0 ||
+                    (long)codec.Info.Width * codec.Info.Height > MaxDecodedImagePixels)
+                {
+                    logger.LogWarning("Image exceeds maximum decoded pixel budget ({Width}x{Height}); skipping EXIF clear for {Source}",
+                        codec.Info.Width, codec.Info.Height, sourceAbsolute);
+                    return sourceAbsolute;
+                }
+
+                var origin = codec.EncodedOrigin;
+                using var bitmap = SKBitmap.Decode(sourceAbsolute);
+                if (bitmap == null)
+                {
+                    logger.LogWarning("Failed to decode image; returning original path for {Source}", sourceAbsolute);
+                    return sourceAbsolute;
+                }
+
+                var oriented = AutoOrient(bitmap, origin);
+                try
+                {
+                    logger.LogInformation("Clearing EXIF: {Source} -> {Target}", sourceAbsolute, targetAbsolute);
+                    SaveBitmap(oriented, targetAbsolute);
+                }
+                finally
+                {
+                    if (!ReferenceEquals(oriented, bitmap))
+                    {
+                        oriented.Dispose();
+                    }
+                }
+            }
+            finally
             {
-                logger.LogWarning("Failed to decode image; returning original path for {Source}", sourceAbsolute);
-                return sourceAbsolute;
+                GlobalProcessingGate.Release();
             }
-
-            using var oriented = AutoOrient(bitmap, origin);
-            logger.LogInformation("Clearing EXIF: {Source} -> {Target}", sourceAbsolute, targetAbsolute);
-            SaveBitmap(oriented, targetAbsolute);
         }
         catch (Exception e)
         {
@@ -158,28 +188,65 @@ public class ImageProcessingService(
         {
             if (File.Exists(targetAbsolute) && FileCanBeRead(targetAbsolute)) return targetAbsolute;
 
-            await WaitTillFileCanBeReadAsync(sourceAbsolute);
-
-            using var codec = SKCodec.Create(sourceAbsolute);
-            if (codec == null)
+            await GlobalProcessingGate.WaitAsync();
+            try
             {
-                logger.LogWarning("Not a known image format; skipping compression for {Source}", sourceAbsolute);
-                return sourceAbsolute;
-            }
+                await WaitTillFileCanBeReadAsync(sourceAbsolute);
 
-            var origin = codec.EncodedOrigin;
-            using var bitmap = SKBitmap.Decode(sourceAbsolute);
-            if (bitmap == null)
+                using var codec = SKCodec.Create(sourceAbsolute);
+                if (codec == null)
+                {
+                    logger.LogWarning("Not a known image format; skipping compression for {Source}", sourceAbsolute);
+                    return sourceAbsolute;
+                }
+
+                if (codec.Info.Width <= 0 ||
+                    codec.Info.Height <= 0 ||
+                    (long)codec.Info.Width * codec.Info.Height > MaxDecodedImagePixels)
+                {
+                    logger.LogWarning("Image exceeds maximum decoded pixel budget ({Width}x{Height}); skipping compression for {Source}",
+                        codec.Info.Width, codec.Info.Height, sourceAbsolute);
+                    return sourceAbsolute;
+                }
+
+                var origin = codec.EncodedOrigin;
+                using var bitmap = DecodeForResize(codec, sourceAbsolute, width, height);
+                if (bitmap == null)
+                {
+                    logger.LogWarning("Failed to decode image; returning original path for {Source}", sourceAbsolute);
+                    return sourceAbsolute;
+                }
+
+                var oriented = AutoOrient(bitmap, origin);
+                try
+                {
+                    var resized = ResizeBitmap(oriented, width, height);
+                    try
+                    {
+                        logger.LogInformation("Compressing image {Source} -> {Target} (width={Width}, height={Height})",
+                            sourceAbsolute, targetAbsolute, width, height);
+                        SaveBitmap(resized, targetAbsolute);
+                    }
+                    finally
+                    {
+                        if (!ReferenceEquals(resized, oriented))
+                        {
+                            resized.Dispose();
+                        }
+                    }
+                }
+                finally
+                {
+                    if (!ReferenceEquals(oriented, bitmap))
+                    {
+                        oriented.Dispose();
+                    }
+                }
+            }
+            finally
             {
-                logger.LogWarning("Failed to decode image; returning original path for {Source}", sourceAbsolute);
-                return sourceAbsolute;
+                GlobalProcessingGate.Release();
             }
-
-            using var oriented = AutoOrient(bitmap, origin);
-            using var resized = ResizeBitmap(oriented, width, height);
-            logger.LogInformation("Compressing image {Source} -> {Target} (width={Width}, height={Height})",
-                sourceAbsolute, targetAbsolute, width, height);
-            SaveBitmap(resized, targetAbsolute);
         }
         catch (Exception e)
         {
@@ -192,6 +259,47 @@ public class ImageProcessingService(
         }
 
         return targetAbsolute;
+    }
+
+    private static SKBitmap? DecodeForResize(SKCodec codec, string sourceAbsolute, int targetWidth, int targetHeight)
+    {
+        if ((targetWidth > 0 || targetHeight > 0) &&
+            codec.EncodedFormat is SKEncodedImageFormat.Jpeg or SKEncodedImageFormat.Webp)
+        {
+            var swapsDimensions = codec.EncodedOrigin is
+                SKEncodedOrigin.LeftTop or
+                SKEncodedOrigin.RightTop or
+                SKEncodedOrigin.RightBottom or
+                SKEncodedOrigin.LeftBottom;
+            var orientedW = (float)(swapsDimensions ? codec.Info.Height : codec.Info.Width);
+            var orientedH = (float)(swapsDimensions ? codec.Info.Width : codec.Info.Height);
+            var reqW = targetWidth > 0 ? targetWidth : orientedW;
+            var reqH = targetHeight > 0 ? targetHeight : orientedH;
+            var desiredScale = Math.Min(1f, Math.Max(reqW / orientedW, reqH / orientedH) * 1.5f);
+
+            if (desiredScale < 0.75f)
+            {
+                var scaledSize = codec.GetScaledDimensions(desiredScale);
+                if (scaledSize.Width > 0 && scaledSize.Height > 0)
+                {
+                    var info = new SKImageInfo(
+                        scaledSize.Width,
+                        scaledSize.Height,
+                        codec.Info.ColorType == SKColorType.Unknown ? SKColorType.Rgba8888 : codec.Info.ColorType,
+                        codec.Info.AlphaType);
+                    var scaledBitmap = new SKBitmap(info);
+                    var decodeResult = codec.GetPixels(info, scaledBitmap.GetPixels());
+                    if (decodeResult is SKCodecResult.Success or SKCodecResult.IncompleteInput)
+                    {
+                        return scaledBitmap;
+                    }
+
+                    scaledBitmap.Dispose();
+                }
+            }
+        }
+
+        return SKBitmap.Decode(sourceAbsolute);
     }
 
     private static string BuildDimensionSuffix(int width, int height)
@@ -255,7 +363,8 @@ public class ImageProcessingService(
         using var canvas = new SKCanvas(result);
         var matrix = new SKMatrix { Values = matrixValues };
         canvas.SetMatrix(matrix);
-        canvas.DrawImage(SKImage.FromBitmap(source), 0, 0, SKSamplingOptions.Default);
+        using var sourceImage = SKImage.FromBitmap(source);
+        canvas.DrawImage(sourceImage, 0, 0, SKSamplingOptions.Default);
         canvas.Flush();
         return result;
     }
@@ -291,11 +400,13 @@ public class ImageProcessingService(
         paint.IsAntialias = true;
         using (paint)
         {
-canvas.DrawImage(SKImage.FromBitmap(source),
-                        new SKRect(0, 0, source.Width, source.Height),
-                        new SKRect(0, 0, finalWidth, finalHeight),
-                        SKSamplingOptions.Default,
-                        paint);
+            using var sourceImage = SKImage.FromBitmap(source);
+            canvas.DrawImage(
+                sourceImage,
+                new SKRect(0, 0, source.Width, source.Height),
+                new SKRect(0, 0, finalWidth, finalHeight),
+                SKSamplingOptions.Default,
+                paint);
         }
         canvas.Flush();
         return result;

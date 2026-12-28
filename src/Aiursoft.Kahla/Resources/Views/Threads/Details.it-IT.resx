@@ -112,4 +112,13 @@
     <value>insieme ai suoi messaggi ArrayDb e agli allegati Vault. Questa operazione non può essere annullata.</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>Pagina</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Precedente</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Avanti</value>
+  </data>
 </root>

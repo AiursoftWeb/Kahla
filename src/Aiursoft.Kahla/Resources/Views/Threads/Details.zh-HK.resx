@@ -112,4 +112,13 @@
     <value>連同其 ArrayDb 訊息及 Vault 附件。此操作無法撤銷。</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>第</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>上一頁</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一頁</value>
+  </data>
 </root>

@@ -79,4 +79,13 @@
     <value>Keskustelunketju</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>Sivu</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Edellinen</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
 </root>

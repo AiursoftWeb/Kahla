@@ -58,4 +58,13 @@
     <value>Korisničko ime</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>Stranica</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Prethodna</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sljedeća</value>
+  </data>
 </root>

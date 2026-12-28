@@ -21,7 +21,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Aiursoft.Kahla.Controllers.Api;
 
 [Authorize]
-[LimitPerMin]
+[LimitPerMin(180)]
 [Route("api/threads")]
 [ApiController]
 [ApiExceptionHandler(PassthroughRemoteErrors = true, PassthroughAiurServerException = true)]
@@ -35,6 +35,7 @@ public class ThreadsApiController(
     SoftInviteTokenService softInviteTokens,
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
+    ReadIndexWriteBehindService readIndexBuffer,
     KahlaRealtimeHub realtimeHub,
     GlobalSettingsService globalSettingsService) : ControllerBase
 {
@@ -498,6 +499,25 @@ public class ThreadsApiController(
     public async Task<IActionResult> UpdateMyState([FromRoute] int threadId, [FromBody] UpdateMyThreadStateRequest request)
     {
         var currentUserId = userManager.GetUserId(User)!;
+        var hasMetadataUpdate = request.Muted.HasValue || request.Pinned.HasValue;
+        if (!hasMetadataUpdate)
+        {
+            var exists = await dbContext.UserThreadRelations
+                .AsNoTracking()
+                .AnyAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
+            if (!exists)
+            {
+                return this.Protocol(Code.NotFound, "You are not a member of this thread.");
+            }
+
+            if (request.ReadMessageIndex.HasValue && request.ReadMessageIndex.Value > 0)
+            {
+                readIndexBuffer.RecordRead(currentUserId, threadId, request.ReadMessageIndex.Value);
+            }
+
+            return this.Protocol(Code.JobDone, "Updated thread state.");
+        }
+
         var myRelation = await dbContext.UserThreadRelations
             .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
         if (myRelation == null)
@@ -507,12 +527,23 @@ public class ThreadsApiController(
 
         if (request.Muted.HasValue) myRelation.Muted = request.Muted.Value;
         if (request.Pinned.HasValue) myRelation.Pinned = request.Pinned.Value;
-        if (request.ReadMessageIndex.HasValue && request.ReadMessageIndex.Value > myRelation.ReadMessageIndex)
+        var effectiveReadIndex = readIndexBuffer.GetEffectiveReadIndex(currentUserId, threadId, myRelation.ReadMessageIndex);
+        if (request.ReadMessageIndex.HasValue && request.ReadMessageIndex.Value > effectiveReadIndex)
         {
-            myRelation.ReadMessageIndex = request.ReadMessageIndex.Value;
+            effectiveReadIndex = request.ReadMessageIndex.Value;
+        }
+
+        if (effectiveReadIndex > myRelation.ReadMessageIndex)
+        {
+            myRelation.ReadMessageIndex = effectiveReadIndex;
         }
 
         await dbContext.SaveChangesAsync();
+        if (request.ReadMessageIndex.HasValue && request.ReadMessageIndex.Value > 0)
+        {
+            readIndexBuffer.RecordRead(currentUserId, threadId, effectiveReadIndex);
+        }
+
         if (request.Muted.HasValue)
         {
             memberCache.Invalidate(threadId);
@@ -832,12 +863,14 @@ public class ThreadsApiController(
         memberCache.Invalidate(threadId);
         if (dissolvedByLastMember)
         {
+            readIndexBuffer.ClearForThread(threadId);
             realtimeHub.RemoveThreadChannel(threadId);
             await messageStorage.DeleteThreadPartitionAsync(threadId);
             chatStorageCleanup.DeleteThreadStorageDirectories(threadId);
         }
         else
         {
+            readIndexBuffer.ClearForUserInThread(currentUserId, threadId);
             realtimeHub.DetachUserFromThread(currentUserId, threadId);
         }
 
@@ -896,6 +929,7 @@ public class ThreadsApiController(
         dbContext.UserThreadRelations.Remove(targetRelation);
         await dbContext.SaveChangesAsync();
         memberCache.Invalidate(threadId);
+        readIndexBuffer.ClearForUserInThread(targetUserId, threadId);
         realtimeHub.DetachUserFromThread(targetUserId, threadId);
         return this.Protocol(Code.JobDone, "Successfully removed member from thread.");
     }
@@ -1004,6 +1038,7 @@ public class ThreadsApiController(
         dbContext.ChatThreads.Remove(thread);
         await dbContext.SaveChangesAsync();
         memberCache.Invalidate(threadId);
+        readIndexBuffer.ClearForThread(threadId);
         realtimeHub.RemoveThreadChannel(threadId);
         await messageStorage.DeleteThreadPartitionAsync(threadId);
         chatStorageCleanup.DeleteThreadStorageDirectories(threadId);

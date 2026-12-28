@@ -33,7 +33,7 @@
         <div class="card h-100">
             <div class="card-body">
                 <div class="text-muted small">@Localizer["Members"]</div>
-                <div class="h3 mb-0 mt-1">@Model.Members.Count</div>
+                <div class="h3 mb-0 mt-1">@Model.MemberCount</div>
             </div>
         </div>
     </div>
@@ -121,6 +121,22 @@
                     </tbody>
                 </table>
             </div>
+            @if (Model.MembersTotalPages > 1)
+            {
+                <div class="card-footer d-flex align-items-center justify-content-between">
+                    <span class="text-muted small">@Localizer["Page"] @Model.MembersCurrentPage / @Model.MembersTotalPages (@Model.MemberCount)</span>
+                    <nav aria-label="Members pagination">
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item @(Model.MembersCurrentPage <= 1 ? "disabled" : "")">
+                                <a class="page-link" asp-action="Details" asp-route-id="@Model.Thread.Id" asp-route-page="@(Model.MembersCurrentPage - 1)">@Localizer["Previous"]</a>
+                            </li>
+                            <li class="page-item @(Model.MembersCurrentPage >= Model.MembersTotalPages ? "disabled" : "")">
+                                <a class="page-link" asp-action="Details" asp-route-id="@Model.Thread.Id" asp-route-page="@(Model.MembersCurrentPage + 1)">@Localizer["Next"]</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            }
         </div>
     </div>
 

@@ -112,4 +112,13 @@
     <value>및 해당 ArrayDb 메시지와 Vault 첨부 파일을 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다.</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>페이지</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>이전</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>다음</value>
+  </data>
 </root>

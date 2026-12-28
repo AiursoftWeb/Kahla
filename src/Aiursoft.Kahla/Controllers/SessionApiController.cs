@@ -19,7 +19,7 @@ using Microsoft.Extensions.Options;
 namespace Aiursoft.Kahla.Controllers;
 
 [Authorize]
-[LimitPerMin]
+[LimitPerMin(180)]
 [Route("api/session")]
 [ApiController]
 [ApiExceptionHandler(PassthroughRemoteErrors = true, PassthroughAiurServerException = true)]

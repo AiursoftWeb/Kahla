@@ -251,8 +251,8 @@ public class WebSocketApiController(
 
         var take = frame.Take ?? ChatMessageService.DefaultPageSize;
         var readResult = frame.Start.HasValue
-            ? await messageService.GetMessagesAsync(session.UserId, threadId, frame.Start.Value, take, httpContext, httpContext.RequestAborted)
-            : await messageService.GetTailMessagesAsync(session.UserId, threadId, take, httpContext, httpContext.RequestAborted);
+            ? await messageService.GetMessagesAsync(session.UserId, threadId, frame.Start.Value, take, httpContext, httpContext.RequestAborted, skipMembershipCheck: true)
+            : await messageService.GetTailMessagesAsync(session.UserId, threadId, take, httpContext, httpContext.RequestAborted, skipMembershipCheck: true);
 
         session.SendFrame(new WsServerFrame
         {

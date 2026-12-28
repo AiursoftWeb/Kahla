@@ -5,12 +5,27 @@ namespace Aiursoft.Kahla.Services.Messages;
 /// </summary>
 public class MessageStorageShutdownHostedService(
     MessageStorageService messageStorage,
+    ReadIndexWriteBehindService readIndexWriteBehind,
     ILogger<MessageStorageShutdownHostedService> logger) : IHostedService
 {
-    public Task StartAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+    public Task StartAsync(CancellationToken cancellationToken)
+    {
+        readIndexWriteBehind.StartPeriodicFlush();
+        return Task.CompletedTask;
+    }
 
     public async Task StopAsync(CancellationToken cancellationToken)
     {
+        logger.LogInformation("Flushing coalesced ReadMessageIndex updates before shutdown...");
+        try
+        {
+            await readIndexWriteBehind.StopAndFlushAsync();
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Failed to flush ReadMessageIndex updates during shutdown.");
+        }
+
         logger.LogInformation("Flushing ArrayDb message partitions before shutdown...");
         await messageStorage.SyncAsync();
         await messageStorage.DisposeAsync();

@@ -49,6 +49,8 @@ public class ChatMessageService(
     TemplateDbContext dbContext,
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
+    ReadIndexWriteBehindService readIndexBuffer,
+    PushDeviceRegistryService pushDeviceRegistry,
     KahlaRealtimeHub realtimeHub,
     StorageService storageService,
     IServiceScopeFactory scopeFactory,
@@ -87,12 +89,16 @@ public class ChatMessageService(
         int start,
         int take,
         HttpContext httpContext,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        bool skipMembershipCheck = false)
     {
-        var (authCode, authMessage) = await VerifyMembershipAsync(currentUserId, threadId, cancellationToken);
-        if (authCode != Code.JobDone)
+        if (!skipMembershipCheck)
         {
-            return new ReadMessagesResult(authCode, authMessage, 0, 0, []);
+            var (authCode, authMessage) = await VerifyMembershipAsync(currentUserId, threadId, cancellationToken);
+            if (authCode != Code.JobDone)
+            {
+                return new ReadMessagesResult(authCode, authMessage, 0, 0, []);
+            }
         }
 
         var normalizedTake = take <= 0 ? DefaultPageSize : Math.Min(take, MessageStorageService.MaxReadTake);
@@ -106,12 +112,16 @@ public class ChatMessageService(
         int threadId,
         int take,
         HttpContext httpContext,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        bool skipMembershipCheck = false)
     {
-        var (authCode, authMessage) = await VerifyMembershipAsync(currentUserId, threadId, cancellationToken);
-        if (authCode != Code.JobDone)
+        if (!skipMembershipCheck)
         {
-            return new ReadMessagesResult(authCode, authMessage, 0, 0, []);
+            var (authCode, authMessage) = await VerifyMembershipAsync(currentUserId, threadId, cancellationToken);
+            if (authCode != Code.JobDone)
+            {
+                return new ReadMessagesResult(authCode, authMessage, 0, 0, []);
+            }
         }
 
         var normalizedTake = take <= 0 ? DefaultPageSize : Math.Min(take, MessageStorageService.MaxReadTake);
@@ -146,6 +156,7 @@ public class ChatMessageService(
         }
 
         var myRelation = await dbContext.UserThreadRelations
+            .AsNoTracking()
             .Include(r => r.User)
             .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId, cancellationToken);
         if (myRelation == null)
@@ -264,10 +275,10 @@ public class ChatMessageService(
         // lock is released before broadcasting over network.
         var appendResult = await messageStorage.AppendIdempotentAsync(threadId, currentUserId, entities, cancellationToken);
 
-        if (appendResult.TotalCount > myRelation.ReadMessageIndex)
+        var effectiveRead = readIndexBuffer.GetEffectiveReadIndex(currentUserId, threadId, myRelation.ReadMessageIndex);
+        if (appendResult.TotalCount > effectiveRead)
         {
-            myRelation.ReadMessageIndex = appendResult.TotalCount;
-            await dbContext.SaveChangesAsync(cancellationToken);
+            readIndexBuffer.RecordRead(currentUserId, threadId, appendResult.TotalCount);
         }
 
         var sender = myRelation.User;
@@ -320,33 +331,23 @@ public class ChatMessageService(
                 newlyAppendedCommits,
                 newMentionedUserIds);
 
+            await pushDeviceRegistry.EnsureInitializedAsync(dbContext, cancellationToken);
             var offlineRecipientIds = memberRelations
-                .Where(r => r.UserId != currentUserId && !r.Muted && !realtimeHub.IsUserOnline(r.UserId))
+                .Where(r =>
+                    r.UserId != currentUserId &&
+                    !r.Muted &&
+                    pushDeviceRegistry.UserMayHaveDevices(r.UserId) &&
+                    !realtimeHub.IsUserOnline(r.UserId))
                 .Select(r => r.UserId)
                 .ToList();
             if (offlineRecipientIds.Count > 0)
             {
-                var hasDevices = false;
-                foreach (var chunk in offlineRecipientIds.Chunk(200))
-                {
-                    if (await dbContext.Devices
-                            .AsNoTracking()
-                            .AnyAsync(d => chunk.Contains(d.OwnerId), cancellationToken))
-                    {
-                        hasDevices = true;
-                        break;
-                    }
-                }
-
-                if (hasDevices)
-                {
-                    var pushTitle = thread.IsDirectMessage ? sender.DisplayName : thread.Name;
-                    var pushPreview = newlyAppendedCommits[^1].Preview;
-                    var pushBody = thread.IsDirectMessage
-                        ? pushPreview
-                        : $"{sender.DisplayName}: {pushPreview}";
-                    DispatchOfflinePush(offlineRecipientIds, threadId, pushTitle, pushBody);
-                }
+                var pushTitle = thread.IsDirectMessage ? sender.DisplayName : thread.Name;
+                var pushPreview = newlyAppendedCommits[^1].Preview;
+                var pushBody = thread.IsDirectMessage
+                    ? pushPreview
+                    : $"{sender.DisplayName}: {pushPreview}";
+                DispatchOfflinePush(offlineRecipientIds, threadId, pushTitle, pushBody);
             }
         }
 
@@ -413,8 +414,13 @@ public class ChatMessageService(
 
                 if (!dead.IsEmpty)
                 {
+                    var affectedOwners = dead.Select(d => d.OwnerId).Distinct(StringComparer.Ordinal).ToList();
                     scopedDb.Devices.RemoveRange(dead);
                     await scopedDb.SaveChangesAsync(cts.Token);
+                    foreach (var ownerId in affectedOwners)
+                    {
+                        await pushDeviceRegistry.RefreshUserAsync(ownerId, scopedDb, cts.Token);
+                    }
                 }
             }
             catch (Exception ex)
@@ -431,23 +437,26 @@ public class ChatMessageService(
         CancellationToken cancellationToken = default)
     {
         var relation = await dbContext.UserThreadRelations
-            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId, cancellationToken);
+            .AsNoTracking()
+            .Where(r => r.ThreadId == threadId && r.UserId == currentUserId)
+            .Select(r => new { r.ReadMessageIndex })
+            .FirstOrDefaultAsync(cancellationToken);
         if (relation == null)
         {
             return new MarkReadResult(Code.NotFound, "You are not a member of this thread.", 0, 0, 0);
         }
 
         var totalCount = messageStorage.GetCount(threadId);
+        var effectiveCurrent = readIndexBuffer.GetEffectiveReadIndex(currentUserId, threadId, relation.ReadMessageIndex);
         var requested = readMessageIndex ?? totalCount;
         var clampedTarget = Math.Clamp(requested, 0, totalCount);
-        if (clampedTarget > relation.ReadMessageIndex)
+        if (clampedTarget > effectiveCurrent)
         {
-            relation.ReadMessageIndex = clampedTarget;
-            await dbContext.SaveChangesAsync(cancellationToken);
+            effectiveCurrent = readIndexBuffer.RecordRead(currentUserId, threadId, clampedTarget);
         }
 
-        var unread = Math.Max(0, totalCount - relation.ReadMessageIndex);
-        return new MarkReadResult(Code.JobDone, "Read position updated.", relation.ReadMessageIndex, totalCount, unread);
+        var unread = Math.Max(0, totalCount - effectiveCurrent);
+        return new MarkReadResult(Code.JobDone, "Read position updated.", effectiveCurrent, totalCount, unread);
     }
 
     private async Task<List<ChatMessageCommit>> MapEntitiesToCommitsAsync(

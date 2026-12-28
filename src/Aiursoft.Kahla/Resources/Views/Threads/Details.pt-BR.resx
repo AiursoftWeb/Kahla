@@ -112,4 +112,13 @@
     <value>juntamente com suas mensagens ArrayDb e anexos Vault. Isso não pode ser desfeito.</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>Página</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Próximo</value>
+  </data>
 </root>

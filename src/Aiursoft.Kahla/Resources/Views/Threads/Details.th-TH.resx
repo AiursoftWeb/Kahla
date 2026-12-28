@@ -112,4 +112,13 @@
     <value>ออกอย่างถาวร พร้อมทั้งข้อความ ArrayDb และไฟล์แนบ Vault ทั้งหมด การดำเนินการนี้ไม่สามารถย้อนกลับได้</value>
   </data>
 
+  <data name="Page" xml:space="preserve">
+    <value>หน้า</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>ก่อนหน้า</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>ถัดไป</value>
+  </data>
 </root>
