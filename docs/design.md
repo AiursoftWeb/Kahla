@@ -61,7 +61,7 @@ Users can **never** be forcibly dragged into a group thread without consent:
 1. An authorized member calls `POST /api/threads/{threadId}/soft-invite` with `InvitedUserId`.
 2. `SoftInviteTokenService` signs a stateless, user-bound, 5-day time-limited token via ASP.NET Core `ITimeLimitedDataProtector` (`KahlaSoftInvite/v1`) — **zero database tables required**.
 3. Even if the recipient disabled `AllowHardInvitation`, soft-invite tokens can still be issued because nothing touches their thread list until they accept.
-4. The inviter sends the token inside a `thread-invitation` message segment (see [message-protocol-v2.md](./message-protocol-v2.md)).
+4. The inviter sends the token inside a `thread-invitation` message segment (see [message-protocol-v2.md](./message-protocol-v2.md)), or shares a clickable `/app/invite?token=...` link (which preserves `ReturnUrl` across login and redirects authenticated visitors to `/app#/invite?token=...`; blank tokens redirect to `/app#/discover`).
 5. The recipient previews (`POST /api/threads/soft-invite/inspect`) and explicitly accepts (`POST /api/threads/soft-invite/complete`). On redemption, the server re-verifies token integrity, expiration, target user match, block list, and live inviter permission — so kicking/banning an inviter or toggling `AllowMemberSoftInvitation` off immediately invalidates previously issued member tokens.
 
 ## 4. Relational vs. Message Storage Split

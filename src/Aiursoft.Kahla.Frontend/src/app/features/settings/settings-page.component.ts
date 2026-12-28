@@ -89,7 +89,7 @@ import { KAHLA_COLOR_PALETTES, resolveKahlaTheme } from '../../core/theme/kahla-
               <span class="menu-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               </span>
-              <span class="menu-row-title" style="flex: 1;">Allow others creating new conversation with me</span>
+              <span class="menu-row-title" style="flex: 1;">Allow anyone to message me directly</span>
               <input
                 type="checkbox"
                 class="kahla-toggle"

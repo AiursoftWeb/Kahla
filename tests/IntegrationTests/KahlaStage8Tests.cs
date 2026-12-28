@@ -195,6 +195,20 @@ public class KahlaStage8Tests : TestBase
             Assert.AreEqual(HttpStatusCode.Redirect, authedShare.StatusCode);
             Assert.AreEqual("/app#/share?title=Hi&url=https%3A%2F%2Faiursoft.com", authedShare.Headers.Location!.ToString());
 
+            // Invite landing link auth + redirect check
+            var unauthInvite = await Http.GetAsync("/app/invite?token=demo-token");
+            Assert.AreEqual(HttpStatusCode.Redirect, unauthInvite.StatusCode);
+            StringAssert.Contains(unauthInvite.Headers.Location!.ToString(), "/Account/Login");
+            StringAssert.Contains(Uri.UnescapeDataString(unauthInvite.Headers.Location!.ToString()), "/app/invite");
+
+            var authedInvite = await alice.GetAsync("/app/invite?token=demo-token");
+            Assert.AreEqual(HttpStatusCode.Redirect, authedInvite.StatusCode);
+            Assert.AreEqual("/app#/invite?token=demo-token", authedInvite.Headers.Location!.ToString());
+
+            var blankInvite = await alice.GetAsync("/app/invite?token=%20");
+            Assert.AreEqual(HttpStatusCode.Redirect, blankInvite.StatusCode);
+            Assert.AreEqual("/app#/discover", blankInvite.Headers.Location!.ToString());
+
             // Devices endpoint blocks SSRF endpoint and handles zero-device test-push cleanly
             var badReg = await ReadProtocolAsync<AiurResponse>(
                 await alice.PostAsJsonAsync("/api/devices", new RegisterDeviceRequest

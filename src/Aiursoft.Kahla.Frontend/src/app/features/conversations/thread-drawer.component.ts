@@ -2,7 +2,6 @@ import { Component, OnChanges, SimpleChanges, computed, inject, input, output, s
 import { FormsModule } from '@angular/forms';
 import {
   ChatMessageCommit,
-  CreateSoftInviteResponse,
   ThreadDetail,
   ThreadMember,
   UserPublicView
@@ -192,7 +191,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 <input class="input" type="text" [(ngModel)]="editName" maxlength="64" placeholder="Group name" />
               </div>
               <label class="menu-row toggle-row">
-                <span class="menu-row-title" style="flex: 1;">Allow direct join without invite</span>
+                <span class="menu-row-title" style="flex: 1;">Anyone can join without an invite</span>
                 <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowDirectJoin" />
               </label>
               <label class="menu-row toggle-row">
@@ -200,7 +199,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                 <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowSearch" />
               </label>
               <label class="menu-row toggle-row">
-                <span class="menu-row-title" style="flex: 1;">Allow soft invites</span>
+                <span class="menu-row-title" style="flex: 1;">Members can invite others</span>
                 <input type="checkbox" class="kahla-toggle" [(ngModel)]="editAllowSoftInvite" />
               </label>
               <label class="menu-row toggle-row">
@@ -225,54 +224,24 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
           }
 
           @if (canSoftInvite(d)) {
-            <div class="menu-section-title">Stateless Soft Invite</div>
-            <div class="menu-group">
-              <div class="menu-row">
-                <form class="inline-row" style="width: 100%;" (submit)="searchInvitees($event)">
-                  <input
-                    class="input"
-                    type="search"
-                    [(ngModel)]="inviteSearch"
-                    name="inviteSearch"
-                    placeholder="Find user to invite..."
-                  />
-                  <button type="submit" class="btn btn-sm">Find</button>
-                </form>
-              </div>
-
-              @for (candidate of inviteCandidates(); track candidate.id) {
-                <div class="menu-row">
-                  <img [src]="candidate.avatarUrl" [alt]="candidate.displayName" class="avatar avatar-sm" />
-                  <div class="menu-row-body">
-                    <div class="menu-row-title truncate">{{ candidate.displayName }}</div>
-                    <div class="menu-row-sub truncate">&#64;{{ candidate.userName }}</div>
-                  </div>
-                  <button
-                    type="button"
-                    class="btn btn-sm btn-primary"
-                    (click)="generateSoftInvite(d.id, candidate)"
-                  >
-                    Invite
-                  </button>
-                </div>
-              }
-
-              @if (createdInvite(); as inv) {
-                <div class="menu-row invite-box">
-                  <div class="small"><strong>Soft Invite Created</strong> (expires {{ formatDate(inv.expireTime) }})</div>
-                  <input class="input small" type="text" readonly [value]="inv.token" />
-                  <div class="inline-row">
-                    <button type="button" class="btn btn-sm" (click)="copyToken(inv.token)">Copy Token</button>
-                    <button
-                      type="button"
-                      class="btn btn-sm btn-primary"
-                      (click)="sendInviteCardInDm(inv)"
-                    >
-                      Send Card in DM
-                    </button>
-                  </div>
-                </div>
-              }
+            <div class="menu-group" style="margin-top: 12px;">
+              <button
+                type="button"
+                id="btn-drawer-invite-people"
+                class="menu-row invite-action-row"
+                (click)="openInvitePeople.emit()"
+              >
+                <span class="menu-icon invite-accent-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                </span>
+                <span class="menu-row-body">
+                  <span class="menu-row-title invite-action-title">Invite People</span>
+                  <span class="menu-row-sub">Send a group invitation or link</span>
+                </span>
+                <span class="menu-row-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </button>
             </div>
           }
 
@@ -517,10 +486,17 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       flex-shrink: 0;
     }
 
-    .invite-box {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 8px;
+    .invite-action-row {
+      cursor: pointer;
+    }
+
+    .invite-accent-icon {
+      color: var(--primary-3);
+    }
+
+    .invite-action-title {
+      color: var(--primary-3);
+      font-weight: 600;
     }
 
     .small {
@@ -577,6 +553,7 @@ export class ThreadDrawerComponent implements OnChanges {
   readonly threadRemoved = output<number>();
   readonly shareContact = output<UserPublicView>();
   readonly openMediaUrl = output<string>();
+  readonly openInvitePeople = output<void>();
 
   readonly drawerTab = signal<'info' | 'media'>('info');
   readonly loading = signal(false);
@@ -650,8 +627,6 @@ export class ThreadDrawerComponent implements OnChanges {
   readonly detail = signal<ThreadDetail | null>(null);
   readonly members = signal<ThreadMember[]>([]);
   readonly membersError = signal<string | null>(null);
-  readonly inviteCandidates = signal<UserPublicView[]>([]);
-  readonly createdInvite = signal<CreateSoftInviteResponse | null>(null);
   readonly confirmDissolve = signal(false);
 
   editName = '';
@@ -660,13 +635,10 @@ export class ThreadDrawerComponent implements OnChanges {
   editAllowSoftInvite = true;
   editAllowSendMessages = true;
   editAllowListMembers = true;
-  inviteSearch = '';
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['threadId']) {
       this.confirmDissolve.set(false);
-      this.createdInvite.set(null);
-      this.inviteCandidates.set([]);
       void this.loadDetails(this.threadId());
     }
   }
@@ -771,63 +743,6 @@ export class ThreadDrawerComponent implements OnChanges {
       this.store.showToast('Failed to reset group icon.');
     } finally {
       this.uploadingIcon.set(false);
-    }
-  }
-
-  async searchInvitees(event: Event): Promise<void> {
-    event.preventDefault();
-    const q = this.inviteSearch.trim();
-    if (!q) return;
-    try {
-      const res = await this.api.search(q);
-      this.inviteCandidates.set(res.users ?? []);
-    } catch {
-      this.store.showToast('User search failed.');
-    }
-  }
-
-  async generateSoftInvite(threadId: number, user: UserPublicView): Promise<void> {
-    try {
-      const inv = await this.api.createSoftInvite(threadId, user.id);
-      this.createdInvite.set(inv);
-      this.store.showToast(`Created soft invite for ${user.displayName}.`);
-    } catch {
-      this.store.showToast('Unable to create soft invite for that user.');
-    }
-  }
-
-  async copyToken(token: string): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(token);
-      this.store.showToast('Invite token copied.');
-    } catch {
-      this.store.showToast('Copy failed; please copy from the text field.');
-    }
-  }
-
-  async sendInviteCardInDm(inv: CreateSoftInviteResponse): Promise<void> {
-    try {
-      const dm = await this.api.createOrGetDirect(inv.invitedUserId);
-      const envelope: MessageEnvelopeV2 = {
-        version: 2,
-        preview: `[Group Invite] ${inv.threadName}`,
-        segments: [
-          {
-            type: 'thread-invitation',
-            content: {
-              token: inv.token,
-              id: inv.threadId,
-              name: inv.threadName,
-              avatar: inv.threadIconUrl
-            }
-          }
-        ]
-      };
-      await this.store.sendMessage(dm.id, envelope);
-      await this.store.refreshThreads();
-      this.store.showToast('Invitation card sent in direct message.');
-    } catch {
-      this.store.showToast('Unable to deliver invite card via direct message.');
     }
   }
 

@@ -3,10 +3,12 @@ import { ChatMessageCommit, OutboxCommit } from '../../core/models/api.models';
 import {
   MessageEnvelopeV2,
   MessageReplyTo,
+  ThreadInvitationContent,
   decodeMessageEnvelope,
   formatBytes
 } from '../../core/protocol/message-protocol';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
+import { formatInviteRemaining } from '../../core/utils/invite-utils';
 import { isSingleEmoji } from '../../core/utils/kahla-utils';
 
 interface TextChunk {
@@ -61,6 +63,7 @@ interface TextChunk {
             [class.failed-shake]="outbox()?.status === 'failed'"
             [class.grouped]="grouped()"
             [class.single-emoji]="singleEmoji()"
+            [class.standalone-card]="isStandaloneCard()"
             (click)="onBubbleTap($event)"
           >
             @if (isGroupChat() && !isMine() && !grouped() && !singleEmoji()) {
@@ -175,37 +178,119 @@ interface TextChunk {
                 }
 
                 @case ('contact-card') {
-                  <div class="rich-card">
-                    <img [src]="seg.content.avatar || '/logo.svg'" [alt]="seg.content.name" class="avatar avatar-sm" />
-                    <div class="file-info">
-                      <div class="file-name truncate">{{ seg.content.name }}</div>
-                      <div class="file-size">Contact card</div>
+                  <article class="standalone-rich-card contact-card-v2" data-card-type="contact">
+                    <div class="card-eyebrow">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      <span>CONTACT</span>
                     </div>
-                    <button
-                      type="button"
-                      class="btn btn-sm btn-primary"
-                      (click)="startDirectUser.emit(seg.content.userid)"
-                    >
-                      Message
-                    </button>
-                  </div>
+                    <div class="card-body">
+                      <img [src]="seg.content.avatar || '/logo.svg'" [alt]="seg.content.name" class="contact-card-avatar" />
+                      <div class="card-meta">
+                        <div class="card-title truncate">{{ seg.content.name }}</div>
+                        <div class="card-subtitle truncate">
+                          {{ seg.content.userName ? '@' + seg.content.userName : 'Kahla contact' }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="contact-card-footer">
+                      <button
+                        type="button"
+                        class="card-split-btn"
+                        (click)="viewUserProfile.emit(seg.content.userid)"
+                      >
+                        View Profile
+                      </button>
+                      <span class="card-split-divider" aria-hidden="true"></span>
+                      <button
+                        type="button"
+                        class="card-split-btn accent"
+                        (click)="startDirectUser.emit(seg.content.userid)"
+                      >
+                        Message
+                      </button>
+                    </div>
+                  </article>
                 }
 
                 @case ('thread-invitation') {
-                  <div class="rich-card">
-                    <img [src]="seg.content.avatar || '/logo.svg'" [alt]="seg.content.name" class="avatar avatar-sm" />
-                    <div class="file-info">
-                      <div class="file-name truncate">{{ seg.content.name }}</div>
-                      <div class="file-size">Group soft invitation</div>
+                  <article class="standalone-rich-card invite-card" data-card-type="group-invitation">
+                    <div
+                      class="invite-accent-bar"
+                      [class.joined]="!isMine() && isJoinedThread(seg.content.id)"
+                      [class.expired]="!isMine() && !isJoinedThread(seg.content.id) && getInviteMeta(seg.content.expiresAt).expired"
+                    ></div>
+                    <div class="card-eyebrow invite-eyebrow">
+                      <span class="eyebrow-left">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>GROUP INVITATION</span>
+                      </span>
+                      @if (isMine()) {
+                        <span class="invite-pill sent">Sent</span>
+                      } @else if (isJoinedThread(seg.content.id)) {
+                        <span class="invite-pill joined">Joined</span>
+                      } @else if (getInviteMeta(seg.content.expiresAt); as meta) {
+                        @if (meta.label) {
+                          <span class="invite-pill" [class.expired]="meta.expired">{{ meta.label }}</span>
+                        }
+                      }
                     </div>
-                    <button
-                      type="button"
-                      class="btn btn-sm btn-primary"
-                      (click)="acceptInviteToken.emit(seg.content.token)"
-                    >
-                      Accept &amp; Join
-                    </button>
-                  </div>
+                    <div class="card-body">
+                      <img [src]="seg.content.avatar || '/logo.svg'" [alt]="seg.content.name" class="invite-group-avatar" />
+                      <div class="card-meta">
+                        <div class="card-title invite-group-name">{{ seg.content.name }}</div>
+                        <div class="card-subtitle">{{ getInviteSubtitle(seg.content) }}</div>
+                      </div>
+                    </div>
+                    <div class="invite-card-footer">
+                      @if (isMine()) {
+                        @if (parseThreadId(seg.content.id); as tid) {
+                          @if (isJoinedThread(seg.content.id)) {
+                            <button
+                              type="button"
+                              class="card-btn card-btn-tonal"
+                              data-invite-state="sent"
+                              (click)="openThread.emit(tid)"
+                            >
+                              Open Group &rarr;
+                            </button>
+                          } @else {
+                            <div class="invite-sent-label" data-invite-state="sent">Invitation sent</div>
+                          }
+                        } @else {
+                          <div class="invite-sent-label" data-invite-state="sent">Invitation sent</div>
+                        }
+                      } @else if (isJoinedThread(seg.content.id)) {
+                        <button
+                          type="button"
+                          class="card-btn card-btn-joined"
+                          data-invite-state="joined"
+                          (click)="emitOpenThread(seg.content.id)"
+                        >
+                          Joined &middot; Open Group &rarr;
+                        </button>
+                      } @else if (getInviteMeta(seg.content.expiresAt).expired) {
+                        <button
+                          type="button"
+                          class="card-btn card-btn-muted"
+                          data-invite-state="expired"
+                          disabled
+                        >
+                          Invitation Expired
+                        </button>
+                      } @else {
+                        <button
+                          type="button"
+                          class="card-btn card-btn-primary"
+                          data-invite-state="actionable"
+                          data-invite-accept="true"
+                          [disabled]="acceptingInviteTokens().has(seg.content.token)"
+                          (click)="emitAcceptInvite(seg.content)"
+                        >
+                          {{ acceptingInviteTokens().has(seg.content.token) ? 'Joining...' : 'Join Group' }}
+                        </button>
+                      }
+                    </div>
+                  </article>
                 }
 
                 @default {
@@ -227,15 +312,17 @@ interface TextChunk {
                 >
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
                 </button>
-                <button
-                  type="button"
-                  class="side-reply-btn side-forward-btn"
-                  title="Forward"
-                  aria-label="Forward message"
-                  (click)="forwardMessage.emit(c)"
-                >
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></svg>
-                </button>
+                @if (canForward()) {
+                  <button
+                    type="button"
+                    class="side-reply-btn side-forward-btn"
+                    title="Forward"
+                    aria-label="Forward message"
+                    (click)="forwardMessage.emit(c)"
+                  >
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></svg>
+                  </button>
+                }
                 @if (copyableText()) {
                   <button
                     type="button"
@@ -420,7 +507,7 @@ interface TextChunk {
     }
 
     /* Tail centered vertically against 40px circular avatar (center = 20px) */
-    .bubble-card:not(.grouped):not(.single-emoji)::after {
+    .bubble-card:not(.grouped):not(.single-emoji):not(.standalone-card)::after {
       content: '';
       position: absolute;
       top: 14px;
@@ -437,7 +524,7 @@ interface TextChunk {
       color: var(--text-bubble-out);
     }
 
-    .bubble-card.mine:not(.grouped):not(.single-emoji)::after {
+    .bubble-card.mine:not(.grouped):not(.single-emoji):not(.standalone-card)::after {
       left: auto;
       right: -7px;
       border-width: 6px 0 6px 7px;
@@ -450,7 +537,7 @@ interface TextChunk {
       opacity: 0.92;
     }
 
-    .bubble-card.pending:not(.grouped):not(.single-emoji)::after {
+    .bubble-card.pending:not(.grouped):not(.single-emoji):not(.standalone-card)::after {
       left: auto;
       right: -7px;
       border-width: 6px 0 6px 7px;
@@ -462,6 +549,14 @@ interface TextChunk {
       color: var(--text-primary) !important;
       box-shadow: none !important;
       padding: 2px 4px;
+    }
+
+    .bubble-card.standalone-card {
+      background: transparent !important;
+      color: var(--text-primary) !important;
+      box-shadow: none !important;
+      padding: 0;
+      border-radius: 12px;
     }
 
     .bubble-side-meta {
@@ -652,6 +747,225 @@ interface TextChunk {
       border-radius: 7px;
     }
 
+    .standalone-rich-card {
+      width: min(300px, 100%);
+      min-width: 248px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-card-v2 {
+      width: min(300px, 100%);
+    }
+
+    .invite-accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-3), var(--primary-2));
+    }
+
+    .invite-accent-bar.joined {
+      background: #22c55e;
+    }
+
+    .invite-accent-bar.expired {
+      background: var(--border-strong);
+    }
+
+    .card-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 14px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--primary-3);
+    }
+
+    .invite-eyebrow {
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .eyebrow-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .invite-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--primary-3);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .invite-pill.joined {
+      background: rgba(34, 197, 94, 0.14);
+      color: #16a34a;
+    }
+
+    .invite-pill.sent,
+    .invite-pill.expired {
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 14px 12px;
+    }
+
+    .invite-group-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .contact-card-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .card-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.28;
+    }
+
+    .invite-group-name {
+      font-size: 15px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .invite-card-footer {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+    }
+
+    .card-btn {
+      width: 100%;
+      height: 36px;
+      border: none;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: filter 0.14s ease, background 0.14s ease;
+    }
+
+    .card-btn:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
+    .card-btn-primary {
+      background: var(--primary-3);
+      color: var(--text-bubble-out);
+    }
+
+    .card-btn-joined {
+      background: rgba(34, 197, 94, 0.16);
+      color: #15803d;
+    }
+
+    :host-context([data-theme='dark']) .card-btn-joined,
+    :host-context([data-theme='dark']) .invite-pill.joined {
+      color: #4ade80;
+    }
+
+    .card-btn-tonal {
+      background: var(--accent-soft);
+      color: var(--primary-3);
+    }
+
+    .card-btn-muted {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .invite-sent-label {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .contact-card-footer {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: stretch;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+    }
+
+    .card-split-divider {
+      background: var(--border-subtle);
+    }
+
+    .card-split-btn {
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.12s ease;
+    }
+
+    .card-split-btn:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .card-split-btn.accent {
+      color: var(--primary-3);
+    }
+
     .file-card,
     .rich-card {
       display: flex;
@@ -797,6 +1111,7 @@ export class MessageBubbleComponent {
   readonly isGroupChat = input<boolean>(false);
   readonly highlighted = input<boolean>(false);
   readonly mobileActionsOpen = input<boolean>(false);
+  readonly acceptingInviteTokens = input<ReadonlySet<string>>(new Set());
 
   readonly toggleMobileActions = output<number>();
   readonly replyToMessage = output<MessageReplyTo>();
@@ -806,7 +1121,9 @@ export class MessageBubbleComponent {
   readonly retryOutbox = output<string>();
   readonly discardOutbox = output<string>();
   readonly startDirectUser = output<string>();
-  readonly acceptInviteToken = output<string>();
+  readonly viewUserProfile = output<string>();
+  readonly openThread = output<number>();
+  readonly acceptInviteToken = output<{ token: string; threadId?: number }>();
   readonly mentionSender = output<{ id: string; name: string }>();
 
   readonly avatarMenuOpen = signal(false);
@@ -850,6 +1167,59 @@ export class MessageBubbleComponent {
     const seg = env.segments[0];
     return seg.type === 'text' && isSingleEmoji(seg.content);
   });
+
+  readonly isStandaloneCard = computed(() => {
+    const env = this.envelope();
+    if (env.replyTo || env.segments.length !== 1) return false;
+    const type = env.segments[0].type;
+    return type === 'thread-invitation' || type === 'contact-card';
+  });
+
+  readonly canForward = computed(() => {
+    return !this.envelope().segments.some((s) => s.type === 'thread-invitation');
+  });
+
+  readonly joinedThreadIds = computed(() => new Set(this.store.threads().map((t) => t.id)));
+
+  parseThreadId(id: number | string): number | null {
+    const num = typeof id === 'number' ? id : Number(id);
+    return Number.isInteger(num) && num > 0 ? num : null;
+  }
+
+  isJoinedThread(id: number | string): boolean {
+    const tid = this.parseThreadId(id);
+    return tid !== null && this.joinedThreadIds().has(tid);
+  }
+
+  getInviteMeta(expiresAt?: string): { expired: boolean; label: string } {
+    return formatInviteRemaining(expiresAt);
+  }
+
+  getInviteSubtitle(content: ThreadInvitationContent): string {
+    const parts: string[] = [];
+    if (typeof content.memberCount === 'number' && content.memberCount > 0) {
+      parts.push(`${content.memberCount} ${content.memberCount === 1 ? 'member' : 'members'}`);
+    }
+    if (content.inviterName?.trim()) {
+      parts.push(`Invited by ${content.inviterName.trim()}`);
+    }
+    return parts.length > 0 ? parts.join(' · ') : 'Tap below to join this group';
+  }
+
+  emitOpenThread(id: number | string): void {
+    const tid = this.parseThreadId(id);
+    if (tid !== null) {
+      this.openThread.emit(tid);
+    }
+  }
+
+  emitAcceptInvite(content: ThreadInvitationContent): void {
+    const tid = this.parseThreadId(content.id);
+    this.acceptInviteToken.emit({
+      token: content.token,
+      ...(tid !== null ? { threadId: tid } : {})
+    });
+  }
 
   readonly copyableText = computed(() => {
     const texts = this.envelope().segments

@@ -12,6 +12,7 @@ public class ThreadSummaryView
     public IReadOnlyList<string> MemberAvatarUrls { get; init; } = [];
     public bool IsDirectMessage { get; init; }
     public string? OwnerUserId { get; init; }
+    public bool AllowMemberSoftInvitation { get; init; }
     public UserThreadRole MyRole { get; init; }
     public bool Muted { get; init; }
     public bool Pinned { get; init; }
@@ -81,8 +82,11 @@ public class CreateSoftInviteResponse : AiurResponse
     public int ThreadId { get; init; }
     public required string ThreadName { get; init; }
     public required string ThreadIconUrl { get; init; }
+    public int MemberCount { get; init; }
     public required string InviterId { get; init; }
+    public string InviterDisplayName { get; init; } = string.Empty;
     public required string InvitedUserId { get; init; }
+    public bool CanSendDirectMessage { get; init; } = true;
     public DateTime ExpireTime { get; init; }
 }
 

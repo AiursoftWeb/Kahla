@@ -6,7 +6,14 @@ import { UserProfileResponse } from '../../core/models/api.models';
 import { MessageEnvelopeV2 } from '../../core/protocol/message-protocol';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
+import { buildGroupInviteEnvelope, buildInviteUrl, copyTextToClipboard } from '../../core/utils/invite-utils';
 import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component';
+
+interface GroupInviteRowState {
+  status: 'sending' | 'sent' | 'link-only';
+  inviteUrl?: string;
+  copied?: boolean;
+}
 
 @Component({
   selector: 'kahla-user-profile-page',
@@ -100,6 +107,23 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
           }
 
           <div class="menu-group">
+            @if (!isSelf() && !p.isBlockedByMe && !p.hasBlockedMe) {
+              <button
+                type="button"
+                id="btn-profile-invite-group"
+                class="menu-row"
+                (click)="openInviteGroupModal()"
+              >
+                <span class="menu-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                </span>
+                <span class="menu-row-title">Invite to Group</span>
+                <span class="menu-row-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </button>
+            }
+
             <button
               type="button"
               id="btn-profile-share"
@@ -195,6 +219,77 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
         }
       </div>
     </div>
+
+    @if (inviteGroupModalOpen() && profile(); as p) {
+      <div class="modal-backdrop" (click)="inviteGroupModalOpen.set(false)">
+        <div id="profile-invite-group-modal" class="modal-card popup-menu" (click)="$event.stopPropagation()">
+          <div class="modal-head">
+            <h3 style="margin: 0; font-size: 16.5px;">Invite {{ p.user.displayName }} to a Group</h3>
+            <button type="button" class="btn btn-sm btn-ghost" (click)="inviteGroupModalOpen.set(false)">&times;</button>
+          </div>
+          <div class="share-list" style="margin-top: 12px;">
+            @if (invitableGroups().length === 0) {
+              <div class="muted" style="padding: 18px 8px; text-align: center; font-size: 13px;">
+                No available groups to invite {{ p.user.displayName }} to.
+              </div>
+            } @else {
+              @for (g of invitableGroups(); track g.id) {
+                <div class="invite-group-item">
+                  <div class="share-row" style="padding: 8px 6px;">
+                    <kahla-thread-avatar
+                      [iconUrl]="g.iconUrl"
+                      [name]="g.name"
+                      [isDirectMessage]="false"
+                      [hasCustomIcon]="!!g.hasCustomIcon"
+                      [memberAvatarUrls]="g.memberAvatarUrls ?? []"
+                      [size]="36"
+                    />
+                    <span class="truncate" style="flex: 1; text-align: left; font-weight: 500;">{{ g.name }}</span>
+                    @if (getGroupInviteState(g.id); as st) {
+                      @if (st.status === 'sending') {
+                        <button type="button" class="btn btn-sm" disabled>Inviting...</button>
+                      } @else if (st.status === 'sent') {
+                        <span class="sent-mini-pill">Invited &#10003;</span>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-ghost"
+                          style="font-size: 11.5px; padding: 4px 6px;"
+                          (click)="copyGroupInviteLink(g.id, st.inviteUrl!)"
+                        >
+                          {{ st.copied ? 'Copied' : 'Copy Link' }}
+                        </button>
+                      } @else {
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-primary"
+                          (click)="copyGroupInviteLink(g.id, st.inviteUrl!)"
+                        >
+                          {{ st.copied ? 'Copied &#10003;' : 'Copy Invite Link' }}
+                        </button>
+                      }
+                    } @else {
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-primary"
+                        [attr.data-profile-invite-group-id]="g.id"
+                        (click)="inviteProfileToGroup(g.id, p)"
+                      >
+                        Invite
+                      </button>
+                    }
+                  </div>
+                  @if (getGroupInviteState(g.id)?.status === 'link-only') {
+                    <div class="link-note">
+                      {{ p.user.displayName }} restricts direct messages from non-contacts. Share the copied link directly.
+                    </div>
+                  }
+                </div>
+              }
+            }
+          </div>
+        </div>
+      </div>
+    }
 
     @if (shareModalOpen() && profile(); as p) {
       <div class="modal-backdrop" (click)="shareModalOpen.set(false)">
@@ -470,6 +565,37 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       border-color: var(--border-subtle);
     }
 
+    .invite-group-item {
+      display: flex;
+      flex-direction: column;
+      border-radius: 10px;
+    }
+
+    .sent-mini-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #16a34a;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    :host-context([data-theme='dark']) .sent-mini-pill {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+    }
+
+    .link-note {
+      margin: -2px 8px 6px 52px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
     @media (max-width: 768px) {
       .close-icon-desktop {
         display: none;
@@ -494,6 +620,8 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
   readonly commonGroupsOpen = signal(false);
   readonly shareModalOpen = signal(false);
   readonly shareFilter = signal('');
+  readonly inviteGroupModalOpen = signal(false);
+  readonly groupInviteStates = signal<ReadonlyMap<number, GroupInviteRowState>>(new Map());
   readonly reportModalOpen = signal(false);
 
   reportReason = '';
@@ -511,6 +639,19 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
     const list = this.store.threads();
     if (!q) return list;
     return list.filter((t) => t.name.toLowerCase().includes(q));
+  });
+
+  readonly invitableGroups = computed(() => {
+    const p = this.profile();
+    const me = this.store.session()?.id;
+    const commonIds = new Set((p?.commonGroups ?? []).map((g) => g.id));
+    return this.store.threads().filter(
+      (t) =>
+        !t.isDirectMessage &&
+        !t.banned &&
+        !commonIds.has(t.id) &&
+        (t.ownerUserId === me || t.myRole === 1 || !!t.allowMemberSoftInvitation)
+    );
   });
 
   ngOnInit(): void {
@@ -621,6 +762,73 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
     }
   }
 
+  openInviteGroupModal(): void {
+    this.groupInviteStates.set(new Map());
+    this.inviteGroupModalOpen.set(true);
+  }
+
+  getGroupInviteState(groupId: number): GroupInviteRowState | undefined {
+    return this.groupInviteStates().get(groupId);
+  }
+
+  private setGroupInviteState(groupId: number, state: GroupInviteRowState | undefined): void {
+    const next = new Map(this.groupInviteStates());
+    if (state) {
+      next.set(groupId, state);
+    } else {
+      next.delete(groupId);
+    }
+    this.groupInviteStates.set(next);
+  }
+
+  async inviteProfileToGroup(groupId: number, p: UserProfileResponse): Promise<void> {
+    this.setGroupInviteState(groupId, { status: 'sending' });
+    let inv;
+    let inviteUrl: string;
+    try {
+      inv = await this.api.createSoftInvite(groupId, p.user.id);
+      inviteUrl = buildInviteUrl(inv.token);
+    } catch {
+      this.setGroupInviteState(groupId, undefined);
+      this.store.showToast(`Unable to invite ${p.user.displayName} right now.`);
+      return;
+    }
+
+    if (inv.canSendDirectMessage === false) {
+      this.setGroupInviteState(groupId, { status: 'link-only', inviteUrl });
+      return;
+    }
+
+    try {
+      const dm = await this.api.createOrGetDirect(p.user.id);
+      await this.store.sendMessage(dm.id, buildGroupInviteEnvelope(inv, this.store.session()?.displayName));
+      void this.store.refreshThreads();
+      this.setGroupInviteState(groupId, { status: 'sent', inviteUrl });
+      this.store.showToast(`Invitation sent to ${p.user.displayName}.`);
+    } catch {
+      this.setGroupInviteState(groupId, { status: 'link-only', inviteUrl });
+    }
+  }
+
+  async copyGroupInviteLink(groupId: number, inviteUrl: string): Promise<void> {
+    const ok = await copyTextToClipboard(inviteUrl);
+    if (!ok) {
+      this.store.showToast('Unable to copy invite link.');
+      return;
+    }
+    const existing = this.groupInviteStates().get(groupId);
+    if (existing) {
+      this.setGroupInviteState(groupId, { ...existing, copied: true });
+      setTimeout(() => {
+        const cur = this.groupInviteStates().get(groupId);
+        if (cur) {
+          this.setGroupInviteState(groupId, { ...cur, copied: false });
+        }
+      }, 2000);
+    }
+    this.store.showToast('Invite link copied.');
+  }
+
   openShareModal(): void {
     this.shareFilter.set('');
     this.shareModalOpen.set(true);
@@ -630,13 +838,14 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
     try {
       const envelope: MessageEnvelopeV2 = {
         version: 2,
-        preview: `[Contact] ${p.user.displayName}`,
+        preview: `Contact: ${p.user.displayName}`,
         segments: [
           {
             type: 'contact-card',
             content: {
               userid: p.user.id,
               name: p.user.displayName,
+              userName: p.user.userName,
               avatar: p.user.avatarUrl
             }
           }

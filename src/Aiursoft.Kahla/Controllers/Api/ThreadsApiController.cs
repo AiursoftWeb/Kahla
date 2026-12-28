@@ -536,8 +536,8 @@ public class ThreadsApiController(
             return this.Protocol(Code.Unauthorized, "You do not have permission to invite members to this thread.");
         }
 
-        var targetUserExists = await dbContext.Users.AsNoTracking().AnyAsync(u => u.Id == invitedUserId);
-        if (!targetUserExists)
+        var targetUser = await dbContext.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == invitedUserId);
+        if (targetUser == null)
         {
             return this.Protocol(Code.NotFound, "Target user not found.");
         }
@@ -555,6 +555,17 @@ public class ThreadsApiController(
             return this.Protocol(Code.Unauthorized, "Cannot invite a blocked user.");
         }
 
+        var dmKey = KahlaApiMapper.BuildDirectMessageKey(currentUserId, invitedUserId);
+        var canSendDirectMessage = targetUser.AllowHardInvitation ||
+                                   await dbContext.ChatThreads.AsNoTracking().AnyAsync(t => t.DirectMessageKey == dmKey) ||
+                                   await dbContext.ContactRecords.AsNoTracking().AnyAsync(c => c.CreatorId == invitedUserId && c.TargetId == currentUserId);
+
+        var inviterDisplayName = await dbContext.Users
+            .AsNoTracking()
+            .Where(u => u.Id == currentUserId)
+            .Select(u => u.DisplayName)
+            .FirstOrDefaultAsync() ?? string.Empty;
+
         var (token, expireTimeUtc) = softInviteTokens.CreateToken(thread.Id, currentUserId, invitedUserId);
         return this.Protocol(new CreateSoftInviteResponse
         {
@@ -564,8 +575,11 @@ public class ThreadsApiController(
             ThreadId = thread.Id,
             ThreadName = thread.Name,
             ThreadIconUrl = $"{storageService.RelativePathToInternetUrl(thread.IconFilePath, HttpContext)}?w=128&square=true",
+            MemberCount = thread.Members.Count,
             InviterId = currentUserId,
+            InviterDisplayName = inviterDisplayName,
             InvitedUserId = invitedUserId,
+            CanSendDirectMessage = canSendDirectMessage,
             ExpireTime = expireTimeUtc
         });
     }

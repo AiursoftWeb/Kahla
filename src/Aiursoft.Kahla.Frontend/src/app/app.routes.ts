@@ -3,6 +3,7 @@ import { ConversationsPageComponent } from './features/conversations/conversatio
 import { DiscoverPageComponent } from './features/contacts/discover-page.component';
 import { BlocksPageComponent } from './features/contacts/blocks-page.component';
 import { UserProfilePageComponent } from './features/contacts/user-profile-page.component';
+import { InviteLandingPageComponent } from './features/contacts/invite-landing-page.component';
 import { SettingsPageComponent } from './features/settings/settings-page.component';
 import { AboutPageComponent } from './features/about/about-page.component';
 import { ThemePageComponent } from './features/theme/theme-page.component';
@@ -16,6 +17,7 @@ export const routes: Routes = [
   { path: 'discover', component: DiscoverPageComponent },
   { path: 'blocks', component: BlocksPageComponent },
   { path: 'user/:userId', component: UserProfilePageComponent },
+  { path: 'invite', component: InviteLandingPageComponent },
   { path: 'me', component: ConversationsPageComponent },
   { path: 'theme', component: ThemePageComponent },
   { path: 'settings', component: SettingsPageComponent },

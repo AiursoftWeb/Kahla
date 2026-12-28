@@ -8,6 +8,7 @@ import {
 } from '../../core/models/api.models';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
+import { extractInviteToken, formatInviteRemaining } from '../../core/utils/invite-utils';
 
 type DiscoverTab = 'users' | 'groups' | 'invite';
 
@@ -72,7 +73,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
             [attr.aria-selected]="activeTab() === 'invite'"
             (click)="activeTab.set('invite')"
           >
-            <span>Invite Code</span>
+            <span>Join by Invite</span>
           </button>
         </div>
 
@@ -198,7 +199,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
             }
           }
         } @else {
-          <div class="menu-section-title">Join via Group Invite Code</div>
+          <div class="menu-section-title">Join a Group with an Invite</div>
           <div class="menu-group">
             <div class="menu-row invite-form-row">
               <form class="search-form" (submit)="inspectInvite($event)">
@@ -208,7 +209,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                   type="text"
                   [(ngModel)]="inviteToken"
                   name="inviteToken"
-                  placeholder="Paste group invite token..."
+                  placeholder="Paste invite link or code..."
                 />
                 <button
                   type="submit"
@@ -220,29 +221,47 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                 </button>
               </form>
             </div>
+          </div>
 
-            @if (invitePreview(); as preview) {
-              <div class="menu-row result-row">
-                <img [src]="preview.threadIconUrl" [alt]="preview.threadName" class="avatar" />
-                <div class="menu-row-body">
-                  <div class="person-name truncate">{{ preview.threadName }}</div>
-                  <div class="menu-row-sub">
-                    Invited by {{ preview.inviter.displayName }} &middot; {{ preview.memberCount }} members
+          @if (invitePreview(); as preview) {
+            <article class="invite-preview-card">
+              <div class="invite-preview-bar" [class.joined]="preview.alreadyJoined"></div>
+              <div class="invite-preview-eyebrow">
+                <span>GROUP INVITATION</span>
+                @if (preview.alreadyJoined) {
+                  <span class="preview-pill joined">Joined</span>
+                } @else if (expiryLabel(preview.expireTime); as exp) {
+                  <span class="preview-pill" [class.expired]="exp.expired">{{ exp.label }}</span>
+                }
+              </div>
+              <div class="invite-preview-body">
+                <img [src]="preview.threadIconUrl" [alt]="preview.threadName" class="invite-preview-avatar" />
+                <div class="invite-preview-meta">
+                  <div class="invite-preview-name truncate">{{ preview.threadName }}</div>
+                  <div class="invite-preview-sub">
+                    {{ preview.memberCount }} {{ preview.memberCount === 1 ? 'member' : 'members' }}
+                  </div>
+                  <div class="invite-preview-inviter">
+                    <img [src]="preview.inviter.avatarUrl" [alt]="preview.inviter.displayName" class="mini-inviter-avatar" />
+                    <span class="truncate">Invited by {{ preview.inviter.displayName }}</span>
                   </div>
                 </div>
+              </div>
+              <div class="invite-preview-footer">
                 <button
                   type="button"
                   id="btn-accept-invite"
-                  class="btn btn-primary btn-sm"
-                  [disabled]="completingInvite()"
+                  class="btn btn-primary invite-preview-cta"
+                  [disabled]="completingInvite() || (!preview.alreadyJoined && expiryLabel(preview.expireTime).expired)"
                   (click)="acceptInvite()"
                 >
-                  {{ preview.alreadyJoined ? 'Open Group' : completingInvite() ? 'Joining...' : 'Accept & Join' }}
+                  {{ preview.alreadyJoined ? 'Open Group' : completingInvite() ? 'Joining...' : expiryLabel(preview.expireTime).expired ? 'Invitation Expired' : 'Join Group' }}
                 </button>
               </div>
-            }
-          </div>
-          <p class="menu-hint">Paste a stateless soft invite token shared by a group member to inspect the group before joining.</p>
+            </article>
+          }
+
+          <p class="menu-hint">Paste an invite link or code shared by a group member to preview the group before joining.</p>
         }
       </div>
     </div>
@@ -431,6 +450,129 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
       padding-bottom: 12px;
     }
 
+    .invite-preview-card {
+      margin: 14px 16px 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .invite-preview-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-3), var(--primary-2));
+    }
+
+    .invite-preview-bar.joined {
+      background: #22c55e;
+    }
+
+    .invite-preview-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--primary-3);
+    }
+
+    .preview-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--primary-3);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .preview-pill.joined {
+      background: rgba(34, 197, 94, 0.14);
+      color: #16a34a;
+    }
+
+    :host-context([data-theme='dark']) .preview-pill.joined {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+    }
+
+    .preview-pill.expired {
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+    }
+
+    .invite-preview-body {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 14px 14px;
+    }
+
+    .invite-preview-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      object-fit: cover;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .invite-preview-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .invite-preview-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .invite-preview-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .invite-preview-inviter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      min-width: 0;
+    }
+
+    .mini-inviter-avatar {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .invite-preview-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+    }
+
+    .invite-preview-cta {
+      width: 100%;
+      height: 38px;
+      font-weight: 600;
+      background: var(--primary-3);
+      color: var(--text-bubble-out);
+      border-color: transparent;
+    }
+
     @media (max-width: 768px) {
       .close-icon-desktop {
         display: none;
@@ -557,9 +699,13 @@ export class DiscoverPageComponent implements OnDestroy {
     await this.router.navigate(['/conversations', threadId]);
   }
 
+  expiryLabel(iso?: string): { expired: boolean; label: string } {
+    return formatInviteRemaining(iso);
+  }
+
   async inspectInvite(event: Event): Promise<void> {
     event.preventDefault();
-    const token = this.inviteToken.trim();
+    const token = extractInviteToken(this.inviteToken);
     if (!token) return;
 
     this.inspectingInvite.set(true);
@@ -568,14 +714,14 @@ export class DiscoverPageComponent implements OnDestroy {
       this.invitePreview.set(preview);
     } catch {
       this.invitePreview.set(null);
-      this.store.showToast('Invalid, expired, or unauthorized soft invite token.');
+      this.store.showToast('This invitation is invalid, expired, or was issued for another account.');
     } finally {
       this.inspectingInvite.set(false);
     }
   }
 
   async acceptInvite(): Promise<void> {
-    const token = this.inviteToken.trim();
+    const token = extractInviteToken(this.inviteToken);
     if (!token) return;
 
     const preview = this.invitePreview();
@@ -593,7 +739,12 @@ export class DiscoverPageComponent implements OnDestroy {
       this.store.showToast(`Joined ${detail.name}.`);
       await this.router.navigate(['/conversations', detail.id]);
     } catch {
-      this.store.showToast('Failed to accept group invitation.');
+      await this.store.refreshThreads();
+      if (preview && this.store.threads().some((t) => t.id === preview.threadId)) {
+        await this.router.navigate(['/conversations', preview.threadId]);
+        return;
+      }
+      this.store.showToast('This invitation is no longer valid or has expired.');
     } finally {
       this.completingInvite.set(false);
     }

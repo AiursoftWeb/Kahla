@@ -494,7 +494,7 @@ type ContactsSubTab = 'people' | 'groups';
             </label>
 
             <label class="switch-row">
-              <span>Allow direct join without invite</span>
+              <span>Anyone can join without an invite</span>
               <input type="checkbox" [(ngModel)]="newGroupDirectJoin" name="newGroupDirectJoin" />
             </label>
             <label class="switch-row">
@@ -502,7 +502,7 @@ type ContactsSubTab = 'people' | 'groups';
               <input type="checkbox" [(ngModel)]="newGroupSearchable" name="newGroupSearchable" />
             </label>
             <label class="switch-row">
-              <span>Allow members to create soft invites</span>
+              <span>Members can invite others</span>
               <input type="checkbox" [(ngModel)]="newGroupSoftInvite" name="newGroupSoftInvite" />
             </label>
             <label class="switch-row">
@@ -1333,6 +1333,7 @@ export class AppComponent implements OnInit, OnDestroy {
       url.startsWith('/discover') ||
       url.startsWith('/blocks') ||
       url.startsWith('/user/') ||
+      url.startsWith('/invite') ||
       url.startsWith('/theme') ||
       url.startsWith('/settings') ||
       url.startsWith('/about') ||

@@ -67,6 +67,7 @@ Plain-text legacy or bot messages that do not parse as JSON MAY be treated by cl
             "content": {
                 "userid": "user-id",
                 "name": "Display Name",
+                "userName": "username (optional)",
                 "avatar": "avatar/default-avatar.jpg"
             }
         },
@@ -76,7 +77,10 @@ Plain-text legacy or bot messages that do not parse as JSON MAY be treated by cl
                 "token": "signed-soft-invite-token",
                 "id": 12,
                 "name": "Thread Name",
-                "avatar": "thread-icons/12/icon.png"
+                "avatar": "thread-icons/12/icon.png",
+                "memberCount": 12,
+                "inviterName": "Alice",
+                "expiresAt": "2027-01-02T08:30:00Z"
             }
         }
     ]

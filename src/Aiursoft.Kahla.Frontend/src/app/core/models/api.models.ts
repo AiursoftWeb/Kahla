@@ -74,6 +74,7 @@ export interface ThreadSummary {
   memberAvatarUrls?: string[];
   isDirectMessage: boolean;
   ownerUserId: string | null;
+  allowMemberSoftInvitation?: boolean;
   myRole: UserThreadRole;
   muted: boolean;
   pinned: boolean;
@@ -230,8 +231,11 @@ export interface CreateSoftInviteResponse extends AiurResponse {
   threadId: number;
   threadName: string;
   threadIconUrl: string;
+  memberCount?: number;
   inviterId: string;
+  inviterDisplayName?: string;
   invitedUserId: string;
+  canSendDirectMessage?: boolean;
   expireTime: string;
 }
 

@@ -468,6 +468,15 @@ public class KahlaDomainApiTests : TestBase
         Assert.AreEqual(group.Id, bobInvite.ThreadId);
         Assert.AreEqual("Zero-Spam Guild", bobInvite.ThreadName);
         Assert.AreEqual(bob.UserId, bobInvite.InvitedUserId);
+        Assert.AreEqual(1, bobInvite.MemberCount);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(bobInvite.InviterDisplayName));
+        Assert.IsFalse(bobInvite.CanSendDirectMessage);
+
+        var aliceThreads = await ReadProtocolAsync<AiurCollection<ThreadSummaryView>>(
+            await alice.Client.GetAsync("/api/threads"));
+        Assert.IsNotNull(aliceThreads.Items);
+        var groupSummary = aliceThreads.Items.Single(t => t.Id == group.Id);
+        Assert.IsFalse(groupSummary.AllowMemberSoftInvitation);
 
         var bobNotMemberYet = await ReadProtocolAsync<AiurResponse>(await bob.Client.GetAsync($"/api/threads/{group.Id}"));
         Assert.AreEqual(Code.Unauthorized, bobNotMemberYet.Code);
