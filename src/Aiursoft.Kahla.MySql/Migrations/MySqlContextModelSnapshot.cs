@@ -121,6 +121,8 @@ namespace Aiursoft.Kahla.MySql.Migrations
 
                     b.HasIndex("OwnerUserId");
 
+                    b.HasIndex("IsDirectMessage", "AllowSearchByName");
+
                     b.ToTable("ChatThreads");
                 });
 
@@ -394,7 +396,7 @@ namespace Aiursoft.Kahla.MySql.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ThreadId");
+                    b.HasIndex("ThreadId", "JoinTime");
 
                     b.HasIndex("UserId", "ThreadId")
                         .IsUnique();

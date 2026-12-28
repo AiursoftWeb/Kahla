@@ -163,15 +163,15 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             return cached;
         }
 
-        var count = _bucket.Count(threadId);
-        if (count <= 0)
+        var (_, count, tailItems) = _bucket.ReadTail(threadId, 1);
+        if (count <= 0 || tailItems.Length == 0)
         {
             var empty = new ThreadHeadInfo(0, null);
             SetHeadCache(threadId, empty);
             return empty;
         }
 
-        var last = _bucket.Read(threadId, count - 1);
+        var last = tailItems[^1];
         var info = new ThreadHeadInfo(
             count,
             new MessageHeadSnapshot(last.GetPreview(), last.GetSendTimeUtc(), last.GetSenderId()));
@@ -208,17 +208,11 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
         var ring = new ThreadIdempotencyRing(MaxRecentIdsPerThread);
         if (_existingPartitions.ContainsKey(threadId))
         {
-            var total = _bucket.Count(threadId);
-            if (total > 0)
+            var (warmStart, _, tailItems) = _bucket.ReadTail(threadId, MaxRecentIdsPerThread);
+            for (var i = 0; i < tailItems.Length; i++)
             {
-                var warmStart = Math.Max(0, total - MaxRecentIdsPerThread);
-                var warmTake = total - warmStart;
-                var tailItems = _bucket.ReadBulk(threadId, warmStart, warmTake);
-                for (var i = 0; i < tailItems.Length; i++)
-                {
-                    var item = tailItems[i];
-                    ring.Record(item.MessageId, item.GetSenderId(), warmStart + i);
-                }
+                var item = tailItems[i];
+                ring.Record(item.MessageId, item.GetSenderId(), warmStart + i);
             }
         }
 
@@ -277,7 +271,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
 
             if (toAppend.Count > 0)
             {
-                _bucket.Add(toAppend.ToArray());
+                _bucket.AddToPartition(threadId, toAppend.ToArray());
                 _existingPartitions[threadId] = 1;
 
                 foreach (var outcome in outcomes)
@@ -324,7 +318,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
         try
         {
             var startOffset = _existingPartitions.ContainsKey(threadId) ? _bucket.Count(threadId) : 0;
-            _bucket.Add(entities);
+            _bucket.AddToPartition(threadId, entities);
             _existingPartitions[threadId] = 1;
 
             if (_recentIds.TryGetValue(threadId, out var ring))
@@ -361,16 +355,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             return (0, 0, []);
         }
 
-        var totalCount = _bucket.Count(threadId);
-        var clampedStart = Math.Clamp(start, 0, totalCount);
-        var actualTake = Math.Min(clampedTake, totalCount - clampedStart);
-        if (actualTake <= 0)
-        {
-            return (clampedStart, totalCount, []);
-        }
-
-        var items = _bucket.ReadBulk(threadId, clampedStart, actualTake);
-        return (clampedStart, totalCount, items);
+        return _bucket.ReadRange(threadId, start, clampedTake);
     }
 
     public (int StartOffset, int TotalCount, MessageInDatabaseEntity[] Items) ReadTail(
@@ -383,16 +368,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             return (0, 0, []);
         }
 
-        var totalCount = _bucket.Count(threadId);
-        var start = Math.Max(0, totalCount - clampedTake);
-        var actualTake = totalCount - start;
-        if (actualTake <= 0)
-        {
-            return (totalCount, totalCount, []);
-        }
-
-        var items = _bucket.ReadBulk(threadId, start, actualTake);
-        return (start, totalCount, items);
+        return _bucket.ReadTail(threadId, clampedTake);
     }
 
     public async Task DeleteThreadPartitionAsync(int threadId)
