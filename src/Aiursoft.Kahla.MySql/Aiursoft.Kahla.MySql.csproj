@@ -13,6 +13,6 @@
     <ProjectReference Include="..\Aiursoft.Kahla.Entities\Aiursoft.Kahla.Entities.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Aiursoft.DbTools.MySql" Version="10.0.51" />
+    <PackageReference Include="Aiursoft.DbTools.MySql" Version="10.0.52" />
   </ItemGroup>
 </Project>
