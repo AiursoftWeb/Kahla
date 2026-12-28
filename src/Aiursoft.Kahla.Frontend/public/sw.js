@@ -1,4 +1,5 @@
-const CACHE_NAME = 'kahla-app-shell-v3';
+const CACHE_NAME = 'kahla-app-shell-v4';
+const APP_SHELL_TIMEOUT_MS = 1500;
 const APP_SHELL_URLS = [
   '/app',
   '/app/index.html',
@@ -38,18 +39,45 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Never intercept dynamic redirect routes that rely on auth cookies or query tokens
+  if (
+    url.pathname === '/app/invite' ||
+    url.pathname.startsWith('/app/invite/') ||
+    url.pathname === '/app/share-target' ||
+    url.pathname.startsWith('/app/share-target/')
+  ) {
+    return;
+  }
+
   // Strictly limit caching to /app and /app/* assets; never intercept ERP or /api/*
   if (url.pathname === '/app' || url.pathname === '/app/' || url.pathname === '/app/index.html') {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res.ok) {
+      (async () => {
+        const cached =
+          (await caches.match(req)) ||
+          (await caches.match('/app/index.html')) ||
+          (await caches.match('/app'));
+
+        const networkPromise = fetch(req).then((res) => {
+          const contentType = res.headers.get('content-type') || '';
+          if (res.ok && !res.redirected && contentType.includes('text/html')) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
           return res;
-        })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('/app/index.html')))
+        });
+
+        if (!cached) {
+          return networkPromise;
+        }
+
+        // In weak/tunnel networks, serve the cached app shell after 1.5s instead of hanging on TCP timeout,
+        // while letting the network request refresh the cache in the background when it resolves.
+        const timeoutPromise = new Promise((resolve) =>
+          setTimeout(() => resolve(cached), APP_SHELL_TIMEOUT_MS)
+        );
+        return Promise.race([networkPromise.catch(() => cached), timeoutPromise]);
+      })()
     );
     return;
   }
@@ -61,7 +89,7 @@ self.addEventListener('fetch', (event) => {
           return cached;
         }
         return fetch(req).then((res) => {
-          if (res.ok) {
+          if (res.ok && !res.redirected) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }

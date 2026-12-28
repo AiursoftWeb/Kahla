@@ -81,10 +81,15 @@ export class KahlaStoreService {
   private static readonly MAX_LIVE_MESSAGES_WINDOW = 300;
   private static readonly MAX_PUSH_BATCH_COMMITS = 50;
   private static readonly MAX_PUSH_BATCH_CHARS = 48 * 1024;
+  private static readonly CATCHUP_PAGE_SIZE = 80;
+  private static readonly MAX_CONTIGUOUS_CATCHUP_GAP = 200;
   private readonly signedUrlCache = new Map<string, SignedUrlEntry>();
   private readonly inFlightSigning = new Set<string>();
   private readonly persistedOutboxIds = new Set<string>();
   private awaitingCatchUpThreadId: number | null = null;
+  private catchUpSeq = 0;
+  private lastThreadsRefreshAt = 0;
+  private threadsRefreshPromise: Promise<void> | null = null;
   private allOutbox = new Map<string, OutboxCommit>();
   private swRegistration: ServiceWorkerRegistration | null = null;
   private initialized = false;
@@ -158,35 +163,42 @@ export class KahlaStoreService {
     // 2. Register /app/-scoped Service Worker quietly
     this.registerServiceWorker();
 
-    // 3. Refresh live session, preferences, and threads from network
-    await this.refreshSessionAndThreads();
-
-    // 4. Open single user-level multiplexed WebSocket
+    // 3. Connect WebSocket and refresh session/threads/contacts in parallel (no serial REST bottleneck)
     this.realtime.start();
+    await this.refreshSessionAndThreads();
   }
 
   async refreshSessionAndThreads(): Promise<void> {
-    try {
-      const previousId = this.session()?.id ?? null;
-      const me = await this.api.getMe();
+    const previousId = this.session()?.id ?? null;
+    const [meResult] = await Promise.allSettled([
+      this.api.getMe(),
+      (async () => {
+        try {
+          const prefs = await this.api.getPreferences();
+          this.preferences.set(prefs);
+          this.applyThemeId(normalizeThemeId(prefs.themeId), true);
+        } catch {
+          // Ignore while offline.
+        }
+      })(),
+      this.refreshThreads(true),
+      this.refreshContactsAndBlocks()
+    ]);
+
+    if (meResult.status === 'fulfilled') {
+      const me = meResult.value;
       if (previousId && previousId !== me.id) {
+        this.realtime.stop();
         await this.resetLocalUserData();
+        this.session.set(me);
+        await this.idb.setMeta('session_me', me);
+        this.realtime.start();
+        await Promise.all([this.refreshThreads(true), this.refreshContactsAndBlocks()]);
+        return;
       }
       this.session.set(me);
       await this.idb.setMeta('session_me', me);
-    } catch {
-      // Stay on cached session while offline.
     }
-
-    try {
-      const prefs = await this.api.getPreferences();
-      this.preferences.set(prefs);
-      this.applyThemeId(normalizeThemeId(prefs.themeId), true);
-    } catch {
-      // Ignore while offline.
-    }
-
-    await Promise.all([this.refreshThreads(), this.refreshContactsAndBlocks()]);
   }
 
   async refreshContactsAndBlocks(): Promise<void> {
@@ -213,26 +225,96 @@ export class KahlaStoreService {
     }
   }
 
-  async refreshThreads(): Promise<void> {
-    try {
-      const res = await this.api.getMyThreads();
-      const sorted = this.sortThreads(res.items ?? []);
-      const presenceSeed: Record<string, boolean> = { ...this.peerPresence() };
-      for (const t of sorted) {
-        if (t.peerUser && typeof t.peerUser.isOnline === 'boolean') {
-          presenceSeed[t.peerUser.id] = t.peerUser.isOnline;
+  async refreshThreads(force = true): Promise<void> {
+    if (!force && this.threadsRefreshPromise) {
+      return this.threadsRefreshPromise;
+    }
+    if (!force && Date.now() - this.lastThreadsRefreshAt < 2000) {
+      return;
+    }
+    let task!: Promise<void>;
+    task = (async () => {
+      try {
+        const res = await this.api.getMyThreads();
+        const sorted = this.sortThreads(res.items ?? []);
+        const presenceSeed: Record<string, boolean> = { ...this.peerPresence() };
+        for (const t of sorted) {
+          if (t.peerUser && typeof t.peerUser.isOnline === 'boolean') {
+            presenceSeed[t.peerUser.id] = t.peerUser.isOnline;
+          }
+        }
+        this.peerPresence.set(presenceSeed);
+        this.threads.set(sorted);
+        this.lastThreadsRefreshAt = Date.now();
+        this.syncDocumentBadge();
+        await this.idb.replaceThreads(sorted);
+      } catch {
+        // Keep cached threads when offline.
+      } finally {
+        if (this.threadsRefreshPromise === task) {
+          this.threadsRefreshPromise = null;
         }
       }
-      this.peerPresence.set(presenceSeed);
-      this.threads.set(sorted);
-      this.syncDocumentBadge();
-      await this.idb.replaceThreads(sorted);
-    } catch {
-      // Keep cached threads when offline.
+    })();
+    this.threadsRefreshPromise = task;
+    return task;
+  }
+
+  private buildSubscribePayload(threadId: number, pulledOffset: number): {
+    type: 'subscribe';
+    threadId: number;
+    start?: number;
+    take: number;
+  } {
+    const knownTotal = this.threads().find((t) => t.id === threadId)?.totalMessageCount ?? 0;
+    const useStartCatchUp =
+      pulledOffset > 0 &&
+      (knownTotal === 0 || knownTotal - pulledOffset <= KahlaStoreService.MAX_CONTIGUOUS_CATCHUP_GAP);
+    return {
+      type: 'subscribe',
+      threadId,
+      ...(useStartCatchUp ? { start: pulledOffset } : {}),
+      take: KahlaStoreService.CATCHUP_PAGE_SIZE
+    };
+  }
+
+  private async completeCatchUpIfNeeded(
+    threadId: number,
+    fetchedEnd: number,
+    initialTotal: number,
+    seq: number
+  ): Promise<number> {
+    let total = initialTotal;
+    if (total <= fetchedEnd) {
+      return total;
     }
+
+    const remaining = total - fetchedEnd;
+    if (remaining <= KahlaStoreService.MAX_CONTIGUOUS_CATCHUP_GAP) {
+      let cursor = fetchedEnd;
+      while (cursor < total && this.catchUpSeq === seq && this.activeThreadId() === threadId) {
+        const res = await this.api.getMessagesRange(threadId, cursor, KahlaStoreService.CATCHUP_PAGE_SIZE);
+        if (res.messages.length === 0) {
+          break;
+        }
+        total = Math.max(total, res.totalCount);
+        await this.ingestConfirmedMessages(threadId, res.messages, total);
+        cursor = res.messages[res.messages.length - 1].offset + 1;
+      }
+      return cursor;
+    }
+
+    const tailRes = await this.api.getMessagesTail(threadId, KahlaStoreService.CATCHUP_PAGE_SIZE);
+    if (this.catchUpSeq === seq && this.activeThreadId() === threadId && tailRes.messages.length > 0) {
+      total = Math.max(total, tailRes.totalCount);
+      await this.ingestConfirmedMessages(threadId, tailRes.messages, total, true);
+      return tailRes.messages[tailRes.messages.length - 1].offset + 1;
+    }
+    return fetchedEnd;
   }
 
   async selectThread(threadId: number | null): Promise<void> {
+    const seq = ++this.catchUpSeq;
     this.awaitingCatchUpThreadId = null;
     this.activeThreadId.set(threadId);
     if (threadId === null) {
@@ -245,6 +327,9 @@ export class KahlaStoreService {
 
     // Snapshot unread cutoff for the classic "LAST READ" divider before marking read
     const existing = this.threads().find((t) => t.id === threadId);
+    if (!existing && typeof navigator !== 'undefined' && navigator.onLine !== false) {
+      void this.refreshThreads(true);
+    }
     if (existing && existing.unreadCount > 0 && existing.readMessageIndex > 0) {
       this.lastReadCutoff.update((map) => ({ ...map, [threadId]: existing.readMessageIndex }));
     } else {
@@ -258,7 +343,7 @@ export class KahlaStoreService {
     this.clearAtMe(threadId);
 
     // Step 1: 0ms offline-first read from IndexedDB
-    const localTail = await this.idb.getThreadTail(threadId, 80);
+    const localTail = await this.idb.getThreadTail(threadId, KahlaStoreService.CATCHUP_PAGE_SIZE);
     if (this.activeThreadId() !== threadId) return;
 
     this.activeMessages.set(localTail);
@@ -266,16 +351,12 @@ export class KahlaStoreService {
     this.hasMoreHistory.set(localTail.length > 0 && localTail[0].offset > 0);
     void this.signMediaInCommits(threadId, localTail);
 
-    // Step 2: 1-RTT multiplexed WS subscribe + exact offset catch-up
+    // Step 2: 1-RTT multiplexed WS subscribe + exact offset catch-up (or tail jump for huge gaps)
     const pulledOffset = await this.idb.getPulledOffset(threadId);
     if (this.activeThreadId() !== threadId) return;
 
-    const sent = this.realtime.send({
-      type: 'subscribe',
-      threadId,
-      ...(pulledOffset > 0 ? { start: pulledOffset } : {}),
-      take: 80
-    });
+    const subscribeFrame = this.buildSubscribePayload(threadId, pulledOffset);
+    const sent = this.realtime.send(subscribeFrame);
     if (sent) {
       this.awaitingCatchUpThreadId = threadId;
     }
@@ -283,13 +364,21 @@ export class KahlaStoreService {
     // Fallback to REST catch-up if socket is still connecting
     if (!sent && navigator.onLine !== false) {
       try {
-        const res = pulledOffset > 0
-          ? await this.api.getMessagesRange(threadId, pulledOffset, 80)
-          : await this.api.getMessagesTail(threadId, 80);
+        const res = subscribeFrame.start !== undefined
+          ? await this.api.getMessagesRange(threadId, subscribeFrame.start, subscribeFrame.take)
+          : await this.api.getMessagesTail(threadId, subscribeFrame.take);
         if (res.messages.length > 0) {
           await this.ingestConfirmedMessages(threadId, res.messages, res.totalCount);
         }
-        await this.markThreadRead(threadId, res.totalCount);
+        const fetchedEnd = res.messages.length > 0
+          ? res.messages[res.messages.length - 1].offset + 1
+          : res.totalCount;
+        const syncedUpTo = await this.completeCatchUpIfNeeded(threadId, fetchedEnd, res.totalCount, seq);
+        if (this.activeThreadId() === threadId && syncedUpTo > 0) {
+          const current = this.activeMessages();
+          this.hasMoreHistory.set(current.length > 0 && current[0].offset > 0);
+          await this.markThreadRead(threadId, syncedUpTo);
+        }
       } catch {
         // Offline — local IndexedDB messages remain visible and usable.
       }
@@ -847,6 +936,7 @@ export class KahlaStoreService {
   }
 
   private onSocketDisconnected(): void {
+    this.catchUpSeq++;
     this.awaitingCatchUpThreadId = null;
     this.resetInFlightOutboxToPending();
   }
@@ -870,21 +960,16 @@ export class KahlaStoreService {
   private async onSocketConnected(): Promise<void> {
     this.resetInFlightOutboxToPending();
 
-    // 1. Refresh thread list in background
-    void this.refreshThreads();
+    // 1. Refresh thread list in background (dedupe against cold-boot fetch)
+    void this.refreshThreads(false);
 
-    // 2. Re-subscribe active thread with exact pulledOffset to catch up missed tunnel messages
+    // 2. Re-subscribe active thread with exact pulledOffset (or tail jump for huge gaps)
     const activeId = this.activeThreadId();
     if (activeId !== null) {
       this.awaitingCatchUpThreadId = activeId;
       const pulledOffset = await this.idb.getPulledOffset(activeId);
       if (this.activeThreadId() === activeId && this.connectionState() === 'connected') {
-        const sent = this.realtime.send({
-          type: 'subscribe',
-          threadId: activeId,
-          ...(pulledOffset > 0 ? { start: pulledOffset } : {}),
-          take: 80
-        });
+        const sent = this.realtime.send(this.buildSubscribePayload(activeId, pulledOffset));
         if (!sent && this.awaitingCatchUpThreadId === activeId) {
           this.awaitingCatchUpThreadId = null;
         }
@@ -966,19 +1051,31 @@ export class KahlaStoreService {
     switch (frame.type) {
       case 'subscribed': {
         if (frame.threadId == null) return;
-        if (this.awaitingCatchUpThreadId === frame.threadId) {
-          this.awaitingCatchUpThreadId = null;
-        }
+        const seq = this.catchUpSeq;
         const total = frame.totalCount ?? 0;
         const incoming = frame.messages ?? [];
         if (incoming.length > 0) {
           await this.ingestConfirmedMessages(frame.threadId, incoming, total);
         }
-        if (this.activeThreadId() === frame.threadId) {
+        const fetchedEnd = incoming.length > 0
+          ? incoming[incoming.length - 1].offset + 1
+          : total;
+        let syncedUpTo = fetchedEnd;
+        if (total > fetchedEnd && this.activeThreadId() === frame.threadId) {
+          try {
+            syncedUpTo = await this.completeCatchUpIfNeeded(frame.threadId, fetchedEnd, total, seq);
+          } catch {
+            syncedUpTo = fetchedEnd;
+          }
+        }
+        if (this.awaitingCatchUpThreadId === frame.threadId && this.catchUpSeq === seq) {
+          this.awaitingCatchUpThreadId = null;
+        }
+        if (this.activeThreadId() === frame.threadId && this.catchUpSeq === seq) {
           const current = this.activeMessages();
           this.hasMoreHistory.set(current.length > 0 && current[0].offset > 0);
-          if (total > 0) {
-            await this.markThreadRead(frame.threadId, total);
+          if (syncedUpTo > 0) {
+            await this.markThreadRead(frame.threadId, syncedUpTo);
           }
           // Flush any offline/pending outbox commits for this thread AFTER catch-up reconciled half-open sends
           this.tryFlushOutboxForThread(frame.threadId);
@@ -1095,7 +1192,8 @@ export class KahlaStoreService {
   private async ingestConfirmedMessages(
     threadId: number,
     commits: ChatMessageCommit[],
-    totalCount: number
+    totalCount: number,
+    replaceActiveWindow = false
   ): Promise<void> {
     // Single-transaction IndexedDB batch write
     await this.idb.putMessagesBatch(commits);
@@ -1115,10 +1213,24 @@ export class KahlaStoreService {
 
     if (this.activeThreadId() === threadId) {
       const existing = this.activeMessages();
-      let merged = this.mergeSortedCommits(existing, commits);
+      const hasDiscontinuousJump =
+        existing.length > 0 &&
+        commits.length > 0 &&
+        commits[0].offset > existing[existing.length - 1].offset + 1;
+      let merged = replaceActiveWindow || hasDiscontinuousJump
+        ? [...commits].sort((x, y) => x.offset - y.offset)
+        : this.mergeSortedCommits(existing, commits);
       const lastExistingOffset = existing.length > 0 ? existing[existing.length - 1].offset : -1;
-      if (merged.length > KahlaStoreService.MAX_LIVE_MESSAGES_WINDOW && commits[0].offset >= lastExistingOffset) {
+      if (
+        !replaceActiveWindow &&
+        !hasDiscontinuousJump &&
+        merged.length > KahlaStoreService.MAX_LIVE_MESSAGES_WINDOW &&
+        commits[0].offset >= lastExistingOffset
+      ) {
         merged = merged.slice(-KahlaStoreService.MAX_LIVE_MESSAGES_WINDOW);
+        this.hasMoreHistory.set(true);
+      }
+      if (merged.length > 0 && merged[0].offset > 0) {
         this.hasMoreHistory.set(true);
       }
       this.activeMessages.set(merged);

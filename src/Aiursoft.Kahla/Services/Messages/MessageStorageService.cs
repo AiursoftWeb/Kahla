@@ -25,6 +25,8 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
     public const int MaxHeadCacheEntries = 4096;
     public const int MaxRecentIdsPerThread = 128;
     public const int MaxIdempotencyThreads = 2048;
+    public const int LockStripeCount = 256;
+    public const int DefaultMaxOpenPartitions = 256;
 
     private readonly record struct IdempotencyKey(Guid MessageId, string SenderId);
 
@@ -61,12 +63,13 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
     private readonly ConcurrentDictionary<int, byte> _existingPartitions = new();
     private readonly ConcurrentDictionary<int, ThreadHeadInfo> _headCache = new();
     private readonly ConcurrentDictionary<int, ThreadIdempotencyRing> _recentIds = new();
-    private readonly ConcurrentDictionary<int, SemaphoreSlim> _threadLocks = new();
+    private readonly SemaphoreSlim[] _threadLocks = Enumerable.Range(0, LockStripeCount).Select(_ => new SemaphoreSlim(1, 1)).ToArray();
     private readonly ILogger<MessageStorageService> _logger;
     private int _disposed;
 
     public MessageStorageService(
         StorageRootPathProvider storageRootPathProvider,
+        IConfiguration configuration,
         ILogger<MessageStorageService> logger)
     {
         _logger = logger;
@@ -75,6 +78,9 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
 
         DiscoverExistingPartitions();
 
+        var configuredMaxOpen = configuration.GetValue<int?>("MessageStorage:MaxOpenPartitions");
+        MaxOpenPartitions = Math.Clamp(configuredMaxOpen ?? DefaultMaxOpenPartitions, 16, 2048);
+
         _bucket = new PartitionedObjectBucket<MessageInDatabaseEntity, int>(
             databaseName: DatabaseName,
             databaseDirectory: _storageDirectory,
@@ -82,8 +88,10 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             cachePageSize: 64 * 1024,
             maxCachedPagesCount: 4,
             hotCacheItems: 2,
-            maxOpenPartitions: 256);
+            maxOpenPartitions: MaxOpenPartitions);
     }
+
+    public int MaxOpenPartitions { get; }
 
     public string StorageDirectory => _storageDirectory;
 
@@ -110,7 +118,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
     }
 
     private SemaphoreSlim GetThreadLock(int threadId) =>
-        _threadLocks.GetOrAdd(threadId, _ => new SemaphoreSlim(1, 1));
+        _threadLocks[(threadId & 0x7FFFFFFF) % LockStripeCount];
 
     private void SetHeadCache(int threadId, ThreadHeadInfo info)
     {
@@ -293,10 +301,6 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
         finally
         {
             threadLock.Release();
-            if (!_existingPartitions.ContainsKey(threadId))
-            {
-                _threadLocks.TryRemove(KeyValuePair.Create(threadId, threadLock));
-            }
         }
     }
 
@@ -339,10 +343,6 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
         finally
         {
             threadLock.Release();
-            if (!_existingPartitions.ContainsKey(threadId))
-            {
-                _threadLocks.TryRemove(KeyValuePair.Create(threadId, threadLock));
-            }
         }
     }
 
@@ -416,10 +416,6 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
         finally
         {
             threadLock.Release();
-            if (!_existingPartitions.ContainsKey(threadId))
-            {
-                _threadLocks.TryRemove(KeyValuePair.Create(threadId, threadLock));
-            }
         }
     }
 
@@ -450,6 +446,10 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
         }
 
         await _bucket.DisposeAsync();
+        foreach (var stripe in _threadLocks)
+        {
+            stripe.Dispose();
+        }
     }
 
     public void Dispose()

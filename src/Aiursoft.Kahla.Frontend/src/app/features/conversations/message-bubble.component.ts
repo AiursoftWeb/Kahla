@@ -85,7 +85,7 @@ interface TextChunk {
               @switch (seg.type) {
                 @case ('text') {
                   <div class="seg-text" [class.emoji-big]="singleEmoji()">
-                    @for (chunk of splitTextChunks(seg.content); track $index) {
+                    @for (chunk of textChunksByIndex()[$index]; track $index) {
                       @if (chunk.kind === 'link') {
                         <a [href]="chunk.value" target="_blank" rel="noopener noreferrer" class="msg-link">
                           {{ chunk.value }}
@@ -1160,6 +1160,12 @@ export class MessageBubbleComponent {
     if (o) return decodeMessageEnvelope(o.content, o.preview);
     return { version: 2, preview: '', segments: [] };
   });
+
+  readonly textChunksByIndex = computed<TextChunk[][]>(() =>
+    this.envelope().segments.map((seg) =>
+      seg.type === 'text' ? this.splitTextChunks(seg.content) : []
+    )
+  );
 
   readonly singleEmoji = computed(() => {
     const env = this.envelope();

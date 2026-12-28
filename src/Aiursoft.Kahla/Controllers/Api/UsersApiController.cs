@@ -2,6 +2,7 @@ using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.Kahla.Entities;
+using Aiursoft.Kahla.SDK.Models;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
@@ -83,30 +84,48 @@ public class UsersApiController(
             if (myCommonRelations.Count > 0)
             {
                 var threadIds = myCommonRelations.Select(r => r.ThreadId).ToList();
-                var memberRows = await dbContext.UserThreadRelations
+                var memberCounts = await dbContext.UserThreadRelations
                     .AsNoTracking()
                     .Where(r => threadIds.Contains(r.ThreadId))
-                    .Select(r => new
-                    {
-                        r.ThreadId,
-                        r.UserId,
-                        r.JoinTime,
-                        r.User.AvatarRelativePath
-                    })
-                    .ToListAsync();
+                    .GroupBy(r => r.ThreadId)
+                    .Select(g => new { ThreadId = g.Key, Count = g.Count() })
+                    .ToDictionaryAsync(x => x.ThreadId, x => x.Count);
 
-                var membersByThread = memberRows
-                    .GroupBy(m => m.ThreadId)
-                    .ToDictionary(g => g.Key, g => g.ToList());
+                var collageGroupIds = myCommonRelations
+                    .Where(r =>
+                        !KahlaApiMapper.HasCustomGroupIcon(r.Thread) &&
+                        (r.Thread.AllowMembersEnlistAllMembers ||
+                         r.UserThreadRole == UserThreadRole.Admin ||
+                         r.Thread.OwnerUserId == currentUserId))
+                    .Select(r => r.ThreadId)
+                    .ToList();
+
+                var groupMemberAvatars = collageGroupIds.Count == 0
+                    ? new Dictionary<int, List<(string UserId, DateTime JoinTime, string AvatarRelativePath)>>()
+                    : (await dbContext.ChatThreads
+                        .AsNoTracking()
+                        .Where(t => collageGroupIds.Contains(t.Id))
+                        .Select(t => new
+                        {
+                            t.Id,
+                            Members = t.Members
+                                .OrderByDescending(m => m.UserId == t.OwnerUserId)
+                                .ThenBy(m => m.JoinTime)
+                                .ThenBy(m => m.UserId)
+                                .Take(9)
+                                .Select(m => new { m.UserId, m.JoinTime, m.User.AvatarRelativePath })
+                                .ToList()
+                        })
+                        .ToListAsync())
+                        .ToDictionary(
+                            x => x.Id,
+                            x => x.Members.Select(m => (m.UserId, m.JoinTime, m.AvatarRelativePath)).ToList());
 
                 foreach (var rel in myCommonRelations)
                 {
-                    var threadMembers = membersByThread.TryGetValue(rel.ThreadId, out var list) ? list : [];
-                    var avatars = mapper.BuildGroupAvatarUrls(
-                        rel.Thread,
-                        rel,
-                        threadMembers.Select(m => (m.UserId, m.JoinTime, m.AvatarRelativePath)),
-                        HttpContext);
+                    var avatars = groupMemberAvatars.TryGetValue(rel.ThreadId, out var memberRows)
+                        ? mapper.BuildGroupAvatarUrls(rel.Thread, rel, memberRows, HttpContext)
+                        : [];
 
                     commonGroups.Add(new CommonThreadView
                     {
@@ -115,7 +134,7 @@ public class UsersApiController(
                         IconUrl = $"{storageService.RelativePathToInternetUrl(rel.Thread.IconFilePath, HttpContext)}?w=128&square=true",
                         HasCustomIcon = KahlaApiMapper.HasCustomGroupIcon(rel.Thread),
                         MemberAvatarUrls = avatars,
-                        MemberCount = threadMembers.Count
+                        MemberCount = memberCounts.GetValueOrDefault(rel.ThreadId, 1)
                     });
                 }
             }

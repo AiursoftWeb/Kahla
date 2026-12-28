@@ -559,6 +559,102 @@ public class KahlaMessagesAndWebSocketTests : TestBase
     }
 
     [TestMethod]
+    public async Task PaginationMemberCacheInvalidationAndStripedStorageConfigWorkCleanly()
+    {
+        var storage = GetService<MessageStorageService>();
+        Assert.AreEqual(MessageStorageService.DefaultMaxOpenPartitions, storage.MaxOpenPartitions);
+
+        using var alice = await CreateUserSessionAsync("perf_a");
+        using var bob = await CreateUserSessionAsync("perf_b");
+        using var charlie = await CreateUserSessionAsync("perf_c");
+
+        var group = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "Perf Guild" }));
+        await SoftInviteAndJoinAsync(alice, bob, group.Id);
+        await SoftInviteAndJoinAsync(alice, charlie, group.Id);
+
+        // SQL-pushed member pagination
+        var allMembers = await ReadProtocolAsync<AiurCollection<ThreadMemberView>>(
+            await alice.Client.GetAsync($"/api/threads/{group.Id}/members"));
+        Assert.IsNotNull(allMembers.Items);
+        Assert.HasCount(3, allMembers.Items);
+
+        var pageMembers = await ReadProtocolAsync<AiurCollection<ThreadMemberView>>(
+            await alice.Client.GetAsync($"/api/threads/{group.Id}/members?skip=1&take=1"));
+        Assert.IsNotNull(pageMembers.Items);
+        Assert.HasCount(1, pageMembers.Items);
+        Assert.AreEqual(allMembers.Items.ElementAt(1).User.Id, pageMembers.Items.ElementAt(0).User.Id);
+
+        // Connect Bob and Charlie via WS and populate ThreadMemberCacheService with a message
+        using var bobWs = await ConnectWebSocketAsync(bob);
+        using var charlieWs = await ConnectWebSocketAsync(charlie);
+        await SendWsFrameAsync(bobWs, new WsClientFrame { Type = WsFrameTypes.Subscribe, ThreadId = group.Id, Take = 50 });
+        Assert.AreEqual(WsFrameTypes.Subscribed, (await ReceiveWsFrameAsync(bobWs)).Type);
+        await SendWsFrameAsync(charlieWs, new WsClientFrame { Type = WsFrameTypes.Subscribe, ThreadId = group.Id, Take = 50 });
+        Assert.AreEqual(WsFrameTypes.Subscribed, (await ReceiveWsFrameAsync(charlieWs)).Type);
+
+        var warmMsg = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{group.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Content = "Warm cache" }]
+            }));
+        Assert.AreEqual(Code.JobDone, warmMsg.Code);
+        Assert.AreEqual(WsFrameTypes.Messages, (await ReceiveWsFrameAsync(bobWs)).Type);
+        Assert.AreEqual(WsFrameTypes.Messages, (await ReceiveWsFrameAsync(charlieWs)).Type);
+
+        // Kick Bob -> cache invalidated immediately, Bob stops receiving broadcasts while Charlie still receives them
+        var kickResp = await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.DeleteAsync($"/api/threads/{group.Id}/members/{bob.UserId}"));
+        Assert.AreEqual(Code.JobDone, kickResp.Code);
+
+        var afterKick = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{group.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Content = "After kick" }]
+            }));
+        Assert.AreEqual(Code.JobDone, afterKick.Code);
+        var charlieFrame = await ReceiveWsFrameAsync(charlieWs);
+        Assert.AreEqual(WsFrameTypes.Messages, charlieFrame.Type);
+        Assert.AreEqual("After kick", charlieFrame.Messages![0].Content);
+
+        var bobReceivedAfterKick = false;
+        try
+        {
+            _ = await ReceiveWsFrameAsync(bobWs, timeoutMs: 1000);
+            bobReceivedAfterKick = true;
+        }
+        catch (OperationCanceledException)
+        {
+            // Expected: kicked user was detached and evicted from cached member list.
+        }
+        Assert.IsFalse(bobReceivedAfterKick, "Kicked user must not receive broadcasts after cache invalidation.");
+
+        // Concurrent multi-thread appends under fixed striped locks
+        var aliceUserId = alice.UserId;
+        var concurrentTasks = Enumerable.Range(1, 16).Select(async threadOffset =>
+        {
+            var tid = group.Id + 1000 + threadOffset;
+            for (var m = 0; m < 10; m++)
+            {
+                var entity = new MessageInDatabaseEntity
+                {
+                    PartitionId = tid,
+                    MessageId = Guid.NewGuid(),
+                    SenderIdBytes = MessageInDatabaseEntity.EncodeSenderId(aliceUserId),
+                    SendTime = DateTime.UtcNow,
+                    PreviewBytes = MessageInDatabaseEntity.EncodePreview($"Stripe {m}"),
+                    Content = $"Stripe {m}"
+                };
+                await storage.AppendIdempotentAsync(tid, aliceUserId, [entity]);
+            }
+
+            return storage.GetCount(tid);
+        });
+        var counts = await Task.WhenAll(concurrentTasks);
+        Assert.IsTrue(counts.All(c => c == 10));
+    }
+
+    [TestMethod]
     public async Task IdempotentMessageAppendDeduplicatesRestWsMixedBatchesPerSenderAndAcrossRestart()
     {
         using var alice = await CreateUserSessionAsync("idemp_a");
@@ -694,6 +790,7 @@ public class KahlaMessagesAndWebSocketTests : TestBase
             .Build();
         await using var freshStorage = new MessageStorageService(
             new StorageRootPathProvider(freshConfig),
+            freshConfig,
             NullLogger<MessageStorageService>.Instance);
 
         var coldRetry = await freshStorage.AppendIdempotentAsync(

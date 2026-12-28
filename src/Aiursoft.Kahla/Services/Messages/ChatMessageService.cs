@@ -48,6 +48,7 @@ public sealed record MarkReadResult(
 public class ChatMessageService(
     TemplateDbContext dbContext,
     MessageStorageService messageStorage,
+    ThreadMemberCacheService memberCache,
     KahlaRealtimeHub realtimeHub,
     StorageService storageService,
     IServiceScopeFactory scopeFactory,
@@ -163,11 +164,7 @@ public class ChatMessageService(
             return new SendMessagesResult(Code.Unauthorized, "Only thread administrators can send messages in this thread.", 0, 0, []);
         }
 
-        var memberRelations = await dbContext.UserThreadRelations
-            .AsNoTracking()
-            .Where(r => r.ThreadId == threadId)
-            .Select(r => new { r.UserId, r.Muted })
-            .ToListAsync(cancellationToken);
+        var memberRelations = await memberCache.GetMembersAsync(threadId, dbContext, cancellationToken);
         var memberUserIds = memberRelations.Select(r => r.UserId).ToList();
 
         if (thread.IsDirectMessage)
