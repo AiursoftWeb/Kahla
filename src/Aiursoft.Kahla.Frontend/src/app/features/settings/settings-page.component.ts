@@ -129,11 +129,21 @@ import { KAHLA_COLOR_PALETTES, resolveKahlaTheme } from '../../core/theme/kahla-
               </span>
             </button>
 
-            <button type="button" class="menu-row" (click)="sendTestNotification()">
+            <button
+              type="button"
+              class="menu-row"
+              [disabled]="sendingTestPush()"
+              (click)="sendTestNotification()"
+            >
               <span class="menu-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
               </span>
-              <span class="menu-row-title">Send test notification</span>
+              <span class="menu-row-body">
+                <span class="menu-row-title">{{ sendingTestPush() ? 'Sending test notification...' : 'Send test notification' }}</span>
+                @if (testPushStatus(); as status) {
+                  <span class="menu-row-sub">{{ status }}</span>
+                }
+              </span>
             </button>
 
             @for (device of devices(); track device.id) {
@@ -281,6 +291,11 @@ import { KAHLA_COLOR_PALETTES, resolveKahlaTheme } from '../../core/theme/kahla-
       padding-bottom: 8px;
     }
 
+    .menu-row:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     @media (max-width: 768px) {
       .close-icon-desktop {
         display: none;
@@ -307,6 +322,8 @@ export class SettingsPageComponent implements OnInit {
   readonly saving = signal(false);
   readonly uploadingAvatar = signal(false);
   readonly enablingPush = signal(false);
+  readonly sendingTestPush = signal(false);
+  readonly testPushStatus = signal<string | null>(null);
   readonly devices = signal<DeviceView[]>([]);
 
   readonly currentThemeSummary = computed(() => {
@@ -455,19 +472,34 @@ export class SettingsPageComponent implements OnInit {
   }
 
   async sendTestNotification(): Promise<void> {
-    if (!this.isOffline() && this.devices().length > 0) {
-      try {
-        const res = await this.api.sendTestPush();
-        const prunedNote = res.pruned > 0 ? ` (${res.pruned} expired removed)` : '';
-        this.store.showToast(`Push sent: ${res.delivered}/${res.attempted} delivered${prunedNote}.`);
-        setTimeout(() => void this.loadDevices(), 200);
-        return;
-      } catch {
-        this.store.showToast('Server test push failed.');
-        return;
+    if (this.sendingTestPush()) return;
+    this.sendingTestPush.set(true);
+    try {
+      if (!this.isOffline() && this.devices().length > 0) {
+        this.testPushStatus.set(`Sending to ${this.devices().length} registered device(s)...`);
+        try {
+          const res = await this.api.sendTestPush();
+          const prunedNote = res.pruned > 0 ? ` (${res.pruned} expired removed)` : '';
+          const msg =
+            res.attempted > 0 && res.delivered === 0
+              ? `0/${res.attempted} delivered${prunedNote} — push gateway timed out or unreachable from server.`
+              : `Push sent: ${res.delivered}/${res.attempted} delivered${prunedNote}.`;
+          this.testPushStatus.set(msg);
+          this.store.showToast(msg);
+          setTimeout(() => void this.loadDevices(), 200);
+          return;
+        } catch {
+          const msg = 'Server test push request failed.';
+          this.testPushStatus.set(msg);
+          this.store.showToast(msg);
+          return;
+        }
       }
+      this.testPushStatus.set(null);
+      await this.store.sendTestLocalNotification();
+    } finally {
+      this.sendingTestPush.set(false);
     }
-    await this.store.sendTestLocalNotification();
   }
 
   async removeDevice(deviceId: number): Promise<void> {

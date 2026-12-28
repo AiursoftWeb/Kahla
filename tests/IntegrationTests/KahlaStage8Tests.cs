@@ -1,12 +1,16 @@
+using System.Diagnostics;
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Aiursoft.AiurProtocol.Models;
+using Aiursoft.Kahla.Controllers.Api;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services.Push;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using SkiaSharp;
@@ -22,9 +26,15 @@ public class KahlaStage8Tests : TestBase
             Task.FromResult(responder(request));
     }
 
+    private sealed class AsyncStubHttpMessageHandler(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> responder) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            responder(request, cancellationToken);
+    }
+
     private sealed class StubHttpClientFactory(HttpMessageHandler handler) : IHttpClientFactory
     {
-        public HttpClient CreateClient(string name) => new(handler);
+        public HttpClient CreateClient(string name) => new(handler, disposeHandler: false);
     }
 
     private async Task<(HttpClient Client, string UserId)> CreateUserSessionAsync(string prefix)
@@ -300,6 +310,114 @@ public class KahlaStage8Tests : TestBase
             using var scope = Server!.Services.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
             Assert.IsFalse(await db.Devices.AnyAsync());
+        }
+    }
+
+    [TestMethod]
+    public async Task TestPushDispatchesConcurrentlyAndWebPushHttpClientTimeoutIsFiveSeconds()
+    {
+        using var scope = Server!.Services.CreateScope();
+        var httpFactory = scope.ServiceProvider.GetRequiredService<IHttpClientFactory>();
+        using var configuredClient = httpFactory.CreateClient("WebPush");
+        Assert.AreEqual(TimeSpan.FromSeconds(5), configuredClient.Timeout);
+
+        var (alice, aliceId) = await CreateUserSessionAsync("s8p");
+        using (alice)
+        {
+            using var subEcdh = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256);
+            var subParams = subEcdh.ExportParameters(includePrivateParameters: false);
+            var subPubBytes = new byte[65];
+            subPubBytes[0] = 0x04;
+            Buffer.BlockCopy(subParams.Q.X!, 0, subPubBytes, 1 + (32 - subParams.Q.X!.Length), subParams.Q.X!.Length);
+            Buffer.BlockCopy(subParams.Q.Y!, 0, subPubBytes, 33 + (32 - subParams.Q.Y!.Length), subParams.Q.Y!.Length);
+            var p256dh = WebPushSenderService.ToBase64Url(subPubBytes);
+            var auth = WebPushSenderService.ToBase64Url(RandomNumberGenerator.GetBytes(16));
+
+            var endpoints = new[]
+            {
+                "https://fcm.googleapis.com/fcm/send/ok-1",
+                "https://fcm.googleapis.com/fcm/send/ok-2",
+                "https://fcm.googleapis.com/fcm/send/gone-1",
+                "https://fcm.googleapis.com/fcm/send/err-1"
+            };
+            foreach (var endpoint in endpoints)
+            {
+                var reg = await ReadProtocolAsync<AiurResponse>(
+                    await alice.PostAsJsonAsync("/api/devices", new RegisterDeviceRequest
+                    {
+                        Name = "Test Chrome",
+                        PushEndpoint = endpoint,
+                        PushP256Dh = p256dh,
+                        PushAuth = auth
+                    }));
+                Assert.AreEqual(Code.JobDone, reg.Code);
+            }
+
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+            var signInManager = scope.ServiceProvider.GetRequiredService<SignInManager<User>>();
+            var vapidKeyService = scope.ServiceProvider.GetRequiredService<VapidKeyService>();
+            var pushDeviceRegistry = scope.ServiceProvider.GetRequiredService<PushDeviceRegistryService>();
+            var user = await userManager.FindByIdAsync(aliceId);
+            Assert.IsNotNull(user);
+
+            var handler = new AsyncStubHttpMessageHandler(async (req, ct) =>
+            {
+                await Task.Delay(250, ct);
+                var path = req.RequestUri!.AbsolutePath;
+                if (path.Contains("gone-", StringComparison.Ordinal))
+                {
+                    return new HttpResponseMessage(HttpStatusCode.Gone);
+                }
+
+                if (path.Contains("err-", StringComparison.Ordinal))
+                {
+                    return new HttpResponseMessage(HttpStatusCode.InternalServerError);
+                }
+
+                return new HttpResponseMessage(HttpStatusCode.Created);
+            });
+            var logger = LoggerFactory.Create(_ => { }).CreateLogger<WebPushSenderService>();
+            var sender = new WebPushSenderService(new StubHttpClientFactory(handler), logger);
+            var controller = new DevicesApiController(db, userManager, vapidKeyService, sender, pushDeviceRegistry)
+            {
+                ControllerContext = new ControllerContext
+                {
+                    HttpContext = new DefaultHttpContext
+                    {
+                        RequestServices = scope.ServiceProvider,
+                        User = await signInManager.CreateUserPrincipalAsync(user)
+                    }
+                }
+            };
+
+            try
+            {
+                var sw = Stopwatch.StartNew();
+                var actionResult = await controller.TestPush(CancellationToken.None);
+                sw.Stop();
+
+                var jsonResult = actionResult as JsonResult;
+                Assert.IsNotNull(jsonResult);
+                var response = jsonResult.Value as TestPushResponse;
+                Assert.IsNotNull(response);
+                Assert.AreEqual(Code.JobDone, response.Code);
+                Assert.AreEqual(4, response.Attempted);
+                Assert.AreEqual(2, response.Delivered);
+                Assert.AreEqual(1, response.Pruned);
+                Assert.IsLessThan(900, sw.ElapsedMilliseconds, $"Expected parallel dispatch (<900ms for 4x250ms), took {sw.ElapsedMilliseconds}ms.");
+                Assert.AreEqual(3, await db.Devices.CountAsync(d => d.OwnerId == aliceId));
+            }
+            finally
+            {
+                var leftover = await db.Devices.Where(d => d.OwnerId == aliceId).ToListAsync();
+                if (leftover.Count > 0)
+                {
+                    db.Devices.RemoveRange(leftover);
+                    await db.SaveChangesAsync();
+                    await pushDeviceRegistry.RefreshUserAsync(aliceId, db);
+                }
+            }
         }
     }
 }
