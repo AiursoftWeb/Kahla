@@ -591,8 +591,8 @@
   <data name="Loading profile..." xml:space="preserve">
     <value>載入個人檔案...</value>
   </data>
-  <data name="Loading thread details..." xml:space="preserve">
-    <value>載入線程詳情中...</value>
+  <data name="Loading conversation details..." xml:space="preserve">
+    <value>載入對話詳情中...</value>
   </data>
   <data name="Loading..." xml:space="preserve">
     <value>載入中...</value>
@@ -741,8 +741,8 @@
   <data name="Open" xml:space="preserve">
     <value>開啟</value>
   </data>
-  <data name="Open Group" xml:space="preserve">
-    <value>開放群組</value>
+  <data name="Go to Group" xml:space="preserve">
+    <value>前往群組</value>
   </data>
   <data name="Open Original" xml:space="preserve">
     <value>開啟原文</value>
@@ -1020,8 +1020,8 @@
   <data name="Theme" xml:space="preserve">
     <value>主題</value>
   </data>
-  <data name="there" xml:space="preserve">
-    <value>那裏</value>
+  <data name="Welcome back." xml:space="preserve">
+    <value>歡迎回來。</value>
   </data>
   <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
     <value>此邀請無效、已過期，或已為其他帳戶發出。</value>
@@ -1071,8 +1071,8 @@
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>離線時無法載入较早訊息。</value>
   </data>
-  <data name="Unable to load thread details while offline." xml:space="preserve">
-    <value>離線時無法載入串連詳情。</value>
+  <data name="Unable to load conversation details while offline." xml:space="preserve">
+    <value>離線時無法載入對話詳情。</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>無法移除聯絡人。</value>

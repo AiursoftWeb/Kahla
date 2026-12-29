@@ -46,6 +46,8 @@ public class AppController(
             currentCulture = "en-US";
         }
 
+        var isRightToLeft = CultureInfo.GetCultureInfo(currentCulture).TextInfo.IsRightToLeft;
+
         Response.Headers["Cache-Control"] = "no-cache";
         Response.Headers.Vary = "Cookie, Accept-Language";
 
@@ -54,7 +56,8 @@ public class AppController(
             HeadAssetsHtml = assets.HeadAssetsHtml,
             BodyAssetsHtml = assets.BodyAssetsHtml,
             ProjectName = projectName,
-            CurrentCulture = currentCulture
+            CurrentCulture = currentCulture,
+            IsRightToLeft = isRightToLeft
         });
     }
 

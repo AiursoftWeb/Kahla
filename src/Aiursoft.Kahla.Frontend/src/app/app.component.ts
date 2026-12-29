@@ -630,7 +630,7 @@ type ContactsSubTab = 'people' | 'groups';
 
     .search-icon {
       position: absolute;
-      left: 11px;
+      inset-inline-start: 11px;
       color: var(--text-muted);
       pointer-events: none;
     }
@@ -638,7 +638,8 @@ type ContactsSubTab = 'people' | 'groups';
     .search-input {
       width: 100%;
       height: 36px;
-      padding: 0 28px 0 33px;
+      padding-block: 0;
+      padding-inline: 33px 28px;
       border-radius: 6px;
       border: 1px solid var(--input-border);
       background: var(--input-bg);
@@ -660,7 +661,7 @@ type ContactsSubTab = 'people' | 'groups';
 
     .search-clear {
       position: absolute;
-      right: 6px;
+      inset-inline-end: 6px;
       width: 20px;
       height: 20px;
       border: none;
@@ -720,7 +721,7 @@ type ContactsSubTab = 'people' | 'groups';
       border: none;
       border-bottom: 1px solid var(--border-subtle);
       background: var(--bg-surface);
-      text-align: left;
+      text-align: start;
       content-visibility: auto;
       contain-intrinsic-size: 68px;
       transition: background 0.12s ease;
@@ -757,7 +758,7 @@ type ContactsSubTab = 'people' | 'groups';
     .avatar-unread-badge {
       position: absolute;
       top: -3px;
-      right: -3px;
+      inset-inline-end: -3px;
       min-width: 18px;
       height: 18px;
       padding: 0 5px;
@@ -777,7 +778,7 @@ type ContactsSubTab = 'people' | 'groups';
 
     .presence-dot {
       position: absolute;
-      right: 0;
+      inset-inline-end: 0;
       bottom: 0;
       width: 10px;
       height: 10px;
@@ -819,7 +820,7 @@ type ContactsSubTab = 'people' | 'groups';
     .pin-icon {
       display: inline-flex;
       vertical-align: -1px;
-      margin-right: 4px;
+      margin-inline-end: 4px;
       color: var(--primary-2);
     }
 
@@ -837,7 +838,7 @@ type ContactsSubTab = 'people' | 'groups';
 
     .dir-arrow {
       font-weight: 700;
-      margin-right: 4px;
+      margin-inline-end: 4px;
       color: var(--primary-2);
     }
 
@@ -883,14 +884,14 @@ type ContactsSubTab = 'people' | 'groups';
       justify-content: center;
       gap: 6px;
       border: none;
-      border-right: 1px solid var(--border-subtle);
+      border-inline-end: 1px solid var(--border-subtle);
       background: transparent;
       color: var(--primary-2);
       transition: background 0.12s ease, color 0.12s ease;
     }
 
     .quick-tile:last-child {
-      border-right: none;
+      border-inline-end: none;
     }
 
     .quick-tile:hover {
@@ -912,7 +913,7 @@ type ContactsSubTab = 'people' | 'groups';
     .quick-badge {
       position: absolute;
       top: -6px;
-      right: -12px;
+      inset-inline-end: -12px;
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
@@ -980,7 +981,7 @@ type ContactsSubTab = 'people' | 'groups';
       border: none;
       border-bottom: 1px solid var(--border-subtle);
       background: var(--bg-surface);
-      text-align: left;
+      text-align: start;
       cursor: pointer;
       transition: background 0.12s ease;
     }
@@ -1157,7 +1158,7 @@ type ContactsSubTab = 'people' | 'groups';
     .nav-badge {
       position: absolute;
       top: -5px;
-      right: -11px;
+      inset-inline-end: -11px;
       min-width: 17px;
       height: 17px;
       padding: 0 4px;
@@ -1192,7 +1193,7 @@ type ContactsSubTab = 'people' | 'groups';
     .toast {
       position: fixed;
       top: calc(54px + env(safe-area-inset-top, 0px));
-      right: 20px;
+      inset-inline-end: 20px;
       max-width: min(360px, calc(100vw - 32px));
       padding: 10px 16px;
       border-radius: 10px;
@@ -1253,7 +1254,7 @@ type ContactsSubTab = 'people' | 'groups';
 
       .toast {
         top: calc(52px + env(safe-area-inset-top, 0px));
-        right: 12px;
+        inset-inline-end: 12px;
       }
     }
   `]

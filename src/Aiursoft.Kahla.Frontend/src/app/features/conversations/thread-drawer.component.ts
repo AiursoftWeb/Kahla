@@ -140,7 +140,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
           }
         </div>
       } @else if (loading()) {
-        <div class="empty-state">{{ t('drawer.loadingDetails', 'Loading thread details...') }}</div>
+        <div class="empty-state">{{ t('drawer.loadingDetails', 'Loading conversation details...') }}</div>
       } @else if (detail(); as d) {
         <div class="drawer-body">
           <div class="menu-group hero-group">
@@ -335,7 +335,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       display: flex;
       flex-direction: column;
       background: var(--bg-app);
-      border-left: 1px solid var(--border-subtle);
+      border-inline-start: 1px solid var(--border-subtle);
       box-shadow: var(--pane-divider-shadow);
       flex-shrink: 0;
       z-index: 30;
@@ -529,7 +529,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       .drawer {
         position: fixed;
         top: var(--app-offset-top, 0px);
-        right: 0;
+        inset-inline-end: 0;
         height: var(--app-height, 100dvh);
         z-index: 900;
         box-shadow: var(--shadow-md);
@@ -538,9 +538,9 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
 
     @media (max-width: 768px) {
       .drawer {
-        left: 0;
+        inset-inline-start: 0;
         width: 100%;
-        border-left: none;
+        border-inline-start: none;
         box-shadow: none;
       }
     }
@@ -667,7 +667,7 @@ export class ThreadDrawerComponent implements OnChanges {
         this.membersError.set(t('drawer.membersHidden', 'Member list is hidden by group settings.'));
       }
     } catch {
-      this.store.showToast(t('drawer.loadOfflineFailed', 'Unable to load thread details while offline.'));
+      this.store.showToast(t('drawer.loadOfflineFailed', 'Unable to load conversation details while offline.'));
     } finally {
       this.loading.set(false);
     }

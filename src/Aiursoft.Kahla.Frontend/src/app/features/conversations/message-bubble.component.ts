@@ -253,7 +253,7 @@ interface TextChunk {
                               data-invite-state="sent"
                               (click)="openThread.emit(tid)"
                             >
-                              {{ t('invite.openGroup', 'Open Group') }} &rarr;
+                              {{ t('invite.openGroup', 'Go to Group') }} <span class="dir-glyph" aria-hidden="true">&rarr;</span>
                             </button>
                           } @else {
                             <div class="invite-sent-label" data-invite-state="sent">{{ t('bubble.invitationSent', 'Invitation sent') }}</div>
@@ -268,7 +268,7 @@ interface TextChunk {
                           data-invite-state="joined"
                           (click)="emitOpenThread(seg.content.id)"
                         >
-                          {{ t('invite.joinedBadge', 'Joined') }} &middot; {{ t('invite.openGroup', 'Open Group') }} &rarr;
+                          {{ t('invite.joinedBadge', 'Joined') }} &middot; {{ t('invite.openGroup', 'Go to Group') }} <span class="dir-glyph" aria-hidden="true">&rarr;</span>
                         </button>
                       } @else if (getInviteMeta(seg.content.expiresAt).expired) {
                         <button
@@ -435,7 +435,7 @@ interface TextChunk {
     .avatar-menu {
       position: absolute;
       top: 44px;
-      left: 0;
+      inset-inline-start: 0;
       min-width: 168px;
       padding: 5px;
       z-index: 40;
@@ -445,11 +445,15 @@ interface TextChunk {
       transform-origin: top left;
     }
 
+    :host-context([dir='rtl']) .avatar-menu {
+      transform-origin: top right;
+    }
+
     .avatar-menu-item {
       border: none;
       background: transparent;
       color: var(--text-primary);
-      text-align: left;
+      text-align: start;
       font-size: 13px;
       padding: 7px 10px;
       border-radius: 7px;
@@ -545,6 +549,27 @@ interface TextChunk {
       right: -7px;
       border-width: 6px 0 6px 7px;
       border-color: transparent transparent transparent var(--bg-bubble-pending);
+    }
+
+    :host-context([dir='rtl']) .bubble-card:not(.grouped):not(.single-emoji):not(.standalone-card)::after {
+      left: auto;
+      right: -7px;
+      border-width: 6px 0 6px 7px;
+      border-color: transparent transparent transparent var(--bg-bubble-in);
+    }
+
+    :host-context([dir='rtl']) .bubble-card.mine:not(.grouped):not(.single-emoji):not(.standalone-card)::after {
+      right: auto;
+      left: -7px;
+      border-width: 6px 7px 6px 0;
+      border-color: transparent var(--bg-bubble-out) transparent transparent;
+    }
+
+    :host-context([dir='rtl']) .bubble-card.pending:not(.grouped):not(.single-emoji):not(.standalone-card)::after {
+      right: auto;
+      left: -7px;
+      border-width: 6px 7px 6px 0;
+      border-color: transparent var(--bg-bubble-pending) transparent transparent;
     }
 
     .bubble-card.single-emoji {
@@ -675,11 +700,11 @@ interface TextChunk {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      text-align: left;
+      text-align: start;
       gap: 2px;
       padding: 5px 9px;
       border: none;
-      border-left: 3px solid currentColor;
+      border-inline-start: 3px solid currentColor;
       border-radius: 6px;
       background: rgba(15, 23, 42, 0.1);
       max-width: 100%;

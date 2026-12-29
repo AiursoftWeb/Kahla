@@ -280,20 +280,19 @@ interface InviteRowState {
 
     .search-icon {
       position: absolute;
-      left: 12px;
+      inset-inline-start: 12px;
       color: var(--text-muted);
       pointer-events: none;
     }
 
     .search-input {
-      padding-left: 36px;
-      padding-right: 32px;
+      padding-inline: 36px 32px;
       height: 40px;
     }
 
     .clear-btn {
       position: absolute;
-      right: 8px;
+      inset-inline-end: 8px;
       width: 22px;
       height: 22px;
       border: none;
@@ -361,7 +360,7 @@ interface InviteRowState {
 
     .presence-dot {
       position: absolute;
-      right: -1px;
+      inset-inline-end: -1px;
       bottom: -1px;
       width: 10px;
       height: 10px;
@@ -481,7 +480,7 @@ interface InviteRowState {
       }
 
       .link-fallback-box {
-        margin-left: 8px;
+        margin-inline-start: 8px;
       }
     }
   `]

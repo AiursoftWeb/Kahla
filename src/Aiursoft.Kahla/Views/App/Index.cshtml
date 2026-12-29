@@ -3,7 +3,7 @@
     Layout = null;
 }
 <!doctype html>
-<html lang="@Model.CurrentCulture" class="theme-kahla-light" data-theme="light">
+<html lang="@Model.CurrentCulture" dir="@Model.TextDirection" class="theme-kahla-light" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <title>@Model.ProjectName</title>
@@ -211,8 +211,8 @@
     <span data-key="drawer.leaveFailed">@Localizer["Failed to leave group."]</span>
     <span data-key="drawer.leaveGroup">@Localizer["Leave Group"]</span>
     <span data-key="drawer.leftGroup">@Localizer["You left the group."]</span>
-    <span data-key="drawer.loadOfflineFailed">@Localizer["Unable to load thread details while offline."]</span>
-    <span data-key="drawer.loadingDetails">@Localizer["Loading thread details..."]</span>
+    <span data-key="drawer.loadOfflineFailed">@Localizer["Unable to load conversation details while offline."]</span>
+    <span data-key="drawer.loadingDetails">@Localizer["Loading conversation details..."]</span>
     <span data-key="drawer.memberRemoveFailed">@Localizer["Failed to remove member."]</span>
     <span data-key="drawer.memberRemoved">@Localizer["Member removed."]</span>
     <span data-key="drawer.membersHidden">@Localizer["Member list is hidden by group settings."]</span>
@@ -258,7 +258,7 @@
     <span data-key="invite.loadingSub">@Localizer["Checking group details and availability."]</span>
     <span data-key="invite.loadingTitle">@Localizer["Loading invitation..."]</span>
     <span data-key="invite.notNow">@Localizer["Not Now"]</span>
-    <span data-key="invite.openGroup">@Localizer["Open Group"]</span>
+    <span data-key="invite.openGroup">@Localizer["Go to Group"]</span>
     <span data-key="invite.unavailableSub">@Localizer["This invitation may have expired, been revoked, or was created for a different account."]</span>
     <span data-key="invite.unavailableTitle">@Localizer["Invitation Unavailable"]</span>
     <span data-key="inviteModal.close">@Localizer["Close invite dialog"]</span>
@@ -405,10 +405,10 @@
     <span data-key="toast.unblockFailed">@Localizer["Unable to unblock user."]</span>
     <span data-key="toast.userUnblocked">@Localizer["User unblocked."]</span>
     <span data-key="welcome.aria">@Localizer["Welcome"]</span>
-    <span data-key="welcome.defaultName">@Localizer["there"]</span>
     <span data-key="welcome.findContacts">@Localizer["Find Contacts"]</span>
     <span data-key="welcome.sub">@Localizer["Start talking now!"]</span>
     <span data-key="welcome.title">@Localizer["Welcome back, {0}."].Value</span>
+    <span data-key="welcome.titleAnonymous">@Localizer["Welcome back."]</span>
   </div>
   @Html.Raw(Model.BodyAssetsHtml)
 </body>
