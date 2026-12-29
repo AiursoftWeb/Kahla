@@ -1,0 +1,53 @@
+<div class="modal-backdrop" (click)="closed.emit()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <h3 class="modal-title">{{ t('group.createTitle', 'Create New Group') }}</h3>
+    <form (submit)="submitCreateGroup($event)">
+      <label class="field-label">
+        <div class="field-caption">{{ t('group.nameLabel', 'Group Name') }}</div>
+        <input
+          id="new-group-name-input"
+          class="input"
+          type="text"
+          [(ngModel)]="groupName"
+          name="newGroupName"
+          maxlength="64"
+          required
+          [placeholder]="t('group.namePlaceholder', 'e.g. Engineering Team')"
+        />
+      </label>
+
+      <label class="switch-row">
+        <span>{{ t('group.directJoin', 'Anyone can join without an invite') }}</span>
+        <input type="checkbox" [(ngModel)]="directJoin" name="newGroupDirectJoin" />
+      </label>
+      <label class="switch-row">
+        <span>{{ t('group.searchable', 'Allow finding group in search') }}</span>
+        <input type="checkbox" [(ngModel)]="searchable" name="newGroupSearchable" />
+      </label>
+      <label class="switch-row">
+        <span>{{ t('group.membersCanInvite', 'Members can invite others') }}</span>
+        <input type="checkbox" [(ngModel)]="softInvite" name="newGroupSoftInvite" />
+      </label>
+      <label class="switch-row">
+        <span>{{ t('group.membersCanSend', 'Allow members to send messages') }}</span>
+        <input type="checkbox" [(ngModel)]="membersSend" name="newGroupMembersSend" />
+      </label>
+      <label class="switch-row">
+        <span>{{ t('group.membersCanList', 'Allow members to view member list') }}</span>
+        <input type="checkbox" [(ngModel)]="membersList" name="newGroupMembersList" />
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" (click)="closed.emit()">{{ t('common.cancel', 'Cancel') }}</button>
+        <button
+          id="btn-create-group-submit"
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="creating() || !groupName.trim()"
+        >
+          {{ creating() ? t('group.creating', 'Creating...') : t('group.createBtn', 'Create Group') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

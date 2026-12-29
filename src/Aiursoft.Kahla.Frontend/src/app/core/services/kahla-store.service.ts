@@ -12,39 +12,39 @@ import {
 } from '../models/api.models';
 import {
   MessageEnvelopeV2,
-  decodeMessageEnvelope,
   encodeMessageEnvelope,
-  extractVaultPaths,
-  generateUuidV4,
-  urlBase64ToUint8Array
+  generateUuidV4
 } from '../protocol/message-protocol';
 import { KahlaIndexedDbService } from '../storage/kahla-idb';
-import { normalizeThemeId, resolveKahlaTheme } from '../theme/kahla-themes';
-import { mapDeviceName } from '../utils/kahla-utils';
+import { normalizeThemeId } from '../theme/kahla-themes';
 import { KahlaApiService } from './kahla-api.service';
+import { KahlaPresenceService, TypingIndicatorEntry } from './kahla-presence.service';
+import { KahlaPushService } from './kahla-push.service';
 import { KahlaRealtimeService } from './kahla-realtime.service';
+import { KahlaThemeService } from './kahla-theme.service';
+import { MediaUrlCacheService } from './media-url-cache.service';
+
+export type { TypingIndicatorEntry };
 
 export interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-export interface TypingIndicatorEntry {
-  userId: string;
-  displayName: string;
-  expiresAt: number;
-}
-
-interface SignedUrlEntry {
-  url: string;
-  expiresAtMs: number;
-}
-
+/**
+ * Coordinates offline-first IndexedDB hydration, real-time thread/message synchronization,
+ * and Double-Pointer optimistic outbox delivery. Delegates media URL signing, theming,
+ * Web Push registration, and presence/typing state to focused sibling services.
+ */
 @Injectable({ providedIn: 'root' })
 export class KahlaStoreService {
   private readonly api = inject(KahlaApiService);
   private readonly idb = inject(KahlaIndexedDbService);
   private readonly realtime = inject(KahlaRealtimeService);
+  private readonly mediaCache = inject(MediaUrlCacheService);
+  private readonly themeService = inject(KahlaThemeService);
+  private readonly pushService = inject(KahlaPushService);
+  private readonly presence = inject(KahlaPresenceService);
 
   readonly session = signal<SessionMe | null>(null);
   readonly preferences = signal<UserPreferences | null>(null);
@@ -57,29 +57,31 @@ export class KahlaStoreService {
   readonly hasMoreHistory = signal<boolean>(false);
   readonly loadingHistory = signal<boolean>(false);
   readonly toastMessage = signal<string | null>(null);
-  readonly signedUrls = signal<Record<string, string>>({});
-  readonly expiredMediaPaths = signal<Record<string, boolean>>({});
-  readonly themeId = signal<number>(0);
-  readonly darkTheme = signal<boolean>(false);
   readonly atMeThreads = signal<Record<number, boolean>>({});
   readonly lastReadCutoff = signal<Record<number, number>>({});
-  readonly peerPresence = signal<Record<string, boolean>>({});
-  readonly typingByThread = signal<Record<number, TypingIndicatorEntry[]>>({});
   readonly newGroupModalOpen = signal<boolean>(false);
   readonly pwaInstallPrompt = signal<BeforeInstallPromptEvent | null>(null);
   readonly viewportHeight = signal<number>(typeof window !== 'undefined' ? window.innerHeight : 0);
+
+  // Delegated reactive views from focused core services
   readonly connectionState = this.realtime.connectionState;
+  readonly signedUrls = this.mediaCache.signedUrls;
+  readonly expiredMediaPaths = this.mediaCache.expiredMediaPaths;
+  readonly themeId = this.themeService.themeId;
+  readonly darkTheme = this.themeService.darkTheme;
+  readonly peerPresence = this.presence.peerPresence;
+  readonly typingByThread = this.presence.typingByThread;
 
   readonly activeThread = computed(() => {
     const id = this.activeThreadId();
-    return id === null ? null : this.threads().find((t) => t.id === id) ?? null;
+    return id === null ? null : this.threads().find((th) => th.id === id) ?? null;
   });
 
   readonly totalUnreadCount = computed(() =>
-    this.threads().reduce((sum, t) => sum + (t.muted ? 0 : Math.max(0, t.unreadCount)), 0)
+    this.threads().reduce((sum, th) => sum + (th.muted ? 0 : Math.max(0, th.unreadCount)), 0)
   );
 
-  readonly joinedThreadIds = computed(() => new Set(this.threads().map((t) => t.id)));
+  readonly joinedThreadIds = computed(() => new Set(this.threads().map((th) => th.id)));
 
   private static readonly MAX_LIVE_MESSAGES_WINDOW = 300;
   private static readonly MAX_IDB_MESSAGES_PER_THREAD = 2500;
@@ -89,8 +91,7 @@ export class KahlaStoreService {
   private static readonly MAX_CONTIGUOUS_CATCHUP_GAP = 200;
   private static readonly READ_MARK_DEBOUNCE_MS = 1500;
   private static readonly THREAD_PERSIST_DEBOUNCE_MS = 150;
-  private readonly signedUrlCache = new Map<string, SignedUrlEntry>();
-  private readonly inFlightSigning = new Set<string>();
+
   private readonly persistedOutboxIds = new Set<string>();
   private readonly pendingReadMarks = new Map<number, number>();
   private readonly readMarkTimers = new Map<number, ReturnType<typeof setTimeout>>();
@@ -100,18 +101,9 @@ export class KahlaStoreService {
   private catchUpSeq = 0;
   private lastThreadsRefreshAt = 0;
   private threadsRefreshPromise: Promise<void> | null = null;
-  private allOutbox = new Map<string, OutboxCommit>();
-  private swRegistration: ServiceWorkerRegistration | null = null;
+  private readonly allOutbox = new Map<string, OutboxCommit>();
   private initialized = false;
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
-  private typingCleanupTimer: ReturnType<typeof setTimeout> | null = null;
-  private readonly lastTypingSentAt = new Map<number, number>();
-  private mediaQuery: MediaQueryList | null = null;
-  private readonly onMediaChange = (): void => {
-    if (this.themeId() % 3 === 0) {
-      this.applyThemeId(this.themeId(), false);
-    }
-  };
 
   constructor() {
     this.realtime.frames$.subscribe((frame) => {
@@ -168,26 +160,13 @@ export class KahlaStoreService {
       this.persistedOutboxIds.add(item.id);
     }
 
-    let initialTheme = 0;
-    try {
-      const localRaw = localStorage.getItem('kahla_theme_id');
-      if (localRaw !== null) {
-        initialTheme = normalizeThemeId(localRaw);
-      } else if (cachedThemeId !== null) {
-        initialTheme = normalizeThemeId(cachedThemeId);
-      }
-    } catch {
-      if (cachedThemeId !== null) {
-        initialTheme = normalizeThemeId(cachedThemeId);
-      }
-    }
-    this.applyThemeId(initialTheme, false);
+    this.applyThemeId(this.themeService.resolveInitialThemeId(cachedThemeId), false);
     this.syncDocumentBadge();
 
     // 2. Register /app/-scoped Service Worker quietly
-    this.registerServiceWorker();
+    this.pushService.registerServiceWorker();
 
-    // 3. Connect WebSocket and refresh session/threads/contacts in parallel (no serial REST bottleneck)
+    // 3. Connect WebSocket and refresh session/threads/contacts in parallel
     this.realtime.start();
     await this.refreshSessionAndThreads();
   }
@@ -235,13 +214,7 @@ export class KahlaStoreService {
         this.api.getBlocks()
       ]);
       const contactsList = contactsRes.items ?? [];
-      const presenceSeed: Record<string, boolean> = { ...this.peerPresence() };
-      for (const c of contactsList) {
-        if (typeof c.user.isOnline === 'boolean') {
-          presenceSeed[c.user.id] = c.user.isOnline;
-        }
-      }
-      this.peerPresence.set(presenceSeed);
+      this.presence.seedFromContacts(contactsList);
       this.contacts.set(contactsList);
       this.blocks.set(blocksRes.items ?? []);
     } catch {
@@ -261,13 +234,7 @@ export class KahlaStoreService {
       try {
         const res = await this.api.getMyThreads();
         const sorted = this.sortThreads(res.items ?? []);
-        const presenceSeed: Record<string, boolean> = { ...this.peerPresence() };
-        for (const t of sorted) {
-          if (t.peerUser && typeof t.peerUser.isOnline === 'boolean') {
-            presenceSeed[t.peerUser.id] = t.peerUser.isOnline;
-          }
-        }
-        this.peerPresence.set(presenceSeed);
+        this.presence.seedFromThreads(sorted);
         this.threads.set(sorted);
         this.lastThreadsRefreshAt = Date.now();
         this.syncDocumentBadge();
@@ -283,59 +250,6 @@ export class KahlaStoreService {
     })();
     this.threadsRefreshPromise = task;
     return task;
-  }
-
-  private buildSubscribePayload(threadId: number, pulledOffset: number): {
-    type: 'subscribe';
-    threadId: number;
-    start?: number;
-    take: number;
-  } {
-    const knownTotal = this.threads().find((t) => t.id === threadId)?.totalMessageCount ?? 0;
-    const useStartCatchUp =
-      pulledOffset > 0 &&
-      (knownTotal === 0 || knownTotal - pulledOffset <= KahlaStoreService.MAX_CONTIGUOUS_CATCHUP_GAP);
-    return {
-      type: 'subscribe',
-      threadId,
-      ...(useStartCatchUp ? { start: pulledOffset } : {}),
-      take: KahlaStoreService.CATCHUP_PAGE_SIZE
-    };
-  }
-
-  private async completeCatchUpIfNeeded(
-    threadId: number,
-    fetchedEnd: number,
-    initialTotal: number,
-    seq: number
-  ): Promise<number> {
-    let total = initialTotal;
-    if (total <= fetchedEnd) {
-      return total;
-    }
-
-    const remaining = total - fetchedEnd;
-    if (remaining <= KahlaStoreService.MAX_CONTIGUOUS_CATCHUP_GAP) {
-      let cursor = fetchedEnd;
-      while (cursor < total && this.catchUpSeq === seq && this.activeThreadId() === threadId) {
-        const res = await this.api.getMessagesRange(threadId, cursor, KahlaStoreService.CATCHUP_PAGE_SIZE);
-        if (res.messages.length === 0) {
-          break;
-        }
-        total = Math.max(total, res.totalCount);
-        await this.ingestConfirmedMessages(threadId, res.messages, total);
-        cursor = res.messages[res.messages.length - 1].offset + 1;
-      }
-      return cursor;
-    }
-
-    const tailRes = await this.api.getMessagesTail(threadId, KahlaStoreService.CATCHUP_PAGE_SIZE);
-    if (this.catchUpSeq === seq && this.activeThreadId() === threadId && tailRes.messages.length > 0) {
-      total = Math.max(total, tailRes.totalCount);
-      await this.ingestConfirmedMessages(threadId, tailRes.messages, total, true);
-      return tailRes.messages[tailRes.messages.length - 1].offset + 1;
-    }
-    return fetchedEnd;
   }
 
   async selectThread(threadId: number | null): Promise<void> {
@@ -355,7 +269,7 @@ export class KahlaStoreService {
     }
 
     // Snapshot unread cutoff for the classic "LAST READ" divider before marking read
-    const existing = this.threads().find((t) => t.id === threadId);
+    const existing = this.threads().find((th) => th.id === threadId);
     if (!existing && typeof navigator !== 'undefined' && navigator.onLine !== false) {
       void this.refreshThreads(true);
     }
@@ -378,7 +292,7 @@ export class KahlaStoreService {
     this.activeMessages.set(localTail);
     this.syncActiveOutboxSignal(threadId);
     this.hasMoreHistory.set(localTail.length > 0 && localTail[0].offset > 0);
-    void this.signMediaInCommits(threadId, localTail);
+    void this.mediaCache.signMediaInCommits(threadId, localTail);
 
     // Step 2: 1-RTT multiplexed WS subscribe + exact offset catch-up (or tail jump for huge gaps)
     const pulledOffset = await this.idb.getPulledOffset(threadId);
@@ -430,7 +344,6 @@ export class KahlaStoreService {
       const wantStart = Math.max(0, earliestOffset - 50);
       const wantEnd = earliestOffset - 1;
 
-      // Try IndexedDB first (works completely offline!)
       let older = await this.idb.getThreadRange(threadId, wantStart, wantEnd);
       if (older.length < wantEnd - wantStart + 1 && navigator.onLine !== false) {
         const res = await this.api.getMessagesRange(threadId, wantStart, wantEnd - wantStart + 1);
@@ -444,7 +357,7 @@ export class KahlaStoreService {
         const merged = this.mergeSortedCommits(older, this.activeMessages());
         this.activeMessages.set(merged);
         this.hasMoreHistory.set(merged[0].offset > 0);
-        void this.signMediaInCommits(threadId, older);
+        void this.mediaCache.signMediaInCommits(threadId, older);
       } else {
         this.hasMoreHistory.set(false);
       }
@@ -457,7 +370,7 @@ export class KahlaStoreService {
 
   /**
    * Double-Pointer Optimistic Send:
-   * 1. Generates client UUID and persists immediately to IndexedDB outbox as 'pending' (survives refresh/tunnels).
+   * 1. Generates client UUID and persists immediately to IndexedDB outbox as 'pending'.
    * 2. Shows immediately in active thread UI.
    * 3. Advances the in-memory LastPushed frontier synchronously by transitioning only 'pending' items to 'sending'.
    */
@@ -488,7 +401,6 @@ export class KahlaStoreService {
       return;
     }
     this.persistedOutboxIds.add(commitId);
-
     this.tryFlushOutboxForThread(threadId);
   }
 
@@ -520,21 +432,20 @@ export class KahlaStoreService {
   }
 
   async markThreadRead(threadId: number, readIndex?: number, immediate = true): Promise<void> {
-    const thread = this.threads().find((t) => t.id === threadId);
+    const thread = this.threads().find((th) => th.id === threadId);
     const target = readIndex ?? thread?.totalMessageCount ?? 0;
     if (target <= 0) return;
 
     this.clearAtMe(threadId);
-    this.patchThreadSummary(threadId, (t) => ({
-      ...t,
-      readMessageIndex: Math.max(t.readMessageIndex, target),
-      unreadCount: Math.max(0, t.totalMessageCount - Math.max(t.readMessageIndex, target))
+    this.patchThreadSummary(threadId, (th) => ({
+      ...th,
+      readMessageIndex: Math.max(th.readMessageIndex, target),
+      unreadCount: Math.max(0, th.totalMessageCount - Math.max(th.readMessageIndex, target))
     }));
     this.syncDocumentBadge();
 
     const prevPending = this.pendingReadMarks.get(threadId) ?? 0;
-    const mergedTarget = Math.max(prevPending, target);
-    this.pendingReadMarks.set(threadId, mergedTarget);
+    this.pendingReadMarks.set(threadId, Math.max(prevPending, target));
 
     if (immediate) {
       await this.flushReadMark(threadId);
@@ -548,6 +459,180 @@ export class KahlaStoreService {
       }, KahlaStoreService.READ_MARK_DEBOUNCE_MS);
       this.readMarkTimers.set(threadId, timer);
     }
+  }
+
+  async removeThreadLocally(threadId: number): Promise<void> {
+    this.pendingThreadWrites.delete(threadId);
+    await this.idb.deleteThreadData(threadId);
+    if (this.awaitingCatchUpThreadId === threadId) {
+      this.awaitingCatchUpThreadId = null;
+    }
+    for (const [id, item] of this.allOutbox.entries()) {
+      if (item.threadId === threadId) {
+        this.allOutbox.delete(id);
+        this.persistedOutboxIds.delete(id);
+      }
+    }
+    this.threads.set(this.threads().filter((th) => th.id !== threadId));
+    if (this.activeThreadId() === threadId) {
+      await this.selectThread(null);
+    }
+  }
+
+  // Thin delegation facades preserving clean ergonomics for components
+  ensureSignedUrls(threadId: number, logicalPaths: string[]): Promise<void> {
+    return this.mediaCache.ensureSignedUrls(threadId, logicalPaths);
+  }
+
+  getSignedUrl(logicalPath: string): string | null {
+    return this.mediaCache.getSignedUrl(logicalPath);
+  }
+
+  isMediaExpired(logicalPath: string): boolean {
+    return this.mediaCache.isMediaExpired(logicalPath);
+  }
+
+  isPeerOnline(thread: ThreadSummary | null | undefined): boolean {
+    return this.presence.isPeerOnline(thread);
+  }
+
+  isUserOnline(userId: string | null | undefined, fallback?: boolean | null): boolean {
+    return this.presence.isUserOnline(userId, fallback);
+  }
+
+  sendTyping(threadId: number): void {
+    this.presence.sendTyping(threadId);
+  }
+
+  async searchThreadMessages(threadId: number, query: string): Promise<ChatMessageCommit[]> {
+    return this.idb.searchThreadMessages(threadId, query, 50);
+  }
+
+  async ensureOffsetLoaded(threadId: number, targetOffset: number): Promise<boolean> {
+    if (this.activeThreadId() !== threadId) {
+      return false;
+    }
+    if (this.activeMessages().some((m) => m.offset === targetOffset)) {
+      return true;
+    }
+    const start = Math.max(0, targetOffset - 20);
+    const end = targetOffset + 20;
+    let loaded = await this.idb.getThreadRange(threadId, start, end);
+    if (!loaded.some((m) => m.offset === targetOffset) && navigator.onLine !== false) {
+      try {
+        const res = await this.api.getMessagesRange(threadId, start, end - start + 1);
+        if (res.messages.length > 0) {
+          await this.idb.putMessagesBatch(res.messages);
+          loaded = res.messages;
+        }
+      } catch {
+        // Offline — stick with cached subset.
+      }
+    }
+    if (this.activeThreadId() !== threadId) {
+      return false;
+    }
+    if (loaded.length > 0) {
+      const merged = this.mergeSortedCommits(this.activeMessages(), loaded);
+      this.activeMessages.set(merged);
+      this.hasMoreHistory.set(merged[0].offset > 0);
+      void this.mediaCache.signMediaInCommits(threadId, loaded);
+    }
+    return this.activeMessages().some((m) => m.offset === targetOffset);
+  }
+
+  applyTheme(dark: boolean): void {
+    this.applyThemeId(dark ? 2 : 1, true);
+  }
+
+  applyThemeId(rawThemeId: number, persistRemote = false): void {
+    const applied = this.themeService.applyThemeId(rawThemeId);
+    if (persistRemote) {
+      const currentPrefs = this.preferences();
+      if (currentPrefs) {
+        this.preferences.set({ ...currentPrefs, themeId: applied });
+      }
+    }
+  }
+
+  syncDocumentBadge(): void {
+    this.themeService.syncDocumentBadge(this.totalUnreadCount(), this.session()?.projectName);
+  }
+
+  showToast(message: string): void {
+    this.toastMessage.set(message);
+    if (this.toastTimer) clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => {
+      this.toastMessage.set(null);
+    }, 3500);
+  }
+
+  async prepareSignOut(): Promise<void> {
+    this.realtime.stop();
+    await this.resetLocalUserData();
+    this.session.set(null);
+    this.preferences.set(null);
+  }
+
+  enableWebPush(): Promise<boolean> {
+    return this.pushService.enableWebPush((msg) => this.showToast(msg));
+  }
+
+  sendTestLocalNotification(): Promise<void> {
+    return this.pushService.sendTestLocalNotification((msg) => this.showToast(msg));
+  }
+
+  private buildSubscribePayload(threadId: number, pulledOffset: number): {
+    type: 'subscribe';
+    threadId: number;
+    start?: number;
+    take: number;
+  } {
+    const knownTotal = this.threads().find((th) => th.id === threadId)?.totalMessageCount ?? 0;
+    const useStartCatchUp =
+      pulledOffset > 0 &&
+      (knownTotal === 0 || knownTotal - pulledOffset <= KahlaStoreService.MAX_CONTIGUOUS_CATCHUP_GAP);
+    return {
+      type: 'subscribe',
+      threadId,
+      ...(useStartCatchUp ? { start: pulledOffset } : {}),
+      take: KahlaStoreService.CATCHUP_PAGE_SIZE
+    };
+  }
+
+  private async completeCatchUpIfNeeded(
+    threadId: number,
+    fetchedEnd: number,
+    initialTotal: number,
+    seq: number
+  ): Promise<number> {
+    let total = initialTotal;
+    if (total <= fetchedEnd) {
+      return total;
+    }
+
+    const remaining = total - fetchedEnd;
+    if (remaining <= KahlaStoreService.MAX_CONTIGUOUS_CATCHUP_GAP) {
+      let cursor = fetchedEnd;
+      while (cursor < total && this.catchUpSeq === seq && this.activeThreadId() === threadId) {
+        const res = await this.api.getMessagesRange(threadId, cursor, KahlaStoreService.CATCHUP_PAGE_SIZE);
+        if (res.messages.length === 0) {
+          break;
+        }
+        total = Math.max(total, res.totalCount);
+        await this.ingestConfirmedMessages(threadId, res.messages, total);
+        cursor = res.messages[res.messages.length - 1].offset + 1;
+      }
+      return cursor;
+    }
+
+    const tailRes = await this.api.getMessagesTail(threadId, KahlaStoreService.CATCHUP_PAGE_SIZE);
+    if (this.catchUpSeq === seq && this.activeThreadId() === threadId && tailRes.messages.length > 0) {
+      total = Math.max(total, tailRes.totalCount);
+      await this.ingestConfirmedMessages(threadId, tailRes.messages, total, true);
+      return tailRes.messages[tailRes.messages.length - 1].offset + 1;
+    }
+    return fetchedEnd;
   }
 
   private async flushReadMark(threadId: number): Promise<void> {
@@ -585,285 +670,6 @@ export class KahlaStoreService {
     }
   }
 
-  async removeThreadLocally(threadId: number): Promise<void> {
-    this.pendingThreadWrites.delete(threadId);
-    await this.idb.deleteThreadData(threadId);
-    if (this.awaitingCatchUpThreadId === threadId) {
-      this.awaitingCatchUpThreadId = null;
-    }
-    for (const [id, item] of this.allOutbox.entries()) {
-      if (item.threadId === threadId) {
-        this.allOutbox.delete(id);
-        this.persistedOutboxIds.delete(id);
-      }
-    }
-    this.threads.set(this.threads().filter((t) => t.id !== threadId));
-    if (this.activeThreadId() === threadId) {
-      await this.selectThread(null);
-    }
-  }
-
-  async ensureSignedUrls(threadId: number, logicalPaths: string[]): Promise<void> {
-    const now = Date.now();
-    if (this.signedUrlCache.size > 400) {
-      let pruned = false;
-      const currentUrls = { ...this.signedUrls() };
-      const currentExpired = { ...this.expiredMediaPaths() };
-      for (const [key, entry] of this.signedUrlCache.entries()) {
-        if (entry.expiresAtMs <= now) {
-          this.signedUrlCache.delete(key);
-          if (key in currentUrls) {
-            delete currentUrls[key];
-            pruned = true;
-          }
-          if (key in currentExpired) {
-            delete currentExpired[key];
-            pruned = true;
-          }
-        }
-      }
-      if (pruned) {
-        this.signedUrls.set(currentUrls);
-        this.expiredMediaPaths.set(currentExpired);
-      }
-    }
-
-    const toSign: string[] = [];
-    for (const p of logicalPaths) {
-      if (!p || !p.startsWith(`chat/${threadId}/`)) continue;
-      const cached = this.signedUrlCache.get(p);
-      if (cached && cached.expiresAtMs > now + 60_000) continue;
-      if (this.inFlightSigning.has(p)) continue;
-      toSign.push(p);
-    }
-
-    if (toSign.length === 0) return;
-    const batch = toSign.slice(0, 50);
-    for (const p of batch) this.inFlightSigning.add(p);
-
-    try {
-      const res = await this.api.signChatDownloads(threadId, batch);
-      const expiresAtMs = Date.now() + 50 * 60_000;
-      const expiredCacheUntil = Date.now() + 10 * 60_000;
-      const updated = { ...this.signedUrls() };
-      const expiredMap = { ...this.expiredMediaPaths() };
-      let expiredChanged = false;
-      for (const item of res.items) {
-        if (item.expired || !item.url) {
-          this.signedUrlCache.set(item.path, { url: '', expiresAtMs: expiredCacheUntil });
-          delete updated[item.path];
-          if (!expiredMap[item.path]) {
-            expiredMap[item.path] = true;
-            expiredChanged = true;
-          }
-        } else {
-          this.signedUrlCache.set(item.path, { url: item.url, expiresAtMs });
-          updated[item.path] = item.url;
-          if (item.path in expiredMap) {
-            delete expiredMap[item.path];
-            expiredChanged = true;
-          }
-        }
-      }
-      this.signedUrls.set(updated);
-      if (expiredChanged) {
-        this.expiredMediaPaths.set(expiredMap);
-      }
-    } catch {
-      // Ignore while offline; will sign once reconnected.
-    } finally {
-      for (const p of batch) this.inFlightSigning.delete(p);
-    }
-  }
-
-  getSignedUrl(logicalPath: string): string | null {
-    return this.signedUrls()[logicalPath] ?? null;
-  }
-
-  isMediaExpired(logicalPath: string): boolean {
-    return Boolean(this.expiredMediaPaths()[logicalPath]);
-  }
-
-  isPeerOnline(thread: ThreadSummary | null | undefined): boolean {
-    if (!thread?.isDirectMessage || !thread.peerUser) {
-      return false;
-    }
-    return this.isUserOnline(thread.peerUser.id, thread.peerUser.isOnline);
-  }
-
-  isUserOnline(userId: string | null | undefined, fallback?: boolean | null): boolean {
-    if (!userId) {
-      return false;
-    }
-    const live = this.peerPresence()[userId];
-    if (typeof live === 'boolean') {
-      return live;
-    }
-    return Boolean(fallback);
-  }
-
-  sendTyping(threadId: number): void {
-    if (this.connectionState() !== 'connected') {
-      return;
-    }
-    const now = Date.now();
-    const prev = this.lastTypingSentAt.get(threadId) ?? 0;
-    if (now - prev < 2500) {
-      return;
-    }
-    this.lastTypingSentAt.set(threadId, now);
-    this.realtime.send({ type: 'typing', threadId });
-  }
-
-  async searchThreadMessages(threadId: number, query: string): Promise<ChatMessageCommit[]> {
-    return this.idb.searchThreadMessages(threadId, query, 50);
-  }
-
-  async ensureOffsetLoaded(threadId: number, targetOffset: number): Promise<boolean> {
-    if (this.activeThreadId() !== threadId) {
-      return false;
-    }
-    if (this.activeMessages().some((m) => m.offset === targetOffset)) {
-      return true;
-    }
-    const start = Math.max(0, targetOffset - 20);
-    const end = targetOffset + 20;
-    let loaded = await this.idb.getThreadRange(threadId, start, end);
-    if (!loaded.some((m) => m.offset === targetOffset) && navigator.onLine !== false) {
-      try {
-        const res = await this.api.getMessagesRange(threadId, start, end - start + 1);
-        if (res.messages.length > 0) {
-          await this.idb.putMessagesBatch(res.messages);
-          loaded = res.messages;
-        }
-      } catch {
-        // Offline — stick with cached subset.
-      }
-    }
-    if (this.activeThreadId() !== threadId) {
-      return false;
-    }
-    if (loaded.length > 0) {
-      const merged = this.mergeSortedCommits(this.activeMessages(), loaded);
-      this.activeMessages.set(merged);
-      this.hasMoreHistory.set(merged[0].offset > 0);
-      void this.signMediaInCommits(threadId, loaded);
-    }
-    return this.activeMessages().some((m) => m.offset === targetOffset);
-  }
-
-  private scheduleTypingExpiry(): void {
-    if (this.typingCleanupTimer) {
-      clearTimeout(this.typingCleanupTimer);
-      this.typingCleanupTimer = null;
-    }
-    const current = this.typingByThread();
-    let earliest = Number.POSITIVE_INFINITY;
-    for (const entries of Object.values(current)) {
-      for (const e of entries) {
-        if (e.expiresAt < earliest) earliest = e.expiresAt;
-      }
-    }
-    if (!Number.isFinite(earliest)) {
-      return;
-    }
-    const delay = Math.max(100, earliest - Date.now() + 50);
-    this.typingCleanupTimer = setTimeout(() => {
-      const now = Date.now();
-      const map = this.typingByThread();
-      const next: Record<number, TypingIndicatorEntry[]> = {};
-      let changed = false;
-      for (const [tidStr, entries] of Object.entries(map)) {
-        const kept = entries.filter((e) => e.expiresAt > now);
-        if (kept.length !== entries.length) changed = true;
-        if (kept.length > 0) next[Number(tidStr)] = kept;
-      }
-      if (changed) {
-        this.typingByThread.set(next);
-      }
-      this.scheduleTypingExpiry();
-    }, delay);
-  }
-
-  private clearTypingSenders(threadId: number, senderIds: Set<string>): void {
-    if (senderIds.size === 0) return;
-    const current = this.typingByThread();
-    const list = current[threadId];
-    if (!list || list.length === 0) return;
-    const kept = list.filter((e) => !senderIds.has(e.userId));
-    if (kept.length === list.length) return;
-    const next = { ...current };
-    if (kept.length > 0) {
-      next[threadId] = kept;
-    } else {
-      delete next[threadId];
-    }
-    this.typingByThread.set(next);
-  }
-
-  applyTheme(dark: boolean): void {
-    this.applyThemeId(dark ? 2 : 1, true);
-  }
-
-  applyThemeId(rawThemeId: number, persistRemote = false): void {
-    const id = normalizeThemeId(rawThemeId);
-    const prefersDark =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const resolved = resolveKahlaTheme(id, prefersDark);
-
-    this.themeId.set(resolved.themeId);
-    this.darkTheme.set(resolved.isDark);
-
-    if (typeof document !== 'undefined') {
-      const root = document.documentElement;
-      root.className = resolved.className;
-      root.setAttribute('data-theme', resolved.isDark ? 'dark' : 'light');
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) {
-        meta.setAttribute('content', resolved.themeColor);
-      }
-    }
-
-    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-      if (resolved.mode === 0) {
-        if (!this.mediaQuery) {
-          this.mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-          this.mediaQuery.addEventListener('change', this.onMediaChange);
-        }
-      } else if (this.mediaQuery) {
-        this.mediaQuery.removeEventListener('change', this.onMediaChange);
-        this.mediaQuery = null;
-      }
-    }
-
-    try {
-      localStorage.setItem('kahla_theme_id', String(resolved.themeId));
-    } catch {
-      // Ignore storage restrictions.
-    }
-    void this.idb.setMeta('theme_id', resolved.themeId);
-
-    if (persistRemote) {
-      const currentPrefs = this.preferences();
-      if (currentPrefs) {
-        this.preferences.set({ ...currentPrefs, themeId: resolved.themeId });
-      }
-    }
-  }
-
-  syncDocumentBadge(): void {
-    if (typeof document === 'undefined') return;
-    const unread = this.totalUnreadCount();
-    const project = this.session()?.projectName || 'Aiursoft Kahla';
-    document.title = unread > 0 ? `(${unread > 99 ? '99+' : unread}) ${project}` : project;
-    const icon = document.getElementById('kahla-favicon') as HTMLLinkElement | null;
-    if (icon) {
-      icon.href = unread > 0 ? '/favicon_notify.ico' : '/favicon.ico';
-    }
-  }
-
   private clearAtMe(threadId: number): void {
     this.atMeThreads.update((map) => {
       if (!map[threadId]) return map;
@@ -873,42 +679,18 @@ export class KahlaStoreService {
     });
   }
 
-  showToast(message: string): void {
-    this.toastMessage.set(message);
-    if (this.toastTimer) clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => {
-      this.toastMessage.set(null);
-    }, 3500);
-  }
-
-  async prepareSignOut(): Promise<void> {
-    this.realtime.stop();
-    await this.resetLocalUserData();
-    this.session.set(null);
-    this.preferences.set(null);
-  }
-
   private async resetLocalUserData(): Promise<void> {
     this.allOutbox.clear();
     this.persistedOutboxIds.clear();
     this.awaitingCatchUpThreadId = null;
-    this.signedUrlCache.clear();
-    this.inFlightSigning.clear();
-    this.lastTypingSentAt.clear();
     for (const timer of this.readMarkTimers.values()) {
       clearTimeout(timer);
     }
     this.readMarkTimers.clear();
     this.pendingReadMarks.clear();
     this.clearPendingThreadWrites();
-    if (this.typingCleanupTimer) {
-      clearTimeout(this.typingCleanupTimer);
-      this.typingCleanupTimer = null;
-    }
-    this.signedUrls.set({});
-    this.expiredMediaPaths.set({});
-    this.peerPresence.set({});
-    this.typingByThread.set({});
+    this.mediaCache.reset();
+    this.presence.reset();
     this.threads.set([]);
     this.contacts.set([]);
     this.blocks.set([]);
@@ -920,92 +702,6 @@ export class KahlaStoreService {
       await this.idb.clearAll();
     } catch {
       // Ignore storage cleanup errors during sign-out.
-    }
-  }
-
-  async enableWebPush(): Promise<boolean> {
-    if (typeof window === 'undefined' || !('serviceWorker' in navigator) || !('PushManager' in window)) {
-      this.showToast(t('store.webPushUnsupported', 'Web Push is not supported in this browser.'));
-      return false;
-    }
-
-    const permission = await Notification.requestPermission();
-    if (permission !== 'granted') {
-      this.showToast(t('store.notifPermissionDenied', 'Notification permission was denied.'));
-      return false;
-    }
-
-    const registration =
-      this.swRegistration ??
-      (await navigator.serviceWorker.getRegistration('/app/')) ??
-      (await navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }));
-    this.swRegistration = registration;
-    const vapid = await this.api.getVapidPublicKey();
-    const subscription = await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(vapid.publicKey)
-    });
-
-    const json = subscription.toJSON();
-    if (!json.endpoint || !json.keys?.['p256dh'] || !json.keys?.['auth']) {
-      this.showToast(t('store.pushKeysFailed', 'Failed to extract browser push keys.'));
-      return false;
-    }
-
-    await this.api.registerDevice({
-      name: mapDeviceName(navigator.userAgent),
-      pushEndpoint: json.endpoint,
-      pushP256Dh: json.keys['p256dh'],
-      pushAuth: json.keys['auth']
-    });
-    this.showToast(t('store.pushEnabled', 'Browser push notifications enabled.'));
-    return true;
-  }
-
-  async sendTestLocalNotification(): Promise<void> {
-    if (typeof window === 'undefined' || !('Notification' in window)) {
-      this.showToast(t('store.notifUnsupported', 'Notifications are not supported in this browser.'));
-      return;
-    }
-    let permission = Notification.permission;
-    if (permission === 'default') {
-      permission = await Notification.requestPermission();
-    }
-    if (permission !== 'granted') {
-      this.showToast(t('store.notifPermissionDenied', 'Notification permission was denied.'));
-      return;
-    }
-    try {
-      const reg = this.swRegistration ?? (await navigator.serviceWorker?.getRegistration('/app/'));
-      if (reg && 'showNotification' in reg) {
-        await reg.showNotification(t('store.testNotifTitle', 'Kahla Test Notification'), {
-          body: t('store.testNotifBody', 'Push notifications are working on this device.'),
-          icon: '/app/icons/192x192.png',
-          badge: '/favicon.ico',
-          tag: 'kahla-test'
-        });
-      } else {
-        new Notification(t('store.testNotifTitle', 'Kahla Test Notification'), {
-          body: t('store.testNotifBody', 'Push notifications are working on this device.'),
-          icon: '/app/icons/192x192.png'
-        });
-      }
-      this.showToast(t('store.testNotifSent', 'Test notification sent.'));
-    } catch {
-      this.showToast(t('store.testNotifFailed', 'Unable to display test notification.'));
-    }
-  }
-
-  private registerServiceWorker(): void {
-    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
-      navigator.serviceWorker
-        .register('/app/sw.js', { scope: '/app/' })
-        .then((reg) => {
-          this.swRegistration = reg;
-        })
-        .catch(() => {
-          // Non-fatal in restricted or insecure contexts.
-        });
     }
   }
 
@@ -1034,11 +730,8 @@ export class KahlaStoreService {
 
   private async onSocketConnected(): Promise<void> {
     this.resetInFlightOutboxToPending();
-
-    // 1. Refresh thread list in background (dedupe against cold-boot fetch)
     void this.refreshThreads(false);
 
-    // 2. Re-subscribe active thread with exact pulledOffset (or tail jump for huge gaps)
     const activeId = this.activeThreadId();
     if (activeId !== null) {
       this.awaitingCatchUpThreadId = activeId;
@@ -1053,7 +746,6 @@ export class KahlaStoreService {
       }
     }
 
-    // 3. Flush queued outbox items for non-active threads immediately; active thread flushes right after 'subscribed' catch-up.
     const threadIds = new Set<number>();
     for (const item of this.allOutbox.values()) {
       if (item.status === 'pending' && this.persistedOutboxIds.has(item.id) && item.threadId !== activeId) {
@@ -1152,7 +844,6 @@ export class KahlaStoreService {
           if (syncedUpTo > 0) {
             await this.markThreadRead(frame.threadId, syncedUpTo);
           }
-          // Flush any offline/pending outbox commits for this thread AFTER catch-up reconciled half-open sends
           this.tryFlushOutboxForThread(frame.threadId);
         }
         break;
@@ -1160,7 +851,7 @@ export class KahlaStoreService {
 
       case 'messages': {
         if (frame.threadId == null || !frame.messages || frame.messages.length === 0) return;
-        this.clearTypingSenders(frame.threadId, new Set(frame.messages.map((m) => m.senderId)));
+        this.presence.clearTypingSenders(frame.threadId, new Set(frame.messages.map((m) => m.senderId)));
         const total = frame.totalCount ?? (frame.messages[frame.messages.length - 1].offset + 1);
         await this.ingestConfirmedMessages(frame.threadId, frame.messages, total);
         if (this.activeThreadId() === frame.threadId) {
@@ -1171,33 +862,19 @@ export class KahlaStoreService {
 
       case 'presence': {
         if (!frame.userId) return;
-        this.peerPresence.update((map) => ({
-          ...map,
-          [frame.userId!]: Boolean(frame.isOnline)
-        }));
+        this.presence.setOnline(frame.userId, Boolean(frame.isOnline));
         break;
       }
 
       case 'typing': {
         if (!frame.threadId || !frame.userId || frame.userId === this.session()?.id) return;
-        const expiresAt = Date.now() + 4500;
-        const entry: TypingIndicatorEntry = {
-          userId: frame.userId,
-          displayName: frame.displayName || t('common.someone', 'Someone'),
-          expiresAt
-        };
-        this.typingByThread.update((map) => {
-          const existing = map[frame.threadId!] ?? [];
-          const filtered = existing.filter((e) => e.userId !== entry.userId);
-          return { ...map, [frame.threadId!]: [...filtered, entry] };
-        });
-        this.scheduleTypingExpiry();
+        this.presence.recordIncomingTyping(frame.threadId, frame.userId, frame.displayName);
         break;
       }
 
       case 'thread_updated': {
         if (frame.threadId == null) return;
-        const existing = this.threads().find((t) => t.id === frame.threadId);
+        const existing = this.threads().find((th) => th.id === frame.threadId);
         if (!existing) {
           await this.refreshThreads();
           return;
@@ -1208,13 +885,13 @@ export class KahlaStoreService {
         if (!isViewing && frame.atMe) {
           this.atMeThreads.update((map) => ({ ...map, [frame.threadId!]: true }));
         }
-        this.patchThreadSummary(frame.threadId, (t) => ({
-          ...t,
+        this.patchThreadSummary(frame.threadId, (th) => ({
+          ...th,
           totalMessageCount: newTotal,
           unreadCount: unread,
-          lastMessagePreview: frame.lastMessagePreview ?? t.lastMessagePreview,
-          lastMessageTime: frame.lastMessageTime ?? t.lastMessageTime,
-          lastMessageSenderId: frame.senderId ?? t.lastMessageSenderId
+          lastMessagePreview: frame.lastMessagePreview ?? th.lastMessagePreview,
+          lastMessageTime: frame.lastMessageTime ?? th.lastMessageTime,
+          lastMessageSenderId: frame.senderId ?? th.lastMessageSenderId
         }));
         this.syncDocumentBadge();
         break;
@@ -1222,10 +899,10 @@ export class KahlaStoreService {
 
       case 'read_updated': {
         if (frame.threadId == null) return;
-        this.patchThreadSummary(frame.threadId, (t) => ({
-          ...t,
-          readMessageIndex: frame.readMessageIndex ?? t.readMessageIndex,
-          totalMessageCount: frame.totalCount ?? t.totalMessageCount,
+        this.patchThreadSummary(frame.threadId, (th) => ({
+          ...th,
+          readMessageIndex: frame.readMessageIndex ?? th.readMessageIndex,
+          totalMessageCount: frame.totalCount ?? th.totalMessageCount,
           unreadCount: frame.unreadCount ?? 0
         }));
         this.syncDocumentBadge();
@@ -1240,7 +917,6 @@ export class KahlaStoreService {
           if (this.awaitingCatchUpThreadId === frame.threadId) {
             this.awaitingCatchUpThreadId = null;
           }
-          // Mark any currently 'sending' outbox items for this thread as failed so the user can retry or discard
           for (const item of this.allOutbox.values()) {
             if (item.threadId === frame.threadId && item.status === 'sending') {
               const failed: OutboxCommit = {
@@ -1270,10 +946,8 @@ export class KahlaStoreService {
     totalCount: number,
     replaceActiveWindow = false
   ): Promise<void> {
-    // Single-transaction IndexedDB batch write
     await this.idb.putMessagesBatch(commits);
 
-    // Reconcile confirmed local outbox commits by matching client commit.id (Double Pointer Case A)
     const confirmedOutboxIds: string[] = [];
     for (const c of commits) {
       if (this.allOutbox.has(c.id)) {
@@ -1310,7 +984,7 @@ export class KahlaStoreService {
       }
       this.activeMessages.set(merged);
       this.syncActiveOutboxSignal(threadId);
-      void this.signMediaInCommits(threadId, commits);
+      void this.mediaCache.signMediaInCommits(threadId, commits);
     }
 
     if (totalCount > KahlaStoreService.MAX_IDB_MESSAGES_PER_THREAD + 500) {
@@ -1324,26 +998,15 @@ export class KahlaStoreService {
 
     const last = commits[commits.length - 1];
     const isViewing = this.activeThreadId() === threadId;
-    this.patchThreadSummary(threadId, (t) => ({
-      ...t,
-      totalMessageCount: Math.max(t.totalMessageCount, totalCount),
-      readMessageIndex: isViewing ? Math.max(t.readMessageIndex, totalCount) : t.readMessageIndex,
-      unreadCount: isViewing ? 0 : Math.max(0, Math.max(t.totalMessageCount, totalCount) - t.readMessageIndex),
+    this.patchThreadSummary(threadId, (th) => ({
+      ...th,
+      totalMessageCount: Math.max(th.totalMessageCount, totalCount),
+      readMessageIndex: isViewing ? Math.max(th.readMessageIndex, totalCount) : th.readMessageIndex,
+      unreadCount: isViewing ? 0 : Math.max(0, Math.max(th.totalMessageCount, totalCount) - th.readMessageIndex),
       lastMessagePreview: last.preview,
       lastMessageTime: last.sendTime,
       lastMessageSenderId: last.senderId
     }));
-  }
-
-  private async signMediaInCommits(threadId: number, commits: ChatMessageCommit[]): Promise<void> {
-    const paths: string[] = [];
-    for (const c of commits) {
-      const env = decodeMessageEnvelope(c.content, c.preview);
-      paths.push(...extractVaultPaths(env));
-    }
-    if (paths.length > 0) {
-      await this.ensureSignedUrls(threadId, paths);
-    }
   }
 
   private syncActiveOutboxSignal(threadId: number): void {
@@ -1367,18 +1030,18 @@ export class KahlaStoreService {
     senderId: string | null,
     unreadDelta: number
   ): void {
-    this.patchThreadSummary(threadId, (t) => ({
-      ...t,
+    this.patchThreadSummary(threadId, (th) => ({
+      ...th,
       lastMessagePreview: preview,
       lastMessageTime: time,
-      lastMessageSenderId: senderId ?? t.lastMessageSenderId,
-      unreadCount: Math.max(0, t.unreadCount + unreadDelta)
+      lastMessageSenderId: senderId ?? th.lastMessageSenderId,
+      unreadCount: Math.max(0, th.unreadCount + unreadDelta)
     }));
   }
 
   private patchThreadSummary(threadId: number, updater: (t: ThreadSummary) => ThreadSummary): void {
     const current = this.threads();
-    const idx = current.findIndex((t) => t.id === threadId);
+    const idx = current.findIndex((th) => th.id === threadId);
     if (idx < 0) return;
     const next = [...current];
     const updated = updater(next[idx]);
