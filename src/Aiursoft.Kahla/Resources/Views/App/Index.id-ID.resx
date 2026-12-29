@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>({0} kedaluwarsa dihapus)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Segmen pesan tidak didukung]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} sedang mengetik...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} sedang mengetik...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} cocok</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} kecocokan</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} anggota</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} anggota</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} membatasi pesan langsung dari non-kontak. Bagikan tautan yang disalin secara langsung.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} membatasi pesan langsung dari non-kontak. Bagikan tautan pribadi ini secara langsung:</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} terkirim{1} — gerbang push melebihi batas waktu atau tidak dapat dijangkau dari server.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>Tentang</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>Tentang Kahla</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>Warna aksen</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>Akun &amp; Profil</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>Akun &amp; Keamanan</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>Chat aktif</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>Tambah Kontak</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>Tambah Baru</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>Tambahkan rekan tim untuk mengirim pesan kapan saja.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>Dasbor Admin</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>Panel Admin</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>Pengaturan Lanjutan</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>Izinkan siapa pun untuk mengirim pesan langsung kepada saya</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>Izinkan grup ditemukan di pencarian</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>Izinkan daftar anggota</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>Izinkan anggota untuk mengirim</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Izinkan anggota untuk mengirim pesan</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>Izinkan anggota untuk melihat daftar anggota</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Izinkan pencarian berdasarkan nama</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>Siapa pun dapat bergabung tanpa undangan</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>Lampirkan gambar, video, atau file</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>Lampirkan media</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Lampiran</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>Audio tidak tersedia saat offline</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Autentikasi</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>Avatar diperbarui.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>Kembali ke Obrolan</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>Kembali ke Kontak</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>Kembali ke percakapan</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>Bio — ceritakan sedikit tentang dirimu...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>Blokir Pengguna</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Diblokir</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>Pengguna Diblokir</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>Pengguna Diblokir ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>Notifikasi push browser diaktifkan.</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Kartu</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>Ubah Avatar</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>Ubah Ikon</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>Memeriksa detail grup dan ketersediaan.</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>Memeriksa...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>Pilih Percakapan</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>Hapus filter</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Hapus pencarian</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>Tutup tentang</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>Tutup percakapan</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>Tutup info percakapan</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>Tutup dialog undangan</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>Tutup pencarian</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>Tutup pengaturan</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>Tutup tampilan berbagi</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>Tutup pengaturan tema</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>Grup Bersama ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>Konfirmasi Pembubaran</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Kontak</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>Kontak ditambahkan.</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>Kontak dihapus.</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Kontak</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>Aksi cepat kontak</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>Bagian Kontak</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>Info Percakapan</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>Bagian info percakapan</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>Menu percakapan</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Disalin</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>Disalin ke papan klip</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>Salin Tautan Undangan</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>Salin Tautan</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>Salin pesan</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Buat grup atau temukan rekan tim di Kontak.</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>Buat Grup</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>Buat Grup Baru</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>Membuat...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>Pesan lintas platform, offline-first yang didukung oleh Aiursoft ArrayDb, AiurObserver WebSockets, dan IndexedDB browser.</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>Turunkan Jabatan</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>Jelaskan masalahnya...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>Perangkat dihapus.</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>Pesan Langsung</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Buang</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>Temukan grup publik</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>Bagian Temukan</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>Bubarkan Grup</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Unduh</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>Seret file untuk dikirim di {0}</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>mis. Tim Teknik</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>Pemilih emoji</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>Aktifkan notifikasi email</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Kedaluwarsa</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>Kedaluwarsa · Dihapus setelah masa retensi</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>Kedaluwarsa dalam {0} hari</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>Kedaluwarsa dalam {0}j</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>Segera kedaluwarsa</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>Gagal membuat grup. Pembuatan grup mungkin dinonaktifkan oleh kebijakan server.</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>Gagal mengirim</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>Gagal membubarkan grup.</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>Gagal mengekstrak kunci push browser.</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>Gagal meneruskan pesan. Anda mungkin tidak memiliki izin di percakapan target.</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>Gagal keluar dari grup.</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>Gagal menghapus perangkat.</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>Gagal menghapus anggota.</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>Gagal mengatur ulang ikon grup.</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>Gagal menyimpan pengaturan grup.</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>Gagal mengirim</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>Gagal membagikan kartu kontak.</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>Gagal membagikan pesan.</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>Gagal memperbarui ikon grup.</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>Gagal memperbarui status bisu.</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>Gagal memperbarui status pin.</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>Gagal memperbarui peran.</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>Gagal mengunggah lampiran.</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>Gagal mengunggah avatar.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>Berkas &amp; Suara ({0})</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>Filter kontak &amp; grup...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>Filter kontak dan grup</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>Filter percakapan...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>Temukan Kontak</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>Cari Orang &amp; Grup</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>Cari orang di Kahla</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>Teruskan</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>Teruskan pesan</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>Diteruskan ke {0}.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Umum</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Grup dibubarkan.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Ikon grup diatur ulang ke grid anggota.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Ikon grup diperbarui.</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>Undangan Grup</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>Nama Grup</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>Pengaturan Grup</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>Pengaturan grup diperbarui.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Gambar</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>Lampiran gambar ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>Gambar, video, audio, dan dokumen didukung</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>Di grup</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>Undangan Kedaluwarsa</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>Undangan terkirim</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>Undangan dikirim ke {0}.</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Undangan Tidak Tersedia</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>Undang</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>Undang {0} ke Grup</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>Tautan undangan disalin.</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>Khusus undangan</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>Undang Orang</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>Undang ke {0}</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Undang ke Grup</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>Diundang</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>Diundang oleh {0}</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>Mengundang...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Gabung</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>Gabung Grup dengan Undangan</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>Gabung dengan Undangan</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Gabung Grup</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Bergabung</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>Bergabung {0}</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>Bergabung dengan {0}.</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>Sedang bergabung...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>Lompat ke terbaru</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Kontak Kahla</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Logo Kahla</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Navigasi dan percakapan Kahla</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla Notifikasi Uji</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>Keluarkan</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>TERAKHIR DIBACA</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>Keluar dari Grup</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Terang</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>Tautan Siap</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Tautan</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>Tampilkan saya di hasil pencarian</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>Muat pesan sebelumnya</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>Memuat undangan...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>Memuat profil...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>Memuat detail thread...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Memuat...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>Kelola Akun &amp; Kata Sandi</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>Kontak yang Cocok</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>Saya</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>Media &amp; Berkas</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>Daftar anggota disembunyikan oleh pengaturan grup.</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>Anggota dihapus.</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>Peran anggota diperbarui.</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>Anggota ({0})</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>Anggota dapat mengundang orang lain</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>Sebut @{0}</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>Sebut anggota</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>Menyebut Anda</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Pesan</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Pesan #{0} belum dimuat — klik &quot;Muat pesan sebelumnya&quot;.</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>Kirim pesan ke kontak</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>Pesan untuk Dibagikan</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>Pesan disimpan secara lokal di IndexedDB dan disinkronkan secara real time melalui WebSockets ArrayDb.</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>Izin mikrofon ditolak.</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>WebSocket Multiplexed ({0})</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>Bisukan percakapan</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Dibisukan</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>Grup Baru</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>Tidak ada grup tersedia untuk mengundang {0}.</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>Tidak ada pengguna yang diblokir</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>Belum ada grup bersama.</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>Belum ada kontak</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>Tidak ada percakapan yang cocok dengan filter Anda.</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>Belum ada percakapan</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>Belum ada file atau pesan suara yang dimuat.</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>Belum ada grup</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>Tidak ada pesan cache yang cocok.</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>Tidak ada kontak yang cocok</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>Tidak ada grup yang cocok</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>Tidak ada grup publik yang cocok</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>Tidak ada pengguna yang cocok</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>Tidak ada pengguna yang cocok ditemukan. Coba nama atau nama pengguna yang berbeda.</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>Belum ada pesan. Mulai ngobrol!</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>Belum ada foto atau video yang dimuat.</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>Belum</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Notifikasi</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>Izin notifikasi ditolak.</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>Notifikasi tidak didukung di browser ini.</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Luring</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Luring — pesan akan antre secara lokal</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>Penyimpanan Luring</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Daring</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Buka</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>Grup Terbuka</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>Buka Aslinya</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>Buka portal ERP untuk mengelola pengguna, peran, pekerjaan, dan konfigurasi server</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Pemilik</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>Tempelkan tautan atau kode undangan yang dibagikan oleh anggota grup untuk melihat pratinjau grup sebelum bergabung.</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>Tempelkan tautan atau kode undangan...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Orang di Kahla</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>Foto &amp; Video ({0})</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>Pilih kontak atau cari berdasarkan nama untuk mengirim undangan.</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Sematkan percakapan</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>Sematkan Kahla ke beranda</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Dipatok</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>Preferensi disimpan.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Pratinjau</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>Warna utama</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>Navigasi utama</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privasi</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>Grup privat memerlukan kode undangan dari anggota.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>Grup Publik</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>Pengaturan notifikasi push</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>Notifikasi push berfungsi pada perangkat ini.</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>Push terkirim: {0}/{1} berhasil{2}.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>Dalam Antrean</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>Transport Realtime</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>Menghubungkan ulang...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>Rekam pesan suara</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>Merekam {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>Daftarkan browser ini menggunakan kunci VAPID tanpa konfigurasi</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>Hapus Kontak</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Balas</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>Balas pesan</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>Membalas {0} #{1}:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>Laporkan {0}</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>Laporan telah dikirim.</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>Laporkan Pengguna</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>Reset ke Grid</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>Simpan Preferensi</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>Simpan Pengaturan</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>Disimpan secara offline · akan dikirim saat online</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Menyimpan...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>Gulir ke pesan terbaru</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Cari</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>Cari berdasarkan nama tampilan atau nama pengguna untuk mengundang seseorang.</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>Cari pesan yang di-cache...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>Cari kontak atau temukan siapa saja...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>Cari percakapan...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>Cari percakapan</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>Pencarian gagal.</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>Cari pesan</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>Cari orang berdasarkan nama atau nama pengguna...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>Cari grup publik berdasarkan nama...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>Cari obrolan grup yang dapat dicari dan bergabung dengan satu klik.</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>Cari percakapan target...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>Cari...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>Mencari semua orang di Kahla...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>Mencari...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Kirim</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>Kirim undangan atau tautan grup</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>Pengiriman gagal</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>Kirim notifikasi uji</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Kirim Suara</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>Mengirim notifikasi uji...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>Mengirim ke {0} perangkat terdaftar...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Mengirim...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Terkirim</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>Administrasi Server</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>Permintaan push uji server gagal.</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>Sesi &amp; Runtime</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>Bagikan {0}</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>Bagikan Kontak</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>Bagikan Kartu Kontak</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>Bagikan ke Kahla</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>{0} dibagikan ke {1}.</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>Dibagikan ke {0}.</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>Tampilkan status online saya</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Masuk sebagai</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>Menandatangani...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>Seseorang</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>Kode Sumber di GitHub</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>Mulai ngobrol sekarang!</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>Mulai berbicara dengan {0}</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>Kirim Laporan</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>Berlangganan...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>Ketuk di bawah untuk bergabung ke grup ini</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>Notifikasi uji terkirim.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>di sana</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>Undangan ini tidak valid, kedaluwarsa, atau dikeluarkan untuk akun lain.</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>Undangan ini tidak lagi valid atau telah kedaluwarsa.</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>Undangan ini mungkin telah kedaluwarsa, dibatalkan, atau dibuat untuk akun yang berbeda.</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>Pengguna ini menonaktifkan undangan langsung dari non-kontak.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Hari Ini</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>Coba kata kunci lain atau periksa Grup Publik.</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>Coba cari di direktori global.</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>Ketik nama tampilan atau nama pengguna untuk memulai pencarian.</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>Gagal menambahkan kontak.</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>Gagal memblokir pengguna.</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>Tidak dapat menyalin tautan undangan.</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>Tidak dapat menyalin teks</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>Tidak dapat menampilkan notifikasi pengujian.</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>Tidak dapat mengundang {0} saat ini.</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>Gagal bergabung ke grup.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>Tidak dapat memuat pesan sebelumnya saat offline.</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>Tidak dapat memuat detail thread saat offline.</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>Gagal menghapus kontak.</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>Tidak dapat menyimpan preferensi saat ini.</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>Tidak dapat memulai pesan langsung (pengguna mungkin menonaktifkan undangan langsung atau memblokir Anda).</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>Tidak dapat memulai pesan langsung dengan pengguna ini.</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>Tidak dapat memulai pesan langsung.</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>Gagal mengirim laporan.</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>Gagal membuka blokir pengguna.</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>Buka Blokir</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>Buka Blokir Pengguna</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>Nyalakan kembali percakapan</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>Lepas pin percakapan</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>Mengunggah...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>Gunakan Enter untuk mengirim pesan</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>Pengguna diblokir.</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>Pengguna tidak ditemukan atau tidak tersedia.</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>Pengguna telah dibatalkan blokirnya.</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Pengguna</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>Pengguna yang Anda blokir tidak dapat mengirim pesan langsung kepada Anda atau muncul di pencarian.</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>Video tidak tersedia offline ({0})</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>Lihat Profil</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Suara</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>Pesan suara</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>Perekaman suara tidak didukung di peramban ini.</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>Web Push tidak didukung di peramban ini.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Selamat datang</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>Selamat datang kembali, {0}.</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>Tulis pesan...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>Tulis atau edit konten untuk dibagikan...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>Kemarin</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Anda</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>Anda sedang offline; preferensi akan disinkronkan setelah terhubung.</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>Anda sedang offline; sambungkan kembali untuk mengubah bahasa.</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>Anda masih dapat menyisipkan pemisah baris dengan Shift+Enter jika Anda mengaktifkannya.</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>Anda tidak dapat mengirim pesan langsung ke pengguna ini.</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>Anda telah memblokir pengguna ini. Batalkan blokir untuk mengirim pesan atau menambahkan sebagai kontak.</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>Anda telah keluar dari grup.</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>Kontak Anda</value>
+  </data>
+
+</root>

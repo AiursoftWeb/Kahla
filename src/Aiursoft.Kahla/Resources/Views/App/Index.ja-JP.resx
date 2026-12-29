@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>({0} 個の期限切れが削除されました)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[サポートされていないメッセージセグメント]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} さんが入力中...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} が入力中...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0}件の一致</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0}件の一致</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0}人のメンバー</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} 人のメンバー</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} は、非連絡先からのダイレクトメッセージを制限しています。コピーしたリンクを直接共有してください。</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} は、非連絡先からのダイレクトメッセージを制限しています。この個人リンクを直接共有してください：</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} 配信済み{1} — プッシュゲートウェイがタイムアウトまたはサーバーから到達不能です。</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>Kahla について</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>アクセントカラー</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>アカウントとプロフィール</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>アカウントとセキュリティ</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>アクティブなチャット</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>連絡先を追加</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>新規追加</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>チームメイトを追加して、いつでもメッセージを送りましょう。</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>管理者</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>管理ダッシュボード</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>管理パネル</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>詳細設定</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>誰でも直接メッセージを送れるようにする</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>検索からグループを見つけられるようにする</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>メンバー一覧の表示を許可</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>メンバーからの送信を許可</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>メンバーがメッセージを送信できるようにする</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>メンバーがメンバーリストを表示できるようにする</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>名前での検索を許可</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>招待なしで誰でも参加できます</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>画像、動画、またはファイルを添付</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>メディアを添付</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>添付ファイル</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>オフラインでは音声を利用できません</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>認証</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>アバターが更新されました。</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>チャットに戻る</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>連絡先に戻る</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>会話一覧に戻る</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>自己紹介 — 自己紹介を少し書いてください...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>ユーザーをブロック</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>ブロック済み</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>ブロックされたユーザー</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>ブロックされたユーザー ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>ブラウザのプッシュ通知が有効になりました。</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>カメラ</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>カード</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>アバターを変更</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>アイコンを変更</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>グループの詳細と利用可能を確認しています。</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>確認中...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>会話を選択</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>検索をクリア</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>詳細を閉じる</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>会話を閉じる</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>会話情報を閉じる</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>招待ダイアログを閉じる</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>検索を閉じる</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>設定を閉じる</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>共有ビューを閉じる</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>テーマ設定を閉じる</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>共通グループ ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>解散を確認</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>連絡先</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>連絡先を追加しました。</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>連絡先を削除しました。</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>連絡先</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>連絡先のクイックアクション</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>連絡先セクション</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>会話情報</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>会話情報のセクション</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>会話メニュー</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>コピーしました</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>クリップボードにコピーしました</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>招待リンクをコピー</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>リンクをコピー</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>メッセージをコピー</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>グループを作成するか、連絡先からチームメイトを見つけましょう。</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>グループを作成</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>新しいグループを作成</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>作成中...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>Aiursoft ArrayDb、AiurObserver WebSockets、およびブラウザの IndexedDB により駆動される、オフラインファーストのクロスプラットフォームメッセージング。</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>降格</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>問題の内容を入力してください...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>デバイスを削除しました。</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>ダイレクトメッセージ</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>破棄</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>パブリックグループを発見</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>発見セクション</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>グループを解散する</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>ダウンロード</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>{0}にファイルをドロップして送信</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>例：エンジニアリングチーム</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>絵文字</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>絵文字ピッカー</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>メール通知を有効にする</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>期限切れ</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>期限切れ · 保持期間の満了後に削除されました</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>{0}日後に期限切れ</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>{0}時間後に有効期限が切れます</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>まもなく期限切れ</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>グループの作成に失敗しました。サーバーポリシーにより、グループの作成が無効にされている可能性があります。</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>配信に失敗しました</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>グループを解散できませんでした。</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>ブラウザのプッシュキーの抽出に失敗しました。</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>メッセージの転送に失敗しました。対象の会話に権限がない可能性があります。</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>グループから退出不できました。</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>デバイスの削除に失敗しました。</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>メンバーの削除に失敗しました。</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>グループアイコンのリセットに失敗しました。</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>グループ設定の保存に失敗しました。</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>送信に失敗しました</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>連絡先カードの共有に失敗しました。</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>メッセージの共有に失敗しました。</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>グループアイコンの更新に失敗しました。</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>ミュート状態の更新に失敗しました。</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>ピン留め状態の更新に失敗しました。</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>ロールの更新に失敗しました。</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>添付ファイルのアップロードに失敗しました。</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>アバターをアップロードできませんでした。</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>ファイルとボイス（{0}）</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>連絡先とグループをフィルタリング...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>連絡先とグループを絞り込む</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>会話を絞り込む...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>連絡先を検索</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>人・グループを検索</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>Kahlaで人を探す</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>転送</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>メッセージを転送</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>{0} に転送しました。</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>グループが解散しました。</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>グループのアイコンをメンバーグリッドにリセットしました。</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>グループアイコンを更新しました。</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>グループ招待</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>グループ名</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>グループ設定</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>グループ設定が更新されました。</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>グループ</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>画像添付ファイル ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>画像、動画、音声、ドキュメントに対応</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>グループ内</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>情報</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>招待の有効期限が切れました</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>招待を送信しました</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>招待を{0}に送信しました。</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>招待が無効です</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>招待</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>{0}をグループに招待</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>招待リンクをコピーしました。</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>招待のみ</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>人を招待する</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>{0}に招待</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>グループに招待</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>招待済み</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>{0} による招待</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>招待中...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>参加</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>招待でグループに参加</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>招待で参加</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>グループに参加</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>参加済み</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>{0}に参加</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>{0}に参加しました。</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>参加中...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>最新へジャンプ</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Kahla コンタクト</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Kahla ロゴ</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Kahlaのナビゲーションと会話</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla テスト通知</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>キック</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>最終確認</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>グループを離れる</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>リンク準備完了</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>リンク</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>検索結果に表示する</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>以前のメッセージを読み込む</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>招待を読み込み中...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>プロフィールを読み込み中...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>スレッドの詳細を読み込んでいます...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>読み込み中...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>ローカル</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>アカウントとパスワードの管理</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>一致する連絡先</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>自分</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>メディアとファイル</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>メンバーリストはグループ設定により非表示になっています。</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>メンバーが削除されました。</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>メンバーの役割を更新しました。</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>メンバー（{0}）</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>メンバーが他の人を招待できます</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>@{0} をメンション</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>メンバーをメンション</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>メンション</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>メッセージ #{0} はまだ読み込まれていません。「以前のメッセージを読み込む」をクリックしてください。</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>連絡先へメッセージを送信</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>共有するメッセージ</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>メッセージは IndexedDB にローカルでキャッシュされ、ArrayDb WebSockets を通じてリアルタイムで同期されます。</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>マイクへのアクセスが拒否されました。</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>多重化WebSocket（{0}）</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>会話をミュート</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>ミュート</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>新しいグループ</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>{0}を招待できる利用可能なグループがありません。</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>ブロックされたユーザーはありません</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>共通グループはまだありません。</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>まだ連絡先がありません</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>フィルターに一致する会話がありません。</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>まだ会話はありません</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>ファイルやボイスメッセージはまだ読み込まれていません。</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>まだグループはありません</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>一致するキャッシュされたメッセージはありません。</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>該当する連絡先がありません</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>該当するグループがありません</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>一致する公開グループがありません</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>該当するユーザーが見つかりません</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>該当するユーザーが見つかりません。別の名前またはユーザー名をお試しください。</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>まだメッセージはありません。さっそく話しかけてみましょう！</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>写真や動画はまだ読み込まれていません。</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>今すぐではない</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>通知の許可が拒否されました。</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>このブラウザでは通知がサポートされていません。</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>オフライン</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>オフライン — メッセージはローカルにキューされます</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>オフラインストレージ</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>オンライン</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>オープングループ</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>元を表示</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>ERPポータルを開いて、ユーザー、ロール、ジョブ、サーバー設定を管理します</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>オーナー</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>グループメンバーから共有された招待リンクまたはコードを貼り付けて、参加前にグループをプレビューできます。</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>招待リンクまたはコードを貼り付けてください...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Kahlaのユーザー</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>写真と動画（{0}）</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>連絡先を選択するか、名前を検索して招待を送信してください。</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>会話をピン留め</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>Kahlaをホームにピン留め</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>ピン留め</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>設定が保存されました。</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>メインカラー</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>メインナビゲーション</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>プライバシー</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>プライベートグループには、メンバーからの招待コードが必要です。</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>プロフィール</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>公開グループ</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>プッシュ通知設定</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>プッシュ通知はこのデバイスで正常に動作しています。</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>プッシュ送信済み：{0}/{1} 配信済み{2}。</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>キュー済み</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>リアルタイムトランスポート</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>再接続中...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>ボイスメッセージを録音</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>録画中 {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>ゼロ設定VAPIDキーを使用してこのブラウザを登録します</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>連絡先を削除</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>返信</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>メッセージに返信</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>{0} #{1} に返信中:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>{0}を報告</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>報告が送信されました。</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>ユーザーを報告する</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>グリッドにリセット</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>設定を保存</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>設定を保存</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>オフラインで保存済み · オンライン時に送信されます</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>保存中...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>最新メッセージにスクロール</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>表示名またはユーザー名で検索して、人を招待してください。</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>キャッシュされたメッセージを検索...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>連絡先を検索またはユーザーを探す...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>会話を検索...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>会話を検索</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>検索に失敗しました。</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>メッセージを検索</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>名前またはユーザー名で人を探す...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>グループ名で公開グループを検索...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>検索可能なグループチャットを検索して、ワンクリックで参加できます。</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>対象の会話を検索...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>検索...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>Kahlaの全ユーザーを検索中...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>検索中...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>グループ招待またはリンクを送信</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>送信に失敗しました</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>テスト通知を送信</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>ボイスを送信</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>テスト通知を送信中...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>登録済みデバイス{0}台に送信しています...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>送信中...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>送信済み</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>サーバー管理</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>サーバーからのテストプッシュリクエストに失敗しました。</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>セッションとランタイム</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>{0}を共有</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>連絡先を共有</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>連絡先カードを共有</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>Kahlaに共有</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>{0}を{1}に共有しました。</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>{0}に共有しました。</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>オンラインステータスを表示</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>ログイン中:</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>署名中...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>誰か</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>GitHub上のソースコード</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>さっそくチャットを始めましょう！</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>{0} とチャットを開始</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>報告を送信</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>登録中...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>タップしてこのグループに参加</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>テスト通知を送信しました。</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>そちら</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>この招待は無効、期限切れ、または別のアカウント用に発行されたものです。</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>この招待はもう有効ではありません。</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>この招待は期限切れ、取り消し、または別のアカウント向けに作成された可能性があります。</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>このユーザーは、非連絡先からの直接招待を無効にしています。</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>別のキーワードを試すか、公開グループを確認してください。</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>グローバルディレクトリを検索してみてください。</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>表示名またはユーザー名を入力して検索を開始します。</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>連絡先を追加できませんでした。</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>ユーザーをブロックできませんでした。</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>招待リンクをコピーできませんでした。</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>テキストをコピーできません</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>テスト通知を表示できません。</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>現在、{0} を招待できません。</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>グループへの参加に失敗しました。</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>オフラインのため、以前のメッセージを読み込めません。</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>オフラインのためスレッドの詳細を読み込めませんでした。</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>連絡先を削除できませんでした。</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>現在、設定を保存できません。</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>ダイレクトメッセージを開始できません（ユーザーがダイレクト招待を無効化しているか、あなたをブロックしている可能性があります）。</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>このユーザーとのダイレクトメッセージを開始できません。</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>ダイレクトメッセージを開始できません。</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>レポートの送信に失敗しました。</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>ユーザーのブロックを解除できません。</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>ブロック解除</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>ユーザーのブロックを解除</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>ミュートを解除</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>会話のピン留めを解除</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>アップロード中...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>Enterキーでメッセージを送信</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>ユーザーをブロックしました。</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>ユーザーが見つからないか、利用できません。</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>ユーザーのブロックを解除しました。</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>ブロックしたユーザーは、あなたに直接メッセージを送ったり、検索結果に表示されたりすることはできません。</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>動画</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>オフラインでは動画を利用できません（{0}）</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>プロフィールを見る</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>ボイス</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>ボイスメッセージ</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>このブラウザでは音声録音に対応していません。</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>このブラウザではWeb Pushに対応していません。</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>ようこそ</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>おかえりなさい、{0}。</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>メッセージを入力...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>共有する内容を入力または編集してください...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>昨日</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>あなた</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>オフライン中です。接続が確立されると、設定が同期されます。</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>オフライン中です。言語を変更するには再接続してください。</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>有効にすると、Shift+Enter で改行を挿入できます。</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>このユーザーにはダイレクトメッセージを送信できません。</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>このユーザーをブロックしています。メッセージを送信するか、連絡先に追加するにはブロックを解除してください。</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>グループを退出しました。</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>マイ連絡先</value>
+  </data>
+
+</root>

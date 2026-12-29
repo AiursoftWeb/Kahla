@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>({0} udløbte fjernet)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Understøttet beskedsegment]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} skriver...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} skriver...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} match</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} matcher</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} medlem</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} medlemmer</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} begrænser direkte beskeder fra ikke-kontakter. Del den kopierede link direkte.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} begrænser direkte beskeder fra ikke-kontakter. Del dette personlige link direkte:</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} leveret{1} — push-gatewayen timed out eller er utilgængelig fra serveren.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>Om</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>Om Kahla</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>Accentfarve</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>Konto &amp; profil</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>Konto og sikkerhed</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>Aktiv chat</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>Tilføj kontakt</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>Tilføj ny</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>Tilføj holdkammerater, så du kan sende dem beskeder når som helst.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>Admin-dashboard</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>Adminpanel</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>Avancerede indstillinger</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>Tillad alle at sende mig direkte beskeder</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>Tillad at finde gruppen i søgning</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>Tillad visning af medlemmer</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>Tillad medlemmer at sende</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Tillad medlemmer at sende beskeder</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>Tillad medlemmer at se medlemslisten</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Tillad søgning efter navn</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>Alle kan deltage uden en invitation</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>Vælg billede, video eller fil</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>Vedhæft medie</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Vedhæftning</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>Lyd ikke tilgængelig offline</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Autentificering</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>Avatar opdateret.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Tilbage</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>Tilbage til chattede</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>Tilbage til kontakter</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>Tilbage til samtaler</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>Bio — fortæl andre lidt om dig selv...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>Bloker bruger</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Blokeret</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>Blokerede brugere</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>Blokerede brugere ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>Browser push-notifikationer aktiveret.</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Kort</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>Skift avatar</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>Skift ikon</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>Tjekker gruppedetaljer og tilgængelighed.</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>Tjekker...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>Vælg en samtale</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>Ryd filter</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Ryd søgning</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>Luk om</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>Luk samtale</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>Luk samtaleinfo</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>Luk invitationsdialog</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>Luk søgning</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>Luk indstillinger</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>Luk deling</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>Luk temaindstillinger</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>Fælles grupper ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>Bekræft opløsning</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Kontakt</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>Kontakt tilføjet.</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>Kontakt fjernet.</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Kontakter</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>Kontakt hurtige handlinger</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>Kontaktsektioner</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>Samtaleinfo</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>Sektioner med samtaleinformation</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>Samtalemenu</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopieret</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>Kopieret til udklipsholderen</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiér</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>Kopiér invitationslink</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>Kopiér link</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>Kopiér besked</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Opret en gruppe eller find holdkammerater i Kontakter.</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>Opret gruppe</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>Opret ny gruppe</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>Opretter...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>Krydsplatforms-, offline-først-baseret messaging drevet af Aiursoft ArrayDb, AiurObserver WebSockets og browserens IndexedDB.</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Mørk</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>Nedsæt</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>Beskriv problemet...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>Enhed fjernet.</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>Direktemelding</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Kassér</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>Opdag offentlige grupper</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>Opdagelsesafsnit</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>Opløs gruppe</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>Slip filer her for at sende dem i {0}</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>f.eks. Ingeniørteam</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>Emojivælger</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>Aktivér e-postnotifikationer</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Udløbet</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>Udløbet · Fjernet efter opbevaringsperioden</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>Udløber om {0} d</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>Udløber om {0} t</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>Udløber snart</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>Kunne ikke oprette gruppe. Gruppedannelse kan være deaktiveret af serverpolitikken.</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>Kunne ikke levere</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>Kunne ikke opløse gruppen.</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>Kunne ikke udvinde browserens push-nøgler.</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>Kunne ikke videresende beskeden. Du har muligvis ikke tilladelse i den målrettede samtale.</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>Kunne ikke forlade gruppen.</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>Kunne ikke fjerne enheden.</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>Kunne ikke fjerne medlem.</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>Kunne ikke nulstille gruppeikonet.</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>Kunne ikke gemme gruppeindstillinger.</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>Kunne ikke sende</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>Kunne ikke dele kontaktkort.</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>Kunne ikke dele besked.</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>Kunne ikke opdatere gruppeikonet.</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>Kunne ikke opdatere lydløs status.</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>Kunne ikke opdatere fastgørelsesstatus.</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>Kunne ikke opdatere rolle.</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>Kunne ikke uploade vedhæftet fil.</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>Kunne ikke uploade avatar.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Fil</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>Filer &amp; Stemme ({0})</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>Filtrér kontakter og grupper...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>Filtrér kontakter og grupper</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>Filtrér samtaler...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>Find kontakter</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>Find personer og grupper</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>Find folk på Kahla</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>Videresend</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>Videresend besked</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>Viderestillet til {0}.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Generelt</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Gruppe opløst.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Gruppeikon nulstillet til medlemsraster.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Gruppeikon opdateret.</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>Gruppeinvitation</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>Gruppenavn</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>Gruppeindstillinger</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>Gruppeindstillinger opdateret.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Grupper</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Billede</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>Billedvedhæftning ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>Billeder, videoer, lyd og dokumenter understøttes</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>I gruppen</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>Invitationen er udløbet</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>Invitation sendt</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>Invitation sendt til {0}.</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Invitation utilgængelig</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>Indbyd</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>Inviter {0} til en gruppe</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>Invitationslink kopieret.</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>Kun via invitation</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>Indbyd personer</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>Inviter til {0}</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Inviter til gruppe</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>Inviteret</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>Inviteret af {0}</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>Inviterer...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Deltag</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>Slut dig til en gruppe med en invitation</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>Deltag via invitation</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Deltag i gruppe</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Tilsluttet</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>Tilsluttet {0}</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>Tilsluttet {0}.</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>Tilslutning...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>Spring til seneste</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Kahla-kontakt</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Kahla-logo</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Kahla-navigation og samtaler</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla testnotifikation</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>Smid ud</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Sprog</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>SIDST LÆST</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>Forlad gruppe</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Lys</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>Link klar</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>Vis mig i søgeresultater</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>Indlæs tidligere beskeder</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>Indlæser invitation...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>Indlæser profil...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>Indlæser trådets detaljer...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Indlæser...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>Administrér konto og adgangskode</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>Svarende kontakter</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>Mig</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>Medier &amp; filer</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>Medlemslisten er skjult af gruppeindstillingerne.</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>Medlem fjernet.</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>Medlemmerolle opdateret.</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>Medlemmer ({0})</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>Medlemmer kan invitere andre</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>Nævnte @{0}</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>Nævn medlem</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>Nevnte dig</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Besked</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Besked #{0} er ikke indlæst endnu — klik på &quot;Indlæs tidligere beskeder&quot;.</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>Besked til kontakt</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>Besked at dele</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>Beskeder er cacheet lokalt i IndexedDB og synkroniseres i realtid via ArrayDb WebSockets.</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>Mikrofonadgang blev nægtet.</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>Multiplexet WebSocket ({0})</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>Lydafskærm samtale</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Lukket</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>Ny gruppe</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>Der er ingen tilgængelige grupper at invitere {0} til.</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>Ingen blokerede brugere</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>Ingen fælles grupper endnu.</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>Ingen kontakter endnu</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>Ingen samtaler matcher din filter.</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>Ingen samtaler endnu</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>Ingen filer eller stemmebeskeder er indlæst endnu.</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>Ingen grupper endnu</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>Ingen matchende cachelagrede beskeder.</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>Ingen matchende kontakter</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>Ingen matchende grupper</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>Ingen matchende offentlige grupper</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>Ingen matchende brugere</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>Ingen matchende brugere fundet. Prøv et andet navn eller brugernavn.</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>Ingen beskeder endnu. Start samtalen!</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>Ingen fotos eller videoer er indlæst endnu.</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>Ikke nu</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Notifikation</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>Notifikationstilladelsen blev nægtet.</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>Notifikationer understøttes ikke i denne browser.</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Offline — beskeder vil blive køet lokalt</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>Offline-lagring</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Åbn</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>Åben gruppe</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>Åbn original</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>Åbn ERP-portalen for at administrere brugere, roller, jobs og serverkonfiguration</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Ejer</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>Indsæt en invitationslink eller -kode delt af en gruppeMedlem for at forhåndsgennemse gruppen, før du går med.</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>Indsæt invitationslink eller kode...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Mennesker på Kahla</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>Fotos &amp; videoer ({0})</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>Vælg en kontakt eller søg efter navn for at sende en invitation.</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Fastgør samtale</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>Fastgør Kahla til hjemmeskærmen</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Fastgjort</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>Præferencer gemt.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Forhåndsvisning</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>Primær farve</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>Primærnavigation</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privatliv</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>Private grupper kræver en invitationskode fra et medlem.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>Offentlige grupper</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>Push-notifikationstilvalg</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>Push-notifikationer fungerer på denne enhed.</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>Push sendt: {0}/{1} leveret{2}.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>Kø</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>Realtime-transport</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>Forbinder igen...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>Optag stemmebesked</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>Optager {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>Registrer denne browser ved hjælp af zero-config VAPID-nøgler</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Fjern</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>Fjern kontakt</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Svar</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>Svar på besked</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>Svarer til {0} #{1}:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>Rapportér {0}</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>Rapport indsendt.</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>Rapportér bruger</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>Nulstil til gitter</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Tilbage</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>Gem præferencer</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>Gem indstillinger</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>Gemt offline · sendes, når der er forbindelse</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Gemmer...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>Scroll til seneste besked</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Søg</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>Søg på visningsnavn eller brugernavn for at invitere nogen.</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>Søg i cachelagrede beskeder...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>Søg i kontakter eller find alle...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>Søg i samtale...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>Søg i samtaler</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>Søgningen fejlede.</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>Søg i beskeder</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>Søg efter personer efter navn eller brugernavn...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>Søg offentlige grupper efter navn...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>Søg i søgbare gruppechats og bliv med med ét klik.</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>Søg i målkonversation...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>Søg...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>Søger alle på Kahla...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>Søger...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>Send en gruppeinvitation eller link</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>Send mislykkedes</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>Send testnotifikation</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Send tale</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>Sender testnotifikation...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>Sender til {0} registreret enhed(er)...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Sender...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Sendt</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>Serveradministration</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>Serverens testpush-anmodning fejlede.</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>Session og runtime</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>Del {0}</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>Del kontakt</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>Del kontaktkort</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>Del til Kahla</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>Delte {0} med {1}.</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>Delt med {0}.</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>Vis min online-status</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Log ud</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Logget ind som</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>Signerer...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>Nogen</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>Kildekode på GitHub</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>Start at tale nu!</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>Start en samtale med {0}</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>Send ind rapport</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>Abonnement...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>Tryk nedenfor for at deltage i denne gruppe</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>Testnotifikation sendt.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>der</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>Denne invitation er ugyldig, udløbet, eller blev udstedt til en anden konto.</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>Denne invitation er ikke længere gyldig eller er udløbet.</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>Denne invitation kan være udløbet, blevet tilbagekaldt eller oprettet til en anden konto.</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>Denne bruger har deaktiveret direkte invitationer fra ikke-kontakter.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>Prøv et andet nøgleord eller tjek offentlige grupper.</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>Prøv at søge i den globale katalog.</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>Skriv et displaynavn eller brugernavn for at starte søgningen.</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>Kunne ikke tilføje kontakt.</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>Kunne ikke blokere bruger.</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>Kunne ikke kopiere inviteringslink.</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>Kunne ikke kopiere tekst</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>Kunne ikke vise testnotifikation.</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>Kan ikke invitere {0} lige nu.</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>Kunne ikke tilslutte gruppen.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>Kan ikke indlæse tidligere beskeder, mens du er offline.</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>Kunne ikke indlæse trådets detaljer, mens du var offline.</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>Kunne ikke fjerne kontakt.</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>Kunne ikke gemme indstillinger lige nu.</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>Kunne ikke starte direkte besked (brugeren har muligvis deaktiveret direkte invitationer eller blokeret dig).</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>Kunne ikke starte direkte besked med denne bruger.</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>Kunne ikke starte direkte besked.</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>Kunne ikke indsende rapport.</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>Kunne ikke fjerne bruger fra sortliste.</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>Lås op</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>Lås bruger op</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>Slå lyd til i samtalen</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>Frigør samtale</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>Uploader...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>Brug Enter til at sende besked</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>Bruger blokeret.</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>Bruger ikke fundet eller utilgængelig.</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>Bruger blokeret.</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Brugere</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>Brugere, du blokerer, kan ikke sende dig direkte beskeder eller fremgå i søgningen.</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>Video ikke tilgængelig offline ({0})</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>Se profil</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Stem</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>Videobudskab</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>Vokaloptagelse understøttes ikke i denne browser.</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>Web Push understøttes ikke i denne browser.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Velkommen</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>Velkommen tilbage, {0}.</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>Skriv en besked...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>Skriv eller redigér indholdet, der skal deles...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>I går</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Du</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>Du er offline; indstillingerne synkroniseres, når du er tilsluttet.</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>Du er offline; genopret forbindelsen for at skifte sprog.</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>Du kan stadig indsætte et linjeskift med Shift+Enter, hvis du aktiverer det.</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>Du kan ikke sende direkte beskeder til denne bruger.</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>Du har blokeret denne bruger. Løslad for at sende besked eller tilføje som kontakt.</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>Du forlod gruppen.</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>Dine kontakter</value>
+  </data>
+
+</root>

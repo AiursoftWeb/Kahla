@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>({0} vanhentunut poistettu)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Tukematon viestisegmentti]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} kirjoittavat...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} kirjoittaa...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} osuma</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} osumaa</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} jäsen</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} jäsentä</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} rajoittaa suoraviestejä, joita ei ole kontaktit. Jaa kopioitu linkki suoraan.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} rajoittaa suoraviestintää henkilöiltä, jotka eivät ole kontakteja. Jaa tämä henkilökohtainen linkki suoraan:</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} toimitettu{1} — push-ovimies aikakatkaisi tai ei ole saavutettavissa palvelimelta.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>Tietoja</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>Tietoja Kahlasta</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>Korostusväri</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>Tili ja profiili</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>Tili ja turvallisuus</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>Aktiivinen keskustelu</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>Lisää yhteys</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>Lisää uusi</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>Lisää tiimikavereita, jotta voit lähettää heille viestejä milloin vain.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>Ylläpitäjän ohjauspaneeli</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>Ylläpitäjäpaneeli</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>Lisäasetukset</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>Salli kenen tahansa lähettää minulle suoria viestejä</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>Salli ryhmän löytäminen hakuun</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>Salli jäsenten listaus</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>Salli jäsenten lähettää</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Salli jäsenten lähettää viestejä</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>Salli jäsenten nähdä jäsenlista</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Salli haku nimellä</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>Kuka tahansa voi liittyä ilman kutsua</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>Liitä kuva, video tai tiedosto</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>Liitä mediaa</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Liite</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>Ääni ei ole käytettävissä verkottomassa tilassa</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Tunnistautuminen</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>Profiilikuva päivitetty.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Takaisin</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>Takaisin chatteihin</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>Takaisin yhteystietoihin</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>Takaisin keskusteluihin</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>Bio — kerro muista hieman itsestäsi...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>Lohkaise käyttäjä</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Estetty</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>Estetyt käyttäjät</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>Estetyt käyttäjät ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>Selaimen push-ilmoitukset otettu käyttöön.</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Kortti</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>Vaihda profiilikuva</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>Vaihda ikoni</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>Tarkistetaan ryhmän tiedot ja saatavuus.</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>Tarkistetaan...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>Valitse keskustelu</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>Tyhjennä suodatin</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Tyhjennä haku</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>Sulje tiedot</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>Sulje keskustelu</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>Sulje keskustelun tiedot</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>Sulje kutsupaneeli</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>Sulje haku</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>Sulje asetukset</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>Sulje jakamisnäkymä</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>Sulje teema-asetukset</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>Yhteiset ryhmät ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>Vahvista purkaminen</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Yhteys</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>Yhteystieto lisätty.</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>Yhteystieto poistettu.</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Yhteystiedot</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>Yhteystietojen pikatoiminnot</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>Yhteystietojen osiot</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>Keskustelun tiedot</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>Keskustelun tietosi-osioiden</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>Keskustelun valikko</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopioitu</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>Kopioitu leikepöydälle</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopioi</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>Kopioi kutsulinkki</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>Kopioi linkki</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>Kopioi viesti</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Luo ryhmä tai etsi tiimikaverit Yhteystiedoista.</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>Luo ryhmä</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>Luo uusi ryhmä</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>Luodaan...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>Alustariippumaton, ensisijaisesti offline-viestintä, joka perustuu Aiursoft ArrayDb:hen, AiurObserver WebSocketsiin ja selaimen IndexedDB:hen.</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Tumma</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>Alenna</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>Kuvaile ongelma...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>Laite poistettu.</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>Suora viesti</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Hylkää</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>Löydä julkiset ryhmät</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>Löydä-osiot</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>Liuota ryhmä</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Lataa</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>Pudota tiedostoja lähetettäväksi kohteeseen {0}</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>esim. Insinööritiimi</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>Emojivalitsin</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>Ota sähköpostihälytykset käyttöön</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Vanhentunut</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>Vanhentunut · Poistettu säilytysajan jälkeen</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>Viemassa {0} pv</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>Vanhentuu {0} h</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>Vanhenee pian</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>Ryhmän luonti epäonnistui. Ryhmien luonti saattaa olla poistettu käytöstä palvelimen käytännön nojalla.</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>Toimitus epäonnistui</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>Ryhmän purkaminen epäonnistui.</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>Selaimen push-avainten noutaminen epäonnistui.</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>Viestin eteenpäinsyttäminen epäonnistui. Sinulla ei välttämättä ole lupaa kohdekeskusteluun.</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>Ryhmästä poistuminen epäonnistui.</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>Laitteen poisto epäonnistui.</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>Jäsenten poisto epäonnistui.</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>Ryhmäikonin nollaus epäonnistui.</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>Ryhmän asetusten tallennus epäonnistui.</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>Lähetys epäonnistui</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>Yhteystietokortin jakaminen epäonnistui.</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>Viestin jakaminen epäonnistui.</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>Ryhmäsymbolin päivittäminen epäonnistui.</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>Vaimennustilan päivitys epäonnistui.</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>Klipsauksen tilouden päivittäminen epäonnistui.</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>Roolin päivittäminen epäonnistui.</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>Liitteen lataus epäonnistui.</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>Profiilikuvaan lataaminen epäonnistui.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Tiedosto</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>Tiedostot &amp; Ääni ({0})</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>Suodata yhteystietoja ja ryhmiä...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>Suodata yhteystietoja ja ryhmiä</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>Suodata keskusteluita...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>Etsi yhteys</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>Etsi ihmisiä ja ryhmiä</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>Etsi ihmisiä Kahlalla</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>Vieritä</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>Vie viesti eteenpäin</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>Etuäänestetty kohteeseen {0}.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Yleiset</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Ryhmä purettiin.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Ryhmän kuvake palautettiin jäsenruudukkoon.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Ryhmän kuvake päivitetty.</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>Ryhmäkutsu</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>Ryhmän nimi</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>Ryhmän asetukset</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>Ryhmän asetukset päivitetty.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Ryhmät</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Kuva</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>Kuva-liite ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>Kuvat, videot, ääni ja asiakirjat tuetaan</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>Ryhmässä</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Tiedot</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>Kutsu vanhentunut</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>Kutsu lähetetty</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>Kutsu lähetetty osoitteeseen {0}.</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Kutsu ei käytettävissä</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>Kutsu</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>Kutsu {0} ryhmään</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>Kutsulinkki kopioitu.</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>Vain kutsuvieraalle</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>Kutsu ihmisiä</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>Kutsu ryhmään {0}</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Kutsu ryhmään</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>Kutsuttu</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>Kutsunut: {0}</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>Kutsutaan...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Liity</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>Liity ryhmään kutsulla</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>Liity kutsulla</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Liity ryhmään</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Liittynyt</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>Liittynyt {0}</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>Liityttiin {0}.</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>Liitetytään...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>Siirry uusimpaan</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Kahla-yhteys</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Kahlan logo</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Kahlan navigointi ja keskustelut</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla Test-ilmoitus</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>Poista</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>VIIMEISEN KERRAN LUETTU</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>Poistu ryhmästä</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Vaalea</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>Linkki valmis</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Linkit</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>Näytä minut hakutuloksissa</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>Lataa aiemmat viestit</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>Ladataan kutsua...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>Ladataan profiilia...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>Ladataan ketjun tietoja...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Ladataan...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Paikallinen</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>Hallinnoi tiliä ja salasanaa</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>Osoitteet, jotka täsmäävät</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>Minä</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>Media &amp; tiedostot</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>Jäsenlista on piilotettu ryhmän asetuksissa.</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>Jäsen poistettu.</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>Jäsenen rooli päivitetty.</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>Jäsenet ({0})</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>Jäsenet voivat kutsua muita</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>Maininta @{0}</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>Mainitse jäsen</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>Mainitsi sinut</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Viesti</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Viesti #{0} ei ole vielä ladattu — napsauta &quot;Lataa aiemmat viestit&quot;.</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>Viestittämällä kontaktin</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>Jakava viesti</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>Viestit tallennetaan paikallisesti IndexedDB:hen ja synkronoidaan reaaliajassa ArrayDb WebSocketsin kautta.</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>Mikrofonin käyttöoikeus hylättiin.</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>Monipuolinen WebSocket ({0})</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>Mykistä keskustelu</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Hiljennetty</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>Uusi ryhmä</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>Ei saatavilla ryhmiä, joihin kutsua {0}.</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>Ei estettyjä käyttäjiä</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>Ei yhteisiä ryhmiä vielä.</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>Ei vielä yhteyksiä</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>Yhtään keskustelua ei vastaa suodatinta.</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>Ei keskusteluja vielä</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>Tiedostoja tai ääniviestejä ei ole vielä ladattu.</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>Ei ryhmiä vielä</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>Ei vastaavia välimuistissa olevia viestejä.</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>Ei vastaavia kontakteja</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>Ei vastaavia ryhmiä</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>Ei vastaavia julkisia ryhmiä</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>Ei vastaavia käyttäjiä</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>Ei vastaavia käyttäjiä. Kokeile toista nimeä tai käyttäjänimeä.</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>Ei vielä viestejä. Aloittele keskustelu!</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>Kuvia tai videoita ei ole vielä ladattu.</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>Ei nyt</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Ilmoitus</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>Ilmoituslupa kiellettiin.</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>Ilmoituksia ei tueta tässä selaimessa.</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Poissa verkosta — viestit jonottavat paikallisesti</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>Poistettu varastointi</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Verkkoon</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Avaa</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>Avoin ryhmä</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>Avaa alkuperäinen</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>Avaa ERP-portaali hallitaksesi käyttäjiä, rooleja, työtehtäviä ja palvelimen asetukset</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Omistaja</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>Liitä ryhmän jäsenen jakama kutsulinkki tai -koodi, niin voit tarkastella ryhmää ennen liittymistä.</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>Liitä kutsulinkki tai koodi...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Käyttäjiä Kahlalla</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>Kuvat ja videot ({0})</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>Valitse yhteystieto tai hae nimen mukaan lähettääksesi kutsun.</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Kiinnitä keskustelu</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>Kiinnitä Kahla kotisivulle</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Kiinnitetty</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>Asetukset tallennettu.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Esikatselu</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>Pääväri</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>Pääsiirtymä</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Tietosuoja</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>Yksityisryhmiin vaaditaan kutsukoodi jäseneltä.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profiili</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>Julkiset ryhmät</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>Push-ilmoitusten asetukset</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>Push-ilmoitukset toimivat tällä laitteella.</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>Push lähetetty: {0}/{1} toimitettu{2}.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>Jonossa</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>Reaaliaikainen siirto</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>Yhdistetään uudelleen...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>Tallenna ääniviesti</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>Nauhoitetaan {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>Rekisteröi tämä selain käyttämällä zero-config VAPID-avaimia</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Poista</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>Poista yhteys</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Vastaa</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>Vastaa viestiin</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>Vastataan käyttäjälle {0} #{1}:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>Raportoi {0}</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>Rapotti lähetetty.</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>Ilmoita käyttäjästä</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>Palauta ruudukkoon</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Yritä uudelleen</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Palaa</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>Tallenna asetukset</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>Tallenna asetukset</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>Tallennettu offline · lähetetään, kun olet online</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Tallennetaan...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>Rullaa uuteen viestiin</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Haku</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>Hae näyttönimellä tai käyttäjänimellä kutsuaksesi jonkun.</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>Hae välimuistissa olevia viestejä...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>Hae kontakteja tai löydä kuka tahansa...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>Hae keskustelua...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>Hae keskusteluita</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>Haku epäonnistui.</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>Hae viestejä</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>Hae ihmisiä nimellä tai käyttäjänimellä...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>Hae julkisia ryhmiä nimellä...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>Hae hakukelpoisia ryhmäkeskusteluja ja liity yhdellä napsautuksella.</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>Hae kohdekeskustelua...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>Haku...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>Haetaan kaikkia Kahlalta...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>Haetaan...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Lähetä</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>Lähetä ryhmäkutsu tai linkki</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>Lähetys epäonnistui</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>Lähetä testihavainto</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Lähetä ääni</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>Lähetetään testihuomautus...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>Lähetetään {0} rekisteröityyn laitteeseen...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Lähetetään...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Lähetetty</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>Palvelimen hallinta</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>Palvelimen testipush-pyyntö epäonnistui.</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>Istunto &amp; suoritus</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>Jaa {0}</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>Jaa yhteystieto</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>Jaa yhteystietokortti</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>Jaa Kahlaan</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>Jaettu {0} kohteeseen {1}.</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>Jaettu kohteeseen {0}.</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>Näytä tilani</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Kirjaudu ulos</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Kirjautuneena</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>Allekirjoitetaan...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>Joku</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>Lähdekoodi GitHubissa</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>Aloita keskustelemaan nyt!</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>Aloita keskustelu käyttäjän {0} kanssa</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>Lähetä raportti</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>Tilaaminen...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Järjestelmä</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>Napauta alla liittyäksesi tähän ryhmään</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>Testihavainto lähetetty.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>siellä</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>Tämä kutsu on virheellinen, vanhentunut tai myönnetty toiselle tilille.</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>Tämä kutsu ei ole enää voimassa tai se on vanhentunut.</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>Tämä kutsu on saattanut vanhentua, kumottu tai luotu toiselle tilille.</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>Tämä käyttäjä on estänyt suorat kutsut ei-yhteys henkilöiltä.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Tänään</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>Kokeile toista avainsanaa tai tarkista Julkiset ryhmät.</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>Kokeile hakea globaalia hakemistoa.</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>Syötä näyttönimi tai käyttäjätunnus aloittaaksesi hakuun.</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>Yhteyden lisääminen epäonnistui.</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>Käyttäjän estäminen epäonnistui.</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>Kutsulinkin kopioiminen epäonnistui.</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>Tekstiä ei voitu kopioida</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>Testimääritystä ei voitu näyttää.</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>Kutsua {0} ei ole mahdollista tällä hetkellä.</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>Ryhmään liittyminen epäonnistui.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>Aikaisempien viestien lataaminen ei onnistu ilman verkkoyhteyttä.</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>Keskustelun yksityiskohtia ei voitu ladata, kun olit poissa verkosta.</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>Yhteystietoa ei voitu poistaa.</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>Asetusten tallentaminen ei onnistu juuri nyt.</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>Suoraa viestiä ei voitu käynnistää (käyttäjä voi olla estänyt suorat kutsut tai estänyt sinut).</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>Suoraa viestiä ei voitu aloittaa tämän käyttäjän kanssa.</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>Yksityisviestin aloittaminen epäonnistui.</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>Raportin lähettäminen epäonnistui.</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>Käyttäjän eston poistaminen epäonnistui.</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>Poista esto</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>Poista käyttäjän estäminen</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>Poista keskustelun mykistys</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>Poista kiinnitys keskustelulta</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>Ladataan...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>Käytä Enter-näppäintä lähettääksesi viestin</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>Käyttäjä estetty.</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>Käyttäjää ei löytynyt tai se ei ole käytettävissä.</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>Käyttäjä estetty.</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Käyttäjät</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>Käyttäjät, jotka olet estänyt, eivät voi lähettää sinulle viestejä suoraan tai näkyä hakutuloksissa.</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>Video ei ole käytettävissä offline-tilassa ({0})</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>Näytä profiili</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Ääni</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>Ääniviesti</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>Äänitallennusta ei tueta tässä selaimessa.</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>Web Push -tuki ei ole käytettävissä tässä selaimessa.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Tervetuloa</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>Tervetuloa takaisin, {0}.</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>Kirjoita viesti...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>Kirjoita tai muokkaa jaettavaa sisältöä...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>Eilen</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Sinä</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>Olet poissa verkosta; asetukset synkronoidaan, kun yhteys on palautettu.</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>Olet poissa verkosta; uudelleenliity kielen vaihtamiseen.</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>Voit silti lisätä rivinvaihdon painamalla Shift+Enter, jos otat tämän käyttöön.</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>Et voi lähettää suoria viestejä tälle käyttäjälle.</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>Olet estänyt tämän käyttäjän. Poista estäminen lähettääksesi viestiä tai lisättyäksesi käyttäjä yhteystietoihin.</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>Poisit ryhmästä.</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>Yhteystietosi</value>
+  </data>
+
+</root>

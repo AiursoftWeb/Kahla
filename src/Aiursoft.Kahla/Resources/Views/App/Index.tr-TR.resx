@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>({0} süresi dolan kaldırıldı)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Desteklenmeyen mesaj bölümü]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} yazıyor...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} yazıyor...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} eşleşme</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} eşleşme</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} üye</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} üye</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0}, iletildiği kişiler dışındaki kişilerden gelen doğrudan mesajları kısıtlıyor. Kopyalanan bağlantıyı doğrudan paylaşın.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} kişilerin doğrudan mesajlarını kısıtlar. Bu kişisel bağlantıyı doğrudan paylaşın:</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} iletildi{1} — push gateway zaman aşımına uğradı veya sunucudan erişilemiyor.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>Hakkında</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>Kahla Hakkında</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>Vurgu rengi</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>Hesap ve Profil</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>Hesap ve Güvenlik</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>Aktif sohbet</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>Kişi Ekle</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>Yeni Ekle</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>Takım arkadaşları ekleyin ve istediğiniz zaman mesaj gönderin.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Yönetici</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>Yönetici Paneli</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>Yönetici Paneli</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>Gelişmiş Ayarlar</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>Herkesin bana doğrudan mesaj göndermesine izin ver</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>Aramada grup bulunmasına izin ver</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>Üye listesinin görüntülenmesine izin ver</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>Üyelerin göndermesine izin ver</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Üyelerin mesaj göndermesine izin ver</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>Üyelerin üye listesini görüntülemesine izin ver</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Ada göre aramaya izin ver</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>Davet olmadan herkes katılabilir</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>Görsel, video veya dosya ekle</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>Medya ekle</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Ek</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>Çevrimdışıyken ses mevcut değil</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Kimlik Doğrulama</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>Avatar güncellendi.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>Sohbetlere Dön</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>Kişilere Dön</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>Sohbetlere geri dön</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>Biyografi — başkalarına kendinizden biraz bahsedin...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>Kullanıcıyı Engelle</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Engellendi</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>Engellenen Kullanıcılar</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>Engellenen Kullanıcılar ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>Tarayıcı push bildirimleri etkinleştirildi.</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Kart</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>Avatarı Değiştir</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>Simgeyi Değiştir</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>Grup detayları ve kullanılabilirliği kontrol ediliyor.</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>Kontrol ediliyor...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>Sohbet Seç</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>Filtreyi temizle</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Aramayı temizle</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>Hakkında&apos;yi Kapat</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>Sohbeti kapat</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>Sohbet bilgilerini kapat</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>Davet penceresini kapat</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>Aramayı kapat</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>Ayarları kapat</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>Paylaşım görünümünü kapat</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>Tema ayarlarını kapat</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>Ortak Gruplar ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>Dağıtımı Onayla</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>İletişim</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>Kişi eklendi.</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>Kişi kaldırıldı.</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Kişiler</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>Kişiler hızlı eylemleri</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>Kişiler bölümleri</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>Sohbet Bilgisi</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>Sohbet bilgi bölümleri</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>Sohbet menüsü</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopyalandı</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>Panoya kopyalandı</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>Davet Bağlantısını Kopyala</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>Bağlantıyı Kopyala</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>Mesajı kopyala</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Bir grup oluşturun veya Kişiler&apos;den takım arkadaşları keşfedin.</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>Grup Oluştur</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>Yeni Grup Oluştur</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>Oluşturuluyor...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>Çok platformlu, çevrimdışı öncelikli mesajlaşma; Aiursoft ArrayDb, AiurObserver WebSockets ve tarayıcı IndexedDB tarafından desteklenir.</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>Düşür</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>Sorunu açıklayın...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>Cihaz kaldırıldı.</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>Doğrudan Mesaj</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>Herkese açık grupları keşfet</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>Keşfet bölümleri</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>Grubu Dağıt</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>{0} içinde göndermek için dosyaları bırakın</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>örn. Mühendislik Ekibi</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>Emoji seçici</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>E-posta bildirimlerini etkinleştir</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Süresi Doldu</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>Süresi doldu · Bekleme süresi dolunca kaldırıldı</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>{0} gün içinde sona erer</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>{0} saat içinde sona erer</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>Yakında süresi dolacak</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>Grup oluşturulamadı. Grup oluşturma, sunucu politikası tarafından devre dışı bırakılmış olabilir.</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>Teslim edilemedi</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>Grup dağıtılırken hata oluştu.</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>Tarayıcı push anahtarları çıkarılamadı.</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>Mesaj iletilemedi. Hedef sohbette yetkiniz olmayabilir.</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>Gruptan ayrılış başarısız oldu.</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>Cihaz kaldırılamadı.</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>Üye kaldırılamadı.</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>Grup simgesi sıfırlanamadı.</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>Grup ayarları kaydedilemedi.</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>Gönderilemedi</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>İletişim kartı paylaşılırken bir hata oluştu.</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>Mesaj paylaşımı başarısız oldu.</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>Grup simgesi güncellenemedi.</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>Sessizlik durumu güncellenemedi.</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>Sabitleme durumu güncellenemedi.</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>Rol güncellenemedi.</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>Ek yüklenemedi.</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>Avatar yüklenemedi.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Dosya</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>Dosyalar ve Ses ({0})</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>Kişileri ve grupları filtrele...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>Kişileri ve grupları filtrele</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>Sohbetleri filtrele...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>Kişileri Bul</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>Kişi ve Grup Bul</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>Kahla&apos;da insanları bul</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>İleri Gönder</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>Mesajı ilet</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>{0} kullanıcısına iletildi.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Grup kapatıldı.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Grup simgesi üye ızgarasına sıfırlandı.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Grup simgesi güncellendi.</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>Grup Daveti</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>Grup Adı</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>Grup Ayarları</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>Grup ayarları güncellendi.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Gruplar</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Görsel</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>Görsel ekindir ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>Görsel, video, ses ve belgeler desteklenir</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>Grubuda</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Bilgi</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>Davet Süresi Doldu</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>Davet gönderildi</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>{0} kullanıcısına davet gönderildi.</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Davet Kullanılamıyor</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>Davet Et</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>{0} kişisini bir Gruba davet et</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>Davet bağlantısı kopyalandı.</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>Yalnızca davetle</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>Kişi Davet Et</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>{0} Grubuna Davet Et</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Gruba Davet Et</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>Davet Edildi</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>{0} tarafından davet edildi</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>Davet ediliyor...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Katıl</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>Davet ile Bir Gruba Katıl</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>Davetle Katıl</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Gruba Katıl</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Katıldı</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>{0} tarihinde katıldı</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>{0} grubuna katıldınız.</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>Katılıyor...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>En sona git</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Kahla kişi</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Kahla logosu</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Kahla gezintisi ve sohbetler</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla Test Bildirimi</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>At</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>SON OKUNAN</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>Grubu Terk Et</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>Bağlantı Hazır</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Bağlantılar</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>Beni arama sonuçlarında listele</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>Daha önceki mesajları yükle</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>Davet yükleniyor...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>Profil yükleniyor...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>Sohbet detayları yükleniyor...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Yükleniyor...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Yerel</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>Hesap ve Şifre Yönetimi</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>Eşleşen Kişiler</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>Ben</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>Medya ve Dosyalar</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>Üye listesi grup ayarları tarafından gizlendi.</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>Üye kaldırıldı.</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>Üye rolü güncellendi.</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>Üyeler ({0})</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>Üyeler başkalarını davet edebilir</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>@{0} bahset</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>Üyeyi bahset</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>Sizi etiketledi</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>#{0} numaralı mesaj henüz yüklenmedi — &quot;Daha eski mesajları yükle&quot;ye tıklayın.</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>Kişiye mesaj gönder</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>Paylaşılacak Mesaj</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>Mesajlar IndexedDB&apos;de yerel olarak önbelleğe alınır ve ArrayDb WebSockets üzerinden gerçek zamanlı olarak senkronize edilir.</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>Mikrofon izni reddedildi.</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>Çoklu WebSocket ({0})</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>Sohbeti sustur</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Susturuldu</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>Yeni Grup</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>{0} kişisini davet edilebilecek uygun grup yok.</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>Engelli kullanıcı yok</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>Henüz ortak grup yok.</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>Henüz temas yok</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>Filtrenizle eşleşen konuşma yok.</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>Henüz konuşma yok</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>Henüz dosya veya sesli mesaj yüklenmedi.</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>Henüz grup yok</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>Eşleşen önbelleğe alınmış mesaj yok.</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>Eşleşen iletişim kurulumu yok</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>Eşleşen grup yok</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>Eşleşen genel grup yok</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>Eşleşen kullanıcı yok</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>Eşleşen kullanıcı bulunamadı. Farklı bir ad veya kullanıcı adı deneyin.</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>Henüz mesaj yok. Sohbeti başlat!</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>Henüz fotoğraf veya video yüklenmedi.</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>Şimdi Değil</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Bildirim</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>Bildirim izni reddedildi.</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>Bildirimler bu tarayıcıda desteklenmiyor.</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Çevrimdışı</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Çevrimdışı — mesajlar yerel olarak kuyruğa alınacak</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>Çevrimdışı Depolama</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Çevrimiçi</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>Açık Grup</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>Orijinali Aç</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>Kullanıcıları, rolleri, işleri ve sunucu yapılandırmasını yönetmek için ERP portalını açın</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Sahip</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>Katılmadan önce grubu önizlemek için bir grup üyesi tarafından paylaşılan davet bağlantısını veya kodunu yapıştırın.</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>Davet bağlantısını veya kodunu yapıştırın...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Kahla&apos;daki Kişiler</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>Fotoğraflar ve Videolar ({0})</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>Davet göndermek için bir kişi seçin veya ada göre arama yapın.</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Sohbeti sabitle</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>Kahla&apos;yı ana ekrana sabitle</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Sabitlenmiş</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>Tercihler kaydedildi.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Önizleme</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>Birincil renk</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>Ana gezinme</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>Özel gruplara katılmak için bir üyeden davet kodu gerekir.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>Herkese Açık Gruplar</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>Anlık bildirim ayarları</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>Anlık bildirimler bu cihazda çalışıyor.</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>Push gönderildi: {0}/{1} teslim edildi{2}.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>Kuyruğa alındı</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>Gerçek Zamanlı Taşıma</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>Yeniden bağlanıyor...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>Sesli mesaj kaydet</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>Kaydediliyor {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>Bu tarayıcıyı sıfır yapılandırma VAPID anahtarları kullanarak kaydedin</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>Kişiyi Kaldır</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Yanıtla</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>Mesaja yanıt ver</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>{0} #{1} mesajına yanıt veriliyor:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>{0} Kullanıcısını Şikayet Et</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>Bildirim gönderildi.</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>Kullanıcıyı Bildir</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>Izgaraya Sıfırla</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Yeniden Dene</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Geri Dön</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>Tercihleri Kaydet</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>Ayarları Kaydet</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>Çevrimdışı kaydedildi · çevrimiçi olunca gönderilecek</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Kaydediliyor...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>En son mesaja kaydır</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>Birini davet etmek için görünen ad veya kullanıcı adıyla arayın.</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>Önbelleğe alınmış mesajları ara...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>Kişileri ara veya herkesi bul...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>Sohbeti ara...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>Sohbetleri ara</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>Arama başarısız oldu.</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>Mesajları ara</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>Kişileri isim veya kullanıcı adı ile ara...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>Herkese açık grupları ada göre ara...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>Aranabilir grup sohbetlerini arayın ve tek tıkla katılın.</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>Hedef sohbeti ara...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>Ara...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>Kahla&apos;da herkes aranıyor...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>Aranıyor...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Gönder</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>Grup daveti veya bağlantı gönder</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>Gönderme başarısız</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>Test bildirimi gönder</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Sesi Gönder</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>Test bildirimi gönderiliyor...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>{0} kayıtlı cihaza gönderiliyor...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Gönderiliyor...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Gönderildi</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>Sunucu Yönetimi</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>Sunucu test push isteği başarısız oldu.</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>Oturum ve Çalışma Zamanı</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>{0} Paylaş</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>Kişiyi Paylaş</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>İletişim Kartını Paylaş</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>Kahla&apos;ya Paylaş</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>{0}, {1} ile paylaşıldı.</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>{0} ile paylaşıldı.</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>Çevrimiçi durumumu göster</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Oturumu kapat</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Oturum açılan hesap</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>İmzalanıyor...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>Biri</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>GitHub&apos;daki Kaynak Kodu</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>Hemen konuşmaya başla!</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>{0} ile konuşmaya başla</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>Raporu Gönder</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>Abonelik yapılıyor...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>Bu gruba katılmak için aşağıya dokunun</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>Test bildirimi gönderildi.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>orada</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>Bu davet geçersiz, süresi dolmuş veya başka bir hesap için oluşturulmuş.</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>Bu davet artık geçerli değil veya süresi dolmuş.</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>Bu davet süresi dolmuş, iptal edilmiş veya farklı bir hesap için oluşturulmuş olabilir.</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>Bu kullanıcı, tanımadığı kişilerden gelen doğrudan davetleri devre dışı bıraktı.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>Farklı bir anahtar kelime deneyin veya Halka Açık Grupları kontrol edin.</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>Küresel dizini aramayı deneyin.</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>Aramaya başlamak için bir görüntü adı veya kullanıcı adı yazın.</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>Kişi eklenemedi.</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>Kullanıcı engellenemedi.</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>Davet bağlantısı kopyalanamadı.</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>Metin kopyalanamadı</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>Test bildirimi gösterilemedi.</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>Şu anda {0} kişisini davet edilemiyor.</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>Gruba katılamadı.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>Çevrimdışıyken önceki mesajlar yüklenemedi.</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>Çevrimdışıyken sohbet detayları yüklenemedi.</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>Kişi silinemedi.</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>Tercihler şu anda kaydedilemiyor.</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>Doğrudan mesaj başlatılamadı (kullanıcı doğrudan davetleri devre dışı bırakmış veya sizi engellemiş olabilir).</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>Bu kullanıcıyla doğrudan mesaj başlatılamıyor.</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>Doğrudan mesaj başlatılamıyor.</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>Bildirim gönderilemedi.</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>Kullanıcı engeli kaldırılamadı.</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>Engeli Kaldır</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>Kullanıcıyı Engelleme Kaldır</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>Sohbeti sessizden çıkar</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>Sohbeti sabitlemeyi kaldır</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>Yükleniyor...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>Mesajı göndermek için Enter tuşunu kullanın</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>Kullanıcı engellendi.</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>Kullanıcı bulunamadı veya kullanılamıyor.</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>Kullanıcı engeli kaldırıldı.</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Kullanıcılar</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>Engellediğiniz kullanıcılar size doğrudan mesaj gönderemez veya aramada görünmez.</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>Çevrimdışı video kullanılamıyor ({0})</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>Profili Görüntüle</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Ses</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>Sesli mesaj</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>Ses kaydı bu tarayıcıda desteklenmiyor.</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>Web Push bu tarayıcıda desteklenmiyor.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Hoş geldiniz</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>Tekrar hoş geldin, {0}.</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>Bir mesaj yazın...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>Paylaşılacak içeriği yazın veya düzenleyin...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>Dün</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Sen</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>Çevrimdışısınız; bağlantı kurulduğunda tercihler senkronize edilecek.</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>Çevrimdışısınız; dili değiştirmek için yeniden bağlanın.</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>Bunu etkinleştirirseniz, satır sonu eklemek için hâlâ Shift+Enter kullanabilirsiniz.</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>Bu kullanıcıya doğrudan mesaj gönderemezsiniz.</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>Bu kullanıcıyı engellediniz. Mesaj göndermek veya kişi olarak eklemek için engeli kaldırın.</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>Grubu terk ettiniz.</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>Kişileriniz</value>
+  </data>
+
+</root>

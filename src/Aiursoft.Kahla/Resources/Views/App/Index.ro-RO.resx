@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>({0} expirate eliminate)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Segment de mesaj nesuportat]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} scrie...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} scrie...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} corespondență</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} potriviri</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} membru</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} de membri</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} restricționează mesajele directe de la persoane care nu sunt contacte. Partajați direct link-ul copiat.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} restricționează mesajele directe de la persoane care nu sunt în contacte. Împărtășiți acest link personal direct:</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} livrate{1} — poarta de push a expirat sau nu este accesibilă de pe server.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>Despre</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>Despre Kahla</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>Culoare de accent</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>Cont &amp; Profil</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>Cont &amp; Securitate</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>Conversație activă</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>Adăugare contact</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>Adăugare nouă</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>Adăugați colegi pentru a le trimite mesaje oricând.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>Panou de administrare</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>Panou de administrare</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>Setări avansate</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>Permite oricui să mă trimită mesaje direct</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>Permite găsirea grupului în căutare</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>Permite afișarea membrilor</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>Permite membrilor să trimită</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Permite membrilor să trimită mesaje</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>Permite membrilor să vizualizeze lista de membri</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Permite căutarea după nume</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>Oricine poate participa fără o invitație</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>Atașează imagine, video sau fișier</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>Atașare media</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Atașament</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>Audio indisponibil offline</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Autentificare</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>Avatar actualizat.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Înapoi</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>Înapoi la conversații</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>Înapoi la contacte</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>Înapoi la conversații</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>Bio — spune-le celorlalți puțin despre tine...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>Blochează utilizatorul</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Blocat</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>Utilizatori blocați</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>Utilizatori blocați ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>Notificările push ale browserului sunt activate.</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>Cameră</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Anulare</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Card</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>Schimbă avatarul</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>Schimbă pictograma</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>Se verifică detaliile și disponibilitatea grupului.</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>Se verifică...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>Alegeți o conversație</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>Șterge filtrul</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Șterge căutarea</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>Închide despre</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>Închide conversația</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>Închide informațiile conversației</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>Închide dialogul de invitație</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>Închide căutarea</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>Închide setările</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>Închideți vizualizarea partajării</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>Închide setările temei</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>Grupuri comune ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>Confirmă dizolvarea</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>Contact adăugat.</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>Contact eliminat.</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Contacte</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>Acțiuni rapide pentru contacte</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>Secțiuni de contacte</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>Informații despre conversație</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>Secțiuni de informații despre conversație</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>Meniu conversație</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Copiat</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>Copiat în clipboard</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copiere</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>Copiază linkul de invitație</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>Copiază link-ul</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>Copiere mesaj</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Creează un grup sau descoperiți colegi în Contacte.</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>Creează grup</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>Creează grup nou</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>Se cree...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>Mesagerie multiplatformă, offline-first, bazată pe Aiursoft ArrayDb, AiurObserver WebSockets și IndexedDB din browser.</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Întunecat</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>Demotează</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>Descrieți problema...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>Dispozitiv eliminat.</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>Mesaj direct</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Renunță</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>Descoperă grupuri publice</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>Secțiuni de descoperire</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>Dizolvă grupul</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Descarcare</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>Aruncați fișiere pentru a le trimite în {0}</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>ex. Echipa de Inginerie</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>Selector de emoji</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>Activați notificările prin e-mail</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Expirat</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>Expirat · Șters după perioada de reținere</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>Expiră în {0}z</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>Expiră în {0}h</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>Expiră în curând</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>Eșec la crearea grupului. Crearea grupurilor poate fi dezactivată prin politica serverului.</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>Eșec la livrare</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>Eșec la dizolvarea grupului.</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>Eșec la extragerea cheilor push ale browserului.</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>Eșec la trimiterea mesajului. Este posibil să nu aveți permisiunea în conversația țintă.</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>Eșec la părăsirea grupului.</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>Eșec la eliminarea dispozitivului.</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>Eșec la eliminarea membrului.</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>Reințărierea pictogramei grupului a eșuat.</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>Salvarea setărilor grupului a eșuat.</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>Trimitere eșuată</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>Nu s-a putut partaja cartea de contact.</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>Eșec la partajarea mesajului.</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>Actualizarea pictogramei grupului a eșuat.</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>Nu s-a putut actualiza starea de mutare.</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>Eșec la actualizarea stării de fixare.</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>Eșec la actualizarea rolului.</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>Încărcarea atașamentului a eșuat.</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>Încărcarea avatarului a eșuat.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Fișier</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>Fișiere &amp; Vocale ({0})</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>Filtrează contacte și grupuri...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>Filtrează contacte și grupuri</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>Filtrează conversațiile...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>Găsește contacte</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>Găsește persoane și grupuri</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>Găsește persoane pe Kahla</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>Trimiteți mai departe</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>Trimiteți mesajul</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>Transmis către {0}.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Grupul a fost dizolvat.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Icona grupului a fost resetată la grila membrilor.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Iconul grupului a fost actualizat.</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>Invitație la grup</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>Nume grup</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>Setări grup</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>Setările grupului au fost actualizate.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Grupuri</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Imagine</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>Imagine atașată ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>Imagini, videoclipuri, fișiere audio și documente acceptate</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>În grup</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Informații</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>Invitație expirată</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>Invitație trimisă</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>Invitația a fost trimisă către {0}.</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Invitație indisponibilă</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>Invită</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>Invită {0} într-un grup</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>Linkul de invitație a fost copiat.</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>Doar prin invitație</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>Invită persoane</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>Invită la {0}</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Invită în grup</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>Invitat</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>Invitat de {0}</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>Se invită...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Alăturare</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>Alătură-te unui grup cu o invitație</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>Alăturare prin invitație</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Alătură-te grupului</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>A intrat</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>A adăugat {0}</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>Te-ai alăturat la {0}.</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>Se alătură...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>Salt la cele mai recente</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Contact Kahla</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Logo Kahla</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Navigare Kahla și conversații</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Notificare de test Kahla</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>Expulzare</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Limbă</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>ULTIMA CITIRE</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>Părăsește grupul</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Luminos</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>Link gata</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Legături</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>Listează-mă în rezultatele căutării</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>Încarcă mesaje anterioare</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>Se încarcă invitația...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>Se încarcă profilul...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>Se încarcă detaliile firului...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Se încarcă...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>Gestionează contul și parola</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>Contacte potrivite</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>Eu</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>Media și fișiere</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>Lista de membri este ascunsă de setările grupului.</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>Membru eliminat.</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>Rolul membrului a fost actualizat.</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>Membri ({0})</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>Membrii pot invita alții</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>Mențiune @{0}</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>Menționează un membru</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>Te-a menționat</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Mesajul #{0} nu a încărcat încă — faceți clic pe „Încarcă mesaje anterioare”.</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>Trimiteți un mesaj contactului</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>Mesaj de partajat</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>Mesajele sunt stocate local în IndexedDB și sincronizate în timp real prin WebSockets ArrayDb.</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>Permisiunea microfonului a fost refuzată.</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>WebSocket multiplexat ({0})</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>Pune conversația pe mut</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Dezactivat</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>Grup nou</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>Nu există grupuri disponibile la care să-l/i invite pe {0}.</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>Niciun utilizator blocat</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>Nicio grup comun încă.</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>Niciun contact încă</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>Nicio conversație nu corespunde filtrului dvs.</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>Nicio conversație încă</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>Nu s-au încărcat încă fișiere sau mesaje vocale.</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>Niciun grup încă</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>Nicio mesaj în stocare temporară corespunzător.</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>Niciun contact corespunzător</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>Niciun grup corespunzător</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>Niciun grup public corespunzător</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>Niciun utilizator corespunzător</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>Nu s-au găsit utilizatori corespunzători. Încercați un nume sau un nume de utilizator diferit.</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>Nicio mesaj încă. Începe să vorbești!</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>Nu au încărcat încă fotografii sau videoclipuri.</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>Nu acum</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Notificare</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>Permisiunea de notificare a fost refuzată.</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>Notificările nu sunt acceptate în acest browser.</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Deconectat — mesajele vor fi stocate local</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>Stocare offline</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Deschide</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>Grup deschis</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>Deschide originalul</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>Deschideți portalul ERP pentru a gestiona utilizatorii, rolurile, joburile și configurația serverului</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Proprietar</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>Lipiște un link de invitație sau un cod partajat de un membru al grupului pentru a previzualiza grupul înainte de a te alătura.</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>Lipiște linkul sau codul de invitație...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Persoane pe Kahla</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>Fotografii și videoclipuri ({0})</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>Alegeți un contact sau căutați după nume pentru a trimite o invitație.</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Fixează conversația</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>Fixează Kahla pe ecranul de start</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Fixate</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>Preferințele au fost salvate.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Previzualizare</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>Culoarea primară</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>Navigare principală</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Confidențialitate</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>Grupurile private necesită un cod de invitație de la un membru.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>Grupuri publice</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>Setări pentru notificări push</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>Notificările push funcționează pe acest dispozitiv.</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>Push trimis: {0}/{1} livrate{2}.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>În coadă</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>Transport în timp real</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>Se reconectează...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>Înregistrează mesaj vocal</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>Înregistrare {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>Înregistrați acest browser folosind chei VAPID fără configurare</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Eliminare</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>Șterge contactul</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Răspunde</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>Răspunde la mesaj</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>Răspuns la {0} #{1}:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>Raportează {0}</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>Raport trimis.</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>Raportează utilizatorul</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>Resetează la grilă</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Reîncearcă</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Înapoi</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>Salvare preferințe</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>Salvează setările</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>Salvat offline · va fi trimis când sunteți online</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Se salvează...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>Derulează la ultima mesaj</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Căutare</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>Caută după numele afișat sau numele de utilizator pentru a invita pe cineva.</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>Caută mesaje stocate în memoria cache...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>Caută contacte sau găsește pe oricine...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>Caută conversația...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>Caută conversații</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>Căutarea a eșuat.</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>Caută mesaje</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>Caută persoane după nume sau nume de utilizator...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>Caută grupuri publice după nume...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>Caută grupuri de discuții publicate și alătură-te cu un singur clic.</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>Caută conversația țintă...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>Caută...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>Se caută toți utilizatorii de pe Kahla...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>Căutare...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Trimite</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>Trimiteți o invitație sau un link pentru grup</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>Trimitere eșuată</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>Trimite notificare de test</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Trimite voce</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>Se trimite notificarea de test...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>Se trimite către {0} dispozitiv(e) înregistrat(e)...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Se trimite...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Trimis</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>Administrare server</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>Cererea de test push de pe server a eșuat.</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>Sesiune și runtime</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Setări</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>Distribuiți {0}</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>Distribuie contact</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>Partajează cartea de contact</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>Partajează în Kahla</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>Partajat {0} cu {1}.</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>Partajat cu {0}.</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>Afișează statusul meu online</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Deconectare</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Autentificat ca</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>Semnare...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>Cineva</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>Cod sursă pe GitHub</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>Începe să vorbești acum!</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>Începeți o conversație cu {0}</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>Trimite raportul</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>Se abonează...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>Atingeți mai jos pentru a alătura acestui grup</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>Notificare de test trimisă.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Temă</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>acolo</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>Această invitație este invalidă, expirată sau a fost emisă pentru un alt cont.</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>Această invitație nu mai este validă sau a expirat.</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>Această invitație poate fi expirată, revocată sau a fost creată pentru un cont diferit.</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>Acest utilizator a dezactivat invitațiile directe de la persoane care nu sunt contacte.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Astăzi</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>Încercați un cuvânt cheie diferit sau verificați Grupurile publice.</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>Încercați să căutați în directorul global.</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>Introduceți un nume de afișare sau un nume de utilizator pentru a începe căutarea.</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>Nu se poate adăuga contactul.</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>Nu se poate bloca utilizatorul.</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>Link-ul de invitație nu a putut fi copiat.</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>Imposibil de copiat textul</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>Imposibil de afișat notificarea de testare.</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>Nu se poate invita {0} în acest moment.</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>Nu s-a putut alătura grupului.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>Nu se pot încărca mesaje anterioare în timp ce sunteți offline.</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>Nu s-au putut încărca detaliile firului în timp ce erați offline.</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>Nu se poate șterge contactul.</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>Nu se pot salva preferințele momentan.</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>Nu se poate începe mesajul direct (utilizatorul poate fi dezactivat invitațiile directe sau te-a blocat).</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>Nu se poate iniția un mesaj direct cu acest utilizator.</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>Nu se poate începe mesajul direct.</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>Nu se poate trimite raportul.</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>Nu se poate debloca utilizatorul.</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>Deblochează</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>Deblochează utilizatorul</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>Dezactivează notificările conversației</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>Anulează fixarea conversației</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>Se încarcă...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>Folosiți Enter pentru a trimite mesajul</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>Utilizator blocat.</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>Utilizator necunoscut sau indisponibil.</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>Utilizator deblocat.</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Utilizatori</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>Utilizatorii pe care îi blocați nu vă pot trimite mesaje direct și nu apar în căutare.</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>Video indisponibil offline ({0})</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>Vezi profilul</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Vocă</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>Mesaj vocal</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>Înregistrarea audio nu este suportată în acest browser.</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>Web Push nu este acceptat în acest browser.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Bine ai venit</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>Bine ai revenit, {0}.</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>Scrie un mesaj...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>Scrieți sau editați conținutul de partajat...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>Ieri</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Tu</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>Sunteți offline; preferințele se vor sincroniza odată conectați.</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>Sunteți offline; reconectați-vă pentru a schimba limba.</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>Puteți totuși să inserați o linie nouă cu Shift+Enter dacă o activați.</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>Nu puteți trimite mesaje directe către acest utilizator.</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>Ați blocat acest utilizator. Deblocați pentru a trimite un mesaj sau pentru a-l adăuga ca contact.</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>Ai părăsit grupul.</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>Contactele dvs.</value>
+  </data>
+
+</root>
