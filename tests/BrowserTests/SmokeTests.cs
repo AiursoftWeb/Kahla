@@ -1517,6 +1517,66 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task ClassicKahlaExpressivePunctuationAndSingleEmojiRenderGiantWithoutBubbleFlow()
+    {
+        await NavigateAsync("/");
+        var email = $"egg-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(email);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await Page.Locator("#btn-new-group").ClickAsync();
+        await Page.Locator("#new-group-name-input").FillAsync("Classic Easter Egg");
+        await Page.Locator("#btn-create-group-submit").ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Classic Easter Egg");
+
+        var composer = Page.Locator("#chat-composer-input");
+        var cases = new (string Text, bool ExpectGiant)[]
+        {
+            ("😀", true),
+            ("……", true),
+            ("啥…", true),
+            ("啥……", true),
+            ("草。", true),
+            ("——", true),
+            ("啊——", true),
+            ("好的", false),
+            ("ok", false),
+            ("はい", false),
+            ("正常聊天……", false)
+        };
+
+        for (var i = 0; i < cases.Length; i++)
+        {
+            var (text, expectGiant) = cases[i];
+            await composer.FillAsync(text);
+            await composer.PressAsync("Enter");
+
+            var bubbleCard = Page.Locator($"[data-offset='{i}'] .bubble-card");
+            var segText = Page.Locator($"[data-offset='{i}'] .seg-text");
+            await Expect(segText).ToHaveTextAsync(text);
+
+            if (expectGiant)
+            {
+                await Expect(bubbleCard).ToHaveClassAsync(new Regex(@"\bsingle-emoji\b"));
+                await Expect(segText).ToHaveClassAsync(new Regex(@"\bemoji-big\b"));
+                var bg = await bubbleCard.EvaluateAsync<string>("el => getComputedStyle(el).backgroundColor");
+                Assert.AreEqual("rgba(0, 0, 0, 0)", bg, $"Expected transparent bubble for '{text}', got {bg}");
+                var fontSize = await segText.EvaluateAsync<double>("el => parseFloat(getComputedStyle(el).fontSize)");
+                Assert.IsTrue(fontSize >= 50, $"Expected giant font-size >= 50px for '{text}', got {fontSize}px");
+            }
+            else
+            {
+                await Expect(bubbleCard).Not.ToHaveClassAsync(new Regex(@"\bsingle-emoji\b"));
+                await Expect(segText).Not.ToHaveClassAsync(new Regex(@"\bemoji-big\b"));
+            }
+        }
+    }
+
+    [TestMethod]
     public async Task AvatarCanBeUploadedAndReplacedThroughTheBrowser()
     {
         await SignInThroughBrowserAsync();
