@@ -334,6 +334,8 @@ interface RenderedMessageItem {
                     type="button"
                     class="mention-option"
                     [class.selected]="idx === mentionSelectedIndex()"
+                    (pointerdown)="onKeepComposerFocusPointerDown($event)"
+                    (mousedown)="onKeepComposerFocusPointerDown($event)"
                     (click)="selectMentionCandidate(m)"
                   >
                     <img [src]="m.user.avatarUrl" [alt]="m.user.displayName" class="avatar avatar-sm" />
@@ -360,7 +362,13 @@ interface RenderedMessageItem {
                 </div>
                 <div class="emoji-grid">
                   @for (emoji of currentEmojiList(); track emoji) {
-                    <button type="button" class="emoji-cell" (click)="appendEmoji(emoji)">
+                    <button
+                      type="button"
+                      class="emoji-cell"
+                      (pointerdown)="onKeepComposerFocusPointerDown($event)"
+                      (mousedown)="onKeepComposerFocusPointerDown($event)"
+                      (click)="appendEmoji(emoji)"
+                    >
                       {{ emoji }}
                     </button>
                   }
@@ -474,6 +482,8 @@ interface RenderedMessageItem {
                       type="button"
                       class="send-btn-attached"
                       [disabled]="!draftText().trim() && !uploadingFile()"
+                      (pointerdown)="onKeepComposerFocusPointerDown($event)"
+                      (mousedown)="onKeepComposerFocusPointerDown($event)"
                       (click)="sendText(active.id)"
                     >
                       @if (uploadingFile()) {
@@ -1239,6 +1249,9 @@ interface RenderedMessageItem {
       font-weight: 600;
       font-size: 13px;
       flex-shrink: 0;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
       transition: background 0.14s ease, opacity 0.14s ease;
     }
 
@@ -1556,6 +1569,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   private lastThreadId: number | null = null;
   private lastViewportHeight = 0;
   private stickToBottom = true;
+  private composerFocusIntentAt = 0;
 
   readonly renderedMessages = computed<RenderedMessageItem[]>(() => {
     const list = this.store.activeMessages();
@@ -2072,9 +2086,30 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     }
   }
 
+  private isComposerFocused(): boolean {
+    const el = this.composerInput?.nativeElement;
+    return !!el && typeof document !== 'undefined' && document.activeElement === el;
+  }
+
+  onKeepComposerFocusPointerDown(event: Event): void {
+    if (this.isComposerFocused()) {
+      event.preventDefault();
+      this.composerFocusIntentAt = Date.now();
+    }
+  }
+
   async sendText(threadId: number): Promise<void> {
-    const text = this.draftText().trim();
+    const composerEl = this.composerInput?.nativeElement;
+    const draft = this.draftText();
+    const domVal = composerEl?.value ?? '';
+    const rawText = domVal.length > draft.length ? domVal : draft;
+    const text = rawText.trim();
     if (!text) return;
+
+    const shouldKeepFocus =
+      this.isComposerFocused() ||
+      (this.composerFocusIntentAt > 0 && Date.now() - this.composerFocusIntentAt < 1000);
+    this.composerFocusIntentAt = 0;
 
     const reply = this.replyingTo() ?? undefined;
     const ats: string[] = [];
@@ -2085,11 +2120,23 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     }
 
     this.draftText.set('');
+    if (composerEl && composerEl.value !== '') {
+      composerEl.value = '';
+    }
     this.replyingTo.set(null);
     this.pendingMentions.clear();
     this.closeFloatingPopovers();
     this.stickToBottom = true;
-    queueMicrotask(() => this.resizeComposerInput());
+    this.resizeComposerInput();
+    if (shouldKeepFocus && composerEl && document.activeElement !== composerEl) {
+      composerEl.focus({ preventScroll: true });
+    }
+    queueMicrotask(() => {
+      this.resizeComposerInput();
+      if (shouldKeepFocus && composerEl && document.activeElement !== composerEl) {
+        composerEl.focus({ preventScroll: true });
+      }
+    });
 
     const envelope = buildTextEnvelope(text, reply);
     await this.store.sendMessage(threadId, envelope, ats);

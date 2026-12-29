@@ -1376,6 +1376,115 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task SendButtonAndTouchTapKeepComposerFocusedWithoutBlurFlow()
+    {
+        await using var mobileContext = await Context.Browser!.NewContextAsync(new BrowserNewContextOptions
+        {
+            BaseURL = Http.BaseAddress!.ToString(),
+            HasTouch = true,
+            IsMobile = true,
+            ViewportSize = new ViewportSize { Width = 390, Height = 460 }
+        });
+        var mobilePage = await mobileContext.NewPageAsync();
+        await mobilePage.GotoAsync("/");
+
+        var email = $"kbd-{Guid.NewGuid():N}@aiursoft.com";
+        await mobilePage.Locator("a[href*='/Account/Register']").ClickAsync();
+        await mobilePage.Locator("#Email").FillAsync(email);
+        await mobilePage.Locator("#Password").FillAsync("Test-Password-123");
+        await mobilePage.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await mobilePage.Locator("button[type=submit]").ClickAsync();
+        await Expect(mobilePage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await mobilePage.Locator("#btn-new-group").TapAsync();
+        await mobilePage.Locator("#new-group-name-input").FillAsync("Keep Keyboard Open");
+        await mobilePage.Locator("#btn-create-group-submit").TapAsync();
+        await Expect(mobilePage.Locator("#active-thread-name")).ToHaveTextAsync("Keep Keyboard Open");
+
+        var composer = mobilePage.Locator("#chat-composer-input");
+        var sendBtn = mobilePage.Locator("#chat-send-btn");
+
+        await composer.TapAsync();
+        await composer.EvaluateAsync("""
+            el => {
+                window.__composerBlurs = 0;
+                el.addEventListener('blur', () => { window.__composerBlurs++; });
+            }
+            """);
+
+        // 1. Touch tap Send button while focused: message sends, composer never blurs, keyboard stays open
+        await mobilePage.Keyboard.TypeAsync("First mobile tap message");
+        await Expect(sendBtn).ToBeVisibleAsync();
+        await sendBtn.TapAsync();
+        await Expect(mobilePage.Locator("[data-offset='0']")).ToContainTextAsync("First mobile tap message");
+        await Expect(composer).ToHaveValueAsync(string.Empty);
+        Assert.AreEqual("chat-composer-input", await mobilePage.EvaluateAsync<string>("() => document.activeElement?.id ?? ''"),
+            "Composer lost focus after touch-tapping Send.");
+        Assert.AreEqual(0, await mobilePage.EvaluateAsync<int>("() => window.__composerBlurs"),
+            "Composer fired a blur event when touch-tapping Send, which would dismiss the mobile soft keyboard.");
+
+        // 2. Immediately type a second message without re-tapping the textarea, and tap Send again
+        await mobilePage.Keyboard.TypeAsync("Second rapid message");
+        await Expect(sendBtn).ToBeVisibleAsync();
+        await sendBtn.TapAsync();
+        await Expect(mobilePage.Locator("[data-offset='1']")).ToContainTextAsync("Second rapid message");
+        await Expect(composer).ToHaveValueAsync(string.Empty);
+        Assert.AreEqual("chat-composer-input", await mobilePage.EvaluateAsync<string>("() => document.activeElement?.id ?? ''"),
+            "Composer lost focus after second consecutive touch-tap Send.");
+        Assert.AreEqual(0, await mobilePage.EvaluateAsync<int>("() => window.__composerBlurs"),
+            "Composer blurred during rapid consecutive touch-tap sends.");
+
+        // 3. Pressing Enter key while focused also keeps focus with zero blurs
+        await mobilePage.Keyboard.TypeAsync("Third enter key message");
+        await mobilePage.Keyboard.PressAsync("Enter");
+        await Expect(mobilePage.Locator("[data-offset='2']")).ToContainTextAsync("Third enter key message");
+        Assert.AreEqual("chat-composer-input", await mobilePage.EvaluateAsync<string>("() => document.activeElement?.id ?? ''"));
+        Assert.AreEqual(0, await mobilePage.EvaluateAsync<int>("() => window.__composerBlurs"));
+
+        // 4. Click Send when Enter-to-send is disabled (button stays mounted & disables) keeps focus too
+        var prefStatus = await mobilePage.EvaluateAsync<int>("""
+            async () => {
+                const r = await fetch('/api/session/preferences', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ enableEnterToSendMessage: false })
+                });
+                return r.status;
+            }
+            """);
+        Assert.IsTrue(prefStatus is >= 200 and < 300, $"Unexpected preferences HTTP status: {prefStatus}");
+        await mobilePage.ReloadAsync();
+        await Expect(mobilePage.Locator("#active-thread-name")).ToHaveTextAsync("Keep Keyboard Open");
+        await Expect(composer).ToHaveAttributeAsync("enterkeyhint", "enter");
+        await Expect(sendBtn).ToBeVisibleAsync();
+
+        await composer.ClickAsync();
+        await composer.EvaluateAsync("""
+            el => {
+                window.__composerBlurs = 0;
+                el.addEventListener('blur', () => { window.__composerBlurs++; });
+            }
+            """);
+        await mobilePage.Keyboard.TypeAsync("Fourth button-only mode message");
+        await sendBtn.ClickAsync();
+        await Expect(mobilePage.Locator("[data-offset='3']")).ToContainTextAsync("Fourth button-only mode message");
+        await Expect(sendBtn).ToBeDisabledAsync();
+        Assert.AreEqual("chat-composer-input", await mobilePage.EvaluateAsync<string>("() => document.activeElement?.id ?? ''"),
+            "Composer lost focus when Send button stayed mounted and transitioned to disabled.");
+        Assert.AreEqual(0, await mobilePage.EvaluateAsync<int>("() => window.__composerBlurs"),
+            "Composer blurred when clicking Send in Enter=newline mode.");
+
+        // 5. If user explicitly dismissed the keyboard (blurred composer) before tapping Send, do not force-reopen it
+        await mobilePage.Keyboard.TypeAsync("Fifth blurred send");
+        await composer.EvaluateAsync("el => el.blur()");
+        Assert.AreNotEqual("chat-composer-input", await mobilePage.EvaluateAsync<string>("() => document.activeElement?.id ?? ''"));
+        await sendBtn.TapAsync();
+        await Expect(mobilePage.Locator("[data-offset='4']")).ToContainTextAsync("Fifth blurred send");
+        Assert.AreNotEqual("chat-composer-input", await mobilePage.EvaluateAsync<string>("() => document.activeElement?.id ?? ''"),
+            "Tapping Send when the keyboard was already closed should not unexpectedly re-focus the composer.");
+    }
+
+    [TestMethod]
     public async Task AvatarCanBeUploadedAndReplacedThroughTheBrowser()
     {
         await SignInThroughBrowserAsync();
