@@ -21,33 +21,6 @@
       <data name="({0} expired removed)" xml:space="preserve">
     <value>（已移除 {0} 个过期项）</value>
   </data>
-  <data name="[Unsupported message segment]" xml:space="preserve">
-    <value>[不支持的消息片段]</value>
-  </data>
-  <data name="{0} are typing..." xml:space="preserve">
-    <value>{0} 正在输入...</value>
-  </data>
-  <data name="{0} is typing..." xml:space="preserve">
-    <value>{0} 正在输入...</value>
-  </data>
-  <data name="{0} match" xml:space="preserve">
-    <value>{0} 个匹配</value>
-  </data>
-  <data name="{0} matches" xml:space="preserve">
-    <value>{0} 个匹配项</value>
-  </data>
-  <data name="{0} member" xml:space="preserve">
-    <value>{0} 名成员</value>
-  </data>
-  <data name="{0} members" xml:space="preserve">
-    <value>{0} 名成员</value>
-  </data>
-  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
-    <value>{0} 限制了非好友的直接消息。请直接分享复制的链接。</value>
-  </data>
-  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
-    <value>{0} 限制了非联系人发送私信。请直接分享此个人链接：</value>
-  </data>
   <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
     <value>0/{0} 已送达{1} — 推送网关超时或服务器无法访问。</value>
   </data>
@@ -270,14 +243,14 @@
   <data name="Copy message" xml:space="preserve">
     <value>复制消息</value>
   </data>
-  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
-    <value>创建群组或在联系人中发现队友。</value>
-  </data>
   <data name="Create Group" xml:space="preserve">
     <value>创建群组</value>
   </data>
   <data name="Create New Group" xml:space="preserve">
     <value>创建新群组</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>创建群组或在联系人中发现队友。</value>
   </data>
   <data name="Creating..." xml:space="preserve">
     <value>创建中...</value>
@@ -317,9 +290,6 @@
   </data>
   <data name="Drop files to send in {0}" xml:space="preserve">
     <value>拖放文件以发送到 {0}</value>
-  </data>
-  <data name="e.g. Engineering Team" xml:space="preserve">
-    <value>例如：工程团队</value>
   </data>
   <data name="Emoji" xml:space="preserve">
     <value>表情符号</value>
@@ -438,15 +408,6 @@
   <data name="General" xml:space="preserve">
     <value>通用</value>
   </data>
-  <data name="Group dissolved." xml:space="preserve">
-    <value>群组已解散。</value>
-  </data>
-  <data name="Group icon reset to member grid." xml:space="preserve">
-    <value>群组图标已重置为成员网格。</value>
-  </data>
-  <data name="Group icon updated." xml:space="preserve">
-    <value>群组图标已更新。</value>
-  </data>
   <data name="Group Invitation" xml:space="preserve">
     <value>群组邀请</value>
   </data>
@@ -455,6 +416,15 @@
   </data>
   <data name="Group Settings" xml:space="preserve">
     <value>群组设置</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>群组已解散。</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>群组图标已重置为成员网格。</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>群组图标已更新。</value>
   </data>
   <data name="Group settings updated." xml:space="preserve">
     <value>群组设置已更新。</value>
@@ -480,20 +450,20 @@
   <data name="Invitation Expired" xml:space="preserve">
     <value>邀请已过期</value>
   </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>邀请不可用</value>
+  </data>
   <data name="Invitation sent" xml:space="preserve">
     <value>邀请已发送</value>
   </data>
   <data name="Invitation sent to {0}." xml:space="preserve">
     <value>已向 {0} 发送邀请。</value>
   </data>
-  <data name="Invitation Unavailable" xml:space="preserve">
-    <value>邀请不可用</value>
-  </data>
   <data name="Invite" xml:space="preserve">
     <value>邀请</value>
   </data>
-  <data name="Invite {0} to a Group" xml:space="preserve">
-    <value>邀请 {0} 加入群组</value>
+  <data name="Invite People" xml:space="preserve">
+    <value>邀请人员</value>
   </data>
   <data name="Invite link copied." xml:space="preserve">
     <value>邀请链接已复制。</value>
@@ -501,14 +471,14 @@
   <data name="Invite only" xml:space="preserve">
     <value>仅限邀请</value>
   </data>
-  <data name="Invite People" xml:space="preserve">
-    <value>邀请人员</value>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>邀请加入群组</value>
   </data>
   <data name="Invite to {0}" xml:space="preserve">
     <value>邀请加入 {0}</value>
   </data>
-  <data name="Invite to Group" xml:space="preserve">
-    <value>邀请加入群组</value>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>邀请 {0} 加入群组</value>
   </data>
   <data name="Invited" xml:space="preserve">
     <value>已邀请</value>
@@ -522,14 +492,14 @@
   <data name="Join" xml:space="preserve">
     <value>加入</value>
   </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>加入群组</value>
+  </data>
   <data name="Join a Group with an Invite" xml:space="preserve">
     <value>通过邀请加入群组</value>
   </data>
   <data name="Join by Invite" xml:space="preserve">
     <value>通过邀请加入</value>
-  </data>
-  <data name="Join Group" xml:space="preserve">
-    <value>加入群组</value>
   </data>
   <data name="Joined" xml:space="preserve">
     <value>已加入</value>
@@ -546,6 +516,9 @@
   <data name="Jump to latest" xml:space="preserve">
     <value>跳转到最新消息</value>
   </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla 测试通知</value>
+  </data>
   <data name="Kahla contact" xml:space="preserve">
     <value>Kahla 联系人</value>
   </data>
@@ -555,17 +528,14 @@
   <data name="Kahla navigation and conversations" xml:space="preserve">
     <value>Kahla 导航和会话</value>
   </data>
-  <data name="Kahla Test Notification" xml:space="preserve">
-    <value>Kahla 测试通知</value>
-  </data>
   <data name="Kick" xml:space="preserve">
     <value>移除</value>
   </data>
-  <data name="Language" xml:space="preserve">
-    <value>语言</value>
-  </data>
   <data name="LAST READ" xml:space="preserve">
     <value>最后阅读</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>退出群组</value>
@@ -729,11 +699,11 @@
   <data name="Offline" xml:space="preserve">
     <value>离线</value>
   </data>
-  <data name="Offline — messages will queue locally" xml:space="preserve">
-    <value>离线 — 消息将在本地排队</value>
-  </data>
   <data name="Offline Storage" xml:space="preserve">
     <value>离线存储</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>离线 — 消息将在本地排队</value>
   </data>
   <data name="Online" xml:space="preserve">
     <value>在线</value>
@@ -768,11 +738,11 @@
   <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
     <value>选择联系人或按名称搜索以发送邀请。</value>
   </data>
-  <data name="Pin conversation" xml:space="preserve">
-    <value>置顶会话</value>
-  </data>
   <data name="Pin Kahla to home" xml:space="preserve">
     <value>将 Kahla 固定到主屏幕</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>置顶会话</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>置顶</value>
@@ -843,14 +813,14 @@
   <data name="Replying to {0} #{1}:" xml:space="preserve">
     <value>正在回复 {0} #{1}：</value>
   </data>
-  <data name="Report {0}" xml:space="preserve">
-    <value>举报 {0}</value>
+  <data name="Report User" xml:space="preserve">
+    <value>举报用户</value>
   </data>
   <data name="Report submitted." xml:space="preserve">
     <value>举报已提交。</value>
   </data>
-  <data name="Report User" xml:space="preserve">
-    <value>举报用户</value>
+  <data name="Report {0}" xml:space="preserve">
+    <value>举报 {0}</value>
   </data>
   <data name="Reset to Grid" xml:space="preserve">
     <value>重置为网格</value>
@@ -924,6 +894,9 @@
   <data name="Send" xml:space="preserve">
     <value>发送</value>
   </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>发送语音</value>
+  </data>
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>发送群组邀请或链接</value>
   </data>
@@ -932,9 +905,6 @@
   </data>
   <data name="Send test notification" xml:space="preserve">
     <value>发送测试通知</value>
-  </data>
-  <data name="Send Voice" xml:space="preserve">
-    <value>发送语音</value>
   </data>
   <data name="Sending test notification..." xml:space="preserve">
     <value>正在发送测试通知...</value>
@@ -960,9 +930,6 @@
   <data name="Settings" xml:space="preserve">
     <value>设置</value>
   </data>
-  <data name="Share {0}" xml:space="preserve">
-    <value>分享 {0}</value>
-  </data>
   <data name="Share Contact" xml:space="preserve">
     <value>分享联系人</value>
   </data>
@@ -972,11 +939,14 @@
   <data name="Share to Kahla" xml:space="preserve">
     <value>分享到 Kahla</value>
   </data>
-  <data name="Shared {0} to {1}." xml:space="preserve">
-    <value>已将 {0} 分享给 {1}。</value>
+  <data name="Share {0}" xml:space="preserve">
+    <value>分享 {0}</value>
   </data>
   <data name="Shared to {0}." xml:space="preserve">
     <value>已分享至 {0}。</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>已将 {0} 分享给 {1}。</value>
   </data>
   <data name="Show my online status" xml:space="preserve">
     <value>显示我的在线状态</value>
@@ -1019,9 +989,6 @@
   </data>
   <data name="Theme" xml:space="preserve">
     <value>主题</value>
-  </data>
-  <data name="there" xml:space="preserve">
-    <value>朋友</value>
   </data>
   <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
     <value>此邀请无效、已过期，或已颁发给其他账户。</value>
@@ -1187,6 +1154,39 @@
   </data>
   <data name="Your Contacts" xml:space="preserve">
     <value>你的联系人</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[不支持的消息片段]</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>例如：工程团队</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>朋友</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} 正在输入...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} 正在输入...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} 个匹配</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} 个匹配项</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} 名成员</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} 名成员</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} 限制了非好友的直接消息。请直接分享复制的链接。</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} 限制了非联系人发送私信。请直接分享此个人链接：</value>
   </data>
 
 </root>
