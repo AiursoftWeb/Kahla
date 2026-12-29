@@ -168,9 +168,6 @@
   <data name="Cancel" xml:space="preserve">
     <value>Hủy</value>
   </data>
-  <data name="Card" xml:space="preserve">
-    <value>Thẻ</value>
-  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Đổi ảnh đại diện</value>
   </data>
@@ -711,6 +708,9 @@
   <data name="No messages yet. Start talking!" xml:space="preserve">
     <value>Chưa có tin nhắn nào. Bắt đầu trò chuyện!</value>
   </data>
+  <data name="No other conversations to share with yet." xml:space="preserve">
+    <value>Chưa có cuộc trò chuyện nào khác để chia sẻ.</value>
+  </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
     <value>Chưa có ảnh hoặc video nào được tải lên.</value>
   </data>
@@ -960,14 +960,11 @@
   <data name="Settings" xml:space="preserve">
     <value>Cài đặt</value>
   </data>
-  <data name="Share {0}" xml:space="preserve">
-    <value>Chia sẻ {0}</value>
-  </data>
   <data name="Share Contact" xml:space="preserve">
     <value>Chia sẻ liên hệ</value>
   </data>
-  <data name="Share Contact Card" xml:space="preserve">
-    <value>Chia sẻ danh thiếp</value>
+  <data name="Share {0} with..." xml:space="preserve">
+    <value>Chia sẻ {0} với...</value>
   </data>
   <data name="Share to Kahla" xml:space="preserve">
     <value>Chia sẻ lên Kahla</value>

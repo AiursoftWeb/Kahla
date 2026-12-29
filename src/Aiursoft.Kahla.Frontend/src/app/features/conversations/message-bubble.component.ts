@@ -45,12 +45,17 @@ interface TextChunk {
 
           @if (avatarMenuOpen() && !isMine() && senderId()) {
             <div class="popup-menu avatar-menu" (click)="$event.stopPropagation()">
-              <button type="button" class="avatar-menu-item" (click)="onMentionClick()">
-                {{ t('bubble.mention', 'Mention @{0}', senderName()) }}
+              <button type="button" class="avatar-menu-item" data-avatar-action="profile" (click)="onViewProfileClick()">
+                {{ t('bubble.viewProfile', 'View Profile') }}
               </button>
-              <button type="button" class="avatar-menu-item" (click)="onDirectClick()">
-                {{ t('common.directMessage', 'Direct Message') }}
-              </button>
+              @if (isGroupChat()) {
+                <button type="button" class="avatar-menu-item" data-avatar-action="mention" (click)="onMentionClick()">
+                  {{ t('bubble.mention', 'Mention @{0}', senderName()) }}
+                </button>
+                <button type="button" class="avatar-menu-item" data-avatar-action="direct" (click)="onDirectClick()">
+                  {{ t('common.directMessage', 'Direct Message') }}
+                </button>
+              }
             </div>
           }
         }
@@ -1303,8 +1308,17 @@ export class MessageBubbleComponent {
   toggleAvatarMenu(event: Event): void {
     event.stopPropagation();
     if (!this.isMine() && this.senderId()) {
+      if (!this.isGroupChat()) {
+        this.viewUserProfile.emit(this.senderId());
+        return;
+      }
       this.avatarMenuOpen.update((v) => !v);
     }
+  }
+
+  onViewProfileClick(): void {
+    this.avatarMenuOpen.set(false);
+    this.viewUserProfile.emit(this.senderId());
   }
 
   onBubbleTap(event: Event): void {

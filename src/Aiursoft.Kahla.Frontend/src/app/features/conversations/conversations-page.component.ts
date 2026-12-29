@@ -15,7 +15,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { getCurrentLocale, t } from '../../core/i18n/i18n';
-import { ChatMessageCommit, ThreadMember, ThreadSummary, UserPublicView } from '../../core/models/api.models';
+import { ChatMessageCommit, ThreadMember, ThreadSummary } from '../../core/models/api.models';
 import {
   MessageEnvelopeV2,
   MessageReplyTo,
@@ -517,7 +517,7 @@ interface RenderedMessageItem {
             [threadId]="tid"
             (closed)="drawerOpen.set(false)"
             (threadRemoved)="onThreadRemoved()"
-            (shareContact)="openShareContactModal($event)"
+            (viewUserProfile)="openUserProfile($event)"
             (openMediaUrl)="lightboxUrl.set($event)"
             (openInvitePeople)="openInvitePeopleModal(tid)"
           />
@@ -547,12 +547,12 @@ interface RenderedMessageItem {
       }
     </div>
 
-    @if (forwardCommit() || shareContactCard()) {
+    @if (forwardCommit()) {
       <div class="modal-backdrop" (click)="closeForwardModal()">
         <div id="forward-modal" class="modal-card popup-menu" (click)="$event.stopPropagation()">
           <div class="forward-header">
             <h3 style="margin: 0; font-size: 16.5px;">
-              {{ shareContactCard() ? t('chat.shareContactCard', 'Share Contact Card') : t('chat.forwardMessage', 'Forward message') }}
+              {{ t('chat.forwardMessage', 'Forward message') }}
             </h3>
             <button type="button" class="btn btn-sm btn-ghost" (click)="closeForwardModal()">&times;</button>
           </div>
@@ -571,7 +571,7 @@ interface RenderedMessageItem {
                 class="forward-row"
                 [attr.data-forward-thread-id]="target.id"
                 [disabled]="forwarding()"
-                (click)="confirmForwardOrShare(target.id, target.name)"
+                (click)="confirmForward(target.id, target.name)"
               >
                 <kahla-thread-avatar
                   [iconUrl]="target.iconUrl"
@@ -1515,7 +1515,6 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   readonly selectedMessageOffset = signal<number | null>(null);
   readonly lightboxUrl = signal<string | null>(null);
   readonly forwardCommit = signal<ChatMessageCommit | null>(null);
-  readonly shareContactCard = signal<UserPublicView | null>(null);
   readonly forwardFilter = signal('');
   readonly forwarding = signal(false);
   readonly inviteModalOpen = signal(false);
@@ -1718,7 +1717,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
       this.lightboxUrl.set(null);
     } else if (this.inviteModalOpen()) {
       this.inviteModalOpen.set(false);
-    } else if (this.forwardCommit() || this.shareContactCard()) {
+    } else if (this.forwardCommit()) {
       this.closeForwardModal();
     } else if (this.searchOpen()) {
       this.closeSearchBar();
@@ -1912,74 +1911,41 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
 
   openForwardModal(commit: ChatMessageCommit): void {
     this.selectedMessageOffset.set(null);
-    this.shareContactCard.set(null);
     this.forwardCommit.set(commit);
-    this.forwardFilter.set('');
-  }
-
-  openShareContactModal(user: UserPublicView): void {
-    this.forwardCommit.set(null);
-    this.shareContactCard.set(user);
     this.forwardFilter.set('');
   }
 
   closeForwardModal(): void {
     this.forwardCommit.set(null);
-    this.shareContactCard.set(null);
   }
 
-  async confirmForwardOrShare(targetThreadId: number, targetThreadName: string): Promise<void> {
-    const contact = this.shareContactCard();
+  async confirmForward(targetThreadId: number, targetThreadName: string): Promise<void> {
     const commit = this.forwardCommit();
-    if (!contact && !commit) return;
+    if (!commit) return;
 
     this.forwarding.set(true);
     try {
-      if (contact) {
-        const envelope: MessageEnvelopeV2 = {
-          version: 2,
-          preview: `Contact: ${contact.displayName}`,
-          segments: [
-            {
-              type: 'contact-card',
-              content: {
-                userid: contact.id,
-                name: contact.displayName,
-                userName: contact.userName,
-                avatar: contact.avatarUrl
-              }
-            }
-          ]
-        };
-        await this.store.sendMessage(targetThreadId, envelope);
-        this.closeForwardModal();
-        this.store.showToast(t('toast.sharedTo', 'Shared {0} to {1}.', contact.displayName, targetThreadName));
-        return;
-      }
-
-      if (commit) {
-        const decoded = decodeMessageEnvelope(commit.content, commit.preview);
-        const copiedSegments = [];
-        for (const seg of decoded.segments) {
-          if (seg.type === 'image' || seg.type === 'video' || seg.type === 'voice' || seg.type === 'file') {
-            const copied = await this.api.copyChatAttachment(targetThreadId, commit.threadId, seg.content.file);
-            copiedSegments.push({
-              ...seg,
-              content: { ...seg.content, file: copied.path }
-            });
-          } else {
-            copiedSegments.push(seg);
-          }
+      const decoded = decodeMessageEnvelope(commit.content, commit.preview);
+      const copiedSegments = [];
+      for (const seg of decoded.segments) {
+        if (seg.type === 'image' || seg.type === 'video' || seg.type === 'voice' || seg.type === 'file') {
+          const copied = await this.api.copyChatAttachment(targetThreadId, commit.threadId, seg.content.file);
+          copiedSegments.push({
+            ...seg,
+            content: { ...seg.content, file: copied.path }
+          });
+        } else {
+          copiedSegments.push(seg);
         }
-        const forwarded: MessageEnvelopeV2 = {
-          version: 2,
-          preview: decoded.preview || commit.preview || 'Forwarded message',
-          segments: copiedSegments
-        };
-        await this.store.sendMessage(targetThreadId, forwarded);
-        this.closeForwardModal();
-        this.store.showToast(t('chat.forwardedTo', 'Forwarded to {0}.', targetThreadName));
       }
+      const forwarded: MessageEnvelopeV2 = {
+        version: 2,
+        preview: decoded.preview || commit.preview || 'Forwarded message',
+        segments: copiedSegments
+      };
+      await this.store.sendMessage(targetThreadId, forwarded);
+      this.closeForwardModal();
+      this.store.showToast(t('chat.forwardedTo', 'Forwarded to {0}.', targetThreadName));
     } catch {
       this.store.showToast(t('chat.forwardFailed', 'Failed to forward message. You may not have permission in the target conversation.'));
     } finally {
@@ -2356,6 +2322,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   }
 
   openUserProfile(userId: string): void {
+    this.drawerOpen.set(false);
     const activeId = this.store.activeThreadId();
     const returnTo = activeId ? `/conversations/${activeId}` : '/conversations';
     void this.router.navigate(['/user', userId], { state: { returnTo } });

@@ -168,9 +168,6 @@
   <data name="Cancel" xml:space="preserve">
     <value>취소</value>
   </data>
-  <data name="Card" xml:space="preserve">
-    <value>카드</value>
-  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>아바타 변경</value>
   </data>
@@ -711,6 +708,9 @@
   <data name="No messages yet. Start talking!" xml:space="preserve">
     <value>아직 메시지가 없습니다. 대화를 시작하세요!</value>
   </data>
+  <data name="No other conversations to share with yet." xml:space="preserve">
+    <value>아직 공유할 다른 대화가 없습니다.</value>
+  </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
     <value>아직 사진이나 영상이 로드되지 않았습니다.</value>
   </data>
@@ -960,14 +960,11 @@
   <data name="Settings" xml:space="preserve">
     <value>설정</value>
   </data>
-  <data name="Share {0}" xml:space="preserve">
-    <value>{0} 공유</value>
-  </data>
   <data name="Share Contact" xml:space="preserve">
     <value>연락처 공유</value>
   </data>
-  <data name="Share Contact Card" xml:space="preserve">
-    <value>연락처 카드 공유</value>
+  <data name="Share {0} with..." xml:space="preserve">
+    <value>{0} 님을 공유할 대화 선택...</value>
   </data>
   <data name="Share to Kahla" xml:space="preserve">
     <value>Kahla에 공유</value>

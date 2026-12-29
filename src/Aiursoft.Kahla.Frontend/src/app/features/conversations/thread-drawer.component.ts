@@ -144,46 +144,72 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       } @else if (detail(); as d) {
         <div class="drawer-body">
           <div class="menu-group hero-group">
-            <div class="menu-row thread-hero">
-              <kahla-thread-avatar
-                [iconUrl]="d.iconUrl"
-                [name]="d.name"
-                [isDirectMessage]="d.isDirectMessage"
-                [hasCustomIcon]="!!d.hasCustomIcon"
-                [memberAvatarUrls]="d.memberAvatarUrls ?? []"
-                [size]="56"
-              />
-              <div class="menu-row-body">
-                <div class="hero-name">{{ d.name }}</div>
-                <div class="menu-row-sub">
-                  {{ d.isDirectMessage ? t('common.directMessage', 'Direct Message') : t('common.membersCount', '{0} members', d.memberCount) }}
-                </div>
-                @if (canManage(d)) {
-                  <div class="inline-row" style="margin-top: 6px; flex-wrap: wrap;">
-                    <label class="btn btn-sm">
-                      {{ uploadingIcon() ? t('common.uploading', 'Uploading...') : t('drawer.changeIcon', 'Change Icon') }}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        hidden
-                        [disabled]="uploadingIcon()"
-                        (change)="onIconSelected($event, d.id)"
-                      />
-                    </label>
-                    @if (d.hasCustomIcon) {
-                      <button
-                        type="button"
-                        class="btn btn-sm btn-ghost"
-                        [disabled]="uploadingIcon()"
-                        (click)="resetIconToDefault(d.id)"
-                      >
-                        {{ t('drawer.resetGrid', 'Reset to Grid') }}
-                      </button>
-                    }
+            @if (d.isDirectMessage && directPeer(); as peer) {
+              <button
+                id="btn-drawer-direct-profile"
+                type="button"
+                class="menu-row thread-hero thread-hero-clickable"
+                [attr.aria-label]="t('bubble.viewProfile', 'View Profile')"
+                (click)="viewUserProfile.emit(peer.id)"
+              >
+                <kahla-thread-avatar
+                  [iconUrl]="d.iconUrl"
+                  [name]="d.name"
+                  [isDirectMessage]="true"
+                  [hasCustomIcon]="!!d.hasCustomIcon"
+                  [memberAvatarUrls]="d.memberAvatarUrls ?? []"
+                  [size]="56"
+                />
+                <span class="menu-row-body">
+                  <span class="hero-name">{{ d.name }}</span>
+                  <span class="menu-row-sub truncate">&#64;{{ peer.userName }}</span>
+                </span>
+                <span class="menu-row-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </button>
+            } @else {
+              <div class="menu-row thread-hero">
+                <kahla-thread-avatar
+                  [iconUrl]="d.iconUrl"
+                  [name]="d.name"
+                  [isDirectMessage]="d.isDirectMessage"
+                  [hasCustomIcon]="!!d.hasCustomIcon"
+                  [memberAvatarUrls]="d.memberAvatarUrls ?? []"
+                  [size]="56"
+                />
+                <div class="menu-row-body">
+                  <div class="hero-name">{{ d.name }}</div>
+                  <div class="menu-row-sub">
+                    {{ d.isDirectMessage ? t('common.directMessage', 'Direct Message') : t('common.membersCount', '{0} members', d.memberCount) }}
                   </div>
-                }
+                  @if (canManage(d)) {
+                    <div class="inline-row" style="margin-top: 6px; flex-wrap: wrap;">
+                      <label class="btn btn-sm">
+                        {{ uploadingIcon() ? t('common.uploading', 'Uploading...') : t('drawer.changeIcon', 'Change Icon') }}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          hidden
+                          [disabled]="uploadingIcon()"
+                          (change)="onIconSelected($event, d.id)"
+                        />
+                      </label>
+                      @if (d.hasCustomIcon) {
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-ghost"
+                          [disabled]="uploadingIcon()"
+                          (click)="resetIconToDefault(d.id)"
+                        >
+                          {{ t('drawer.resetGrid', 'Reset to Grid') }}
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
               </div>
-            </div>
+            }
           </div>
 
           @if (canManage(d)) {
@@ -255,29 +281,34 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
               </div>
             } @else {
               @for (m of members(); track m.user.id) {
-                <div class="menu-row">
-                  <img [src]="m.user.avatarUrl" [alt]="m.user.displayName" class="avatar avatar-sm" />
-                  <div class="menu-row-body">
-                    <div class="member-name-line">
-                      <span class="menu-row-title truncate">{{ m.user.displayName }}</span>
-                      @if (m.isOwner) {
-                        <span class="role-tag">{{ t('common.owner', 'Owner') }}</span>
-                      } @else if (m.role === 1) {
-                        <span class="role-tag">{{ t('common.admin', 'Admin') }}</span>
-                      }
-                    </div>
-                    <div class="menu-row-sub truncate">&#64;{{ m.user.userName }}</div>
-                  </div>
-                  <div class="member-actions">
-                    <button
-                      type="button"
-                      class="btn btn-sm btn-ghost action-compact"
-                      [title]="t('chat.shareContactCard', 'Share Contact Card')"
-                      (click)="shareContact.emit(m.user)"
-                    >
-                      {{ t('drawer.cardBtn', 'Card') }}
-                    </button>
-                    @if (canManageMember(d, m)) {
+                <div class="menu-row member-row">
+                  <button
+                    type="button"
+                    class="member-profile-btn"
+                    [attr.data-member-user-id]="m.user.id"
+                    [attr.aria-label]="t('bubble.viewProfile', 'View Profile')"
+                    (click)="viewUserProfile.emit(m.user.id)"
+                  >
+                    <img [src]="m.user.avatarUrl" [alt]="m.user.displayName" class="avatar avatar-sm" />
+                    <span class="menu-row-body">
+                      <span class="member-name-line">
+                        <span class="menu-row-title truncate">{{ m.user.displayName }}</span>
+                        @if (m.isOwner) {
+                          <span class="role-tag">{{ t('common.owner', 'Owner') }}</span>
+                        } @else if (m.role === 1) {
+                          <span class="role-tag">{{ t('common.admin', 'Admin') }}</span>
+                        }
+                      </span>
+                      <span class="menu-row-sub truncate">&#64;{{ m.user.userName }}</span>
+                    </span>
+                    @if (!canManageMember(d, m)) {
+                      <span class="menu-row-chevron" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                      </span>
+                    }
+                  </button>
+                  @if (canManageMember(d, m)) {
+                    <div class="member-actions">
                       @if (isOwner(d)) {
                         <button
                           type="button"
@@ -294,8 +325,8 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                       >
                         {{ t('drawer.kick', 'Kick') }}
                       </button>
-                    }
-                  </div>
+                    </div>
+                  }
                 </div>
               }
             }
@@ -377,6 +408,49 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       padding-top: 14px;
       padding-bottom: 14px;
       gap: 12px;
+    }
+
+    .thread-hero-clickable {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .thread-hero-clickable:hover {
+      background: var(--bg-surface-2);
+    }
+
+    .member-row {
+      padding: 0;
+      gap: 0;
+    }
+
+    .member-profile-btn {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .member-profile-btn:hover {
+      background: var(--bg-surface-2);
+    }
+
+    .member-profile-btn .menu-row-body {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
     }
 
     .hero-avatar {
@@ -475,6 +549,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
       display: flex;
       gap: 2px;
       flex-shrink: 0;
+      padding-inline-end: 10px;
     }
 
     .role-tag {
@@ -554,9 +629,17 @@ export class ThreadDrawerComponent implements OnChanges {
   readonly threadId = input.required<number>();
   readonly closed = output<void>();
   readonly threadRemoved = output<number>();
-  readonly shareContact = output<UserPublicView>();
+  readonly viewUserProfile = output<string>();
   readonly openMediaUrl = output<string>();
   readonly openInvitePeople = output<void>();
+
+  readonly directPeer = computed<UserPublicView | null>(() => {
+    const d = this.detail();
+    if (!d || !d.isDirectMessage) return null;
+    if (d.peerUser) return d.peerUser;
+    const me = this.store.session()?.id;
+    return this.members().find((m) => m.user.id !== me)?.user ?? null;
+  });
 
   readonly drawerTab = signal<'info' | 'media'>('info');
   readonly loading = signal(false);
