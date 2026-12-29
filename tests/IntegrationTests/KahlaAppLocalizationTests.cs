@@ -35,10 +35,13 @@ public partial class KahlaAppLocalizationTests : TestBase
 
         var html = await appResponse.Content.ReadAsStringAsync();
         StringAssert.Contains(html, "lang=\"en-US\"");
+        StringAssert.Contains(html, "dir=\"ltr\"");
         StringAssert.Contains(html, "id=\"loc-data\"");
         StringAssert.Contains(html, "data-culture=\"en-US\"");
         StringAssert.Contains(html, "data-key=\"settings.title\">Advanced Settings</span>");
         StringAssert.Contains(html, "data-key=\"common.membersCount\">{0} members</span>");
+        StringAssert.Contains(html, "data-key=\"invite.openGroup\">Go to Group</span>");
+        StringAssert.Contains(html, "data-key=\"welcome.titleAnonymous\">Welcome back.</span>");
         StringAssert.Contains(html, "src=\"/app/theme-init.js\"");
         StringAssert.Contains(html, "type=\"module\"");
 
@@ -76,6 +79,7 @@ public partial class KahlaAppLocalizationTests : TestBase
         Assert.AreEqual(HttpStatusCode.OK, appResponse.StatusCode);
         var html = await appResponse.Content.ReadAsStringAsync();
         StringAssert.Contains(html, "lang=\"zh-CN\"");
+        StringAssert.Contains(html, "dir=\"ltr\"");
         StringAssert.Contains(html, "data-culture=\"zh-CN\"");
 
         var settingsTitleMatch = Regex.Match(html, "data-key=\"settings\\.title\">([^<]+)</span>");
@@ -156,10 +160,10 @@ public partial class KahlaAppLocalizationTests : TestBase
 
         await RegisterAndLoginAsync();
 
-        foreach (var (culture, expectedPattern) in new[]
+        foreach (var (culture, expectedDir, expectedPattern) in new[]
                  {
-                     ("ja-JP", @"[\u3040-\u30ff\u4e00-\u9fff]"),
-                     ("ar-SA", @"[\u0600-\u06ff]")
+                     ("ja-JP", "ltr", @"[\u3040-\u30ff\u4e00-\u9fff]"),
+                     ("ar-SA", "rtl", @"[\u0600-\u06ff]")
                  })
         {
             var setCulture = await Http.GetAsync($"/Culture/Set?culture={culture}&returnUrl=%2Fapp%23%2Fsettings");
@@ -169,6 +173,7 @@ public partial class KahlaAppLocalizationTests : TestBase
             Assert.AreEqual(HttpStatusCode.OK, appResponse.StatusCode);
             var html = await appResponse.Content.ReadAsStringAsync();
             StringAssert.Contains(html, $"lang=\"{culture}\"");
+            StringAssert.Contains(html, $"dir=\"{expectedDir}\"");
             StringAssert.Contains(html, $"data-culture=\"{culture}\"");
 
             var settingsTitleMatch = Regex.Match(html, "data-key=\"settings\\.title\">([^<]+)</span>");

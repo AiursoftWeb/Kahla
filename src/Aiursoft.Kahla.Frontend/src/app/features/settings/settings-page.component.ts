@@ -274,9 +274,12 @@ import { KAHLA_COLOR_PALETTES, resolveKahlaTheme } from '../../core/theme/kahla-
     }
 
     .language-select {
-      max-width: 210px;
-      height: 32px;
-      padding: 0 10px;
+      width: auto;
+      max-width: min(300px, 68vw);
+      min-width: 0;
+      flex-shrink: 1;
+      height: 34px;
+      padding-inline: 10px;
       border-radius: 8px;
       border: 1px solid var(--border-subtle);
       background: var(--input-bg);
@@ -294,7 +297,7 @@ import { KAHLA_COLOR_PALETTES, resolveKahlaTheme } from '../../core/theme/kahla-
     .row-meta-label {
       font-size: 13px;
       color: var(--text-muted);
-      margin-right: 4px;
+      margin-inline-end: 4px;
     }
 
     .profile-row {

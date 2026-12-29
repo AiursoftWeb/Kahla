@@ -591,7 +591,7 @@
   <data name="Loading profile..." xml:space="preserve">
     <value>جارٍ تحميل الملف الشخصي...</value>
   </data>
-  <data name="Loading thread details..." xml:space="preserve">
+  <data name="Loading conversation details..." xml:space="preserve">
     <value>جارٍ تحميل تفاصيل المحادثة...</value>
   </data>
   <data name="Loading..." xml:space="preserve">
@@ -741,8 +741,8 @@
   <data name="Open" xml:space="preserve">
     <value>فتح</value>
   </data>
-  <data name="Open Group" xml:space="preserve">
-    <value>مجموعة مفتوحة</value>
+  <data name="Go to Group" xml:space="preserve">
+    <value>الانتقال إلى المجموعة</value>
   </data>
   <data name="Open Original" xml:space="preserve">
     <value>فتح الأصل</value>
@@ -1020,8 +1020,8 @@
   <data name="Theme" xml:space="preserve">
     <value>المظهر</value>
   </data>
-  <data name="there" xml:space="preserve">
-    <value>هناك</value>
+  <data name="Welcome back." xml:space="preserve">
+    <value>مرحبًا بعودتك.</value>
   </data>
   <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
     <value>هذا الدعوة غير صالحة أو منتهية الصلاحية أو صادرة لحساب آخر.</value>
@@ -1071,7 +1071,7 @@
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>تعذر تحميل الرسائل السابقة أثناء عدم الاتصال.</value>
   </data>
-  <data name="Unable to load thread details while offline." xml:space="preserve">
+  <data name="Unable to load conversation details while offline." xml:space="preserve">
     <value>تعذر تحميل تفاصيل المحادثة أثناء عدم الاتصال.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">

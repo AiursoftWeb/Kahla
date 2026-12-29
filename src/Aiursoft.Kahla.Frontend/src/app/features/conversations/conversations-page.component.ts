@@ -525,7 +525,7 @@ interface RenderedMessageItem {
       } @else {
         <section class="welcome-stage" [attr.aria-label]="t('welcome.aria', 'Welcome')">
           <div class="welcome-body">
-            <h2 class="welcome-title">{{ t('welcome.title', 'Welcome back, {0}.', store.session()?.displayName || t('welcome.defaultName', 'there')) }}</h2>
+            <h2 class="welcome-title">{{ store.session()?.displayName ? t('welcome.title', 'Welcome back, {0}.', store.session()!.displayName) : t('welcome.titleAnonymous', 'Welcome back.') }}</h2>
             <img
               [src]="store.session()?.avatarUrl || '/logo.svg'"
               alt="Kahla"
@@ -581,7 +581,7 @@ interface RenderedMessageItem {
                   [memberAvatarUrls]="target.memberAvatarUrls ?? []"
                   [size]="36"
                 />
-                <span class="truncate" style="flex: 1; text-align: left; font-weight: 500;">{{ target.name }}</span>
+                <span class="truncate" style="flex: 1; text-align: start; font-weight: 500;">{{ target.name }}</span>
                 <span class="btn btn-sm btn-primary">{{ forwarding() ? '...' : t('common.send', 'Send') }}</span>
               </button>
             }
@@ -744,7 +744,7 @@ interface RenderedMessageItem {
       border-bottom: 1px solid var(--border-subtle);
       background: transparent;
       color: var(--text-primary);
-      text-align: left;
+      text-align: start;
       width: 100%;
     }
 
@@ -802,7 +802,7 @@ interface RenderedMessageItem {
     .header-menu {
       position: absolute;
       top: calc(100% + 8px);
-      right: 0;
+      inset-inline-end: 0;
       min-width: 204px;
       padding: 6px;
       display: flex;
@@ -810,6 +810,10 @@ interface RenderedMessageItem {
       gap: 2px;
       transform-origin: top right;
       z-index: 45;
+    }
+
+    :host-context([dir='rtl']) .header-menu {
+      transform-origin: top left;
     }
 
     .header-menu-item {
@@ -824,7 +828,7 @@ interface RenderedMessageItem {
       color: var(--text-primary);
       font-size: 13.5px;
       font-weight: 500;
-      text-align: left;
+      text-align: start;
       transition: background 0.12s ease;
     }
 
@@ -905,7 +909,7 @@ interface RenderedMessageItem {
 
     .scroll-fab {
       position: absolute;
-      right: 16px;
+      inset-inline-end: 16px;
       bottom: calc(100% + 12px);
       width: 40px;
       height: 40px;
@@ -933,7 +937,7 @@ interface RenderedMessageItem {
     .fab-dot {
       position: absolute;
       top: 4px;
-      right: 4px;
+      inset-inline-end: 4px;
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -996,7 +1000,7 @@ interface RenderedMessageItem {
     }
 
     .mention-popover {
-      left: 12px;
+      inset-inline-start: 12px;
       min-width: 220px;
       max-width: 320px;
       max-height: 240px;
@@ -1008,6 +1012,10 @@ interface RenderedMessageItem {
       transform-origin: bottom left;
     }
 
+    :host-context([dir='rtl']) .mention-popover {
+      transform-origin: bottom right;
+    }
+
     .mention-option {
       display: flex;
       align-items: center;
@@ -1016,7 +1024,7 @@ interface RenderedMessageItem {
       border: none;
       border-radius: 8px;
       background: transparent;
-      text-align: left;
+      text-align: start;
     }
 
     .mention-option:hover,
@@ -1031,14 +1039,18 @@ interface RenderedMessageItem {
 
     .mention-user {
       font-size: 12px;
-      margin-left: auto;
+      margin-inline-start: auto;
     }
 
     .emoji-popover {
-      left: 12px;
+      inset-inline-start: 12px;
       width: min(320px, calc(100% - 24px));
       padding: 10px;
       transform-origin: bottom left;
+    }
+
+    :host-context([dir='rtl']) .emoji-popover {
+      transform-origin: bottom right;
     }
 
     .emoji-tabs {
@@ -1086,12 +1098,16 @@ interface RenderedMessageItem {
     }
 
     .media-panel {
-      right: 12px;
+      inset-inline-end: 12px;
       max-width: calc(100vw - 24px);
       padding: 12px;
       display: flex;
       gap: 10px;
       transform-origin: bottom right;
+    }
+
+    :host-context([dir='rtl']) .media-panel {
+      transform-origin: bottom left;
     }
 
     .media-tile {
@@ -1142,7 +1158,7 @@ interface RenderedMessageItem {
       padding: 5px 10px;
       border-radius: 8px;
       background: var(--bg-surface);
-      border-left: 3px solid var(--primary-3);
+      border-inline-start: 3px solid var(--primary-3);
       font-size: 12.5px;
     }
 

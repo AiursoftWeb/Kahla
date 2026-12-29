@@ -591,8 +591,8 @@
   <data name="Loading profile..." xml:space="preserve">
     <value>Đang tải hồ sơ...</value>
   </data>
-  <data name="Loading thread details..." xml:space="preserve">
-    <value>Đang tải chi tiết luồng...</value>
+  <data name="Loading conversation details..." xml:space="preserve">
+    <value>Đang tải chi tiết cuộc trò chuyện...</value>
   </data>
   <data name="Loading..." xml:space="preserve">
     <value>Đang tải...</value>
@@ -741,8 +741,8 @@
   <data name="Open" xml:space="preserve">
     <value>Mở</value>
   </data>
-  <data name="Open Group" xml:space="preserve">
-    <value>Nhóm công khai</value>
+  <data name="Go to Group" xml:space="preserve">
+    <value>Đi đến Nhóm</value>
   </data>
   <data name="Open Original" xml:space="preserve">
     <value>Mở bản gốc</value>
@@ -1020,8 +1020,8 @@
   <data name="Theme" xml:space="preserve">
     <value>Giao diện</value>
   </data>
-  <data name="there" xml:space="preserve">
-    <value>đó</value>
+  <data name="Welcome back." xml:space="preserve">
+    <value>Chào mừng trở lại.</value>
   </data>
   <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
     <value>Mời này không hợp lệ, đã hết hạn hoặc được phát cho một tài khoản khác.</value>
@@ -1071,8 +1071,8 @@
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Không thể tải các tin nhắn trước đó khi ngoại tuyến.</value>
   </data>
-  <data name="Unable to load thread details while offline." xml:space="preserve">
-    <value>Không thể tải chi tiết luồng khi ngoại tuyến.</value>
+  <data name="Unable to load conversation details while offline." xml:space="preserve">
+    <value>Không thể tải chi tiết cuộc trò chuyện khi đang ngoại tuyến.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Không thể xóa liên hệ.</value>

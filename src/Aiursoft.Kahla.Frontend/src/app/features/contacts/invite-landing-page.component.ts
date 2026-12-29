@@ -83,7 +83,7 @@ import { extractInviteToken, formatInviteRemaining } from '../../core/utils/invi
                     (click)="acceptInvite(p)"
                   >
                     @if (p.alreadyJoined) {
-                      {{ t('invite.openGroup', 'Open Group') }}
+                      {{ t('invite.openGroup', 'Go to Group') }}
                     } @else if (joining()) {
                       {{ t('invite.joining', 'Joining...') }}
                     } @else if (expiryLabel(p.expireTime).expired) {

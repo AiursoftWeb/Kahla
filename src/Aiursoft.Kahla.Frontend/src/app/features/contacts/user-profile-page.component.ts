@@ -245,7 +245,7 @@ interface GroupInviteRowState {
                       [memberAvatarUrls]="g.memberAvatarUrls ?? []"
                       [size]="36"
                     />
-                    <span class="truncate" style="flex: 1; text-align: left; font-weight: 500;">{{ g.name }}</span>
+                    <span class="truncate" style="flex: 1; text-align: start; font-weight: 500;">{{ g.name }}</span>
                     @if (getGroupInviteState(g.id); as st) {
                       @if (st.status === 'sending') {
                         <button type="button" class="btn btn-sm" disabled>{{ t('invite.inviting', 'Inviting...') }}</button>
@@ -326,7 +326,7 @@ interface GroupInviteRowState {
                   [memberAvatarUrls]="th.memberAvatarUrls ?? []"
                   [size]="36"
                 />
-                <span class="truncate" style="flex: 1; text-align: left; font-weight: 500;">{{ th.name }}</span>
+                <span class="truncate" style="flex: 1; text-align: start; font-weight: 500;">{{ th.name }}</span>
                 <span class="btn btn-sm btn-primary">{{ t('common.send', 'Send') }}</span>
               </button>
             }
@@ -428,7 +428,7 @@ interface GroupInviteRowState {
 
     .hero-presence-dot {
       position: absolute;
-      right: 2px;
+      inset-inline-end: 2px;
       bottom: 2px;
       width: 16px;
       height: 16px;
@@ -517,12 +517,12 @@ interface GroupInviteRowState {
     }
 
     .nested-empty {
-      padding-left: 56px;
+      padding-inline-start: 56px;
       font-size: 13px;
     }
 
     .common-group-row {
-      padding-left: 36px;
+      padding-inline-start: 36px;
       gap: 12px;
     }
 

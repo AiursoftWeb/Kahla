@@ -256,7 +256,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
                   [disabled]="completingInvite() || (!preview.alreadyJoined && expiryLabel(preview.expireTime).expired)"
                   (click)="acceptInvite()"
                 >
-                  {{ preview.alreadyJoined ? t('invite.openGroup', 'Open Group') : completingInvite() ? t('invite.joining', 'Joining...') : expiryLabel(preview.expireTime).expired ? t('invite.expired', 'Invitation Expired') : t('invite.joinGroup', 'Join Group') }}
+                  {{ preview.alreadyJoined ? t('invite.openGroup', 'Go to Group') : completingInvite() ? t('invite.joining', 'Joining...') : expiryLabel(preview.expireTime).expired ? t('invite.expired', 'Invitation Expired') : t('invite.joinGroup', 'Join Group') }}
                 </button>
               </div>
             </article>
@@ -364,20 +364,19 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
 
     .search-glyph {
       position: absolute;
-      left: 12px;
+      inset-inline-start: 12px;
       color: var(--text-muted);
       pointer-events: none;
     }
 
     .search-field {
-      padding-left: 36px;
-      padding-right: 30px;
+      padding-inline: 36px 30px;
       height: 40px;
     }
 
     .clear-btn {
       position: absolute;
-      right: 8px;
+      inset-inline-end: 8px;
       width: 22px;
       height: 22px;
       border: none;
@@ -421,7 +420,7 @@ type DiscoverTab = 'users' | 'groups' | 'invite';
 
     .presence-dot {
       position: absolute;
-      right: -1px;
+      inset-inline-end: -1px;
       bottom: -1px;
       width: 10px;
       height: 10px;

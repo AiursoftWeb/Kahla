@@ -209,7 +209,7 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
 
     .chip-check {
       flex-shrink: 0;
-      margin-left: -2px;
+      margin-inline-start: -2px;
     }
 
     @media (max-width: 768px) {
