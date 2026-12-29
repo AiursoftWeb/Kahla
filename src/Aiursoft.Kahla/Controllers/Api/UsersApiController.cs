@@ -100,26 +100,13 @@ public class UsersApiController(
                     .Select(r => r.ThreadId)
                     .ToList();
 
-                var groupMemberAvatars = collageGroupIds.Count == 0
-                    ? new Dictionary<int, List<(string UserId, DateTime JoinTime, string AvatarRelativePath)>>()
-                    : (await dbContext.ChatThreads
-                        .AsNoTracking()
-                        .Where(t => collageGroupIds.Contains(t.Id))
-                        .Select(t => new
-                        {
-                            t.Id,
-                            Members = t.Members
-                                .OrderByDescending(m => m.UserId == t.OwnerUserId)
-                                .ThenBy(m => m.JoinTime)
-                                .ThenBy(m => m.UserId)
-                                .Take(9)
-                                .Select(m => new { m.UserId, m.JoinTime, m.User.AvatarRelativePath })
-                                .ToList()
-                        })
-                        .ToListAsync())
-                        .ToDictionary(
-                            x => x.Id,
-                            x => x.Members.Select(m => (m.UserId, m.JoinTime, m.AvatarRelativePath)).ToList());
+                var ownerByThreadId = myCommonRelations
+                    .ToDictionary(r => r.ThreadId, r => r.Thread.OwnerUserId);
+                var groupMemberAvatars = await KahlaApiMapper.LoadGroupCollageMembersAsync(
+                    dbContext,
+                    collageGroupIds,
+                    ownerByThreadId,
+                    memberCounts);
 
                 foreach (var rel in myCommonRelations)
                 {
