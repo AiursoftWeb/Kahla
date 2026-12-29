@@ -7,15 +7,16 @@ export interface KahlaColorPalette {
   label: string;
   swatch: string;
   themeColor: string;
+  darkThemeColor: string;
 }
 
 export const KAHLA_COLOR_PALETTES: readonly KahlaColorPalette[] = [
-  { index: 0, key: 'kahla', label: 'Kahla', swatch: '#38cbf0', themeColor: '#18a4f9' },
-  { index: 1, key: 'sakura', label: 'Sakura', swatch: '#fb7299', themeColor: '#cf4c78' },
-  { index: 2, key: 'violet', label: 'Violet', swatch: '#8e44ad', themeColor: '#5f4b8b' },
-  { index: 3, key: 'communist', label: 'Communist', swatch: '#bd161e', themeColor: '#df2710' },
-  { index: 4, key: 'grass', label: 'Grass', swatch: '#4ba950', themeColor: '#409344' },
-  { index: 5, key: 'yellow', label: 'Yellow', swatch: '#f4d03f', themeColor: '#d4ac0d' }
+  { index: 0, key: 'kahla', label: 'Kahla', swatch: '#38cbf0', themeColor: '#18a4f9', darkThemeColor: '#18a4f9' },
+  { index: 1, key: 'sakura', label: 'Sakura', swatch: '#fb7299', themeColor: '#cf4c78', darkThemeColor: '#cf4c78' },
+  { index: 2, key: 'violet', label: 'Violet', swatch: '#8e44ad', themeColor: '#5f4b8b', darkThemeColor: '#5f4b8b' },
+  { index: 3, key: 'communist', label: 'Communist', swatch: '#bd161e', themeColor: '#df2710', darkThemeColor: '#c92014' },
+  { index: 4, key: 'grass', label: 'Grass', swatch: '#4ba950', themeColor: '#409344', darkThemeColor: '#409344' },
+  { index: 5, key: 'yellow', label: 'Yellow', swatch: '#f4d03f', themeColor: '#d4a00a', darkThemeColor: '#c99708' }
 ];
 
 export interface ResolvedKahlaTheme {
@@ -54,6 +55,6 @@ export function resolveKahlaTheme(themeId: number, prefersDark: boolean): Resolv
     mode,
     isDark,
     className: `theme-${palette.key}-${isDark ? 'dark' : 'light'}`,
-    themeColor: palette.themeColor
+    themeColor: isDark ? palette.darkThemeColor : palette.themeColor
   };
 }
