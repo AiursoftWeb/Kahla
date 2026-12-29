@@ -185,26 +185,17 @@ public class ThreadsApiController(
 
         if (coldCollageIds is { Count: > 0 })
         {
-            var fetchedCollages = await dbContext.ChatThreads
-                .AsNoTracking()
-                .Where(t => coldCollageIds.Contains(t.Id))
-                .Select(t => new
-                {
-                    t.Id,
-                    Members = t.Members
-                        .OrderByDescending(m => m.UserId == t.OwnerUserId)
-                        .ThenBy(m => m.JoinTime)
-                        .ThenBy(m => m.UserId)
-                        .Take(9)
-                        .Select(m => new { m.UserId, m.JoinTime, m.User.AvatarRelativePath })
-                        .ToList()
-                })
-                .ToListAsync();
-            foreach (var item in fetchedCollages)
+            var ownerByThreadId = relations
+                .Where(r => !r.Thread.IsDirectMessage)
+                .ToDictionary(r => r.ThreadId, r => r.Thread.OwnerUserId);
+            var fetchedCollages = await KahlaApiMapper.LoadGroupCollageMembersAsync(
+                dbContext,
+                coldCollageIds,
+                ownerByThreadId,
+                memberCounts);
+            foreach (var (tid, members) in fetchedCollages)
             {
-                groupMemberAvatars[item.Id] = item.Members
-                    .Select(m => (m.UserId, m.JoinTime, m.AvatarRelativePath))
-                    .ToList();
+                groupMemberAvatars[tid] = members;
             }
         }
 
