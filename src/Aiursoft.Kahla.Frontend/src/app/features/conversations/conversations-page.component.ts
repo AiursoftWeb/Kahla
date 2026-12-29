@@ -24,7 +24,13 @@ import {
 } from '../../core/protocol/message-protocol';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
-import { COMMON_EMOJI_GROUPS, extractDroppedFiles } from '../../core/utils/kahla-utils';
+import {
+  COMMON_EMOJI_GROUPS,
+  MediaDimensions,
+  extractDroppedFiles,
+  probeImageDimensions,
+  probeVideoMetadata
+} from '../../core/utils/kahla-utils';
 import { MessageBubbleComponent } from './message-bubble.component';
 import { ThreadDrawerComponent } from './thread-drawer.component';
 import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component';
@@ -286,6 +292,7 @@ interface RenderedMessageItem {
                 (openThread)="openThread($event)"
                 (acceptInviteToken)="acceptInviteFromCard($event)"
                 (mentionSender)="insertMention($event.id, $event.name)"
+                (mediaSettled)="onMediaSettled()"
               />
             }
 
@@ -296,6 +303,7 @@ interface RenderedMessageItem {
                 [isGroupChat]="!active.isDirectMessage"
                 (retryOutbox)="store.retryOutboxItem($event)"
                 (discardOutbox)="store.discardOutboxItem($event)"
+                (mediaSettled)="onMediaSettled()"
               />
             }
           </div>
@@ -852,6 +860,7 @@ interface RenderedMessageItem {
       min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
+      overflow-anchor: auto;
       overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
       padding: calc(45px + env(safe-area-inset-top, 0px) + 14px) 20px 14px;
@@ -1880,6 +1889,12 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     });
   }
 
+  onMediaSettled(): void {
+    if (this.stickToBottom) {
+      queueMicrotask(() => this.scrollToBottom(false));
+    }
+  }
+
   scrollToBottom(smooth: boolean): void {
     const el = this.messageScroll?.nativeElement;
     if (!el) return;
@@ -2199,21 +2214,57 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
     this.uploadingFile.set(true);
     try {
       const kind = explicitKind ?? this.detectAttachmentKind(file);
-      const token = await this.api.getChatUploadToken(threadId, kind);
-      const uploaded = await this.api.uploadFileToGrant(token.uploadUrl, file);
+      const probePromise: Promise<MediaDimensions> =
+        kind === 'image'
+          ? probeImageDimensions(file)
+          : kind === 'video'
+            ? probeVideoMetadata(file)
+            : Promise.resolve({});
+
+      const [mediaMeta, uploaded] = await Promise.all([
+        probePromise,
+        this.api
+          .getChatUploadToken(threadId, kind)
+          .then((token) => this.api.uploadFileToGrant(token.uploadUrl, file))
+      ]);
 
       let envelope: MessageEnvelopeV2;
       if (kind === 'image') {
         envelope = {
           version: 2,
           preview: '[Image]',
-          segments: [{ type: 'image', content: { file: uploaded.path, fileName: file.name, size: file.size } }]
+          segments: [
+            {
+              type: 'image',
+              content: {
+                file: uploaded.path,
+                fileName: file.name,
+                size: file.size,
+                ...(mediaMeta.width && mediaMeta.height
+                  ? { width: mediaMeta.width, height: mediaMeta.height }
+                  : {})
+              }
+            }
+          ]
         };
       } else if (kind === 'video') {
         envelope = {
           version: 2,
           preview: '[Video]',
-          segments: [{ type: 'video', content: { file: uploaded.path, fileName: file.name, size: file.size } }]
+          segments: [
+            {
+              type: 'video',
+              content: {
+                file: uploaded.path,
+                fileName: file.name,
+                size: file.size,
+                ...(mediaMeta.width && mediaMeta.height
+                  ? { width: mediaMeta.width, height: mediaMeta.height }
+                  : {}),
+                ...(mediaMeta.duration !== undefined ? { duration: mediaMeta.duration } : {})
+              }
+            }
+          ]
         };
       } else if (kind === 'voice') {
         envelope = {

@@ -2,15 +2,17 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output, si
 import { getCurrentLocale, t } from '../../core/i18n/i18n';
 import { ChatMessageCommit, OutboxCommit } from '../../core/models/api.models';
 import {
+  ImageSegmentContent,
   MessageEnvelopeV2,
   MessageReplyTo,
   ThreadInvitationContent,
+  VideoSegmentContent,
   decodeMessageEnvelope,
   formatBytes
 } from '../../core/protocol/message-protocol';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
 import { formatInviteRemaining } from '../../core/utils/invite-utils';
-import { isSingleEmoji } from '../../core/utils/kahla-utils';
+import { MediaDisplayBox, computeMediaDisplayBox, isSingleEmoji } from '../../core/utils/kahla-utils';
 
 interface TextChunk {
   kind: 'text' | 'link' | 'mention';
@@ -109,21 +111,43 @@ interface TextChunk {
                 @case ('image') {
                   @if (isMediaExpired(seg.content.file)) {
                     <div class="media-placeholder">{{ t('media.expiredRetention', 'Expired · Removed after retention period') }}</div>
-                  } @else if (resolveSignedUrl(seg.content.file); as imgUrl) {
+                  } @else {
+                    @let imgUrl = resolveSignedUrl(seg.content.file);
+                    @let imgBox = getImageBox(seg.content);
+                    @let loaded = isMediaLoaded(seg.content.file);
                     <button
                       type="button"
                       class="image-btn"
-                      (click)="openLightbox.emit(imgUrl)"
+                      [class.image-loading]="!imgUrl || !loaded"
+                      [style.width.px]="imgBox.width"
+                      [style.aspect-ratio]="imgBox.aspectRatio"
+                      [attr.data-img-width]="seg.content.width ?? null"
+                      [attr.data-img-height]="seg.content.height ?? null"
+                      [attr.data-explicit-size]="imgBox.hasExplicitSize ? 'true' : 'false'"
+                      [disabled]="!imgUrl"
+                      [attr.aria-label]="imgUrl ? (seg.content.alt || seg.content.fileName || t('common.image', 'Image')) : t('bubble.imageAttachment', 'Image attachment ({0})', seg.content.fileName || t('common.loading', 'Loading...'))"
+                      (click)="imgUrl && openLightbox.emit(imgUrl)"
                     >
-                      <img
-                        class="seg-image"
-                        [src]="appendWidthParam(imgUrl, 512)"
-                        [alt]="seg.content.alt || seg.content.fileName || t('common.image', 'Image')"
-                        loading="lazy"
-                      />
+                      @if (!imgUrl || !loaded) {
+                        <span class="media-skeleton" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </span>
+                      }
+                      @if (imgUrl) {
+                        <img
+                          class="seg-image"
+                          [class.loaded]="loaded"
+                          [src]="appendWidthParam(imgUrl, 512)"
+                          [alt]="seg.content.alt || seg.content.fileName || t('common.image', 'Image')"
+                          [attr.width]="imgBox.width"
+                          [attr.height]="imgBox.height"
+                          loading="lazy"
+                          decoding="async"
+                          (load)="onImageLoaded(seg.content, $event)"
+                          (error)="onMediaError(seg.content.file)"
+                        />
+                      }
                     </button>
-                  } @else {
-                    <div class="media-placeholder">{{ t('bubble.imageAttachment', 'Image attachment ({0})', seg.content.fileName || t('common.loading', 'Loading...')) }}</div>
                   }
                 }
 
@@ -147,10 +171,28 @@ interface TextChunk {
                   <div class="media-card">
                     @if (isMediaExpired(seg.content.file)) {
                       <div class="media-placeholder">{{ t('media.expiredRetention', 'Expired · Removed after retention period') }}</div>
-                    } @else if (resolveSignedUrl(seg.content.file); as videoUrl) {
-                      <video controls preload="metadata" [src]="videoUrl" class="seg-video"></video>
                     } @else {
-                      <div class="media-placeholder">{{ t('bubble.videoOffline', 'Video unavailable offline ({0})', seg.content.fileName || t('common.video', 'Video')) }}</div>
+                      @let videoUrl = resolveSignedUrl(seg.content.file);
+                      @let videoBox = getVideoBox(seg.content);
+                      <div
+                        class="video-frame"
+                        [style.width.px]="videoBox.width"
+                        [style.aspect-ratio]="videoBox.aspectRatio"
+                        [attr.data-video-width]="seg.content.width ?? null"
+                        [attr.data-video-height]="seg.content.height ?? null"
+                      >
+                        @if (videoUrl) {
+                          <video
+                            controls
+                            preload="metadata"
+                            [src]="videoUrl"
+                            class="seg-video"
+                            (loadedmetadata)="onVideoMetadataLoaded(seg.content, $event)"
+                          ></video>
+                        } @else {
+                          <div class="media-placeholder video-offline-label">{{ t('bubble.videoOffline', 'Video unavailable offline ({0})', seg.content.fileName || t('common.video', 'Video')) }}</div>
+                        }
+                      </div>
                     }
                   </div>
                 }
@@ -732,32 +774,81 @@ interface TextChunk {
     }
 
     .image-btn {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
       padding: 0;
       border: none;
-      background: transparent;
+      background: rgba(15, 23, 42, 0.14);
       display: block;
-      width: 100%;
-      max-width: 440px;
+      max-width: 100%;
+      line-height: 0;
+      font-size: 0;
       border-radius: 7px;
       overflow: hidden;
     }
 
-    .seg-image {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-width: 440px;
-      max-height: 320px;
-      border-radius: 7px;
-      object-fit: cover;
+    .bubble-card.mine .image-btn {
+      background: rgba(255, 255, 255, 0.16);
     }
 
-    .voice-card,
-    .media-card {
+    .image-btn:disabled {
+      opacity: 1;
+      cursor: default;
+    }
+
+    .media-skeleton {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: currentColor;
+      opacity: 0.48;
+      background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 80%
+      );
+      background-size: 200% 100%;
+      animation: kahla-shimmer 1.3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes kahla-shimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    .seg-image {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 7px;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .seg-image.loaded {
+      opacity: 1;
+    }
+
+    .voice-card {
       display: flex;
       flex-direction: column;
       gap: 6px;
       min-width: 210px;
+    }
+
+    .media-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 100%;
     }
 
     .media-label {
@@ -774,10 +865,33 @@ interface TextChunk {
       height: 34px;
     }
 
-    .seg-video {
-      max-width: min(420px, 100%);
-      max-height: 280px;
+    .video-frame {
+      position: relative;
+      max-width: 100%;
       border-radius: 7px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.24);
+    }
+
+    .video-offline-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .seg-video {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 7px;
+      object-fit: contain;
+      background: #000000;
     }
 
     .standalone-rich-card {
@@ -1161,8 +1275,11 @@ export class MessageBubbleComponent {
   readonly openThread = output<number>();
   readonly acceptInviteToken = output<{ token: string; threadId?: number }>();
   readonly mentionSender = output<{ id: string; name: string }>();
+  readonly mediaSettled = output<void>();
 
   readonly avatarMenuOpen = signal(false);
+  private readonly loadedMediaKeys = signal<ReadonlySet<string>>(new Set());
+  private readonly probedDimensions = signal<Readonly<Record<string, { width: number; height: number }>>>({});
 
   readonly senderId = computed(() => {
     const c = this.commit();
@@ -1348,6 +1465,72 @@ export class MessageBubbleComponent {
 
   isMediaExpired(logicalPath: string): boolean {
     return this.store.isMediaExpired(logicalPath);
+  }
+
+  isMediaLoaded(logicalPath: string): boolean {
+    return this.loadedMediaKeys().has(logicalPath);
+  }
+
+  getImageBox(content: ImageSegmentContent): MediaDisplayBox {
+    if (content.width && content.height) {
+      return computeMediaDisplayBox(content.width, content.height, 440, 320);
+    }
+    const probed = this.probedDimensions()[content.file];
+    if (probed) {
+      return computeMediaDisplayBox(probed.width, probed.height, 440, 320);
+    }
+    return computeMediaDisplayBox(undefined, undefined, 440, 320, 260, 195);
+  }
+
+  getVideoBox(content: VideoSegmentContent): MediaDisplayBox {
+    if (content.width && content.height) {
+      return computeMediaDisplayBox(content.width, content.height, 420, 280);
+    }
+    const probed = this.probedDimensions()[content.file];
+    if (probed) {
+      return computeMediaDisplayBox(probed.width, probed.height, 420, 280);
+    }
+    return computeMediaDisplayBox(undefined, undefined, 420, 280, 320, 180);
+  }
+
+  onImageLoaded(content: ImageSegmentContent, event: Event): void {
+    const key = content.file;
+    if (!this.loadedMediaKeys().has(key)) {
+      const next = new Set(this.loadedMediaKeys());
+      next.add(key);
+      this.loadedMediaKeys.set(next);
+    }
+    if (!(content.width && content.height)) {
+      const img = event.target as HTMLImageElement | null;
+      if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        this.probedDimensions.update((cur) => ({
+          ...cur,
+          [key]: { width: img.naturalWidth, height: img.naturalHeight }
+        }));
+        this.mediaSettled.emit();
+      }
+    }
+  }
+
+  onVideoMetadataLoaded(content: VideoSegmentContent, event: Event): void {
+    if (!(content.width && content.height)) {
+      const video = event.target as HTMLVideoElement | null;
+      if (video && video.videoWidth > 0 && video.videoHeight > 0) {
+        this.probedDimensions.update((cur) => ({
+          ...cur,
+          [content.file]: { width: video.videoWidth, height: video.videoHeight }
+        }));
+        this.mediaSettled.emit();
+      }
+    }
+  }
+
+  onMediaError(logicalPath: string): void {
+    if (!this.loadedMediaKeys().has(logicalPath)) {
+      const next = new Set(this.loadedMediaKeys());
+      next.add(logicalPath);
+      this.loadedMediaKeys.set(next);
+    }
   }
 
   appendWidthParam(url: string, width: number): string {
