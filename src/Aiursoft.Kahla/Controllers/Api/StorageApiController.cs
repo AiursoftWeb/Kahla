@@ -13,10 +13,14 @@ using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.Kahla.Controllers.Api;
 
+/// <summary>
+/// Issues scoped upload/download grants and vault-to-vault attachment copies.
+/// All thread-scoped permission checks run through <see cref="ThreadMemberCacheService"/> for
+/// a zero-SQL hot path consistent with message sending and download signing.
+/// </summary>
 [Authorize]
 [LimitPerMin(180)]
 [Route("api/storage")]
@@ -69,23 +73,19 @@ public class StorageApiController(
     public async Task<IActionResult> GetThreadIconUploadToken([FromRoute] int threadId)
     {
         var currentUserId = userManager.GetUserId(User)!;
-        var thread = await dbContext.ChatThreads
-            .AsNoTracking()
-            .FirstOrDefaultAsync(t => t.Id == threadId);
-        if (thread == null)
+        var snapshot = await memberCache.GetAccessSnapshotAsync(threadId, dbContext, HttpContext.RequestAborted);
+        if (snapshot == null)
         {
             return this.Protocol(Code.NotFound, "Thread not found.");
         }
 
-        if (thread.IsDirectMessage)
+        if (snapshot.IsDirectMessage)
         {
             return this.Protocol(Code.InvalidInput, "Direct message threads do not have a custom icon.");
         }
 
-        var myRelation = await dbContext.UserThreadRelations
-            .AsNoTracking()
-            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
-        if (myRelation == null || (myRelation.UserThreadRole != UserThreadRole.Admin && thread.OwnerUserId != currentUserId))
+        if (!snapshot.MembersByUserId.TryGetValue(currentUserId, out var member) ||
+            (member.Role != UserThreadRole.Admin && snapshot.OwnerUserId != currentUserId))
         {
             return this.Protocol(Code.Unauthorized, "Only thread administrators can upload a thread icon.");
         }
@@ -115,50 +115,15 @@ public class StorageApiController(
         [FromQuery] string? kind = null)
     {
         var currentUserId = userManager.GetUserId(User)!;
-        var thread = await dbContext.ChatThreads
-            .AsNoTracking()
-            .FirstOrDefaultAsync(t => t.Id == threadId);
-        if (thread == null)
+        var denied = await AuthorizeThreadAttachmentWriteAsync(
+            threadId,
+            currentUserId,
+            threadLabel: "this thread",
+            nonAdminMessage: "Only thread administrators can upload attachments in this thread.",
+            blockedMessage: "Cannot upload attachments to a blocked user.");
+        if (denied != null)
         {
-            return this.Protocol(Code.NotFound, "Thread not found.");
-        }
-
-        var myRelation = await dbContext.UserThreadRelations
-            .AsNoTracking()
-            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
-        if (myRelation == null)
-        {
-            return this.Protocol(Code.Unauthorized, "You are not a member of this thread.");
-        }
-
-        if (myRelation.Banned)
-        {
-            return this.Protocol(Code.Unauthorized, "You are muted in this thread.");
-        }
-
-        var isAdminOrOwner = myRelation.UserThreadRole == UserThreadRole.Admin || thread.OwnerUserId == currentUserId;
-        if (!thread.AllowMembersSendMessages && !isAdminOrOwner)
-        {
-            return this.Protocol(Code.Unauthorized, "Only thread administrators can upload attachments in this thread.");
-        }
-
-        if (thread.IsDirectMessage)
-        {
-            var peerId = await dbContext.UserThreadRelations
-                .AsNoTracking()
-                .Where(r => r.ThreadId == threadId && r.UserId != currentUserId)
-                .Select(r => r.UserId)
-                .FirstOrDefaultAsync();
-            if (peerId != null)
-            {
-                var isBlocked = await dbContext.BlockRecords.AnyAsync(b =>
-                    (b.CreatorId == currentUserId && b.TargetId == peerId) ||
-                    (b.CreatorId == peerId && b.TargetId == currentUserId));
-                if (isBlocked)
-                {
-                    return this.Protocol(Code.Unauthorized, "Cannot upload attachments to a blocked user.");
-                }
-            }
+            return denied;
         }
 
         int maxSizeInMb;
@@ -289,7 +254,7 @@ public class StorageApiController(
     {
         var currentUserId = userManager.GetUserId(User)!;
 
-        // 1. Validate source path and caller membership in source thread
+        // 1. Validate source path and caller membership in source thread (0 SQL when cached)
         var normalizedSource = ChatStorageCleanupService.NormalizeScopedLogicalPath(request.SourcePath);
         if (normalizedSource == null)
         {
@@ -302,65 +267,28 @@ public class StorageApiController(
             return this.Protocol(Code.Unauthorized, "Source attachment path does not belong to the specified source thread.");
         }
 
-        var sourceExists = await dbContext.ChatThreads.AsNoTracking().AnyAsync(t => t.Id == request.SourceThreadId);
-        if (!sourceExists)
+        var sourceSnapshot = await memberCache.GetAccessSnapshotAsync(request.SourceThreadId, dbContext, HttpContext.RequestAborted);
+        if (sourceSnapshot == null)
         {
             return this.Protocol(Code.NotFound, "Source thread not found.");
         }
 
-        var isSourceMember = await dbContext.UserThreadRelations
-            .AsNoTracking()
-            .AnyAsync(r => r.ThreadId == request.SourceThreadId && r.UserId == currentUserId);
-        if (!isSourceMember)
+        if (!sourceSnapshot.MembersByUserId.ContainsKey(currentUserId))
         {
             return this.Protocol(Code.Unauthorized, "You are not a member of the source thread.");
         }
 
-        // 2. Validate caller permission to post attachments into target thread
-        var targetThread = await dbContext.ChatThreads
-            .AsNoTracking()
-            .FirstOrDefaultAsync(t => t.Id == threadId);
-        if (targetThread == null)
+        // 2. Validate caller permission to post attachments into target thread (0 SQL when cached)
+        var denied = await AuthorizeThreadAttachmentWriteAsync(
+            threadId,
+            currentUserId,
+            threadLabel: "the target thread",
+            nonAdminMessage: "Only thread administrators can send attachments in the target thread.",
+            blockedMessage: "Cannot forward attachments to a blocked user.",
+            notFoundMessage: "Target thread not found.");
+        if (denied != null)
         {
-            return this.Protocol(Code.NotFound, "Target thread not found.");
-        }
-
-        var targetRelation = await dbContext.UserThreadRelations
-            .AsNoTracking()
-            .FirstOrDefaultAsync(r => r.ThreadId == threadId && r.UserId == currentUserId);
-        if (targetRelation == null)
-        {
-            return this.Protocol(Code.Unauthorized, "You are not a member of the target thread.");
-        }
-
-        if (targetRelation.Banned)
-        {
-            return this.Protocol(Code.Unauthorized, "You are muted in the target thread.");
-        }
-
-        var isAdminOrOwner = targetRelation.UserThreadRole == UserThreadRole.Admin || targetThread.OwnerUserId == currentUserId;
-        if (!targetThread.AllowMembersSendMessages && !isAdminOrOwner)
-        {
-            return this.Protocol(Code.Unauthorized, "Only thread administrators can send attachments in the target thread.");
-        }
-
-        if (targetThread.IsDirectMessage)
-        {
-            var peerId = await dbContext.UserThreadRelations
-                .AsNoTracking()
-                .Where(r => r.ThreadId == threadId && r.UserId != currentUserId)
-                .Select(r => r.UserId)
-                .FirstOrDefaultAsync();
-            if (peerId != null)
-            {
-                var isBlocked = await dbContext.BlockRecords.AnyAsync(b =>
-                    (b.CreatorId == currentUserId && b.TargetId == peerId) ||
-                    (b.CreatorId == peerId && b.TargetId == currentUserId));
-                if (isBlocked)
-                {
-                    return this.Protocol(Code.Unauthorized, "Cannot forward attachments to a blocked user.");
-                }
-            }
+            return denied;
         }
 
         // 3. Verify physical file exists and fits target thread attachment cap
@@ -430,5 +358,43 @@ public class StorageApiController(
             TargetThreadId = threadId,
             Path = destLogicalPath
         });
+    }
+
+    private async Task<IActionResult?> AuthorizeThreadAttachmentWriteAsync(
+        int threadId,
+        string currentUserId,
+        string threadLabel,
+        string nonAdminMessage,
+        string blockedMessage,
+        string notFoundMessage = "Thread not found.")
+    {
+        var snapshot = await memberCache.GetAccessSnapshotAsync(threadId, dbContext, HttpContext.RequestAborted);
+        if (snapshot == null)
+        {
+            return this.Protocol(Code.NotFound, notFoundMessage);
+        }
+
+        if (!snapshot.MembersByUserId.TryGetValue(currentUserId, out var member))
+        {
+            return this.Protocol(Code.Unauthorized, $"You are not a member of {threadLabel}.");
+        }
+
+        if (member.Banned)
+        {
+            return this.Protocol(Code.Unauthorized, $"You are muted in {threadLabel}.");
+        }
+
+        var isAdminOrOwner = member.Role == UserThreadRole.Admin || snapshot.OwnerUserId == currentUserId;
+        if (!snapshot.AllowMembersSendMessages && !isAdminOrOwner)
+        {
+            return this.Protocol(Code.Unauthorized, nonAdminMessage);
+        }
+
+        if (snapshot.IsDirectMessage && snapshot.HasDirectMessageBlock)
+        {
+            return this.Protocol(Code.Unauthorized, blockedMessage);
+        }
+
+        return null;
     }
 }

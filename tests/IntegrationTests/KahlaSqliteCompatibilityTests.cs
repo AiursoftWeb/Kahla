@@ -7,7 +7,6 @@ using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.InMemory;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
-using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Sqlite;
 using Aiursoft.WebTools.Abstractions.Models;
@@ -329,9 +328,9 @@ public class KahlaSqliteCompatibilityTests : TestBase
             [ownerlessGroup.Id] = users.Count
         };
 
-        var batched = await KahlaApiMapper.LoadGroupCollageMembersAsync(
+        var batched = await ThreadReadService.LoadGroupCollageMembersAsync(
             db, groupIds, owners, counts, batchedMemberThreshold: 200);
-        var perThread = await KahlaApiMapper.LoadGroupCollageMembersAsync(
+        var perThread = await ThreadReadService.LoadGroupCollageMembersAsync(
             db, groupIds, owners, counts, batchedMemberThreshold: 5);
 
         foreach (var gid in groupIds)
