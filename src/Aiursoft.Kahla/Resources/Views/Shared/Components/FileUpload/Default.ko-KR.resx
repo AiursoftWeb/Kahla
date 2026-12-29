@@ -24,7 +24,7 @@
   <data name="Drag and drop or click to replace" xml:space="preserve">
     <value>파일을 끌어다 놓거나 클릭하여 교체</value>
   </data>
-  <data name="Ooops, something wrong happended." xml:space="preserve">
+  <data name="Oops, something went wrong." xml:space="preserve">
     <value>이런, 문제가 발생했습니다.</value>
   </data>
   <data name="Remove" xml:space="preserve">

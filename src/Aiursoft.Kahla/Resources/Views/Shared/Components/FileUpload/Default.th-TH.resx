@@ -24,7 +24,7 @@
   <data name="Drag and drop or click to replace" xml:space="preserve">
     <value>ลากและวางหรือคลิกเพื่อแทนที่</value>
   </data>
-  <data name="Ooops, something wrong happended." xml:space="preserve">
+  <data name="Oops, something went wrong." xml:space="preserve">
     <value>อุ๊ย! เกิดข้อผิดพลาดบางอย่างขึ้น</value>
   </data>
   <data name="Remove" xml:space="preserve">

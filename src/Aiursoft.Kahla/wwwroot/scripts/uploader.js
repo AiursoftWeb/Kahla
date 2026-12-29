@@ -54,7 +54,7 @@ class Uploader {
         }
 
         window.onbeforeunload = () => {
-            return "Your file is still uploading. Are you sure to quit?";
+            return "Your file is still uploading. Are you sure you want to leave?";
         };
 
         that.progress.removeClass('d-none');

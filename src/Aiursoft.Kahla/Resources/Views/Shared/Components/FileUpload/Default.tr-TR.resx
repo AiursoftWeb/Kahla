@@ -24,8 +24,8 @@
   <data name="Drag and drop or click to replace" xml:space="preserve">
     <value>Sürükle bırak veya değiştirmek için tıkla</value>
   </data>
-  <data name="Ooops, something wrong happended." xml:space="preserve">
-    <value>Ooops, bir şeyler yanlış gitti.</value>
+  <data name="Oops, something went wrong." xml:space="preserve">
+    <value>Oops, bir şeyler yanlış gitti.</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Kaldır</value>

@@ -30,7 +30,7 @@ function initFileUploads() {
                 'default': getUploadText('default', 'Drag and drop a file here or click'),
                 'replace': getUploadText('replace', 'Drag and drop or click to replace'),
                 'remove': getUploadText('remove', 'Remove'),
-                'error': getUploadText('error', 'Ooops, something wrong happended.')
+                'error': getUploadText('error', 'Oops, something went wrong.')
             },
             error: {
                 'fileSize': getUploadText('fileSize', 'The file size is too big ({{ value }} max).'),

@@ -24,7 +24,7 @@
   <data name="Drag and drop or click to replace" xml:space="preserve">
     <value>ドラッグ＆ドロップまたはクリックして置換</value>
   </data>
-  <data name="Ooops, something wrong happended." xml:space="preserve">
+  <data name="Oops, something went wrong." xml:space="preserve">
     <value>申し訳ありませんが、問題が発生しました。</value>
   </data>
   <data name="Remove" xml:space="preserve">
