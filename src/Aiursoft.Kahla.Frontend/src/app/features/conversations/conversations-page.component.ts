@@ -14,7 +14,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { getCurrentLocale, t } from '../../core/i18n/i18n';
-import { ChatMessageCommit, ThreadMember, ThreadSummary } from '../../core/models/api.models';
+import { ChatMessageCommit, ThreadMember, ThreadSummary, USER_THREAD_ROLE } from '../../core/models/api.models';
 import { MessageReplyTo } from '../../core/protocol/message-protocol';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
@@ -469,7 +469,7 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
 
   canInviteActive(th: ThreadSummary): boolean {
     const me = this.store.session()?.id;
-    return !th.isDirectMessage && !th.banned && (th.ownerUserId === me || th.myRole === 1 || !!th.allowMemberSoftInvitation);
+    return !th.isDirectMessage && !th.banned && (th.ownerUserId === me || th.myRole === USER_THREAD_ROLE.Admin || !!th.allowMemberSoftInvitation);
   }
 
   async openInvitePeopleModal(threadId: number): Promise<void> {

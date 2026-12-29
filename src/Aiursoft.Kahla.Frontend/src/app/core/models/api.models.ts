@@ -70,7 +70,12 @@ export interface UserProfileResponse extends AiurResponse {
   commonGroups: CommonThreadView[];
 }
 
-export type UserThreadRole = 0 | 1; // 0 = Member, 1 = Admin
+export const USER_THREAD_ROLE = {
+  Admin: 0,
+  Member: 1
+} as const;
+
+export type UserThreadRole = (typeof USER_THREAD_ROLE)[keyof typeof USER_THREAD_ROLE];
 
 export interface ThreadSummary {
   id: number;
