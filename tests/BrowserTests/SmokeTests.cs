@@ -1683,15 +1683,21 @@ public class SmokeTests : BrowserTestBase
         var cases = new (string Text, bool ExpectGiant)[]
         {
             ("😀", true),
+            ("♥", true),
             ("……", true),
             ("啥…", true),
             ("啥……", true),
+            ("……啊", true),
             ("草。", true),
             ("——", true),
             ("啊——", true),
+            ("£5", true),
+            ("€5", true),
+            ("5℃", true),
             ("好的", false),
             ("ok", false),
             ("はい", false),
+            ("£50", false),
             ("正常聊天……", false)
         };
 

@@ -34,9 +34,11 @@ export function mapDeviceName(ua: string): string {
 }
 
 const SINGLE_EMOJI_RE = /^(?:\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*[\s]*){1,3}$/u;
-// Classic Kahla easter egg (2019 checkEmoji): short expressive messages (<= 2 code points) containing
-// general punctuation / symbols / CJK punctuation (e.g. "……", "啥…", "草。", "——", "★") render giant & bubbleless.
-const CLASSIC_KAHLA_SYMBOL_RE = /[\u00a9\u00ae\u2010-\u2bff\u3001-\u303f]/;
+// Classic Kahla (2019 checkEmoji) giant bubbleless expressive text:
+// 1-2 non-whitespace characters containing iconic symbols, currency (£/¥/€/$/¢/₹/₽/₩),
+// punctuation/temperature/arrows (…/。/—/★/♥/℃), or Chinese IME single-keystroke pairs (啥……, 啊——).
+// Explicitly excludes invisible spaces (U+2000-U+200F, U+3000) and Japanese Kana (U+3040+).
+const CLASSIC_KAHLA_SYMBOL_RE = /[\$\u00a2\u00a3\u00a5\u00a9\u00ae\u2010-\u2bff\u3001-\u303f]/;
 const CHINESE_IME_PAIR_EXPRESSIVE_RE = /^(?:[^\s@](?:\u2026{2}|\u2014{2})|(?:\u2026{2}|\u2014{2})[^\s@])$/u;
 
 export function isSingleEmoji(text: string): boolean {
@@ -56,7 +58,7 @@ export function isSingleEmoji(text: string): boolean {
     }
   }
 
-  // 2. Classic Kahla expressive short-text easter egg ("……", "啥…", "啥……", "草。", "啊——", etc.)
+  // 2. Classic Kahla expressive short-text easter egg ("……", "啥…", "啥……", "草。", "£5", "€5", "5℃", etc.)
   if (/\s/.test(trimmed) || trimmed.includes('@')) {
     return false;
   }
