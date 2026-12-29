@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>({0} đã hết hạn và bị xóa)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Đoạn tin nhắn không được hỗ trợ]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} đang nhập...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} đang nhập...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} kết quả</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} kết quả</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} thành viên</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} thành viên</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} hạn chế tin nhắn trực tiếp từ người không phải liên lạc. Hãy chia sẻ liên kết đã sao chép trực tiếp.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} hạn chế tin nhắn trực tiếp từ những người không phải liên hệ. Chia sẻ liên kết cá nhân này trực tiếp:</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} đã gửi{1} — cổng push hết thời gian chờ hoặc không thể truy cập từ máy chủ.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>Giới thiệu</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>Giới thiệu về Kahla</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>Màu nhấn</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>Tài khoản &amp; Hồ sơ</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>Tài khoản &amp; Bảo mật</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>Cuộc trò chuyện đang hoạt động</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>Thêm liên hệ</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>Thêm mới</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>Thêm đồng đội để nhắn tin cho họ bất cứ lúc nào.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Quản trị viên</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>Bảng điều khiển quản trị</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>Bảng quản trị</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>Cài đặt nâng cao</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>Cho phép bất kỳ ai nhắn tin trực tiếp cho tôi</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>Cho phép tìm nhóm trong tìm kiếm</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>Cho phép liệt kê thành viên</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>Cho phép thành viên gửi</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Cho phép thành viên gửi tin nhắn</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>Cho phép thành viên xem danh sách thành viên</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Cho phép tìm kiếm theo tên</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>Bất kỳ ai cũng có thể tham gia mà không cần lời mời</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>Đính kèm hình ảnh, video hoặc tệp</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>Đính kèm phương tiện</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Đính kèm</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>Âm thanh không khả dụng ngoại tuyến</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Xác thực</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>Đã cập nhật ảnh đại diện.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>Quay lại Trò chuyện</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>Quay lại danh bạ</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>Quay lại các cuộc trò chuyện</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>Tiểu sử — chia sẻ đôi chút về bản thân...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>Chặn người dùng</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Đã chặn</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>Người dùng bị chặn</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>Người dùng bị chặn ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>Thông báo đẩy của trình duyệt đã được bật.</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>Máy ảnh</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Thẻ</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>Đổi ảnh đại diện</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>Đổi biểu tượng</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>Đang kiểm tra chi tiết nhóm và tính khả dụng.</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>Đang kiểm tra...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>Chọn một cuộc trò chuyện</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Xóa tìm kiếm</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>Đóng thông tin về</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>Đóng hội thoại</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>Đóng thông tin cuộc trò chuyện</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>Đóng hộp thoại mời</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>Đóng tìm kiếm</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>Đóng cài đặt</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>Đóng chế độ xem chia sẻ</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>Đóng cài đặt giao diện</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>Nhóm chung ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>Xác nhận giải tán</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Liên hệ</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>Đã thêm liên hệ.</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>Đã xóa liên hệ.</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Danh bạ</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>Thao tác nhanh cho danh bạ</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>Các phần danh bạ</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>Thông tin hội thoại</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>Các phần thông tin cuộc trò chuyện</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>Trình đơn cuộc trò chuyện</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Đã sao chép</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>Đã sao chép vào bảng nhớ tạm</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Sao chép</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>Sao chép liên kết mời</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>Sao chép liên kết</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>Sao chép tin nhắn</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Tạo nhóm hoặc khám phá đồng đội trong Danh bạ.</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>Tạo nhóm</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>Tạo Nhóm Mới</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>Đang tạo...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>Trò chuyện đa nền tảng, ưu tiên ngoại tuyến, được hỗ trợ bởi Aiursoft ArrayDb, AiurObserver WebSockets và IndexedDB của trình duyệt.</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Tối</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>Giáng chức</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>Mô tả vấn đề...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>Đã xóa thiết bị.</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>Tin nhắn trực tiếp</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Bỏ</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>Khám phá nhóm công khai</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>Các phần Khám phá</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>Giải tán nhóm</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Tải xuống</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>Thả tệp để gửi trong {0}</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>VD: Đội Kỹ thuật</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>Trình chọn biểu tượng cảm xúc</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>Bật thông báo qua email</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Đã hết hạn</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>Đã hết hạn · Đã xóa sau thời gian lưu trữ</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>Hết hạn sau {0} ngày</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>Hết hạn sau {0} giờ</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>Sắp hết hạn</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>Không thể tạo nhóm. Việc tạo nhóm có thể đã bị vô hiệu hóa bởi chính sách máy chủ.</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>Không gửi được</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>Không thể giải tán nhóm.</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>Không thể trích xuất khóa push của trình duyệt.</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>Không thể chuyển tiếp tin nhắn. Bạn có thể không có quyền trong cuộc trò chuyện đích.</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>Không thể rời nhóm.</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>Không thể xóa thiết bị.</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>Không thể xóa thành viên.</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>Không thể đặt lại biểu tượng nhóm.</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>Không thể lưu cài đặt nhóm.</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>Gửi thất bại</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>Không thể chia sẻ thẻ liên hệ.</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>Không thể chia sẻ tin nhắn.</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>Không thể cập nhật biểu tượng nhóm.</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>Không thể cập nhật trạng thái tắt tiếng.</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>Không thể cập nhật trạng thái ghim.</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>Không thể cập nhật vai trò.</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>Không thể tải tệp đính kèm lên.</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>Không thể tải ảnh đại diện lên.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Tệp</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>Tệp &amp; Âm thanh ({0})</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>Lọc liên hệ &amp; nhóm...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>Lọc liên hệ và nhóm</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>Lọc cuộc trò chuyện...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>Tìm liên hệ</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>Tìm người &amp; nhóm</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>Tìm người trên Kahla</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>Chuyển tiếp</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>Chuyển tiếp tin nhắn</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>Đã chuyển tiếp đến {0}.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Chung</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Nhóm đã bị giải tán.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Đã đặt lại biểu tượng nhóm thành lưới thành viên.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Đã cập nhật biểu tượng nhóm.</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>Mời tham gia nhóm</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>Tên nhóm</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>Cài đặt nhóm</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>Đã cập nhật cài đặt nhóm.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Nhóm</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Hình ảnh</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>Đính kèm hình ảnh ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>Hỗ trợ hình ảnh, video, âm thanh và tài liệu</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>Đã trong nhóm</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Thông tin</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>Mời đã hết hạn</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>Đã gửi lời mời</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>Mời đã được gửi đến {0}.</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Lời mời không khả dụng</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>Mời</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>Mời {0} vào một Nhóm</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>Đã sao chép liên kết mời.</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>Chỉ mời</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>Mời mọi người</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>Mời vào {0}</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Mời vào nhóm</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>Đã được mời</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>Được mời bởi {0}</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>Đang mời...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Tham gia</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>Tham gia nhóm bằng lời mời</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>Tham gia bằng lời mời</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Tham gia nhóm</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Đã tham gia</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>Đã tham gia {0}</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>Đã tham gia {0}.</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>Đang tham gia...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>Chuyển đến mới nhất</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Liên hệ Kahla</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Logo Kahla</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Điều hướng và hội thoại Kahla</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Thông báo kiểm tra Kahla</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>Đá</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>ĐÃ ĐỌC LẦN CUỐI</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>Rời nhóm</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Sáng</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>Đã sẵn sàng liên kết</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Liên kết</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>Hiển thị tôi trong kết quả tìm kiếm</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>Tải tin nhắn trước đó</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>Đang tải lời mời...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>Đang tải hồ sơ...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>Đang tải chi tiết luồng...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Đang tải...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Cục bộ</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>Quản lý tài khoản &amp; mật khẩu</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>Danh bạ khớp</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>Tôi</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>Phương tiện &amp; Tệp</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>Danh sách thành viên bị ẩn theo cài đặt nhóm.</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>Đã xóa thành viên.</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>Đã cập nhật vai trò thành viên.</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>Thành viên ({0})</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>Thành viên có thể mời người khác</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>Đề cập @{0}</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>Nhắc đến thành viên</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>Đã @ bạn</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Tin nhắn</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Tin nhắn #{0} chưa được tải — nhấp vào &quot;Tải tin nhắn trước đó&quot;.</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>Nhắn tin liên hệ</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>Tin nhắn để chia sẻ</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>Tin nhắn được lưu cục bộ trong IndexedDB và đồng bộ theo thời gian thực qua WebSockets của ArrayDb.</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>Quyền truy cập micro đã bị từ chối.</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>WebSocket đaplex ({0})</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>Tắt tiếng cuộc trò chuyện</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Đã tắt thông báo</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>Nhóm mới</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>Không có nhóm nào khả dụng để mời {0} tham gia.</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>Không có người dùng bị chặn</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>Chưa có nhóm chung nào.</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>Chưa có liên hệ nào</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>Không có cuộc trò chuyện nào khớp với bộ lọc của bạn.</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>Chưa có cuộc trò chuyện nào</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>Chưa có tệp hoặc tin nhắn thoại nào được tải.</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>Chưa có nhóm nào</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>Không có thông điệp được lưu trong bộ nhớ đệm nào phù hợp.</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>Không có liên hệ phù hợp</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>Không có nhóm phù hợp</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>Không có nhóm công khai phù hợp</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>Không có người dùng phù hợp</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>Không tìm thấy người dùng phù hợp. Hãy thử một tên hoặc tên người dùng khác.</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>Chưa có tin nhắn nào. Bắt đầu trò chuyện!</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>Chưa có ảnh hoặc video nào được tải lên.</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>Chưa cần</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>Quyền thông báo đã bị từ chối.</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>Thông báo không được hỗ trợ trong trình duyệt này.</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Ngoại tuyến</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Ngoại tuyến — tin nhắn sẽ được xếp hàng cục bộ</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>Lưu trữ ngoại tuyến</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Trực tuyến</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Mở</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>Nhóm công khai</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>Mở bản gốc</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>Mở cổng ERP để quản lý người dùng, vai trò, công việc và cấu hình máy chủ</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Chủ sở hữu</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>Dán liên kết hoặc mã mời do thành viên nhóm chia sẻ để xem trước nhóm trước khi tham gia.</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>Dán liên kết hoặc mã mời...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Người dùng trên Kahla</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>Ảnh &amp; Video ({0})</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>Chọn một liên hệ hoặc tìm kiếm theo tên để gửi lời mời.</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Ghim cuộc trò chuyện</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>Ghim Kahla lên trang chủ</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Được ghim</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>Đã lưu tùy chỉnh.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Xem trước</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>Màu chính</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>Điều hướng chính</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Quyền riêng tư</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>Nhóm riêng tư yêu cầu mã mời từ một thành viên.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Hồ sơ</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>Nhóm công khai</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>Cài đặt thông báo đẩy</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>Thông báo đẩy đang hoạt động trên thiết bị này.</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>Đã gửi push: {0}/{1} đã giao{2}.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>Đang xếp hàng</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>Truyền tải thời gian thực</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>Đang kết nối lại...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>Ghi âm tin nhắn thoại</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>Đang thu âm {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>Đăng ký trình duyệt này bằng khóa VAPID cấu hình không</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>Xóa liên hệ</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Trả lời</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>Trả lời tin nhắn</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>Đang trả lời {0} #{1}:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>Báo cáo {0}</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>Đã gửi báo cáo.</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>Báo cáo người dùng</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>Đặt lại thành lưới</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Thử lại</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>Lưu cài đặt</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>Lưu cài đặt</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>Đã lưu ngoại tuyến · sẽ gửi khi có mạng</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Đang lưu...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>Cuộn đến tin nhắn mới nhất</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Tìm kiếm</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>Tìm kiếm theo tên hiển thị hoặc tên người dùng để mời ai đó.</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>Tìm kiếm tin nhắn đã lưu tạm...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>Tìm kiếm liên lạc hoặc tìm bất kỳ ai...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>Tìm kiếm cuộc trò chuyện...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>Tìm kiếm hội thoại</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>Tìm kiếm thất bại.</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>Tìm kiếm tin nhắn</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>Tìm kiếm người dùng theo tên hoặc tên người dùng...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>Tìm nhóm công khai theo tên...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>Tìm kiếm các nhóm chat công khai và tham gia chỉ với một cú nhấp.</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>Tìm kiếm cuộc trò chuyện đích...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>Tìm kiếm...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>Đang tìm kiếm tất cả mọi người trên Kahla...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>Đang tìm kiếm...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Gửi</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>Gửi lời mời hoặc liên kết nhóm</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>Gửi thất bại</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>Gửi thông báo thử</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Gửi giọng nói</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>Đang gửi thông báo thử...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>Đang gửi đến {0} thiết bị đã đăng ký...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Đang gửi...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Đã gửi</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>Quản trị máy chủ</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>Yêu cầu đẩy thử nghiệm từ máy chủ thất bại.</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>Phiên &amp; Runtime</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>Chia sẻ {0}</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>Chia sẻ liên hệ</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>Chia sẻ danh thiếp</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>Chia sẻ lên Kahla</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>Đã chia sẻ {0} đến {1}.</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>Đã chia sẻ đến {0}.</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>Hiển thị trạng thái trực tuyến của tôi</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Đã đăng nhập với tư cách</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>Đang ký...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>Ai đó</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>Mã nguồn trên GitHub</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>Bắt đầu trò chuyện ngay!</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>Bắt đầu trò chuyện với {0}</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>Gửi báo cáo</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>Đang đăng ký...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>Chạm vào bên dưới để tham gia nhóm này</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>Đã gửi thông báo thử nghiệm.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>đó</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>Mời này không hợp lệ, đã hết hạn hoặc được phát cho một tài khoản khác.</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>Mời này không còn hợp lệ hoặc đã hết hạn.</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>Lời mời này có thể đã hết hạn, bị thu hồi, hoặc được tạo cho một tài khoản khác.</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>Người dùng này đã tắt lời mời trực tiếp từ những người không phải liên hệ.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>Thử từ khóa khác hoặc kiểm tra Nhóm công khai.</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>Hãy thử tìm kiếm trong danh bạ toàn cầu.</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>Nhập tên hiển thị hoặc tên người dùng để bắt đầu tìm kiếm.</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>Không thể thêm liên hệ.</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>Không thể chặn người dùng.</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>Không thể sao chép liên kết mời.</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>Không thể sao chép văn bản</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>Không thể hiển thị thông báo thử nghiệm.</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>Không thể mời {0} lúc này.</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>Không thể tham gia nhóm.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>Không thể tải các tin nhắn trước đó khi ngoại tuyến.</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>Không thể tải chi tiết luồng khi ngoại tuyến.</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>Không thể xóa liên hệ.</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>Không thể lưu cài đặt ngay bây giờ.</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>Không thể bắt đầu tin nhắn trực tiếp (người dùng có thể đã tắt lời mời trực tiếp hoặc chặn bạn).</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>Không thể bắt đầu nhắn tin trực tiếp với người dùng này.</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>Không thể bắt đầu tin nhắn trực tiếp.</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>Không thể gửi báo cáo.</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>Không thể bỏ chặn người dùng.</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>Mở chặn</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>Bỏ chặn người dùng</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>Bật lại cuộc trò chuyện</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>Bỏ ghim cuộc trò chuyện</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>Đang tải lên...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>Nhấn Enter để gửi tin nhắn</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>Đã chặn người dùng.</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>Không tìm thấy người dùng hoặc không khả dụng.</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>Đã bỏ chặn người dùng.</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>Người dùng bạn chặn không thể nhắn tin trực tiếp cho bạn hoặc xuất hiện trong kết quả tìm kiếm.</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>Video không khả dụng ngoại tuyến ({0})</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>Xem hồ sơ</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Giọng nói</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>Tin nhắn thoại</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>Việc ghi âm giọng nói không được hỗ trợ trong trình duyệt này.</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>Web Push không được hỗ trợ trong trình duyệt này.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Chào mừng</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>Chào mừng trở lại, {0}.</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>Viết tin nhắn...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>Viết hoặc chỉnh sửa nội dung để chia sẻ...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>Hôm qua</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Bạn</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>Bạn đang ở ngoại tuyến; các tùy chỉnh sẽ được đồng bộ khi kết nối lại.</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>Bạn đang ngoại tuyến; hãy kết nối lại để thay đổi ngôn ngữ.</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>Bạn vẫn có thể chèn xuống dòng bằng Shift+Enter nếu bật tính năng này.</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>Bạn không thể gửi tin nhắn trực tiếp cho người dùng này.</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>Bạn đã chặn người dùng này. Bỏ chặn để nhắn tin hoặc thêm vào danh bạ.</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>Bạn đã rời khỏi nhóm.</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>Danh bạ của bạn</value>
+  </data>
+
+</root>

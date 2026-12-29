@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>({0} isteklo uklonjeno)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Nepodržani segment poruke]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} tipkaju...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} tipka...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} poklapanje</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} podudaranja</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} član</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} članova</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} ograničava izravne poruke od korisnika koji nisu u kontaktima. Podijelite kopiranu vezu izravno.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} ograničava direktne poruke od korisnika koji nisu u kontaktima. Podijelite ovaj osobni link izravno:</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} dostavljeno{1} — push gateway je istekao ili nije dostupan s poslužitelja.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>O</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>O Kahli</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>Akcentna boja</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>Račun i profil</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>Račun i sigurnost</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>Aktivni chat</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>Dodaj kontakt</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>Dodaj novo</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>Dodajte suigrače kako biste im se obratili bilo kada.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>Administratorska ploča</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>Administrativni panel</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>Napredne postavke</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>Dozvoli svima da mi šalju poruke izravno</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>Dozvoli pretraživanje grupe</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>Dozvoli prikaz članova</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>Dozvoli članovima da šalju</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Dozvoli članovima da šalju poruke</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>Dozvoli članovima da pregledaju popis članova</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Dozvoli pretragu po imenu</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>Svatko se može pridružiti bez pozivnice</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>Priložite sliku, video ili datoteku</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>Priloži medije</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Privitak</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>Audio nije dostupan offline</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Autentikacija</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>Avtar je ažuriran.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Natrag</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>Natrag na razgovore</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>Natrag na kontakte</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>Natrag na razgovore</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>Bio — recite drugima nešto o sebi...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>Blokiraj korisnika</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Blokirano</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>Blokirani korisnici</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>Blokirani korisnici ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>Push obavijesti preglednika su omogućene.</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Kartica</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>Promijeni avatar</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>Promijeni ikonu</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>Provjeravanje detalja grupe i dostupnosti.</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>Provjeravanje...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>Odaberite razgovor</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>Očisti filter</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Očisti pretragu</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>Zatvori o</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>Zatvori razgovor</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>Zatvori informacije o razgovoru</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>Zatvori dijalog za poziv</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>Zatvori pretragu</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>Zatvori postavke</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>Zatvori prikaz dijeljenja</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>Zatvori postavke teme</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>Zajedničke grupe ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>Potvrdi otkazivanje</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Kontakt</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>Kontakt dodan.</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>Kontakt uklonjen.</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Kontakti</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>Brzi kontakti</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>Odjeljci kontakata</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>Informacije o razgovoru</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>Odjeljci s informacijama o razgovoru</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>Izbornik razgovora</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopirano</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>Kopirano u međuspremnik</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>Kopiraj pozivni link</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>Kopiraj vezu</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>Kopiraj poruku</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Stvorite grupu ili pronađite suigrače u Kontaktima.</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>Stvori grupu</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>Stvori novu grupu</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>Kreiranje...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>Višeplatformno, prijenosno prvo poručivanje pokrećeno Aiursoft ArrayDb, AiurObserver WebSockets i pregledničkim IndexedDB.</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Tamna</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>Smanji</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>Opišite problem...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>Uređaj uklonjen.</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>Direktna poruka</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Odbaci</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>Otkrij javne grupe</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>Sekcije otkrivanja</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>Rasformiraj grupu</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Preuzmi</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>Ispustite datoteke za slanje u {0}</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>npr. Inženjerski tim</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>Odabirač emojija</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>Uključi e-poštna obavještenja</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Isteklo</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>Isteklo · Uklonjeno nakon razdoblja zadržavanja</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>Istječe za {0}d</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>Istječe za {0} h</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>Istječe uskoro</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>Kreiranje grupe nije uspjelo. Kreiranje grupa može biti onemogućeno politikom poslužitelja.</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>Neuspjela dostava</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>Neuspjelo otkazivanje grupe.</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>Neuspjelo izdvajanje push ključeva preglednika.</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>Slanje poruke nije uspjelo. Možda nemate dopuštenje u ciljanom razgovoru.</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>Neuspjelo napuštanje grupe.</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>Uklanjanje uređaja nije uspjelo.</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>Uklanjanje člana nije uspjelo.</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>Neuspjelo vraćanje ikone grupe.</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>Pothuklo je spremanje postavki grupe.</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>Slanje nije uspjelo</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>Dijeljenje kontaktne kartice nije uspjelo.</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>Dijeljenje poruke nije uspjelo.</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>Neuspjelo ažuriranje ikone grupe.</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>Neuspjelo ažuriranje statusa utišavanja.</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>Neuspjelo ažuriranje statusa prikačivanja.</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>Neuspjelo ažuriranje uloge.</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>Prijenos privitka nije uspio.</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>Prijenos avatara nije uspio.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Datoteka</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>Datoteke i glasovne poruke ({0})</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>Filtriraj kontakte i grupe...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>Filtriraj kontakte i grupe</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>Filtriraj razgovore...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>Pronađi kontakte</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>Pronađi ljude i grupe</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>Pronađi ljude na Kahli</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>Proslijedi</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>Poslji poruku</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>Poslano naprijed prema {0}.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Općenito</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Grupa je otkazana.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Ikona grupe vraćena je na mrežu članova.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Ikona grupe ažurirana.</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>Poziv u grupu</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>Naziv grupe</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>Postavke grupe</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>Postavke grupe su ažurirane.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Grupe</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Slika</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>Privitak slika ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>Podržane su slike, videozapisi, zvuk i dokumenti</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>U grupi</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>Poziv istekao</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>Pozivnica poslana</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>Pozivnica poslana korisniku {0}.</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Pozivnica nije dostupna</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>Pozovi</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>Pozovi {0} u grupu</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>Pozivni link je kopiran.</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>Samo po pozivnici</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>Pozovi ljude</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>Poziv u {0}</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Pozovi u grupu</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>Pozvan</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>Pozvao/la {0}</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>Pozivanje...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Pridruži se</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>Pridruži se grupu pozivnicom</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>Pridruži se pozivnicom</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Pridruži se grupi</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Pridruženo</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>Pridružen/a {0}</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>Pridan/na {0}</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>Pridruživanje...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>Skoči na najnovije</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Kahla kontakt</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Kahla logo</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Navigacija i razgovori u Kahli</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla testna obavijest</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>Izbaci</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>POSLEDNJE PROTČITANO</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>Napusti grupu</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Svijetlo</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>Poveznica spremna</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Poveznice</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>Prikaži me u rezultatima pretrage</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>Učitaj ranije poruke</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>Učitavanje pozivnice...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>Učitavanje profila...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>Učitavanje detalja teme...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Učitavanje...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Lokalno</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>Upravljanje računom i lozinkom</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>Pogodni kontakti</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>Mediji i datoteke</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>Popis članova je skriven postavkama grupe.</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>Član uklonjen.</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>Uloga člana ažurirana.</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>Članovi ({0})</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>Članovi mogu pozivati druge</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>Spomeni @{0}</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>Spomeni člana</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>Spomenuo te</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Poruka</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Poruka #{0} još nije učitana — kliknite „Učitaj ranije poruke“.</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>Pošalji poruku kontaktu</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>Poruka za dijeljenje</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>Poruke se lokalno keširaju u IndexedDB-u i sinkroniziraju u stvarnom vremenu putem ArrayDb WebSocketsa.</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>Dozvola za mikrofon je odbijena.</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>Multiplexirani WebSocket ({0})</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>Utišaj razgovor</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Utišano</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>Nova grupa</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>Nema dostupnih grupa za pozivanje {0}.</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>Nema blokiranih korisnika</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>Još nema zajedničkih grupa.</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>Još nema kontakata</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>Nijedan razgovor ne odgovara vašem filtru.</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>Još nema razgovora</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>Još nije učitano nijedna datoteka ni glasovna poruka.</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>Još nema grupa</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>Nema podudarnih predmemoriranih poruka.</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>Nema odgovarajućih kontakata</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>Nema odgovarajućih grupa</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>Nema odgovarajućih javnih grupa</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>Nema podudarnih korisnika</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>Nema pronađenih odgovarajućih korisnika. Pokušajte s drugim imenom ili korisničkim imenom.</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>Još nema poruka. Kreni s razgovorom!</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>Još nema učitanih fotografija ili videa.</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>Ne sada</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Obavijest</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>Dozvola za obavijesti je odbijena.</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>Obavijesti nisu podržane u ovom pregledniku.</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Offline — poruke će se privremeno pohraniti lokalno</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>Pohrana u odvojenom načinu rada</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Povezan</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Otvori</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>Otvorena grupa</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>Otvori izvornik</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>Otvorite ERP portal za upravljanje korisnicima, ulogama, poslovnim procesima i konfiguracijom poslužitelja</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Vlasnik</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>Zalijepite pozivni link ili kod koji je podijelio član grupe kako biste pregledali grupu prije pridruživanja.</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>Zalijepite pozivni link ili kod...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Ljudi na Kahli</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>Fotografije i videi ({0})</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>Odaberite kontakt ili pretražite po imenu kako biste poslali pozivnicu.</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Pripni razgovor</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>Prikvači Kahlu na početnu</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Prikvačeno</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>Postavke su spremljene.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>Primarna boja</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>Primarna navigacija</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privatnost</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>Privatne grupe zahtijevaju pozivni kod od člana.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>Javne grupe</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>Postavke push obavijesti</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>Push obavijesti funkcioniraju na ovom uređaju.</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>Push slan: {0}/{1} isporučeno{2}.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>U redu</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>Transport u stvarnom vremenu</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>Ponovno povezivanje...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>Snimi glasovnu poruku</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>Snimanje {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>Registrirajte ovaj preglednik koristeći VAPID ključeve bez konfiguracije</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>Ukloni kontakt</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Odgovor</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>Odgovori na poruku</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>Odgovaram na {0} #{1}:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>Prijavi {0}</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>Prijava je poslana.</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>Prijavi korisnika</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>Vrati na mrežu</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Ponovno</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Povratak</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>Spremi postavke</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>Spremi postavke</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>Spremljeno offline · slat će kada bude online</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Spremanje...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>Pomakni se na najnoviju poruku</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Pretraži</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>Pretražite po prikaznom imenu ili korisničkom imenu za pozivanje nekoga.</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>Pretraži predmemorirane poruke...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>Pretražite kontakte ili pronađite bilo koga...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>Pretraži razgovor...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>Pretraži razgovore</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>Pretraga nije uspjela.</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>Pretraži poruke</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>Pretraži ljude po imenu ili korisničkom imenu...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>Pretraži javne grupe po imenu...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>Pretražite javne grupne razgovore i pridružite se jednim klikom.</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>Pretraži ciljni razgovor...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>Pretraži...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>Pretraživanje svih korisnika na Kahla...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>Pretraživanje...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Pošalji</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>Pošaljite pozivnicu za grupu ili vezu</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>Slanje nije uspjelo</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>Pošalji probno obavijest</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Pošalji glasovnu poruku</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>Slanje testne obavijesti...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>Slanje na {0} registrirano(ih) uređaj(a)...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Slanje...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Poslano</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>Upravljanje poslužiteljem</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>Zahtjev za testni push s poslužitelja nije uspio.</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>Sesija i runtime</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Postavke</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>Podijeli {0}</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>Podijeli kontakt</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>Podijeli kontakt karticu</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>Podijeli u Kahlu</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>Podijeljeno {0} s {1}.</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>Podijeljeno s {0}.</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>Prikaži moj status na mreži</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Odjava</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Prijavljeni ste kao</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>Potpisivanje...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>Netko</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>Izvorni kod na GitHubu</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>Počnite razgovarati odmah!</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>Započni razgovor s {0}</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>Pošalji prijavu</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>Pretplata...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Sustav</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>Dodirnite dolje za pridruživanje ovoj skupini</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>Testna obavijest poslana.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>tu</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>Ova pozivnica je nevažeća, istekla ili je izdana za drugi račun.</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>Ova pozivnica više nije važeća ili je istekla.</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>Ova pozivnica je možda istekla, otkazana ili je kreirana za drugi račun.</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>Ovaj korisnik je onemogućio izravne pozive od korisnika koji nisu u kontaktima.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Danas</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>Pokušajte s drugim ključnim riječima ili provjerite javne grupe.</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>Pokušajte pretražiti globalni direktorij.</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>Unesite prikazno ime ili korisničko ime za početak pretrage.</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>Dodavanje kontakta nije uspjelo.</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>Blokiranje korisnika nije uspjelo.</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>Nije moguće kopirati pozivni link.</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>Nije moguće kopirati tekst</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>Nije moguće prikazati testnu obavijest.</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>Trenutno nije moguće pozvati {0}.</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>Uspijevanje priključiti se grupi nije uspjelo.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>Nije moguće učitati ranije poruke dok ste bez veze.</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>Učitavanje detalja niti nije uspjelo dok ste bili offline.</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>Uklanjanje kontakta nije uspjelo.</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>Trenutno nije moguće spremiti postavke.</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>Nije moguće pokrenuti direktnu poruku (korisnik je možda onemogućio direktne pozive ili blokirao vas).</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>Nije moguće pokrenuti direktnu poruku s ovim korisnikom.</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>Nije moguće pokrenuti direktnu poruku.</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>Nije moguće poslati prijavu.</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>Nije moguće otključati korisnika.</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>Odblokiraj</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>Otključaj korisnika</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>Uključi razgovor</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>Otkvačite razgovor</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>Prenos...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>Koristite Enter za slanje poruke</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>Korisnik je blokirao.</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>Korisnik nije pronađen ili nije dostupan.</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>Korisnik je odblokiran.</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Korisnici</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>Korisnici koje blokirate ne mogu vam direktno slati poruke niti se pojaviti u pretrazi.</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>Video nije dostupno izvan mreže ({0})</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>Prikaži profil</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Glas</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>Glasovna poruka</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>Snimanje zvuka nije podržano u ovom pregledniku.</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>Web Push nije podržan u ovom pregledniku.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Dobrodošli</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>Dobrodošli natrag, {0}.</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>Napišite poruku...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>Napišite ili uredite sadržaj za dijeljenje...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>Jučer</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Ti</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>Niste povezani; postavke će se uskladiti kada se povežete.</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>Niste online; ponovno se povežite da biste promijenili jezik.</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>Ako to omogućite, i dalje možete umetnuti prelom linije pomoću Shift+Enter.</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>Ne možete poslati izravne poruke ovom korisniku.</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>Blokirali ste ovog korisnika. Odblokirajte ga kako biste mu poslali poruku ili ga dodali u kontakte.</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>Napustili ste grupu.</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>Vaši kontakti</value>
+  </data>
+
+</root>

@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>({0} utgångna borttagna)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Ostött meddelandesegment]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} skriver...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} skriver...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} träff</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} träffar</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} medlem</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} medlemmar</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} begränsar direktpersonmeddelanden från icke-kontakter. Dela den kopierade länken direkt.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} begränsar direktpersonmeddelanden från icke-kontakter. Dela denna personliga länk direkt:</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} levererade{1} — push-gatewayen svarade inte eller kunde inte nås från servern.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>Om</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>Om Kahla</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>Accentfärg</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>Konto &amp; profil</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>Konto &amp; säkerhet</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>Aktiv chatt</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>Lägg till kontakt</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>Lägg till ny</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>Lägg till lagkamrater för att kunna meddelande dem när som helst.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>Administratörsöversikt</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>Administrationspanel</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>Avancerade inställningar</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>Tillåt att vem som helst kan skicka mig ett direktmeddelande</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>Tillåt att grupp hittas i sökning</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>Tillåt visning av medlemmar</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>Tillåt att medlemmar skickar</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Tillåt medlemmar att skicka meddelanden</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>Tillåt att medlemmar kan se medlemslistan</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Tillåt sökning efter namn</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>Alla kan gå med utan inbjudan</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>Bifoga bild, video eller fil</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>Bifoga media</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Bilaga</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>Ljud tillgängligt inte offline</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Autentisering</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>Avatar uppdaterad.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Tillbaka</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>Tillbaka till chattar</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>Tillbaka till kontakter</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>Tillbaka till konversationer</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>Bio — berätta lite om dig själv för andra...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>Blockera användare</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Blockerad</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>Blockerade användare</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>Blockerade användare ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>Webbläsarens pushaviseringar aktiverade.</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Kort</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>Byt profilbild</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>Byt ikon</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>Kontrollerar gruppens detaljer och tillgänglighet.</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>Kontrollerar...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>Välj en konversation</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>Rensa filter</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Rensa sökning</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>Stäng om</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>Stäng konversation</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>Stäng konversationsinfo</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>Stäng inbjudanedialogen</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>Stäng sök</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>Stäng inställningar</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>Stäng delningsvyn</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>Stäng temainställningar</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>Gemensamma grupper ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>Bekräfta upplösning</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Kontakt</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>Kontakt lades till.</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>Kontakt borttagen.</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Kontakter</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>Kontakters snabba åtgärder</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>Kontaktavsnitt</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>Konversationsinfo</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>Konversationsinformationssektioner</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>Konversationsmeny</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopierad</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>Kopierad till urklipp</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiera</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>Kopiera inbjudningslänk</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>Kopiera länk</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>Kopiera meddelande</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Skapa en grupp eller upptäck lagkamrater i Kontakter.</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>Skapa grupp</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>Skapa ny grupp</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>Skapar...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>Plattformsoberoende, offline-först meddelandehantering driven av Aiursoft ArrayDb, AiurObserver WebSockets och webbläsarens IndexedDB.</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Mörk</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>Nedsätt</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>Beskriv problemet...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>Enhet borttagen.</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>Direkta meddelande</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Släng</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>Upptäck offentliga grupper</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>Upptäck sektioner</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>Upphäva grupp</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Ladda ner</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>Släpp filer för att skicka i {0}</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>t.ex. Ingenjörsteam</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>Emojisväljare</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>Aktivera e-postaviseringar</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Utgången</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>Utgången · Borttagen efter behållningstiden</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>Går ut om {0} d</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>Går ut om {0} h</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>Går ut snart</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>Det gick inte att skapa gruppen. Gruppuppställning kan ha inaktiverats av serverns policy.</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>Misslyckades med att leverera</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>Det gick inte att upplösa gruppen.</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>Det gick inte att extrahera webbläsarens push-nycklar.</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>Det gick inte att vidarebefordra meddelandet. Du har kanske inte behörighet i målsamtalet.</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>Det gick inte att lämna gruppen.</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>Det gick inte att ta bort enheten.</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>Det gick inte att ta bort medlemmen.</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>Det gick inte att återställa gruprikonet.</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>Det gick inte att spara gruppläggarna.</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>Misslyckades med att skicka</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>Det gick inte att dela kontaktkortet.</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>Det gick inte att dela meddelandet.</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>Det gick inte att uppdatera grupikonen.</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>Det gick inte att uppdatera inställningen för att tysta.</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>Det gick inte att uppdatera spänningsstatusen.</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>Det gick inte att uppdatera rollen.</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>Det gick inte att ladda upp bilagan.</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>Det gick inte att ladda upp avatar.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Fil</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>Filer &amp; röstmeddelanden ({0})</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>Filtrera kontakter &amp; grupper...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>Filtrera kontakter och grupper</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>Filtrera konversationer...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>Hitta kontakter</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>Hitta personer och grupper</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>Hitta personer på Kahla</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>Vidarebefordra</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>Vidarebefordra meddelande</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>Vidarebefordrad till {0}.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Allmänt</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Gruppen upplöst.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Gruppikonen återställdes till medlemsrutnätet.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Gruppikonen uppdaterad.</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>Gruppinbjudan</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>Gruppnamn</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>Gruppinställningar</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>Gruppinställningar uppdaterade.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Grupper</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Bild</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>Bilaga med bild ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>Bilder, videor, ljud och dokument stöds</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>I gruppen</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>Inbjudan har gått ut</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>Inbjudan skickad</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>Inbjudan skickad till {0}.</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Inbjudan tillgänglig ej</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>Bjud in</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>Bjud in {0} till en grupp</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>Inbjudningslänken kopierad.</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>Endast inbjudningar</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>Bjud in personer</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>Bjud in till {0}</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Bjud in till grupp</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>Inbjuden</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>Bjuden av {0}</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>Bjuder in...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Gå med</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>Gå med i en grupp med en inbjudan</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>Gå med via inbjudan</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Gå med i grupp</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Gått med</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>Gick med {0}</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>Gick med i {0}.</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>Går med...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>Hoppa till senaste</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Kahla-kontakt</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Kahla-logotyp</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Kahla-navigering och konversationer</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla testavisering</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>Kasta ut</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>SENAST LÄST</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>Lämna grupp</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Ljus</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>Länken är klar</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Länkar</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>Visa mig i sökresultat</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>Ladda in tidigare meddelanden</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>Läser in inbjudan...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>Läser in profil...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>Läser in tråddetaljer...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Läser in...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>Hantera konto och lösenord</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>Matchande kontakter</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>Jag</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>Media och filer</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>Medlemslistan är dold av gruppställningarna.</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>Medlem borttagen.</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>Medlemmens roll uppdaterad.</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>Medlemmar ({0})</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>Medlemmar kan bjuda in andra</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>Nämna @{0}</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>Nämn medlem</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>Nämnde dig</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Meddelande</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Meddelande #{0} har inte laddats än — klicka på &quot;Ladda tidigare meddelanden&quot;.</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>Meddela kontakt</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>Meddelande att dela</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>Meddelanden cachas lokalt i IndexedDB och synkroniseras i realtid via ArrayDb-websocketar.</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>Mikrofonbehörigheten nekades.</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>Multiplexad WebSocket ({0})</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>Stäng av konversationen</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Tystad</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>Ny grupp</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>Inga tillgängliga grupper att bjuda in {0} till.</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>Inga blockerade användare</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>Inga gemensamma grupper ännu.</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>Inga kontakter ännu</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>Inga konversationer matchar din filter.</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>Inga konversationer ännu</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>Inga filer eller röstmeddelanden har laddats än.</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>Inga grupper ännu</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>Inga matchande cachade meddelanden.</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>Inga matchande kontakter</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>Inga matchande grupper</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>Inga matchande publika grupper</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>Inga matchande användare</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>Inga matchande användare hittades. Försök med ett annat namn eller användarnamn.</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>Inga meddelanden ännu. Börja prata!</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>Inga foton eller videor har laddats in ännu.</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>Inte nu</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Notifikation</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>Aviseringsbehörighet nektades.</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>Aviseringar stöds inte i den här webbläsaren.</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Offline — meddelanden köas lokalt</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>Offline-lagring</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Öppna</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>Öppen grupp</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>Öppna original</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>Öppna ERP-portalen för att hantera användare, roller, jobb och serverkonfiguration</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Ägare</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>Klistra in en inbjudningslänk eller kod som delats av en gruppmedlem för att förhandsvisa gruppen innan du går med.</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>Klistra in inbjudningslänk eller kod...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Personer på Kahla</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>Foton &amp; videor ({0})</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>Välj en kontakt eller sök efter namn för att skicka en inbjudan.</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Fäst konversation</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>Fästa Kahla på startsidan</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Fäst</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>Inställningar sparade.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Förhandsvisning</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>Primärfärg</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>Primär navigering</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Sekretess</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>Privata grupper kräver en inbjudningskod från en medlem.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>Offentliga grupper</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>Inställningar för pushnotiser</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>Pushmeddelanden fungerar på denna enhet.</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>Push skickad: {0}/{1} levererade{2}.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>Kö</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>Realtime Transport</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>Återansluter...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>Spela in röstmeddelande</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>Spelar in {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>Registrera denna webbläsare med VAPID-nycklar utan konfigurering</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>Ta bort kontakt</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Svara</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>Svara på meddelande</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>Svarar till {0} #{1}:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>Anmäl {0}</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>Rapport inlämnad.</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>Anmäl användare</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>Återställ till rutnät</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Försök igen</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Tillbaka</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>Spara inställningar</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>Spara inställningar</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>Sparat offline · skickas när online</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Sparar...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>Skrolla till senaste meddelandet</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Sök</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>Sök efter visningsnamn eller användarnamn för att bjuda in någon.</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>Sök cachade meddelanden...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>Sök kontakter eller hitta vem som helst...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>Sök i konversationen...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>Sök konversationer</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>Sökningen misslyckades.</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>Sök meddelanden</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>Sök personer efter namn eller användarnamn...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>Sök offentliga grupper efter namn...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>Sök sökbara grup chattar och gå med med ett klick.</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>Sök i målkonversationen...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>Sök...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>Söker alla på Kahla...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>Söker...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Skicka</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>Skicka en gruppinbjudan eller länk</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>Skickandet misslyckades</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>Skicka testavisering</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Skicka röst</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>Skickar testavisering...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>Skickar till {0} registrerad(e) enhet(er)...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Skickar...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Skickat</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>Serveradministration</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>Servertestpushbegäran misslyckades.</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>Session och körtid</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Inställningar</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>Dela {0}</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>Dela kontakt</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>Dela kontaktkort</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>Dela till Kahla</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>Delade {0} med {1}.</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>Delat till {0}.</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>Visa min online-status</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Logga ut</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Inloggad som</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>Signerar...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>Någon</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>Källkod på GitHub</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>Börja prata nu!</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>Börja prata med {0}</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>Skicka rapport</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>Prenumererar...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>Tryck nedan för att gå med i denna grupp</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>Testavisering skickad.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>där</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>Den här inbjudan är ogiltig, utgången eller utfärdad för ett annat konto.</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>Denna inbjudan är inte längre giltig eller har gått ut.</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>Denna inbjudan kan ha gått ut, återkallats eller skapats för ett annat konto.</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>Den här användaren har inaktiverat direkta inbjudningar från icke-kontakter.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Idag</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>Försök med ett annat nyckelord eller kontrollera offentliga grupper.</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>Prova att söka i den globala katalogen.</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>Skriv ett visningsnamn eller användarnamn för att börja söka.</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>Det gick inte att lägga till kontakt.</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>Det gick inte att blockera användaren.</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>Det gick inte att kopiera inbjudningslänken.</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>Kunde inte kopiera text</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>Det gick inte att visa testaviseringen.</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>Det går inte att bjuda in {0} just nu.</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>Det gick inte att gå med i gruppen.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>Det går inte att läsa in tidigare meddelanden när du är offline.</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>Det gick inte att läsa in tråddetaljer medan du var offline.</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>Det gick inte att ta bort kontakten.</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>Det går inte att spara inställningarna just nu.</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>Kunde inte starta direktmeddelande (användaren kan ha inaktiverat direkterbjudanden eller blockerat dig).</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>Det gick inte att starta ett direktmeddelande med denna användare.</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>Kunde inte starta direktmeddelande.</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>Det gick inte att skicka in anmälan.</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>Det gick inte att avblockera användaren.</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>Låsa upp</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>Avblockera användare</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>Avstängd konversation</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>Ta bort spänning av konversation</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>Laddar upp...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>Använd Enter för att skicka meddelande</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>Användare blockerad.</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>Användaren hittades inte eller är inte tillgänglig.</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>Användaren är olåst.</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Användare</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>Användare du blockerar kan inte meddela dig direkt eller visas i sökresultat.</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>Video inte tillgängligt offline ({0})</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>Visa profil</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Röst</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>Rödhälsning</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>Ljudinspelning stöds inte i den här webbläsaren.</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>Web Push stöds inte i den här webbläsaren.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Välkommen</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>Välkommen tillbaka, {0}.</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>Skriv ett meddelande...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>Skriv eller redigera innehållet att dela...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>I går</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Du</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>Du är offline; inställningar synkroniseras när du är ansluten.</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>Du är offline; anslut igen för att ändra språk.</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>Du kan fortfarande infoga ett radbrytning med Shift+Enter om du aktiverar det.</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>Du kan inte skicka direkta meddelanden till denna användare.</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>Du har blockerat denna användare. Avblockera för att skicka meddelanden eller lägga till som kontakt.</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>Du lämnade gruppen.</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>Dina kontakter</value>
+  </data>
+
+</root>

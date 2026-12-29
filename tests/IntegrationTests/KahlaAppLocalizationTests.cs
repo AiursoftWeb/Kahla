@@ -1,13 +1,20 @@
 using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using Aiursoft.WebTools.OfficialPlugins;
 using static Aiursoft.WebTools.Extends;
 
 namespace Aiursoft.Kahla.Tests.IntegrationTests;
 
 [TestClass]
-public class KahlaAppLocalizationTests : TestBase
+public partial class KahlaAppLocalizationTests : TestBase
 {
+    [GeneratedRegex(@"@?Localizer\[""((?:\\.|[^""\\])*)""\]")]
+    private static partial Regex LocalizerKeyRegex();
+
+    [GeneratedRegex(@"\{\d+(?:[,\-]\d+)?(?::[^{}]*)?\}")]
+    private static partial Regex CompositePlaceholderRegex();
     protected override async Task<IHost> CreateHostAsync(string[] arguments, int port) =>
         await AppAsync<Startup>(["--applicationName", typeof(Startup).Assembly.GetName().Name!, ..arguments], port: port);
 
@@ -87,5 +94,93 @@ public class KahlaAppLocalizationTests : TestBase
         sessionResponse.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await sessionResponse.Content.ReadAsStringAsync());
         Assert.AreEqual("zh-CN", doc.RootElement.GetProperty("culture").GetString());
+    }
+
+    [TestMethod]
+    public async Task All28TargetLanguagesHaveValidCompleteAppResourcesAndRenderLocalizedShell()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null && !File.Exists(Path.Combine(dir.FullName, "Aiursoft.Kahla.sln")))
+        {
+            dir = dir.Parent;
+        }
+        Assert.IsNotNull(dir, "Could not locate repository root containing Aiursoft.Kahla.sln.");
+
+        var viewPath = Path.Combine(dir.FullName, "src", "Aiursoft.Kahla", "Views", "App", "Index.cshtml");
+        var resxDir = Path.Combine(dir.FullName, "src", "Aiursoft.Kahla", "Resources", "Views", "App");
+        var viewText = await File.ReadAllTextAsync(viewPath);
+
+        var expectedKeys = new List<string>();
+        var seenExpected = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (Match match in LocalizerKeyRegex().Matches(viewText))
+        {
+            var key = match.Groups[1].Value.Replace("\\\"", "\"").Replace("\\\\", "\\");
+            if (seenExpected.Add(key))
+            {
+                expectedKeys.Add(key);
+            }
+        }
+        Assert.IsNotEmpty(expectedKeys);
+
+        var targetCultures = LocalizationPlugin.SupportedCultures
+            .Where(c => !string.Equals(c.Key, "en-US", StringComparison.OrdinalIgnoreCase))
+            .Select(c => c.Key)
+            .ToList();
+        Assert.HasCount(28, targetCultures);
+
+        foreach (var culture in targetCultures)
+        {
+            var resxPath = Path.Combine(resxDir, $"Index.{culture}.resx");
+            Assert.IsTrue(File.Exists(resxPath), $"Missing app resource file for culture '{culture}': {resxPath}");
+
+            var doc = XDocument.Load(resxPath);
+            var entries = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var dataNode in doc.Root!.Elements("data"))
+            {
+                var key = dataNode.Attribute("name")?.Value ?? string.Empty;
+                var value = dataNode.Element("value")?.Value ?? string.Empty;
+                Assert.IsFalse(string.IsNullOrWhiteSpace(key), $"Empty key in {resxPath}");
+                Assert.IsFalse(string.IsNullOrWhiteSpace(value), $"Empty value for '{key}' in {resxPath}");
+                Assert.IsTrue(entries.TryAdd(key, value), $"Duplicate case-insensitive key '{key}' in {resxPath}");
+
+                var keyPlaceholders = CompositePlaceholderRegex().Matches(key).Select(m => m.Value).Order(StringComparer.Ordinal).ToList();
+                var valuePlaceholders = CompositePlaceholderRegex().Matches(value).Select(m => m.Value).Order(StringComparer.Ordinal).ToList();
+                CollectionAssert.AreEqual(keyPlaceholders, valuePlaceholders, $"Placeholder mismatch for '{key}' in {resxPath}");
+            }
+
+            foreach (var expectedKey in expectedKeys)
+            {
+                Assert.IsTrue(entries.ContainsKey(expectedKey), $"Missing key '{expectedKey}' in {resxPath}");
+            }
+        }
+
+        await RegisterAndLoginAsync();
+
+        foreach (var (culture, expectedPattern) in new[]
+                 {
+                     ("ja-JP", @"[\u3040-\u30ff\u4e00-\u9fff]"),
+                     ("ar-SA", @"[\u0600-\u06ff]")
+                 })
+        {
+            var setCulture = await Http.GetAsync($"/Culture/Set?culture={culture}&returnUrl=%2Fapp%23%2Fsettings");
+            AssertRedirect(setCulture, "/app#/settings");
+
+            var appResponse = await Http.GetAsync("/app");
+            Assert.AreEqual(HttpStatusCode.OK, appResponse.StatusCode);
+            var html = await appResponse.Content.ReadAsStringAsync();
+            StringAssert.Contains(html, $"lang=\"{culture}\"");
+            StringAssert.Contains(html, $"data-culture=\"{culture}\"");
+
+            var settingsTitleMatch = Regex.Match(html, "data-key=\"settings\\.title\">([^<]+)</span>");
+            Assert.IsTrue(settingsTitleMatch.Success, $"Missing settings.title span for {culture}.");
+            var settingsTitle = WebUtility.HtmlDecode(settingsTitleMatch.Groups[1].Value);
+            Assert.IsTrue(Regex.IsMatch(settingsTitle, expectedPattern), $"Expected localized settings.title for {culture}, got: {settingsTitle}");
+
+            var placeholderMatch = Regex.Match(html, "data-key=\"common\\.membersCount\">([^<]+)</span>");
+            Assert.IsTrue(placeholderMatch.Success, $"Missing common.membersCount span for {culture}.");
+            var membersLabel = WebUtility.HtmlDecode(placeholderMatch.Groups[1].Value);
+            StringAssert.Contains(membersLabel, "{0}");
+            Assert.IsTrue(Regex.IsMatch(membersLabel, expectedPattern), $"Expected localized common.membersCount for {culture}, got: {membersLabel}");
+        }
     }
 }

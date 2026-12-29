@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>(تمت إزالة {0} منتهية الصلاحية)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[مقطع رسالة غير مدعوم]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} يكتبون...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} يكتب الآن...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} تطابق</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} تطابقات</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} عضو</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} أعضاء</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>يقيّد {0} الرسائل المباشرة من غير جهات الاتصال. شارك الرابط المنسوخ مباشرةً.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} يقيّد الرسائل المباشرة من غير جهات الاتصال. شارك هذا الرابط الشخصي مباشرةً:</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} تم التسليم{1} — انتهت مهلة بوابة الدفع أو لا يمكن الوصول إليها من الخادم.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>حول</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>حول Kahla</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>اللون المميز</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>الحساب والملف الشخصي</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>الحساب والأمان</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>الدردشة النشطة</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>إضافة جهة اتصال</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>إضافة جديد</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>أضف زملاء الفريق لإرسال الرسائل إليهم في أي وقت.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>المشرف</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>لوحة تحكم المسؤول</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>لوحة الإدارة</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>الإعدادات المتقدمة</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>السماح لأي شخص بإرسال رسائل مباشرة إليّ</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>السماح بالعثور على المجموعة في البحث</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>السماح بعرض الأعضاء</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>السماح للأعضاء بإرسال</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>السماح للأعضاء بإرسال الرسائل</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>السماح للأعضاء بعرض قائمة الأعضاء</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>السماح بالبحث بالاسم</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>يمكن لأي شخص الانضمام دون دعوة</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>إرفاق صورة أو فيديو أو ملف</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>إرفاق وسائط</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>مرفق</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>الصوت غير متاح دون اتصال</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>المصادقة</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>تم تحديث الصورة الرمزية.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>العودة إلى الدردشات</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>العودة إلى جهات الاتصال</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>العودة إلى المحادثات</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>نبذة — أخبر الآخرين عن نفسك قليلاً...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>حظر المستخدم</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>محظور</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>المستخدمون المحظورون</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>المستخدمون المحظورون ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>تم تفعيل إشعارات الدفع المتصفح.</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>الكاميرا</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>بطاقة</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>تغيير الصورة الرمزية</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>تغيير الأيقونة</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>جارٍ التحقق من تفاصيل المجموعة وتوفرها.</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>جارٍ الفحص...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>اختر محادثة</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>مسح عامل التصفية</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>مسح البحث</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>إغلاق حول</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>إغلاق المحادثة</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>إغلاق معلومات المحادثة</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>إغلاق مربع الدعوة</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>إغلاق البحث</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>إغلاق الإعدادات</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>إغلاق عرض المشاركة</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>إغلاق إعدادات السمة</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>المجموعات المشتركة ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>تأكيد الحل</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>جهة الاتصال</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>تمت إضافة جهة الاتصال.</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>تمت إزالة جهة الاتصال.</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>جهات الاتصال</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>إجراءات سريعة للتواصل</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>أقسام جهات الاتصال</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>معلومات المحادثة</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>أقسام معلومات المحادثة</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>قائمة المحادثة</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>تم النسخ</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>تم النسخ إلى الحافظة</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>نسخ رابط الدعوة</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>نسخ الرابط</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>نسخ الرسالة</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>أنشئ مجموعة أو اكتشف زملاءك في جهات الاتصال.</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>إنشاء مجموعة</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>إنشاء مجموعة جديدة</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>جارٍ الإنشاء...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>تواصل عبر منصات متعددة، يعتمد على العمل دون اتصال أولاً، مدعوم بـ Aiursoft ArrayDb و AiurObserver WebSockets و IndexedDB في المتصفح.</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>تخفيض</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>صف المشكلة...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>تمت إزالة الجهاز.</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>الرسالة المباشرة</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>تجاهل</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>اكتشف المجموعات العامة</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>أقسام الاستكشاف</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>حل المجموعة</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>تنزيل</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>أفلت الملفات للإرسال في {0}</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>مثال: فريق الهندسة</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>إيموجي</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>منتقي الرموز التعبيرية</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>تفعيل إشعارات البريد الإلكتروني</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>منتهي الصلاحية</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>منتهي الصلاحية · حُذف بعد انتهاء فترة الاحتفاظ</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>ينتهي خلال {0} يوم</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>تنتهي خلال {0} ساعة</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>ينتهي قريباً</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>فشل في إنشاء المجموعة. قد يكون إنشاء المجموعات معطلاً بواسطة سياسة الخادم.</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>فشل في التسليم</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>فشل في حل المجموعة.</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>فشل في استخراج مفاتيح الدفع الخاصة بالمتصفح.</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>فشل في إعادة توجيه الرسالة. قد لا يكون لديك إذن في المحادثة المستهدفة.</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>فشل في مغادرة المجموعة.</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>فشل في إزالة الجهاز.</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>فشل في إزالة العضو.</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>فشل في إعادة تعيين أيقونة المجموعة.</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>فشل في حفظ إعدادات المجموعة.</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>فشل الإرسال</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>فشل في مشاركة بطاقة جهة الاتصال.</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>فشل في مشاركة الرسالة.</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>فشل في تحديث أيقونة المجموعة.</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>فشل في تحديث حالة الكتم.</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>فشل في تحديث حالة التثبيت.</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>فشل في تحديث الدور.</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>فشل في رفع المرفق.</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>فشل في رفع الصورة الرمزية.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>ملف</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>الملفات والصوت ({0})</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>تصفية جهات الاتصال والمجموعات...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>تصفية جهات الاتصال والمجموعات</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>تصفية المحادثات...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>البحث عن جهات الاتصال</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>البحث عن الأشخاص والمجموعات</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>ابحث عن أشخاص على Kahla</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>إعادة توجيه</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>تحويل الرسالة</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>تمت إعادة الإرسال إلى {0}.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>تم حل المجموعة.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>تمت إعادة تعيين أيقونة المجموعة إلى شبكة الأعضاء.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>تم تحديث أيقونة المجموعة.</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>دعوة المجموعة</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>اسم المجموعة</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>إعدادات المجموعة</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>تم تحديث إعدادات المجموعة.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>المجموعات</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>صورة</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>مرفق صورة ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>تُؤيَّد الصور ومقاطع الفيديو والصوت والمستندات</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>في المجموعة</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>معلومات</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>انتهت صلاحية الدعوة</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>تم إرسال الدعوة</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>تم إرسال الدعوة إلى {0}.</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>الدعوة غير متاحة</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>دعوة</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>ادعُ {0} إلى مجموعة</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>تم نسخ رابط الدعوة.</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>بالدعوة فقط</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>دعوة أشخاص</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>دعوة إلى {0}</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>دعوة إلى مجموعة</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>مدعو</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>تمت الدعوة بواسطة {0}</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>جارٍ الدعوة...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>انضم</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>انضم إلى مجموعة بدعوة</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>الانضمام بدعوة</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>انضم إلى المجموعة</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>انضم</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>انضم في {0}</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>انضممت إلى {0}.</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>جارٍ الانضمام...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>الانتقال إلى الأحدث</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>جهة اتصال في Kahla</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>شعار كاهلا</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>تنقّل كاهلا والمحادثات</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>إشعار اختبار Kahla</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>طرد</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>آخر قراءة</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>مغادرة المجموعة</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>الرابط جاهز</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>روابط</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>إظهاري في نتائج البحث</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>تحميل الرسائل السابقة</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>جارٍ تحميل الدعوة...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>جارٍ تحميل الملف الشخصي...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>جارٍ تحميل تفاصيل المحادثة...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>جارٍ التحميل...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>محلي</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>إدارة الحساب وكلمة المرور</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>جهات الاتصال المطابقة</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>أنا</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>الوسائط والملفات</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>قائمة الأعضاء مخفية بسبب إعدادات المجموعة.</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>تمت إزالة العضو.</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>تم تحديث دور العضو.</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>الأعضاء ({0})</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>يمكن للأعضاء دعوة الآخرين</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>إشارة إلى @{0}</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>ذكر عضو</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>ذكروك</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>رسالة</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>لم يتم تحميل الرسالة #{0} بعد — انقر على &quot;تحميل الرسائل السابقة&quot;.</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>إرسال رسالة إلى جهة الاتصال</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>الرسالة للمشاركة</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>تُخزَّن الرسائل محليًا في IndexedDB وتُزامَن في الوقت الفعلي عبر WebSockets الخاصة بـ ArrayDb.</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>تم رفض إذن الميكروفون.</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>م multiplexed WebSocket ({0})</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>كتم المحادثة</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>صامت</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>مجموعة جديدة</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>لا توجد مجموعات متاحة لدعوة {0} إليها.</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>لا يوجد مستخدمون محظورون</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>لا توجد مجموعات مشتركة بعد.</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>لا توجد جهات اتصال بعد</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>لا توجد محادثات تطابق تصفية.</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>لا توجد محادثات بعد</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>لم يتم تحميل أي ملفات أو رسائل صوتية بعد.</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>لا توجد مجموعات بعد</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>لا توجد رسائل مخزنة مؤقتًا مطابقة.</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>لا توجد جهات اتصال مطابقة</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>لا توجد مجموعات مطابقة</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>لا توجد مجموعات عامة مطابقة</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>لا يوجد مستخدمون مطابقون</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>لم يتم العثور على مستخدمين مطابقين. جرّب اسمًا أو اسم مستخدم مختلفًا.</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>لا توجد رسائل بعد. ابدأ المحادثة!</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>لم يتم تحميل أي صور أو فيديوهات بعد.</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>ليس الآن</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>الإشعار</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>تم رفض إذن الإشعارات.</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>إشعارات غير مدعومة في هذا المتصفح.</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>غير متصل — سيتم تخزين الرسائل محليًا</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>التخزين دون اتصال</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>مجموعة مفتوحة</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>فتح الأصل</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>افتح بوابة ERP لإدارة المستخدمين والأدوار والمهام وإعدادات الخادم</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>المالك</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>الصق رابط الدعوة أو الرمز الذي شاركه عضو في المجموعة لعرض المجموعة قبل الانضمام إليها.</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>ألصق رابط الدعوة أو الرمز...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>الأشخاص على Kahla</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>الصور والفيديوهات ({0})</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>اختر جهة اتصال أو ابحث بالاسم لإرسال دعوة.</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>تثبيت المحادثة</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>ثبّت Kahla في الرئيسية</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>مثبت</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>تم حفظ التفضيلات.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>معاينة</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>اللون الأساسي</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>التنقل الرئيسي</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>تتطلب المجموعات الخاصة رمز دعوة من أحد الأعضاء.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>الملف الشخصي</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>المجموعات العامة</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>إعدادات إشعارات الدفع</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>إشعارات الدفع تعمل على هذا الجهاز.</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>تم إرسال الدفع: {0}/{1} تم التسليم{2}.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>في قائمة الانتظار</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>نقل الوقت الحقيقي</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>جارٍ إعادة الاتصال...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>تسجيل رسالة صوتية</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>جارٍ التسجيل {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>سجّل هذا المتصفح باستخدام مفاتيح VAPID بدون إعداد مسبق</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>إزالة جهة الاتصال</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>رد</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>الرد على الرسالة</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>جارٍ الرد على {0} #{1}:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>الإبلاغ عن {0}</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>تم إرسال التقرير.</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>الإبلاغ عن المستخدم</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>إعادة التعيين إلى الشبكة</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>حفظ التفضيلات</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>حفظ الإعدادات</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>تم الحفظ دون اتصال · سيتم الإرسال عند الاتصال</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>جارٍ الحفظ...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>مرّر إلى أحدث رسالة</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>ابحث بالاسم المعروض أو اسم المستخدم لدعوة شخص.</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>البحث في الرسائل المخزنة مؤقتًا...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>ابحث في جهات الاتصال أو ابحث عن أي شخص...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>البحث في المحادثة...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>البحث في المحادثات</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>فشل البحث.</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>البحث في الرسائل</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>ابحث عن الأشخاص بالاسم أو اسم المستخدم...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>ابحث عن المجموعات العامة بالاسم...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>ابحث في مجموعات الدردشة المتاحة للبحث وانضم إليها بنقرة واحدة.</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>ابحث في المحادثة المستهدفة...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>بحث...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>جارٍ البحث عن الجميع على كاهلا...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>جارٍ البحث...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>أرسل دعوة أو رابطًا للمجموعة</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>فشل الإرسال</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>إرسال إشعار تجريبي</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>إرسال صوت</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>جارٍ إرسال إشعار تجريبي...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>جارٍ الإرسال إلى {0} جهاز مسجّل...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>جارٍ الإرسال...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>تم الإرسال</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>إدارة الخادم</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>فشل طلب دفع الاختبار من الخادم.</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>الجلسة وقت التشغيل</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>مشاركة {0}</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>مشاركة جهة الاتصال</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>مشاركة بطاقة جهة الاتصال</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>مشاركة إلى Kahla</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>تمت مشاركة {0} مع {1}.</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>تمت المشاركة مع {0}.</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>عرض حالتي المتصلة</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>تم تسجيل الدخول باسم</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>جارٍ التوقيع...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>شخص ما</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>الرمز المصدري على GitHub</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>ابدأ في الدردشة الآن!</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>ابدأ المحادثة مع {0}</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>إرسال التقرير</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>جارٍ الاشتراك...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>النظام</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>انقر أدناه للانضمام إلى هذه المجموعة</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>تم إرسال إشعار الاختبار.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>هناك</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>هذا الدعوة غير صالحة أو منتهية الصلاحية أو صادرة لحساب آخر.</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>لم تعد هذه الدعوة صالحة أو انتهت صلاحيتها.</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>قد تكون هذه الدعوة منتهية الصلاحية أو ملغاة أو تم إنشاؤها لحساب مختلف.</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>قام هذا المستخدم بتعطيل الدعوات المباشرة من غير جهات الاتصال.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>جرّب كلمة مفتاحية مختلفة أو تحقق من المجموعات العامة.</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>حاول البحث في الدليل العام.</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>اكتب اسمًا للعرض أو اسم مستخدم لبدء البحث.</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>تعذّر إضافة جهة الاتصال.</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>تعذّر حظر المستخدم.</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>تعذّر نسخ رابط الدعوة.</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>تعذر نسخ النص</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>تعذر عرض إشعار الاختبار.</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>تعذّر دعوة {0} في الوقت الحالي.</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>تعذّر الانضمام إلى المجموعة.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>تعذر تحميل الرسائل السابقة أثناء عدم الاتصال.</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>تعذر تحميل تفاصيل المحادثة أثناء عدم الاتصال.</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>تعذّر إزالة جهة الاتصال.</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>تعذر حفظ التفضيلات الآن.</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>تعذر بدء رسالة مباشرة (قد يكون المستخدم قد عطّل الدعوات المباشرة أو قام بحجبك).</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>تعذر بدء رسالة مباشرة مع هذا المستخدم.</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>تعذر بدء الرسالة المباشرة.</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>تعذّر إرسال التقرير.</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>تعذر إلغاء حظر المستخدم.</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>إلغاء الحظر</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>إلغاء حظر المستخدم</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>إلغاء كتم المحادثة</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>إلغاء تثبيت المحادثة</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>جارٍ التحميل...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>استخدم Enter لإرسال الرسالة</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>تم حظر المستخدم.</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>لم يتم العثور على المستخدم أو غير متوفر.</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>تم إلغاء حظر المستخدم.</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>لا يمكن للمستخدمين الذين تقوم بحظرهم إرسال رسائل إليك مباشرةً أو الظهور في نتائج البحث.</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>فيديو</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>الفيديو غير متوفر دون اتصال ({0})</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>عرض الملف الشخصي</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>الصوت</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>رسالة صوتية</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>تسجيل الصوت غير مدعوم في هذا المتصفح.</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>خدمة Web Push غير مدعومة في هذا المتصفح.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>مرحباً</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>مرحبًا بعودتك، {0}.</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>اكتب رسالة...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>اكتب أو عدّل المحتوى للمشاركة...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>أمس</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>أنت غير متصل؛ سيتم مزامنة التفضيلات بمجرد الاتصال.</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>أنت غير متصل؛ أعد الاتصال لتغيير اللغة.</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>يمكنك ما زال إدراج سطر جديد باستخدام Shift+Enter إذا قمت بتفعيله.</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>لا يمكنك إرسال رسائل مباشرة إلى هذا المستخدم.</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>لقد قمت بحظر هذا المستخدم. ألغِ الحظر للإرسال أو الإضافة كجهة اتصال.</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>لقد غادرت المجموعة.</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>جهات الاتصال الخاصة بك</value>
+  </data>
+
+</root>

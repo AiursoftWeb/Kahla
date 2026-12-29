@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="({0} expired removed)" xml:space="preserve">
+    <value>({0} usuniętych z powodu wygaśnięcia)</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Nieobsługiwany segment wiadomości]</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} piszą...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} pisze...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} dopasowanie</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} dopasowań</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} członek</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} członków</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} ogranicza wiadomości bezpośrednie od osób spoza kontaktów. Udostępnij skopiowany link bezpośrednio.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} ogranicza wiadomości bezpośrednie od osób spoza kontaktów. Udostępnij ten osobisty link bezpośrednio:</value>
+  </data>
+  <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
+    <value>0/{0} dostarczono{1} — brama push przekroczyła limit czasu lub jest niedostępna z serwera.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>O</value>
+  </data>
+  <data name="About Kahla" xml:space="preserve">
+    <value>O Kahla</value>
+  </data>
+  <data name="Accent color" xml:space="preserve">
+    <value>Kolor akcentu</value>
+  </data>
+  <data name="Account &amp; Profile" xml:space="preserve">
+    <value>Konto i profil</value>
+  </data>
+  <data name="Account &amp; Security" xml:space="preserve">
+    <value>Konto i bezpieczeństwo</value>
+  </data>
+  <data name="Active chat" xml:space="preserve">
+    <value>Aktywna rozmowa</value>
+  </data>
+  <data name="Add Contact" xml:space="preserve">
+    <value>Dodaj kontakt</value>
+  </data>
+  <data name="Add New" xml:space="preserve">
+    <value>Dodaj nowe</value>
+  </data>
+  <data name="Add teammates to message them anytime." xml:space="preserve">
+    <value>Dodaj członków zespołu, aby wysyłać im wiadomości w dowolnym momencie.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Admin Dashboard" xml:space="preserve">
+    <value>Panel administracyjny</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>Panel administracyjny</value>
+  </data>
+  <data name="Advanced Settings" xml:space="preserve">
+    <value>Zaawansowane ustawienia</value>
+  </data>
+  <data name="Allow anyone to message me directly" xml:space="preserve">
+    <value>Pozwól każdemu pisać do mnie bezpośrednio</value>
+  </data>
+  <data name="Allow finding group in search" xml:space="preserve">
+    <value>Pozwól na wyszukiwanie grupy</value>
+  </data>
+  <data name="Allow listing members" xml:space="preserve">
+    <value>Zezwól na listowanie członków</value>
+  </data>
+  <data name="Allow members to send" xml:space="preserve">
+    <value>Pozwól członkom wysyłać</value>
+  </data>
+  <data name="Allow members to send messages" xml:space="preserve">
+    <value>Pozwól członkom wysyłać wiadomości</value>
+  </data>
+  <data name="Allow members to view member list" xml:space="preserve">
+    <value>Pozwól członkom na wyświetlanie listy członków</value>
+  </data>
+  <data name="Allow search by name" xml:space="preserve">
+    <value>Zezwalaj na wyszukiwanie po nazwie</value>
+  </data>
+  <data name="Anyone can join without an invite" xml:space="preserve">
+    <value>Każdy może dołączyć bez zaproszenia</value>
+  </data>
+  <data name="Attach image, video, or file" xml:space="preserve">
+    <value>Dołącz obraz, wideo lub plik</value>
+  </data>
+  <data name="Attach media" xml:space="preserve">
+    <value>Dołącz multimedia</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Załącznik</value>
+  </data>
+  <data name="Audio unavailable offline" xml:space="preserve">
+    <value>Audio niedostępne offline</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Uwierzytelnianie</value>
+  </data>
+  <data name="Avatar updated." xml:space="preserve">
+    <value>Avatar zaktualizowany.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Wstecz</value>
+  </data>
+  <data name="Back to Chats" xml:space="preserve">
+    <value>Powrót do czatów</value>
+  </data>
+  <data name="Back to Contacts" xml:space="preserve">
+    <value>Wróć do kontaktów</value>
+  </data>
+  <data name="Back to conversations" xml:space="preserve">
+    <value>Wróć do rozmów</value>
+  </data>
+  <data name="Bio — tell others a little about yourself..." xml:space="preserve">
+    <value>Bio — opowiedz innym coś o sobie...</value>
+  </data>
+  <data name="Block User" xml:space="preserve">
+    <value>Zablokuj użytkownika</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Zablokowany</value>
+  </data>
+  <data name="Blocked Users" xml:space="preserve">
+    <value>Zablokowani użytkownicy</value>
+  </data>
+  <data name="Blocked Users ({0})" xml:space="preserve">
+    <value>Zablokowani użytkownicy ({0})</value>
+  </data>
+  <data name="Browser push notifications enabled." xml:space="preserve">
+    <value>Powiadomienia push przeglądarki włączone.</value>
+  </data>
+  <data name="Camera" xml:space="preserve">
+    <value>Aparat</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Karta</value>
+  </data>
+  <data name="Change Avatar" xml:space="preserve">
+    <value>Zmień awatar</value>
+  </data>
+  <data name="Change Icon" xml:space="preserve">
+    <value>Zmień ikonę</value>
+  </data>
+  <data name="Checking group details and availability." xml:space="preserve">
+    <value>Sprawdzanie szczegółów i dostępności grupy.</value>
+  </data>
+  <data name="Checking..." xml:space="preserve">
+    <value>Sprawdzanie...</value>
+  </data>
+  <data name="Choose a Conversation" xml:space="preserve">
+    <value>Wybierz rozmowę</value>
+  </data>
+  <data name="Clear filter" xml:space="preserve">
+    <value>Wyczyść filtr</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Wyczyść wyszukiwanie</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="Close about" xml:space="preserve">
+    <value>Zamknij informacje</value>
+  </data>
+  <data name="Close conversation" xml:space="preserve">
+    <value>Zamknij rozmowę</value>
+  </data>
+  <data name="Close conversation info" xml:space="preserve">
+    <value>Zamknij informacje o rozmowie</value>
+  </data>
+  <data name="Close invite dialog" xml:space="preserve">
+    <value>Zamknij okno zaproszenia</value>
+  </data>
+  <data name="Close search" xml:space="preserve">
+    <value>Zamknij wyszukiwanie</value>
+  </data>
+  <data name="Close settings" xml:space="preserve">
+    <value>Zamknij ustawienia</value>
+  </data>
+  <data name="Close share view" xml:space="preserve">
+    <value>Zamknij widok udostępniania</value>
+  </data>
+  <data name="Close theme settings" xml:space="preserve">
+    <value>Zamknij ustawienia motywu</value>
+  </data>
+  <data name="Common Groups ({0})" xml:space="preserve">
+    <value>Wspólne grupy ({0})</value>
+  </data>
+  <data name="Confirm Dissolve" xml:space="preserve">
+    <value>Potwierdź rozwiązanie</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Kontakt</value>
+  </data>
+  <data name="Contact added." xml:space="preserve">
+    <value>Dodano kontakt.</value>
+  </data>
+  <data name="Contact removed." xml:space="preserve">
+    <value>Kontakt usunięto.</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Kontakty</value>
+  </data>
+  <data name="Contacts quick actions" xml:space="preserve">
+    <value>Szybkie akcje kontaktów</value>
+  </data>
+  <data name="Contacts sections" xml:space="preserve">
+    <value>Sekcje kontaktów</value>
+  </data>
+  <data name="Conversation Info" xml:space="preserve">
+    <value>Informacje o rozmowie</value>
+  </data>
+  <data name="Conversation info sections" xml:space="preserve">
+    <value>Sekcje informacji o rozmowie</value>
+  </data>
+  <data name="Conversation menu" xml:space="preserve">
+    <value>Menu konwersacji</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Skopiowano</value>
+  </data>
+  <data name="Copied to clipboard" xml:space="preserve">
+    <value>Skopiowano do schowka</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiuj</value>
+  </data>
+  <data name="Copy Invite Link" xml:space="preserve">
+    <value>Skopiuj link zaproszenia</value>
+  </data>
+  <data name="Copy Link" xml:space="preserve">
+    <value>Kopiuj link</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>Kopiuj wiadomość</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Utwórz grupę lub znajdź członków zespołu w Kontakty.</value>
+  </data>
+  <data name="Create Group" xml:space="preserve">
+    <value>Utwórz grupę</value>
+  </data>
+  <data name="Create New Group" xml:space="preserve">
+    <value>Utwórz nową grupę</value>
+  </data>
+  <data name="Creating..." xml:space="preserve">
+    <value>Tworzenie...</value>
+  </data>
+  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
+    <value>Komunikator wieloplatformowy z priorytetem pracy offline, oparty na Aiursoft ArrayDb, AiurObserver WebSockets i IndexedDB przeglądarki.</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Ciemny</value>
+  </data>
+  <data name="Demote" xml:space="preserve">
+    <value>Odejmij uprawnienia</value>
+  </data>
+  <data name="Describe the issue..." xml:space="preserve">
+    <value>Opisz problem...</value>
+  </data>
+  <data name="Device removed." xml:space="preserve">
+    <value>Urządzenie usunięte.</value>
+  </data>
+  <data name="Direct Message" xml:space="preserve">
+    <value>Wiadomość prywatna</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Odrzuć</value>
+  </data>
+  <data name="Discover public groups" xml:space="preserve">
+    <value>Odkryj publiczne grupy</value>
+  </data>
+  <data name="Discover sections" xml:space="preserve">
+    <value>Sekcje odkrywania</value>
+  </data>
+  <data name="Dissolve Group" xml:space="preserve">
+    <value>Rozpuść grupę</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Pobierz</value>
+  </data>
+  <data name="Drop files to send in {0}" xml:space="preserve">
+    <value>Upuść pliki, aby wysłać w {0}</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>np. Zespół Inżynieryjny</value>
+  </data>
+  <data name="Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Emoji picker" xml:space="preserve">
+    <value>Wybór emoji</value>
+  </data>
+  <data name="Enable email notifications" xml:space="preserve">
+    <value>Włącz powiadomienia e-mail</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Wygasły</value>
+  </data>
+  <data name="Expired · Removed after retention period" xml:space="preserve">
+    <value>Wygasło · Usunięto po upływie okresu przechowywania</value>
+  </data>
+  <data name="Expires in {0}d" xml:space="preserve">
+    <value>Wygasa za {0} dni</value>
+  </data>
+  <data name="Expires in {0}h" xml:space="preserve">
+    <value>Wygasa za {0} godz.</value>
+  </data>
+  <data name="Expires soon" xml:space="preserve">
+    <value>Wygasa wkrótce</value>
+  </data>
+  <data name="Failed to create group. Group creation may be disabled by server policy." xml:space="preserve">
+    <value>Nie udało się utworzyć grupy. Tworzenie grup może być wyłączone przez politykę serwera.</value>
+  </data>
+  <data name="Failed to deliver" xml:space="preserve">
+    <value>Nie udało się dostarczyć</value>
+  </data>
+  <data name="Failed to dissolve group." xml:space="preserve">
+    <value>Nie udało się rozpuścić grupy.</value>
+  </data>
+  <data name="Failed to extract browser push keys." xml:space="preserve">
+    <value>Nie udało się pobrać kluczy push przeglądarki.</value>
+  </data>
+  <data name="Failed to forward message. You may not have permission in the target conversation." xml:space="preserve">
+    <value>Nie udało się przesłać wiadomości. Może nie masz uprawnień w docelowej rozmowie.</value>
+  </data>
+  <data name="Failed to leave group." xml:space="preserve">
+    <value>Nie udało się opuścić grupy.</value>
+  </data>
+  <data name="Failed to remove device." xml:space="preserve">
+    <value>Nie udało się usunąć urządzenia.</value>
+  </data>
+  <data name="Failed to remove member." xml:space="preserve">
+    <value>Nie udało się usunąć członka.</value>
+  </data>
+  <data name="Failed to reset group icon." xml:space="preserve">
+    <value>Nie udało się zresetować ikony grupy.</value>
+  </data>
+  <data name="Failed to save group settings." xml:space="preserve">
+    <value>Nie udało się zapisać ustawień grupy.</value>
+  </data>
+  <data name="Failed to send" xml:space="preserve">
+    <value>Nie udało się wysłać</value>
+  </data>
+  <data name="Failed to share contact card." xml:space="preserve">
+    <value>Nie udało się udostępnić wizytówki kontaktowej.</value>
+  </data>
+  <data name="Failed to share message." xml:space="preserve">
+    <value>Nie udało się udostępnić wiadomości.</value>
+  </data>
+  <data name="Failed to update group icon." xml:space="preserve">
+    <value>Nie udało się zaktualizować ikony grupy.</value>
+  </data>
+  <data name="Failed to update mute status." xml:space="preserve">
+    <value>Nie udało się zaktualizować statusu wyciszenia.</value>
+  </data>
+  <data name="Failed to update pin status." xml:space="preserve">
+    <value>Nie udało się zaktualizować statusu przypięcia.</value>
+  </data>
+  <data name="Failed to update role." xml:space="preserve">
+    <value>Nie udało się zaktualizować roli.</value>
+  </data>
+  <data name="Failed to upload attachment." xml:space="preserve">
+    <value>Nie udało się przesłać załącznika.</value>
+  </data>
+  <data name="Failed to upload avatar." xml:space="preserve">
+    <value>Nie udało się przesłać awatara.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Plik</value>
+  </data>
+  <data name="Files &amp; Voice ({0})" xml:space="preserve">
+    <value>Pliki i głos ({0})</value>
+  </data>
+  <data name="Filter contacts &amp; groups..." xml:space="preserve">
+    <value>Filtruj kontakty i grupy...</value>
+  </data>
+  <data name="Filter contacts and groups" xml:space="preserve">
+    <value>Filtruj kontakty i grupy</value>
+  </data>
+  <data name="Filter conversations..." xml:space="preserve">
+    <value>Filtruj rozmowy...</value>
+  </data>
+  <data name="Find Contacts" xml:space="preserve">
+    <value>Znajdź kontakty</value>
+  </data>
+  <data name="Find People &amp; Groups" xml:space="preserve">
+    <value>Znajdź osoby i grupy</value>
+  </data>
+  <data name="Find people on Kahla" xml:space="preserve">
+    <value>Znajdź osoby na Kahla</value>
+  </data>
+  <data name="Forward" xml:space="preserve">
+    <value>Przekaż</value>
+  </data>
+  <data name="Forward message" xml:space="preserve">
+    <value>Przekaż wiadomość</value>
+  </data>
+  <data name="Forwarded to {0}." xml:space="preserve">
+    <value>Przekazano do {0}.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Ogólne</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Grupa została rozwiązana.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Ikona grupy została zresetowana do siatki członków.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Ikona grupy została zaktualizowana.</value>
+  </data>
+  <data name="Group Invitation" xml:space="preserve">
+    <value>Zaproszenie do grupy</value>
+  </data>
+  <data name="Group Name" xml:space="preserve">
+    <value>Nazwa grupy</value>
+  </data>
+  <data name="Group Settings" xml:space="preserve">
+    <value>Ustawienia grupy</value>
+  </data>
+  <data name="Group settings updated." xml:space="preserve">
+    <value>Ustawienia grupy zostały zaktualizowane.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Grupy</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Obraz</value>
+  </data>
+  <data name="Image attachment ({0})" xml:space="preserve">
+    <value>Załącznik obrazu ({0})</value>
+  </data>
+  <data name="Images, videos, audio, and documents supported" xml:space="preserve">
+    <value>Obsługiwane są obrazy, filmy, audio i dokumenty</value>
+  </data>
+  <data name="In group" xml:space="preserve">
+    <value>W grupie</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Informacje</value>
+  </data>
+  <data name="Invitation Expired" xml:space="preserve">
+    <value>Zaproszenie wygasło</value>
+  </data>
+  <data name="Invitation sent" xml:space="preserve">
+    <value>Zaproszenie wysłane</value>
+  </data>
+  <data name="Invitation sent to {0}." xml:space="preserve">
+    <value>Zaproszenie wysłane do {0}.</value>
+  </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Zaproszenie niedostępne</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>Zaproś</value>
+  </data>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>Zaproś {0} do grupy</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>Skopiowano link zaproszenia.</value>
+  </data>
+  <data name="Invite only" xml:space="preserve">
+    <value>Tylko na zaproszenie</value>
+  </data>
+  <data name="Invite People" xml:space="preserve">
+    <value>Zaproś osoby</value>
+  </data>
+  <data name="Invite to {0}" xml:space="preserve">
+    <value>Zaproszenie do {0}</value>
+  </data>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Zaproszenie do grupy</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>Zaproszony</value>
+  </data>
+  <data name="Invited by {0}" xml:space="preserve">
+    <value>Zaproszony przez {0}</value>
+  </data>
+  <data name="Inviting..." xml:space="preserve">
+    <value>Zapraszanie...</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Dołącz</value>
+  </data>
+  <data name="Join a Group with an Invite" xml:space="preserve">
+    <value>Dołącz do grupy za pomocą zaproszenia</value>
+  </data>
+  <data name="Join by Invite" xml:space="preserve">
+    <value>Dołącz za pomocą zaproszenia</value>
+  </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Dołącz do grupy</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Dołączono</value>
+  </data>
+  <data name="Joined {0}" xml:space="preserve">
+    <value>Dołączył(a) {0}</value>
+  </data>
+  <data name="Joined {0}." xml:space="preserve">
+    <value>Dołączono do {0}.</value>
+  </data>
+  <data name="Joining..." xml:space="preserve">
+    <value>Dołączanie...</value>
+  </data>
+  <data name="Jump to latest" xml:space="preserve">
+    <value>Przejdź do najnowszych</value>
+  </data>
+  <data name="Kahla contact" xml:space="preserve">
+    <value>Kontakt Kahla</value>
+  </data>
+  <data name="Kahla logo" xml:space="preserve">
+    <value>Logo Kahla</value>
+  </data>
+  <data name="Kahla navigation and conversations" xml:space="preserve">
+    <value>Nawigacja i konwersacje Kahla</value>
+  </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla – powiadomienie testowe</value>
+  </data>
+  <data name="Kick" xml:space="preserve">
+    <value>Wyłącz</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Język</value>
+  </data>
+  <data name="LAST READ" xml:space="preserve">
+    <value>OSTATNIO PRZECZYTANE</value>
+  </data>
+  <data name="Leave Group" xml:space="preserve">
+    <value>Opuść grupę</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Jasny</value>
+  </data>
+  <data name="Link Ready" xml:space="preserve">
+    <value>Link gotowy</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Linki</value>
+  </data>
+  <data name="List me in search result" xml:space="preserve">
+    <value>Wyświetlaj mnie w wynikach wyszukiwania</value>
+  </data>
+  <data name="Load earlier messages" xml:space="preserve">
+    <value>Wczytaj wcześniejsze wiadomości</value>
+  </data>
+  <data name="Loading invitation..." xml:space="preserve">
+    <value>Ładowanie zaproszenia...</value>
+  </data>
+  <data name="Loading profile..." xml:space="preserve">
+    <value>Ładowanie profilu...</value>
+  </data>
+  <data name="Loading thread details..." xml:space="preserve">
+    <value>Ładowanie szczegółów wątku...</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Ładowanie...</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Lokalny</value>
+  </data>
+  <data name="Manage Account &amp; Password" xml:space="preserve">
+    <value>Zarządzaj kontem i hasłem</value>
+  </data>
+  <data name="Matching Contacts" xml:space="preserve">
+    <value>Dopasowane kontakty</value>
+  </data>
+  <data name="Me" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Media &amp; Files" xml:space="preserve">
+    <value>Media i pliki</value>
+  </data>
+  <data name="Member list is hidden by group settings." xml:space="preserve">
+    <value>Lista członków jest ukryta przez ustawienia grupy.</value>
+  </data>
+  <data name="Member removed." xml:space="preserve">
+    <value>Członek usunięty.</value>
+  </data>
+  <data name="Member role updated." xml:space="preserve">
+    <value>Zaktualizowano rolę członka.</value>
+  </data>
+  <data name="Members ({0})" xml:space="preserve">
+    <value>Uczestnicy ({0})</value>
+  </data>
+  <data name="Members can invite others" xml:space="preserve">
+    <value>Członkowie mogą zapraszać innych</value>
+  </data>
+  <data name="Mention @{0}" xml:space="preserve">
+    <value>Wzmianka @{0}</value>
+  </data>
+  <data name="Mention member" xml:space="preserve">
+    <value>Wzmiankuj członka</value>
+  </data>
+  <data name="Mentioned you" xml:space="preserve">
+    <value>Wspomniał o tobie</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Wiadomość</value>
+  </data>
+  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Wiadomość #{0} nie została jeszcze załadowana — kliknij „Załaduj wcześniejsze wiadomości”.</value>
+  </data>
+  <data name="Message contact" xml:space="preserve">
+    <value>Napisz do kontaktu</value>
+  </data>
+  <data name="Message to Share" xml:space="preserve">
+    <value>Wiadomość do udostępnienia</value>
+  </data>
+  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
+    <value>Wiadomości są buforowane lokalnie w IndexedDB i synchronizowane w czasie rzeczywistym za pomocą WebSockets ArrayDb.</value>
+  </data>
+  <data name="Microphone permission was denied." xml:space="preserve">
+    <value>Odmówiono dostępu do mikrofonu.</value>
+  </data>
+  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
+    <value>Multiplexowany WebSocket ({0})</value>
+  </data>
+  <data name="Mute conversation" xml:space="preserve">
+    <value>Wycisz rozmowę</value>
+  </data>
+  <data name="Muted" xml:space="preserve">
+    <value>Wyciszono</value>
+  </data>
+  <data name="New Group" xml:space="preserve">
+    <value>Nowa grupa</value>
+  </data>
+  <data name="No available groups to invite {0} to." xml:space="preserve">
+    <value>Brak dostępnych grup, do których można zaprosić {0}.</value>
+  </data>
+  <data name="No blocked users" xml:space="preserve">
+    <value>Brak zablokowanych użytkowników</value>
+  </data>
+  <data name="No common groups yet." xml:space="preserve">
+    <value>Brak wspólnych grup.</value>
+  </data>
+  <data name="No contacts yet" xml:space="preserve">
+    <value>Brak kontaktów</value>
+  </data>
+  <data name="No conversations match your filter." xml:space="preserve">
+    <value>Brak rozmów pasujących do filtra.</value>
+  </data>
+  <data name="No conversations yet" xml:space="preserve">
+    <value>Brak konwersacji</value>
+  </data>
+  <data name="No files or voice messages loaded yet." xml:space="preserve">
+    <value>Nie załadowano jeszcze żadnych plików ani wiadomości głosowych.</value>
+  </data>
+  <data name="No groups yet" xml:space="preserve">
+    <value>Brak grup</value>
+  </data>
+  <data name="No matching cached messages." xml:space="preserve">
+    <value>Brak pasujących buforowanych wiadomości.</value>
+  </data>
+  <data name="No matching contacts" xml:space="preserve">
+    <value>Brak pasujących kontaktów</value>
+  </data>
+  <data name="No matching groups" xml:space="preserve">
+    <value>Brak pasujących grup</value>
+  </data>
+  <data name="No matching public groups" xml:space="preserve">
+    <value>Brak pasujących grup publicznych</value>
+  </data>
+  <data name="No matching users" xml:space="preserve">
+    <value>Brak pasujących użytkowników</value>
+  </data>
+  <data name="No matching users found. Try a different name or username." xml:space="preserve">
+    <value>Nie znaleziono pasujących użytkowników. Spróbuj użyć innego imienia lub nazwy użytkownika.</value>
+  </data>
+  <data name="No messages yet. Start talking!" xml:space="preserve">
+    <value>Brak wiadomości. Rozpocznij rozmowę!</value>
+  </data>
+  <data name="No photos or videos loaded yet." xml:space="preserve">
+    <value>Nie załadowano jeszcze żadnych zdjęć ani filmów.</value>
+  </data>
+  <data name="Not Now" xml:space="preserve">
+    <value>Teraz nie</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Powiadomienie</value>
+  </data>
+  <data name="Notification permission was denied." xml:space="preserve">
+    <value>Odmówiono uprawnień do powiadomień.</value>
+  </data>
+  <data name="Notifications are not supported in this browser." xml:space="preserve">
+    <value>Powiadomienia nie są obsługiwane w tej przeglądarce.</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Offline — wiadomości zostaną zapisane lokalnie</value>
+  </data>
+  <data name="Offline Storage" xml:space="preserve">
+    <value>Pamięć offline</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Otwórz</value>
+  </data>
+  <data name="Open Group" xml:space="preserve">
+    <value>Otwarta grupa</value>
+  </data>
+  <data name="Open Original" xml:space="preserve">
+    <value>Otwórz oryginał</value>
+  </data>
+  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
+    <value>Otwórz portal ERP, aby zarządzać użytkownikami, rolami, zadaniami i konfiguracją serwera</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Właściciel</value>
+  </data>
+  <data name="Paste an invite link or code shared by a group member to preview the group before joining." xml:space="preserve">
+    <value>Wklej link lub kod zaproszenia udostępniony przez członka grupy, aby podglądać grupę przed dołączeniem.</value>
+  </data>
+  <data name="Paste invite link or code..." xml:space="preserve">
+    <value>Wklej link lub kod zaproszenia...</value>
+  </data>
+  <data name="People on Kahla" xml:space="preserve">
+    <value>Osoby w Kahla</value>
+  </data>
+  <data name="Photos &amp; Videos ({0})" xml:space="preserve">
+    <value>Zdjęcia i filmy ({0})</value>
+  </data>
+  <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
+    <value>Wybierz kontakt lub wyszukaj po nazwie, aby wysłać zaproszenie.</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Przypnij rozmowę</value>
+  </data>
+  <data name="Pin Kahla to home" xml:space="preserve">
+    <value>Przypnij Kahlę do ekranu głównego</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Przypięte</value>
+  </data>
+  <data name="Preferences saved." xml:space="preserve">
+    <value>Ustawienia zapisane.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Podgląd</value>
+  </data>
+  <data name="Primary color" xml:space="preserve">
+    <value>Kolor podstawowy</value>
+  </data>
+  <data name="Primary navigation" xml:space="preserve">
+    <value>Nawigacja główna</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Prywatność</value>
+  </data>
+  <data name="Private groups require an invite code from a member." xml:space="preserve">
+    <value>Prywatne grupy wymagają kodu zaproszenia od członka.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Public Groups" xml:space="preserve">
+    <value>Grupy publiczne</value>
+  </data>
+  <data name="Push notification settings" xml:space="preserve">
+    <value>Ustawienia powiadomień push</value>
+  </data>
+  <data name="Push notifications are working on this device." xml:space="preserve">
+    <value>Powiadomienia push działają na tym urządzeniu.</value>
+  </data>
+  <data name="Push sent: {0}/{1} delivered{2}." xml:space="preserve">
+    <value>Wysłano push: {0}/{1} dostarczono{2}.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>W kolejce</value>
+  </data>
+  <data name="Realtime Transport" xml:space="preserve">
+    <value>Transport w czasie rzeczywistym</value>
+  </data>
+  <data name="Reconnecting..." xml:space="preserve">
+    <value>Łączenie ponownie...</value>
+  </data>
+  <data name="Record voice message" xml:space="preserve">
+    <value>Nagraj wiadomość głosową</value>
+  </data>
+  <data name="Recording {0}" xml:space="preserve">
+    <value>Nagrywanie {0}</value>
+  </data>
+  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
+    <value>Zarejestruj ten przeglądarkę za pomocą kluczy VAPID w konfiguracji zero-config</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="Remove Contact" xml:space="preserve">
+    <value>Usuń kontakt</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Odpowiedz</value>
+  </data>
+  <data name="Reply to message" xml:space="preserve">
+    <value>Odpowiedz na wiadomość</value>
+  </data>
+  <data name="Replying to {0} #{1}:" xml:space="preserve">
+    <value>Odpowiadam na {0} #{1}:</value>
+  </data>
+  <data name="Report {0}" xml:space="preserve">
+    <value>Zgłoś {0}</value>
+  </data>
+  <data name="Report submitted." xml:space="preserve">
+    <value>Zgłoszenie wysłane.</value>
+  </data>
+  <data name="Report User" xml:space="preserve">
+    <value>Zgłoś użytkownika</value>
+  </data>
+  <data name="Reset to Grid" xml:space="preserve">
+    <value>Przywróć siatkę</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Ponów</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Wróć</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>Zapisz preferencje</value>
+  </data>
+  <data name="Save Settings" xml:space="preserve">
+    <value>Zapisz ustawienia</value>
+  </data>
+  <data name="Saved offline · will send when online" xml:space="preserve">
+    <value>Zapisano offline · wyśle, gdy będzie online</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Zapisywanie...</value>
+  </data>
+  <data name="Scroll to latest message" xml:space="preserve">
+    <value>Przewiń do najnowszej wiadomości</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Szukaj</value>
+  </data>
+  <data name="Search by display name or username to invite someone." xml:space="preserve">
+    <value>Wyszukaj po nazwie wyświetlanej lub nazwie użytkownika, aby zaprosić kogoś.</value>
+  </data>
+  <data name="Search cached messages..." xml:space="preserve">
+    <value>Szukaj w buforowanych wiadomościach...</value>
+  </data>
+  <data name="Search contacts or find anyone..." xml:space="preserve">
+    <value>Szukaj kontaktów lub znajdź kogoś...</value>
+  </data>
+  <data name="Search conversation..." xml:space="preserve">
+    <value>Szukaj w rozmowie...</value>
+  </data>
+  <data name="Search conversations" xml:space="preserve">
+    <value>Szukaj rozmów</value>
+  </data>
+  <data name="Search failed." xml:space="preserve">
+    <value>Wyszukiwanie nie powiodło się.</value>
+  </data>
+  <data name="Search messages" xml:space="preserve">
+    <value>Szukaj wiadomości</value>
+  </data>
+  <data name="Search people by name or username..." xml:space="preserve">
+    <value>Szukaj osób po nazwie lub nazwie użytkownika...</value>
+  </data>
+  <data name="Search public groups by name..." xml:space="preserve">
+    <value>Szukaj publicznych grup według nazwy...</value>
+  </data>
+  <data name="Search searchable group chats and join in one click." xml:space="preserve">
+    <value>Szukaj publicznych czatów grupowych i dołącz jednym kliknięciem.</value>
+  </data>
+  <data name="Search target conversation..." xml:space="preserve">
+    <value>Szukaj w docelowej rozmowie...</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>Szukaj...</value>
+  </data>
+  <data name="Searching everyone on Kahla..." xml:space="preserve">
+    <value>Szukanie wszystkich na Kahla...</value>
+  </data>
+  <data name="Searching..." xml:space="preserve">
+    <value>Szukanie...</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Wyślij</value>
+  </data>
+  <data name="Send a group invitation or link" xml:space="preserve">
+    <value>Wyślij zaproszenie do grupy lub link</value>
+  </data>
+  <data name="Send failed" xml:space="preserve">
+    <value>Błąd wysyłania</value>
+  </data>
+  <data name="Send test notification" xml:space="preserve">
+    <value>Wyślij powiadomienie testowe</value>
+  </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Wyślij głos</value>
+  </data>
+  <data name="Sending test notification..." xml:space="preserve">
+    <value>Wysyłanie powiadomienia testowego...</value>
+  </data>
+  <data name="Sending to {0} registered device(s)..." xml:space="preserve">
+    <value>Wysyłanie do {0} zarejestrowanych urządzeń...</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Wysyłanie...</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Wysłano</value>
+  </data>
+  <data name="Server Administration" xml:space="preserve">
+    <value>Administracja serwerem</value>
+  </data>
+  <data name="Server test push request failed." xml:space="preserve">
+    <value>Nie udało się wysłać testowego żądania push z serwera.</value>
+  </data>
+  <data name="Session &amp; Runtime" xml:space="preserve">
+    <value>Sesja i czas uruchomienia</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="Share {0}" xml:space="preserve">
+    <value>Udostępnij {0}</value>
+  </data>
+  <data name="Share Contact" xml:space="preserve">
+    <value>Udostępnij kontakt</value>
+  </data>
+  <data name="Share Contact Card" xml:space="preserve">
+    <value>Udostępnij wizytówkę</value>
+  </data>
+  <data name="Share to Kahla" xml:space="preserve">
+    <value>Udostępnij w Kahla</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>Udostępniono {0} do {1}.</value>
+  </data>
+  <data name="Shared to {0}." xml:space="preserve">
+    <value>Udostępniono do {0}.</value>
+  </data>
+  <data name="Show my online status" xml:space="preserve">
+    <value>Pokaż mój status online</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Wyloguj się</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Zalogowano jako</value>
+  </data>
+  <data name="Signing..." xml:space="preserve">
+    <value>Podpisywanie...</value>
+  </data>
+  <data name="Someone" xml:space="preserve">
+    <value>Ktoś</value>
+  </data>
+  <data name="Source Code on GitHub" xml:space="preserve">
+    <value>Kod źródłowy na GitHubie</value>
+  </data>
+  <data name="Start talking now!" xml:space="preserve">
+    <value>Zacznij rozmawiać teraz!</value>
+  </data>
+  <data name="Start talking with {0}" xml:space="preserve">
+    <value>Rozpocznij rozmowę z {0}</value>
+  </data>
+  <data name="Submit Report" xml:space="preserve">
+    <value>Wyślij zgłoszenie</value>
+  </data>
+  <data name="Subscribing..." xml:space="preserve">
+    <value>Subskrypcja...</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Tap below to join this group" xml:space="preserve">
+    <value>Dotknij poniżej, aby dołączyć do tej grupy</value>
+  </data>
+  <data name="Test notification sent." xml:space="preserve">
+    <value>Wysłano powiadomienie testowe.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Motyw</value>
+  </data>
+  <data name="there" xml:space="preserve">
+    <value>tam</value>
+  </data>
+  <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
+    <value>To zaproszenie jest nieprawidłowe, wygasło lub zostało wydane dla innego konta.</value>
+  </data>
+  <data name="This invitation is no longer valid or has expired." xml:space="preserve">
+    <value>To zaproszenie nie jest już ważne lub wygasło.</value>
+  </data>
+  <data name="This invitation may have expired, been revoked, or was created for a different account." xml:space="preserve">
+    <value>Ta zaproszenie mogło wygasnąć, zostać unieważnione lub zostać utworzone dla innego konta.</value>
+  </data>
+  <data name="This user disabled direct invites from non-contacts." xml:space="preserve">
+    <value>Ten użytkownik wyłączył bezpośrednie zaproszenia od osób spoza kontaktów.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Dziś</value>
+  </data>
+  <data name="Try a different keyword or check Public Groups." xml:space="preserve">
+    <value>Spróbuj innego słowa kluczowego lub sprawdź grupy publiczne.</value>
+  </data>
+  <data name="Try searching the global directory." xml:space="preserve">
+    <value>Spróbuj wyszukać w globalnym katalogu.</value>
+  </data>
+  <data name="Type a display name or username to start searching." xml:space="preserve">
+    <value>Wpisz nazwę wyświetlaną lub nazwę użytkownika, aby rozpocząć wyszukiwanie.</value>
+  </data>
+  <data name="Unable to add contact." xml:space="preserve">
+    <value>Nie można dodać kontaktu.</value>
+  </data>
+  <data name="Unable to block user." xml:space="preserve">
+    <value>Nie udało się zablokować użytkownika.</value>
+  </data>
+  <data name="Unable to copy invite link." xml:space="preserve">
+    <value>Nie udało się skopiować linku zapraszającego.</value>
+  </data>
+  <data name="Unable to copy text" xml:space="preserve">
+    <value>Nie można skopiować tekstu</value>
+  </data>
+  <data name="Unable to display test notification." xml:space="preserve">
+    <value>Nie można wyświetlić powiadomienia testowego.</value>
+  </data>
+  <data name="Unable to invite {0} right now." xml:space="preserve">
+    <value>Nie można teraz zaprosić {0}.</value>
+  </data>
+  <data name="Unable to join group." xml:space="preserve">
+    <value>Nie udało się dołączyć do grupy.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>Nie można wczytać wcześniejszych wiadomości podczas braku połączenia.</value>
+  </data>
+  <data name="Unable to load thread details while offline." xml:space="preserve">
+    <value>Nie można załadować szczegółów wątku w trybie offline.</value>
+  </data>
+  <data name="Unable to remove contact." xml:space="preserve">
+    <value>Nie można usunąć kontaktu.</value>
+  </data>
+  <data name="Unable to save preferences right now." xml:space="preserve">
+    <value>Nie można teraz zapisać preferencji.</value>
+  </data>
+  <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
+    <value>Nie można rozpocząć wiadomości prywatnej (użytkownik mógł wyłączyć bezpośrednie zaproszenia lub zablokować Cię).</value>
+  </data>
+  <data name="Unable to start direct message with this user." xml:space="preserve">
+    <value>Nie można rozpocząć wiadomości prywatnej z tym użytkownikiem.</value>
+  </data>
+  <data name="Unable to start direct message." xml:space="preserve">
+    <value>Nie udało się rozpocząć wiadomości prywatnej.</value>
+  </data>
+  <data name="Unable to submit report." xml:space="preserve">
+    <value>Nie udało się wysłać zgłoszenia.</value>
+  </data>
+  <data name="Unable to unblock user." xml:space="preserve">
+    <value>Nie udało się odblokować użytkownika.</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>Odblokuj</value>
+  </data>
+  <data name="Unblock User" xml:space="preserve">
+    <value>Odblokuj użytkownika</value>
+  </data>
+  <data name="Unmute conversation" xml:space="preserve">
+    <value>Włącz dźwięk rozmowy</value>
+  </data>
+  <data name="Unpin conversation" xml:space="preserve">
+    <value>Odepnij rozmowę</value>
+  </data>
+  <data name="Uploading..." xml:space="preserve">
+    <value>Wgrywanie...</value>
+  </data>
+  <data name="Use Enter to send message" xml:space="preserve">
+    <value>Użyj Enter, aby wysłać wiadomość</value>
+  </data>
+  <data name="User blocked." xml:space="preserve">
+    <value>Użytkownik zablokowany.</value>
+  </data>
+  <data name="User not found or unavailable." xml:space="preserve">
+    <value>Nie znaleziono użytkownika lub jest niedostępny.</value>
+  </data>
+  <data name="User unblocked." xml:space="preserve">
+    <value>Użytkownik odblokowany.</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Użytkownicy</value>
+  </data>
+  <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
+    <value>Użytkownicy, których zablokujesz, nie mogą wysyłać Ci wiadomości bezpośrednio ani pojawiać się w wynikach wyszukiwania.</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Wideo</value>
+  </data>
+  <data name="Video unavailable offline ({0})" xml:space="preserve">
+    <value>Wideo niedostępne offline ({0})</value>
+  </data>
+  <data name="View Profile" xml:space="preserve">
+    <value>Zobacz profil</value>
+  </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Głos</value>
+  </data>
+  <data name="Voice message" xml:space="preserve">
+    <value>Wiadomość głosowa</value>
+  </data>
+  <data name="Voice recording is not supported in this browser." xml:space="preserve">
+    <value>Nagrywanie głosu nie jest obsługiwane w tej przeglądarce.</value>
+  </data>
+  <data name="Web Push is not supported in this browser." xml:space="preserve">
+    <value>Web Push nie jest obsługiwane w tej przeglądarce.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Witaj</value>
+  </data>
+  <data name="Welcome back, {0}." xml:space="preserve">
+    <value>Witaj ponownie, {0}.</value>
+  </data>
+  <data name="Write a message..." xml:space="preserve">
+    <value>Napisz wiadomość...</value>
+  </data>
+  <data name="Write or edit the content to share..." xml:space="preserve">
+    <value>Napisz lub edytuj treść do udostępnienia...</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>Wczoraj</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Ty</value>
+  </data>
+  <data name="You are offline; preferences will sync once connected." xml:space="preserve">
+    <value>Jesteś offline; preferencje zostaną zsynchronizowane po połączeniu.</value>
+  </data>
+  <data name="You are offline; reconnect to change language." xml:space="preserve">
+    <value>Jesteś offline; połącz się ponownie, aby zmienić język.</value>
+  </data>
+  <data name="You can still insert a line break with Shift+Enter if you enable it." xml:space="preserve">
+    <value>Możesz nadal wstawić znak nowego wiersza za pomocą Shift+Enter, jeśli to włączysz.</value>
+  </data>
+  <data name="You cannot send direct messages to this user." xml:space="preserve">
+    <value>Nie możesz wysyłać wiadomości prywatnych do tego użytkownika.</value>
+  </data>
+  <data name="You have blocked this user. Unblock to message or add as a contact." xml:space="preserve">
+    <value>Zablokowałeś/aś tego użytkownika. Odblokuj, aby wysłać wiadomość lub dodać do kontaktów.</value>
+  </data>
+  <data name="You left the group." xml:space="preserve">
+    <value>Opuściłeś grupę.</value>
+  </data>
+  <data name="Your Contacts" xml:space="preserve">
+    <value>Twoje kontakty</value>
+  </data>
+
+</root>
