@@ -5,7 +5,7 @@
   "scope": "/app/",
   "display": "standalone",
   "background_color": "#2c3e50",
-  "theme_color": "#18a4f9",
+  "theme_color": "#2c3e50",
   "share_target": {
     "action": "/app/share-target",
     "method": "GET",

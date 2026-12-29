@@ -101,14 +101,46 @@ public class SmokeTests : BrowserTestBase
         var favNotifyResp = await Page.APIRequest.GetAsync("/favicon_notify.ico");
         Assert.IsTrue(favNotifyResp.Ok, $"/favicon_notify.ico returned HTTP {favNotifyResp.Status}");
 
-        // 2b. Switch theme to Sakura Dark via Me -> Theme chip picker and verify live theme-color + class update
+        // 2b. Switch through all 12 themes (6 palettes x light/dark) via Me -> Theme chip picker and verify
+        // live meta[name='theme-color'] exactly matches each theme's --header-bg top color stop (including reload)
         await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
         await Page.Locator("a[data-route='theme']").ClickAsync();
         await Expect(Page.Locator("#view-theme")).ToBeVisibleAsync();
-        await Page.Locator("[data-theme-color='sakura']").ClickAsync();
+        var expectedThemes = new (string Color, string Mode, string ExpectedHex)[]
+        {
+            ("kahla", "light", "#18a4f9"),
+            ("kahla", "dark", "#18a4f9"),
+            ("sakura", "light", "#cf4c78"),
+            ("sakura", "dark", "#cf4c78"),
+            ("violet", "light", "#5f4b8b"),
+            ("violet", "dark", "#5f4b8b"),
+            ("communist", "light", "#df2710"),
+            ("communist", "dark", "#c92014"),
+            ("grass", "light", "#409344"),
+            ("grass", "dark", "#409344"),
+            ("yellow", "light", "#d4a00a"),
+            ("yellow", "dark", "#c99708")
+        };
+        foreach (var (color, mode, expectedHex) in expectedThemes)
+        {
+            await Page.Locator($"[data-theme-color='{color}']").ClickAsync();
+            await Page.Locator($"[data-theme-mode='{mode}']").ClickAsync();
+            await Expect(Page.Locator("html")).ToHaveClassAsync(new Regex($"theme-{color}-{mode}"));
+            await Expect(Page.Locator("meta[name='theme-color']")).ToHaveAttributeAsync("content", expectedHex);
+            var headerBg = await Page.EvaluateAsync<string>(
+                "() => getComputedStyle(document.documentElement).getPropertyValue('--header-bg').trim().toLowerCase()");
+            StringAssert.Contains(headerBg, expectedHex, $"--header-bg top stop mismatch for {color}-{mode}: {headerBg}");
+        }
+
+        // Verify cold reload keeps Communist Dark theme-color aligned via theme-init.js
+        await Page.Locator("[data-theme-color='communist']").ClickAsync();
         await Page.Locator("[data-theme-mode='dark']").ClickAsync();
-        await Expect(Page.Locator("html")).ToHaveClassAsync(new Regex("theme-sakura-dark"));
-        await Expect(Page.Locator("meta[name='theme-color']")).ToHaveAttributeAsync("content", "#cf4c78");
+        await Expect(Page.Locator("meta[name='theme-color']")).ToHaveAttributeAsync("content", "#c92014");
+        await Page.ReloadAsync();
+        await Expect(Page.Locator("#view-theme")).ToBeVisibleAsync();
+        await Expect(Page.Locator("html")).ToHaveClassAsync(new Regex("theme-communist-dark"));
+        await Expect(Page.Locator("meta[name='theme-color']")).ToHaveAttributeAsync("content", "#c92014");
+
         await Page.Locator("[data-theme-color='kahla']").ClickAsync();
         await Page.Locator("[data-theme-mode='auto']").ClickAsync();
         await Page.Locator("a.kahla-nav-link[data-route='conversations']").ClickAsync();
