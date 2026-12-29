@@ -1230,6 +1230,144 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task DirectAndGroupMemberProfileNavigationAndShareExcludesSelfDmFlow()
+    {
+        async Task<(HttpClient Client, string Id, string UserName, string Email)> RegisterApiUserAsync(string prefix)
+        {
+            var handler = new HttpClientHandler { CookieContainer = new CookieContainer(), AllowAutoRedirect = false };
+            var client = new HttpClient(handler) { BaseAddress = Http.BaseAddress };
+            var regPage = await client.GetStringAsync("/Account/Register");
+            var tokenMatch = Regex.Match(regPage, @"<input name=""__RequestVerificationToken"" type=""hidden"" value=""([^""]+)"" />");
+            Assert.IsTrue(tokenMatch.Success);
+            var userName = $"{prefix}-{Guid.NewGuid():N}"[..16];
+            var email = $"{userName}@aiursoft.com";
+            var reg = await client.PostAsync("/Account/Register", new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["Email"] = email,
+                ["Password"] = "Test-Password-123",
+                ["ConfirmPassword"] = "Test-Password-123",
+                ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
+            }));
+            Assert.AreEqual(HttpStatusCode.Found, reg.StatusCode);
+            var me = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await client.GetStringAsync("/api/session/me"))!;
+            return (client, me["id"]!.ToString()!, userName, email);
+        }
+
+        var (aliceClient, aliceId, _, aliceEmail) = await RegisterApiUserAsync("uxa");
+        var (bobClient, bobId, _, bobEmail) = await RegisterApiUserAsync("uxb");
+        using var _a = aliceClient;
+        using var _b = bobClient;
+
+        // Create DM between Alice & Bob (Bob is NOT yet Alice's contact) + a shared group
+        var dmResp = await aliceClient.PostAsync($"/api/threads/direct/{bobId}", null);
+        dmResp.EnsureSuccessStatusCode();
+        var dmJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await dmResp.Content.ReadAsStringAsync())!;
+        var dmId = Convert.ToInt32(dmJson.GetValueOrDefault("id") ?? dmJson.GetValueOrDefault("Id"));
+
+        var grpResp = await bobClient.PostAsJsonAsync("/api/threads/group", new
+        {
+            name = "Profile Nav Squad",
+            allowDirectJoinWithoutInvitation = true,
+            allowSearchByName = true,
+            allowMemberSoftInvitation = true,
+            allowMembersSendMessages = true,
+            allowMembersEnlistAllMembers = true
+        });
+        grpResp.EnsureSuccessStatusCode();
+        var grpJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await grpResp.Content.ReadAsStringAsync())!;
+        var grpId = Convert.ToInt32(grpJson.GetValueOrDefault("id") ?? grpJson.GetValueOrDefault("Id"));
+        (await aliceClient.PostAsync($"/api/threads/{grpId}/join", null)).EnsureSuccessStatusCode();
+
+        // Bob sends one message in both the DM and the group via a separate browser context
+        var bobContext = await Context.Browser!.NewContextAsync();
+        try
+        {
+            var bobPage = await bobContext.NewPageAsync();
+            await bobPage.GotoAsync($"{Http.BaseAddress}Account/Login");
+            await bobPage.Locator("#EmailOrUserName").FillAsync(bobEmail);
+            await bobPage.Locator("#Password").FillAsync("Test-Password-123");
+            await bobPage.Locator("button[type=submit]").ClickAsync();
+            await Expect(bobPage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+            await bobPage.GotoAsync($"{Http.BaseAddress}app#/conversations/{dmId}");
+            await bobPage.Locator("#chat-composer-input").FillAsync("Hello from Bob in DM");
+            await bobPage.Locator("#chat-send-btn").ClickAsync();
+            await Expect(bobPage.Locator("[data-offset='0']")).ToContainTextAsync("Hello from Bob in DM");
+
+            await bobPage.GotoAsync($"{Http.BaseAddress}app#/conversations/{grpId}");
+            await bobPage.Locator("#chat-composer-input").FillAsync("Hello from Bob in Group");
+            await bobPage.Locator("#chat-send-btn").ClickAsync();
+            await Expect(bobPage.Locator("[data-offset='0']")).ToContainTextAsync("Hello from Bob in Group");
+        }
+        finally
+        {
+            await bobContext.CloseAsync();
+        }
+
+        // Alice signs in and opens the DM with Bob
+        await NavigateAsync("/Account/Login");
+        await Page.Locator("#EmailOrUserName").FillAsync(aliceEmail);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await Page.GotoAsync($"{Http.BaseAddress}app#/conversations/{dmId}");
+        await Expect(Page.Locator("[data-offset='0']")).ToContainTextAsync("Hello from Bob in DM");
+
+        // 1. Open Conversation Info drawer -> verify NO misleading Card button, click Bob's member row -> Profile -> Add Contact
+        await Page.Locator("#btn-thread-menu").ClickAsync();
+        await Page.Locator("#btn-thread-info").ClickAsync();
+        await Expect(Page.Locator("kahla-thread-drawer .drawer")).ToBeVisibleAsync();
+        await Expect(Page.Locator("kahla-thread-drawer button:has-text('Card')")).ToHaveCountAsync(0);
+        await Expect(Page.Locator("#btn-drawer-direct-profile")).ToBeVisibleAsync();
+
+        var bobMemberBtn = Page.Locator($"kahla-thread-drawer [data-member-user-id='{bobId}']");
+        await Expect(bobMemberBtn).ToBeVisibleAsync();
+        await bobMemberBtn.ClickAsync();
+
+        await Expect(Page.Locator("#view-user-profile")).ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/app#/user/{Regex.Escape(bobId)}$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("#btn-profile-toggle-contact")).ToHaveTextAsync("Add Contact");
+        await Page.Locator("#btn-profile-toggle-contact").ClickAsync();
+        await Expect(Page.Locator("#btn-profile-toggle-contact")).ToHaveTextAsync("Remove Contact");
+
+        // 2. Share Contact modal on Bob's profile MUST exclude Bob's own DM thread and include the shared group
+        await Page.Locator("#btn-profile-share").ClickAsync();
+        await Expect(Page.Locator("#profile-share-modal")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#profile-share-modal")).ToContainTextAsync("with...");
+        await Expect(Page.Locator($"#profile-share-modal [data-share-thread-id='{dmId}']")).ToHaveCountAsync(0);
+        await Expect(Page.Locator($"#profile-share-modal [data-share-thread-id='{grpId}']")).ToBeVisibleAsync();
+        await Page.Locator("#profile-share-modal button:has-text('×')").ClickAsync();
+        await Expect(Page.Locator("#profile-share-modal")).ToBeHiddenAsync();
+
+        // 3. Back returns to DM; clicking DM Hero card in drawer also opens Bob's profile
+        await Page.Locator("#btn-profile-back").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/app#/conversations/{dmId}$", RegexOptions.IgnoreCase));
+        await Page.Locator("#btn-thread-menu").ClickAsync();
+        await Page.Locator("#btn-thread-info").ClickAsync();
+        await Page.Locator("#btn-drawer-direct-profile").ClickAsync();
+        await Expect(Page.Locator("#view-user-profile")).ToBeVisibleAsync();
+
+        // 4. In DM, clicking Bob's message avatar opens Bob's profile directly
+        await Page.Locator("#btn-profile-back").ClickAsync();
+        await Expect(Page.Locator("[data-offset='0'] .avatar-btn")).ToBeVisibleAsync();
+        await Page.Locator("[data-offset='0'] .avatar-btn").ClickAsync();
+        await Expect(Page.Locator("#view-user-profile")).ToBeVisibleAsync();
+
+        // 5. In Group chat, clicking Bob's message avatar opens popup with "View Profile" first -> navigates to Bob's profile
+        await Page.GotoAsync($"{Http.BaseAddress}app#/conversations/{grpId}");
+        await Expect(Page.Locator("[data-offset='0']")).ToContainTextAsync("Hello from Bob in Group");
+        await Page.Locator("[data-offset='0'] .avatar-btn").ClickAsync();
+        var avatarMenu = Page.Locator("[data-offset='0'] .avatar-menu");
+        await Expect(avatarMenu).ToBeVisibleAsync();
+        var viewProfileItem = avatarMenu.Locator("[data-avatar-action='profile']");
+        await Expect(viewProfileItem).ToHaveTextAsync("View Profile");
+        await viewProfileItem.ClickAsync();
+        await Expect(Page.Locator("#view-user-profile")).ToBeVisibleAsync();
+        Assert.AreNotEqual(aliceId, bobId);
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();

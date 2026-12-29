@@ -141,9 +141,6 @@
   <data name="Cancel" xml:space="preserve">
     <value>Annuller</value>
   </data>
-  <data name="Card" xml:space="preserve">
-    <value>Kort</value>
-  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Skift avatar</value>
   </data>
@@ -684,6 +681,9 @@
   <data name="No messages yet. Start talking!" xml:space="preserve">
     <value>Ingen beskeder endnu. Start samtalen!</value>
   </data>
+  <data name="No other conversations to share with yet." xml:space="preserve">
+    <value>Ingen andre samtaler at dele med endnu.</value>
+  </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
     <value>Ingen fotos eller videoer er indlæst endnu.</value>
   </data>
@@ -933,8 +933,8 @@
   <data name="Share Contact" xml:space="preserve">
     <value>Del kontakt</value>
   </data>
-  <data name="Share Contact Card" xml:space="preserve">
-    <value>Del kontaktkort</value>
+  <data name="Share {0} with..." xml:space="preserve">
+    <value>Del {0} med...</value>
   </data>
   <data name="Share to Kahla" xml:space="preserve">
     <value>Del til Kahla</value>

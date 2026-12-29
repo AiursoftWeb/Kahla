@@ -141,9 +141,6 @@
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
-  <data name="Card" xml:space="preserve">
-    <value>名片</value>
-  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>更换头像</value>
   </data>
@@ -684,6 +681,9 @@
   <data name="No messages yet. Start talking!" xml:space="preserve">
     <value>暂无消息，开始聊天吧！</value>
   </data>
+  <data name="No other conversations to share with yet." xml:space="preserve">
+    <value>暂无其他可分享的对话。</value>
+  </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
     <value>尚未加载照片或视频。</value>
   </data>
@@ -933,14 +933,11 @@
   <data name="Share Contact" xml:space="preserve">
     <value>分享联系人</value>
   </data>
-  <data name="Share Contact Card" xml:space="preserve">
-    <value>分享名片</value>
+  <data name="Share {0} with..." xml:space="preserve">
+    <value>将 {0} 推荐给...</value>
   </data>
   <data name="Share to Kahla" xml:space="preserve">
     <value>分享到 Kahla</value>
-  </data>
-  <data name="Share {0}" xml:space="preserve">
-    <value>分享 {0}</value>
   </data>
   <data name="Shared to {0}." xml:space="preserve">
     <value>已分享至 {0}。</value>

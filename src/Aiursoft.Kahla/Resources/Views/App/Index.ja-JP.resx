@@ -141,9 +141,6 @@
   <data name="Cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
-  <data name="Card" xml:space="preserve">
-    <value>カード</value>
-  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>アバターを変更</value>
   </data>
@@ -684,6 +681,9 @@
   <data name="No messages yet. Start talking!" xml:space="preserve">
     <value>まだメッセージはありません。さっそく話しかけてみましょう！</value>
   </data>
+  <data name="No other conversations to share with yet." xml:space="preserve">
+    <value>共有できる他の会話がまだありません。</value>
+  </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
     <value>写真や動画はまだ読み込まれていません。</value>
   </data>
@@ -933,8 +933,8 @@
   <data name="Share Contact" xml:space="preserve">
     <value>連絡先を共有</value>
   </data>
-  <data name="Share Contact Card" xml:space="preserve">
-    <value>連絡先カードを共有</value>
+  <data name="Share {0} with..." xml:space="preserve">
+    <value>{0} を共有する先を選択...</value>
   </data>
   <data name="Share to Kahla" xml:space="preserve">
     <value>Kahlaに共有</value>

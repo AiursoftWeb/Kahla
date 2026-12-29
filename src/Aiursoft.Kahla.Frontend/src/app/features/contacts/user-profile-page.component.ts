@@ -298,9 +298,9 @@ interface GroupInviteRowState {
 
     @if (shareModalOpen() && profile(); as p) {
       <div class="modal-backdrop" (click)="shareModalOpen.set(false)">
-        <div class="modal-card popup-menu" (click)="$event.stopPropagation()">
+        <div id="profile-share-modal" class="modal-card popup-menu" (click)="$event.stopPropagation()">
           <div class="modal-head">
-            <h3 style="margin: 0; font-size: 16.5px;">{{ t('profile.shareModalTitle', 'Share {0}', p.user.displayName) }}</h3>
+            <h3 style="margin: 0; font-size: 16.5px;">{{ t('profile.shareModalTitle', 'Share {0} with...', p.user.displayName) }}</h3>
             <button type="button" class="btn btn-sm btn-ghost" (click)="shareModalOpen.set(false)">&times;</button>
           </div>
           <input
@@ -312,23 +312,30 @@ interface GroupInviteRowState {
             style="margin: 10px 0;"
           />
           <div class="share-list">
-            @for (th of shareThreads(); track th.id) {
-              <button
-                type="button"
-                class="share-row"
-                (click)="sendContactCard(th.id, th.name, p)"
-              >
-                <kahla-thread-avatar
-                  [iconUrl]="th.iconUrl"
-                  [name]="th.name"
-                  [isDirectMessage]="th.isDirectMessage"
-                  [hasCustomIcon]="!!th.hasCustomIcon"
-                  [memberAvatarUrls]="th.memberAvatarUrls ?? []"
-                  [size]="36"
-                />
-                <span class="truncate" style="flex: 1; text-align: start; font-weight: 500;">{{ th.name }}</span>
-                <span class="btn btn-sm btn-primary">{{ t('common.send', 'Send') }}</span>
-              </button>
+            @if (shareThreads().length === 0) {
+              <div class="muted" style="padding: 18px 8px; text-align: center; font-size: 13px;">
+                {{ t('profile.noShareTargets', 'No other conversations to share with yet.') }}
+              </div>
+            } @else {
+              @for (th of shareThreads(); track th.id) {
+                <button
+                  type="button"
+                  class="share-row"
+                  [attr.data-share-thread-id]="th.id"
+                  (click)="sendContactCard(th.id, th.name, p)"
+                >
+                  <kahla-thread-avatar
+                    [iconUrl]="th.iconUrl"
+                    [name]="th.name"
+                    [isDirectMessage]="th.isDirectMessage"
+                    [hasCustomIcon]="!!th.hasCustomIcon"
+                    [memberAvatarUrls]="th.memberAvatarUrls ?? []"
+                    [size]="36"
+                  />
+                  <span class="truncate" style="flex: 1; text-align: start; font-weight: 500;">{{ th.name }}</span>
+                  <span class="btn btn-sm btn-primary">{{ t('common.send', 'Send') }}</span>
+                </button>
+              }
             }
           </div>
         </div>
@@ -642,7 +649,10 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
 
   readonly shareThreads = computed(() => {
     const q = this.shareFilter().trim().toLowerCase();
-    const list = this.store.threads();
+    const targetUserId = this.profile()?.user.id;
+    const list = this.store.threads().filter(
+      (t) => !(t.isDirectMessage && targetUserId && t.peerUser?.id === targetUserId)
+    );
     if (!q) return list;
     return list.filter((t) => t.name.toLowerCase().includes(q));
   });

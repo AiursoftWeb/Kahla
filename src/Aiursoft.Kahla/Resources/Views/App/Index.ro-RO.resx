@@ -141,9 +141,6 @@
   <data name="Cancel" xml:space="preserve">
     <value>Anulare</value>
   </data>
-  <data name="Card" xml:space="preserve">
-    <value>Card</value>
-  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Schimbă avatarul</value>
   </data>
@@ -684,6 +681,9 @@
   <data name="No messages yet. Start talking!" xml:space="preserve">
     <value>Nicio mesaj încă. Începe să vorbești!</value>
   </data>
+  <data name="No other conversations to share with yet." xml:space="preserve">
+    <value>Nu există încă alte conversații cu care să partajezi.</value>
+  </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
     <value>Nu au încărcat încă fotografii sau videoclipuri.</value>
   </data>
@@ -933,8 +933,8 @@
   <data name="Share Contact" xml:space="preserve">
     <value>Distribuie contact</value>
   </data>
-  <data name="Share Contact Card" xml:space="preserve">
-    <value>Partajează cartea de contact</value>
+  <data name="Share {0} with..." xml:space="preserve">
+    <value>Partajează {0} cu...</value>
   </data>
   <data name="Share to Kahla" xml:space="preserve">
     <value>Partajează în Kahla</value>

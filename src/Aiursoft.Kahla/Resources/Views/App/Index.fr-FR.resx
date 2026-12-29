@@ -141,9 +141,6 @@
   <data name="Cancel" xml:space="preserve">
     <value>Annuler</value>
   </data>
-  <data name="Card" xml:space="preserve">
-    <value>Carte</value>
-  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Changer d&apos;avatar</value>
   </data>
@@ -684,6 +681,9 @@
   <data name="No messages yet. Start talking!" xml:space="preserve">
     <value>Aucun message pour l&apos;instant. Lancez la conversation !</value>
   </data>
+  <data name="No other conversations to share with yet." xml:space="preserve">
+    <value>Aucune autre conversation avec laquelle partager pour le moment.</value>
+  </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
     <value>Aucune photo ni vidéo chargée pour le moment.</value>
   </data>
@@ -933,8 +933,8 @@
   <data name="Share Contact" xml:space="preserve">
     <value>Partager le contact</value>
   </data>
-  <data name="Share Contact Card" xml:space="preserve">
-    <value>Partager la carte de contact</value>
+  <data name="Share {0} with..." xml:space="preserve">
+    <value>Partager {0} avec...</value>
   </data>
   <data name="Share to Kahla" xml:space="preserve">
     <value>Partager vers Kahla</value>
