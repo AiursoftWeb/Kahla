@@ -720,8 +720,8 @@ interface TextChunk {
     }
 
     .seg-text.emoji-big {
-      font-size: 52px;
-      line-height: 1.1;
+      font-size: 56px;
+      line-height: 1.12;
     }
 
     .msg-link {
