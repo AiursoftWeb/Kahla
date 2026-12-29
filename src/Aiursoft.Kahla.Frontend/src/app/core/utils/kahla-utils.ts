@@ -99,6 +99,147 @@ export async function extractDroppedFiles(items: DataTransferItemList | null | u
   return results.flat();
 }
 
+export interface MediaDimensions {
+  width?: number;
+  height?: number;
+  duration?: number;
+}
+
+export interface MediaDisplayBox {
+  width: number;
+  height: number;
+  aspectRatio: string;
+  hasExplicitSize: boolean;
+}
+
+export function computeMediaDisplayBox(
+  naturalWidth?: number,
+  naturalHeight?: number,
+  maxWidth = 440,
+  maxHeight = 320,
+  fallbackWidth = 260,
+  fallbackHeight = 195
+): MediaDisplayBox {
+  const w = typeof naturalWidth === 'number' && Number.isFinite(naturalWidth) ? Math.round(naturalWidth) : 0;
+  const h = typeof naturalHeight === 'number' && Number.isFinite(naturalHeight) ? Math.round(naturalHeight) : 0;
+  if (w <= 0 || h <= 0) {
+    return {
+      width: fallbackWidth,
+      height: fallbackHeight,
+      aspectRatio: `${fallbackWidth} / ${fallbackHeight}`,
+      hasExplicitSize: false
+    };
+  }
+
+  const rawRatio = w / h;
+  const clampedRatio = Math.min(3, Math.max(0.4, rawRatio));
+
+  let displayW = Math.min(w, maxWidth);
+  let displayH = displayW / clampedRatio;
+  if (displayH > maxHeight) {
+    displayH = maxHeight;
+    displayW = displayH * clampedRatio;
+  }
+
+  const finalW = Math.max(16, Math.round(displayW));
+  const finalH = Math.max(16, Math.round(displayH));
+  return {
+    width: finalW,
+    height: finalH,
+    aspectRatio: `${finalW} / ${finalH}`,
+    hasExplicitSize: true
+  };
+}
+
+export async function probeImageDimensions(file: File): Promise<MediaDimensions> {
+  if (typeof window === 'undefined') {
+    return {};
+  }
+
+  // Prefer createImageBitmap because modern browsers automatically apply EXIF orientation
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bitmap = await createImageBitmap(file);
+      try {
+        if (bitmap.width > 0 && bitmap.height > 0) {
+          return { width: Math.round(bitmap.width), height: Math.round(bitmap.height) };
+        }
+      } finally {
+        bitmap.close();
+      }
+    } catch {
+      // Fall back to HTMLImageElement for SVG or unsupported bitmap formats.
+    }
+  }
+
+  if (typeof Image === 'undefined' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') {
+    return {};
+  }
+
+  return await new Promise<MediaDimensions>((resolve) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    let settled = false;
+
+    const finish = (dims: MediaDimensions): void => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      URL.revokeObjectURL(objectUrl);
+      resolve(dims);
+    };
+
+    const timer = setTimeout(() => finish({}), 3000);
+    img.onload = () => {
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      finish(w > 0 && h > 0 ? { width: Math.round(w), height: Math.round(h) } : {});
+    };
+    img.onerror = () => finish({});
+    img.src = objectUrl;
+  });
+}
+
+export async function probeVideoMetadata(file: File): Promise<MediaDimensions> {
+  if (typeof document === 'undefined' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') {
+    return {};
+  }
+
+  return await new Promise<MediaDimensions>((resolve) => {
+    const objectUrl = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.muted = true;
+    video.playsInline = true;
+    let settled = false;
+
+    const finish = (dims: MediaDimensions): void => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      video.removeAttribute('src');
+      video.load();
+      URL.revokeObjectURL(objectUrl);
+      resolve(dims);
+    };
+
+    const timer = setTimeout(() => finish({}), 4000);
+    video.onloadedmetadata = () => {
+      const w = video.videoWidth;
+      const h = video.videoHeight;
+      const duration = Number.isFinite(video.duration) && video.duration > 0
+        ? Math.round(video.duration * 10) / 10
+        : undefined;
+      finish({
+        ...(w > 0 && h > 0 ? { width: Math.round(w), height: Math.round(h) } : {}),
+        ...(duration !== undefined ? { duration } : {})
+      });
+    };
+    video.onerror = () => finish({});
+    video.src = objectUrl;
+  });
+}
+
 export interface EmojiGroup {
   id: string;
   label: string;

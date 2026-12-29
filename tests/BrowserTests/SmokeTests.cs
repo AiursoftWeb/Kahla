@@ -1408,6 +1408,152 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task ImageUploadWritesDimensionsAndZeroLayoutShiftAcrossLoadPhasesFlow()
+    {
+        await NavigateAsync("/");
+        var email = $"cls-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(email);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await Page.Locator("#btn-new-group").ClickAsync();
+        await Page.Locator("#new-group-name-input").FillAsync("Zero CLS Media Room");
+        await Page.Locator("#btn-create-group-submit").ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Zero CLS Media Room");
+
+        static byte[] MakePng(int w, int h, SKColor color)
+        {
+            using var bmp = new SKBitmap(w, h);
+            bmp.Erase(color);
+            using var img = SKImage.FromBitmap(bmp);
+            using var data = img.Encode(SKEncodedImageFormat.Png, 100);
+            return data.ToArray();
+        }
+
+        // Upload a 640x360 landscape photo (offset 0) and a 360x720 tall portrait photo (offset 1)
+        await Page.Locator("#chat-file-input").SetInputFilesAsync(new FilePayload
+        {
+            Name = "landscape.png",
+            MimeType = "image/png",
+            Buffer = MakePng(640, 360, SKColors.SteelBlue)
+        });
+        var landscapeBtn = Page.Locator("[data-offset='0'] .image-btn");
+        await Expect(landscapeBtn).ToBeVisibleAsync();
+        await Expect(landscapeBtn).ToHaveAttributeAsync("data-img-width", "640");
+        await Expect(landscapeBtn).ToHaveAttributeAsync("data-img-height", "360");
+        await Expect(landscapeBtn).ToHaveAttributeAsync("data-explicit-size", "true");
+        await Expect(Page.Locator("[data-offset='0'] img.seg-image.loaded")).ToBeVisibleAsync();
+
+        await Page.Locator("#chat-file-input").SetInputFilesAsync(new FilePayload
+        {
+            Name = "portrait.png",
+            MimeType = "image/png",
+            Buffer = MakePng(360, 720, SKColors.Crimson)
+        });
+        var portraitBtn = Page.Locator("[data-offset='1'] .image-btn");
+        await Expect(portraitBtn).ToBeVisibleAsync();
+        await Expect(portraitBtn).ToHaveAttributeAsync("data-img-width", "360");
+        await Expect(portraitBtn).ToHaveAttributeAsync("data-img-height", "720");
+        await Expect(Page.Locator("[data-offset='1'] img.seg-image.loaded")).ToBeVisibleAsync();
+
+        // Send a text anchor message underneath both images
+        await Page.Locator("#chat-composer-input").FillAsync("Message anchored below images");
+        await Page.Locator("#chat-composer-input").PressAsync("Enter");
+        await Expect(Page.Locator("[data-offset='2']")).ToContainTextAsync("Message anchored below images");
+
+        // Verify desktop AND 390px mobile zero-CLS across all 3 loading phases:
+        // Phase 1: waiting for sign-download (skeleton only, no <img>)
+        // Phase 2: signed URL ready, image download stalled (<img> downloading, skeleton visible)
+        // Phase 3: image decoded & loaded (.seg-image.loaded)
+        foreach (var (vw, vh, label) in new[] { (1280, 800, "desktop"), (390, 844, "mobile-390") })
+        {
+            await Page.SetViewportSizeAsync(vw, vh);
+
+            var releaseSign = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var releaseImages = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            await Page.RouteAsync("**/api/storage/threads/*/sign-download", async route =>
+            {
+                await releaseSign.Task;
+                await route.ContinueAsync();
+            });
+            await Page.RouteAsync("**/download-private/**", async route =>
+            {
+                await releaseImages.Task;
+                await route.ContinueAsync();
+            });
+
+            try
+            {
+                await Page.ReloadAsync();
+                await Expect(Page.Locator("[data-offset='2']")).ToContainTextAsync("Message anchored below images");
+                await Expect(landscapeBtn).ToBeVisibleAsync();
+                await Expect(portraitBtn).ToBeVisibleAsync();
+                await Expect(Page.Locator("[data-offset='0'] img.seg-image")).ToHaveCountAsync(0);
+
+                // Phase 1 measurements (before signed URLs arrive)
+                var p1Land = await landscapeBtn.BoundingBoxAsync();
+                var p1Port = await portraitBtn.BoundingBoxAsync();
+                var p1Text = await Page.Locator("[data-offset='2'] .bubble-card").BoundingBoxAsync();
+                Assert.IsNotNull(p1Land);
+                Assert.IsNotNull(p1Port);
+                Assert.IsNotNull(p1Text);
+                Assert.IsTrue(p1Land.Width > 100 && p1Land.Height > 80, $"[{label}] Landscape skeleton collapsed: {p1Land.Width}x{p1Land.Height}");
+                Assert.IsTrue(Math.Abs(p1Port.Width - 160) <= 2 && Math.Abs(p1Port.Height - 320) <= 2,
+                    $"[{label}] Portrait box expected ~160x320, got {p1Port.Width}x{p1Port.Height}");
+
+                // Phase 2: release signing, keep image binary stalled
+                releaseSign.TrySetResult();
+                await Expect(Page.Locator("[data-offset='0'] img.seg-image")).ToHaveCountAsync(1);
+                await Expect(Page.Locator("[data-offset='1'] img.seg-image")).ToHaveCountAsync(1);
+                var p2Land = await landscapeBtn.BoundingBoxAsync();
+                var p2Port = await portraitBtn.BoundingBoxAsync();
+                var p2Text = await Page.Locator("[data-offset='2'] .bubble-card").BoundingBoxAsync();
+                Assert.IsNotNull(p2Land);
+                Assert.IsNotNull(p2Port);
+                Assert.IsNotNull(p2Text);
+                Assert.IsTrue(Math.Abs(p2Land.Width - p1Land.Width) <= 0.5 && Math.Abs(p2Land.Height - p1Land.Height) <= 0.5,
+                    $"[{label}] Landscape shifted between Phase 1 and Phase 2: {p1Land.Width}x{p1Land.Height} -> {p2Land.Width}x{p2Land.Height}");
+                Assert.IsTrue(Math.Abs(p2Port.Width - p1Port.Width) <= 0.5 && Math.Abs(p2Port.Height - p1Port.Height) <= 0.5,
+                    $"[{label}] Portrait shifted between Phase 1 and Phase 2: {p1Port.Width}x{p1Port.Height} -> {p2Port.Width}x{p2Port.Height}");
+                Assert.IsTrue(Math.Abs(p2Text.Y - p1Text.Y) <= 0.5,
+                    $"[{label}] Text bubble below images shifted between Phase 1 and Phase 2: Y {p1Text.Y} -> {p2Text.Y}");
+
+                // Phase 3: release image downloads and wait for decode + fade-in
+                releaseImages.TrySetResult();
+                await Expect(Page.Locator("[data-offset='0'] img.seg-image.loaded")).ToBeVisibleAsync();
+                await Expect(Page.Locator("[data-offset='1'] img.seg-image.loaded")).ToBeVisibleAsync();
+                var p3Land = await landscapeBtn.BoundingBoxAsync();
+                var p3Port = await portraitBtn.BoundingBoxAsync();
+                var p3Text = await Page.Locator("[data-offset='2'] .bubble-card").BoundingBoxAsync();
+                Assert.IsNotNull(p3Land);
+                Assert.IsNotNull(p3Port);
+                Assert.IsNotNull(p3Text);
+                Assert.IsTrue(Math.Abs(p3Land.Width - p1Land.Width) <= 0.5 && Math.Abs(p3Land.Height - p1Land.Height) <= 0.5,
+                    $"[{label}] Landscape shifted after image loaded: {p1Land.Width}x{p1Land.Height} -> {p3Land.Width}x{p3Land.Height}");
+                Assert.IsTrue(Math.Abs(p3Port.Width - p1Port.Width) <= 0.5 && Math.Abs(p3Port.Height - p1Port.Height) <= 0.5,
+                    $"[{label}] Portrait shifted after image loaded: {p1Port.Width}x{p1Port.Height} -> {p3Port.Width}x{p3Port.Height}");
+                Assert.IsTrue(Math.Abs(p3Text.Y - p1Text.Y) <= 0.5,
+                    $"[{label}] Text bubble below images shifted after images loaded: Y {p1Text.Y} -> {p3Text.Y}");
+
+                var hasOverflow = await Page.EvaluateAsync<bool>(
+                    "() => document.documentElement.scrollWidth > document.documentElement.clientWidth");
+                Assert.IsFalse(hasOverflow, $"[{label}] Unexpected horizontal overflow with sized images.");
+            }
+            finally
+            {
+                releaseSign.TrySetResult();
+                releaseImages.TrySetResult();
+                await Page.UnrouteAsync("**/api/storage/threads/*/sign-download");
+                await Page.UnrouteAsync("**/download-private/**");
+            }
+        }
+    }
+
+    [TestMethod]
     public async Task SendButtonAndTouchTapKeepComposerFocusedWithoutBlurFlow()
     {
         await using var mobileContext = await Context.Browser!.NewContextAsync(new BrowserNewContextOptions
