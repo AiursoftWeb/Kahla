@@ -933,14 +933,14 @@
   <data name="Share Contact" xml:space="preserve">
     <value>Udostępnij kontakt</value>
   </data>
-  <data name="Share {0} with..." xml:space="preserve">
-    <value>Udostępnij {0} w...</value>
-  </data>
   <data name="Share to Kahla" xml:space="preserve">
     <value>Udostępnij w Kahla</value>
   </data>
   <data name="Share {0}" xml:space="preserve">
     <value>Udostępnij {0}</value>
+  </data>
+  <data name="Share {0} with..." xml:space="preserve">
+    <value>Udostępnij {0} w...</value>
   </data>
   <data name="Shared to {0}." xml:space="preserve">
     <value>Udostępniono do {0}.</value>
