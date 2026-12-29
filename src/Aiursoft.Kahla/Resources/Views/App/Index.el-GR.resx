@@ -21,33 +21,6 @@
       <data name="({0} expired removed)" xml:space="preserve">
     <value>({0} ληγμένα αφαιρέθηκαν)</value>
   </data>
-  <data name="[Unsupported message segment]" xml:space="preserve">
-    <value>[Μη υποστηριζόμενο τμήμα μηνύματος]</value>
-  </data>
-  <data name="{0} are typing..." xml:space="preserve">
-    <value>Οι {0} πληκτρολογούν...</value>
-  </data>
-  <data name="{0} is typing..." xml:space="preserve">
-    <value>Ο/Η {0} πληκτρολογεί...</value>
-  </data>
-  <data name="{0} match" xml:space="preserve">
-    <value>{0} ταιριασμός</value>
-  </data>
-  <data name="{0} matches" xml:space="preserve">
-    <value>{0} ταιριάζουν</value>
-  </data>
-  <data name="{0} member" xml:space="preserve">
-    <value>{0} μέλος</value>
-  </data>
-  <data name="{0} members" xml:space="preserve">
-    <value>{0} μέλη</value>
-  </data>
-  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
-    <value>Ο χρήστης {0} περιορίζει τα άμεσα μηνύματα από μη επαφές. Κοινοποιήστε τον αντιγραμμένο σύνδεσμο απευθείας.</value>
-  </data>
-  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
-    <value>Ο/Η {0} περιορίζει τα άμεσα μηνύματα από μη επαφές. Μοιραστείτε αυτόν τον προσωπικό σύνδεσμο απευθείας:</value>
-  </data>
   <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
     <value>0/{0} παραδόθηκαν{1} — η πύλη push υπερέβη το όριο χρόνου ή δεν είναι προσβάσιμη από τον διακομιστή.</value>
   </data>
@@ -270,14 +243,14 @@
   <data name="Copy message" xml:space="preserve">
     <value>Αντιγραφή μηνύματος</value>
   </data>
-  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
-    <value>Δημιουργήστε μια ομάδα ή βρείτε συνεργάτες στις Επαφές.</value>
-  </data>
   <data name="Create Group" xml:space="preserve">
     <value>Δημιουργία Ομάδας</value>
   </data>
   <data name="Create New Group" xml:space="preserve">
     <value>Δημιουργία Νέου Ομάδας</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Δημιουργήστε μια ομάδα ή βρείτε συνεργάτες στις Επαφές.</value>
   </data>
   <data name="Creating..." xml:space="preserve">
     <value>Δημιουργία...</value>
@@ -317,9 +290,6 @@
   </data>
   <data name="Drop files to send in {0}" xml:space="preserve">
     <value>Αφήστε αρχεία για αποστολή στο {0}</value>
-  </data>
-  <data name="e.g. Engineering Team" xml:space="preserve">
-    <value>π.χ. Ομάδα Μηχανικών</value>
   </data>
   <data name="Emoji" xml:space="preserve">
     <value>Emoji</value>
@@ -438,14 +408,8 @@
   <data name="General" xml:space="preserve">
     <value>Γενικά</value>
   </data>
-  <data name="Group dissolved." xml:space="preserve">
-    <value>Το ομαδοσυστήθηκε διαλύθηκε.</value>
-  </data>
-  <data name="Group icon reset to member grid." xml:space="preserve">
-    <value>Το εικονίδιο του ομαδοσυνόλου επαναφέρθηκε στο πλέγμα μελών.</value>
-  </data>
-  <data name="Group icon updated." xml:space="preserve">
-    <value>Το εικονίδιο της ομάδας ενημερώθηκε.</value>
+  <data name="Go to Group" xml:space="preserve">
+    <value>Μετάβαση στην Ομάδα</value>
   </data>
   <data name="Group Invitation" xml:space="preserve">
     <value>Πρόσκληση Ομάδας</value>
@@ -455,6 +419,15 @@
   </data>
   <data name="Group Settings" xml:space="preserve">
     <value>Ρυθμίσεις Ομάδας</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Το ομαδοσυστήθηκε διαλύθηκε.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Το εικονίδιο του ομαδοσυνόλου επαναφέρθηκε στο πλέγμα μελών.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Το εικονίδιο της ομάδας ενημερώθηκε.</value>
   </data>
   <data name="Group settings updated." xml:space="preserve">
     <value>Τα ρυθμίσεις ομάδας ενημερώθηκαν.</value>
@@ -480,20 +453,20 @@
   <data name="Invitation Expired" xml:space="preserve">
     <value>Η πρόσκληση έχει λήξει</value>
   </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Μη διαθέσιμη πρόσκληση</value>
+  </data>
   <data name="Invitation sent" xml:space="preserve">
     <value>Συγκρότηση προσκλήσεων</value>
   </data>
   <data name="Invitation sent to {0}." xml:space="preserve">
     <value>Καταχωρήθηκε πρόσκληση στο {0}.</value>
   </data>
-  <data name="Invitation Unavailable" xml:space="preserve">
-    <value>Μη διαθέσιμη πρόσκληση</value>
-  </data>
   <data name="Invite" xml:space="preserve">
     <value>Πρόσκληση</value>
   </data>
-  <data name="Invite {0} to a Group" xml:space="preserve">
-    <value>Προσκαλέστε τον {0} σε Ομάδα</value>
+  <data name="Invite People" xml:space="preserve">
+    <value>Πρόσκληση ατόμων</value>
   </data>
   <data name="Invite link copied." xml:space="preserve">
     <value>Ο σύνδεσμος πρόσκλησης αντιγράφηκε.</value>
@@ -501,14 +474,14 @@
   <data name="Invite only" xml:space="preserve">
     <value>Μόνο με πρόσκληση</value>
   </data>
-  <data name="Invite People" xml:space="preserve">
-    <value>Πρόσκληση ατόμων</value>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Πρόσκληση σε Ομάδα</value>
   </data>
   <data name="Invite to {0}" xml:space="preserve">
     <value>Πρόσκληση στο {0}</value>
   </data>
-  <data name="Invite to Group" xml:space="preserve">
-    <value>Πρόσκληση σε Ομάδα</value>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>Προσκαλέστε τον {0} σε Ομάδα</value>
   </data>
   <data name="Invited" xml:space="preserve">
     <value>Προσκληθείς</value>
@@ -522,14 +495,14 @@
   <data name="Join" xml:space="preserve">
     <value>Συμμετοχή</value>
   </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Συμμετοχή σε Ομάδα</value>
+  </data>
   <data name="Join a Group with an Invite" xml:space="preserve">
     <value>Συμμετοχή σε Ομάδα με Πρόσκληση</value>
   </data>
   <data name="Join by Invite" xml:space="preserve">
     <value>Συμμετοχή με Πρόσκληση</value>
-  </data>
-  <data name="Join Group" xml:space="preserve">
-    <value>Συμμετοχή σε Ομάδα</value>
   </data>
   <data name="Joined" xml:space="preserve">
     <value>Συμμετέχετε</value>
@@ -546,6 +519,9 @@
   <data name="Jump to latest" xml:space="preserve">
     <value>Μετάβαση στα τελευταία</value>
   </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Δοκιμαστική ειδοποίηση Kahla</value>
+  </data>
   <data name="Kahla contact" xml:space="preserve">
     <value>Επαφές Kahla</value>
   </data>
@@ -555,17 +531,14 @@
   <data name="Kahla navigation and conversations" xml:space="preserve">
     <value>Πλοήγηση και συνομιλίες Kahla</value>
   </data>
-  <data name="Kahla Test Notification" xml:space="preserve">
-    <value>Δοκιμαστική ειδοποίηση Kahla</value>
-  </data>
   <data name="Kick" xml:space="preserve">
     <value>Αποβολή</value>
   </data>
-  <data name="Language" xml:space="preserve">
-    <value>Γλώσσα</value>
-  </data>
   <data name="LAST READ" xml:space="preserve">
     <value>ΤΕΛΕΥΤΑΙΑ ΔΙΑΒΑΣΗ</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Γλώσσα</value>
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Έξοδος από Ομάδα</value>
@@ -585,14 +558,14 @@
   <data name="Load earlier messages" xml:space="preserve">
     <value>Φόρτωση προηγούμενων μηνυμάτων</value>
   </data>
+  <data name="Loading conversation details..." xml:space="preserve">
+    <value>Φόρτωση λεπτομερειών συνομιλίας...</value>
+  </data>
   <data name="Loading invitation..." xml:space="preserve">
     <value>Φόρτωση προσκλήσεως...</value>
   </data>
   <data name="Loading profile..." xml:space="preserve">
     <value>Φόρτωση προφίλ...</value>
-  </data>
-  <data name="Loading conversation details..." xml:space="preserve">
-    <value>Φόρτωση λεπτομερειών συνομιλίας...</value>
   </data>
   <data name="Loading..." xml:space="preserve">
     <value>Φόρτωση...</value>
@@ -729,20 +702,17 @@
   <data name="Offline" xml:space="preserve">
     <value>Αποσυνδεδεμένο</value>
   </data>
-  <data name="Offline — messages will queue locally" xml:space="preserve">
-    <value>Αποσυνδεδεμένος — τα μηνύματα θα αναμένουν στη σειρά τοπικά</value>
-  </data>
   <data name="Offline Storage" xml:space="preserve">
     <value>Αποθήκευση εκτός σύνδεσης</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Αποσυνδεδεμένος — τα μηνύματα θα αναμένουν στη σειρά τοπικά</value>
   </data>
   <data name="Online" xml:space="preserve">
     <value>Σε σύνδεση</value>
   </data>
   <data name="Open" xml:space="preserve">
     <value>Ανοίξτε</value>
-  </data>
-  <data name="Go to Group" xml:space="preserve">
-    <value>Μετάβαση στην Ομάδα</value>
   </data>
   <data name="Open Original" xml:space="preserve">
     <value>Ανοίγτε το πρωτότυπο</value>
@@ -768,11 +738,11 @@
   <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
     <value>Επιλέξτε έναν επαφής ή αναζητήστε με όνομα για να στείλετε πρόσκληση.</value>
   </data>
-  <data name="Pin conversation" xml:space="preserve">
-    <value>Καρφώστε τη συνομιλία</value>
-  </data>
   <data name="Pin Kahla to home" xml:space="preserve">
     <value>Συμφύλαξη της Kahla στην αρχική οθόνη</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Καρφώστε τη συνομιλία</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Συμμενιδωμένα</value>
@@ -843,14 +813,14 @@
   <data name="Replying to {0} #{1}:" xml:space="preserve">
     <value>Απάντηση στο {0} #{1}:</value>
   </data>
-  <data name="Report {0}" xml:space="preserve">
-    <value>Καταγγελία {0}</value>
+  <data name="Report User" xml:space="preserve">
+    <value>Αναφορά χρήστη</value>
   </data>
   <data name="Report submitted." xml:space="preserve">
     <value>Το αναφορά υποβλήθηκε.</value>
   </data>
-  <data name="Report User" xml:space="preserve">
-    <value>Αναφορά χρήστη</value>
+  <data name="Report {0}" xml:space="preserve">
+    <value>Καταγγελία {0}</value>
   </data>
   <data name="Reset to Grid" xml:space="preserve">
     <value>Επαναφορά σε πλέγμα</value>
@@ -924,6 +894,9 @@
   <data name="Send" xml:space="preserve">
     <value>Αποστολή</value>
   </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Αποστολή φωνής</value>
+  </data>
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>Αποστολή προσκλήσεως ή συνδέσμου ομάδας</value>
   </data>
@@ -932,9 +905,6 @@
   </data>
   <data name="Send test notification" xml:space="preserve">
     <value>Αποστολή δοκιμαστικής ειδοποίησης</value>
-  </data>
-  <data name="Send Voice" xml:space="preserve">
-    <value>Αποστολή φωνής</value>
   </data>
   <data name="Sending test notification..." xml:space="preserve">
     <value>Αποστολή ειδοποίησης δοκιμής...</value>
@@ -960,9 +930,6 @@
   <data name="Settings" xml:space="preserve">
     <value>Ρυθμίσεις</value>
   </data>
-  <data name="Share {0}" xml:space="preserve">
-    <value>Κοινοποίηση {0}</value>
-  </data>
   <data name="Share Contact" xml:space="preserve">
     <value>Κοινοποίηση επαφής</value>
   </data>
@@ -972,11 +939,14 @@
   <data name="Share to Kahla" xml:space="preserve">
     <value>Κοινοποίηση στο Kahla</value>
   </data>
-  <data name="Shared {0} to {1}." xml:space="preserve">
-    <value>Κοινοποιήθηκε το {0} στο {1}.</value>
+  <data name="Share {0}" xml:space="preserve">
+    <value>Κοινοποίηση {0}</value>
   </data>
   <data name="Shared to {0}." xml:space="preserve">
     <value>Κοινοποιήθηκε στο {0}.</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>Κοινοποιήθηκε το {0} στο {1}.</value>
   </data>
   <data name="Show my online status" xml:space="preserve">
     <value>Εμφάνιση της κατάστασης σύνδεσής μου</value>
@@ -1019,9 +989,6 @@
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Θέμα</value>
-  </data>
-  <data name="Welcome back." xml:space="preserve">
-    <value>Καλώς ήρθατε ξανά.</value>
   </data>
   <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
     <value>Αυτή η πρόσκληση είναι άκυρη, έχει λήξει ή εκδόθηκε για άλλο λογαριασμό.</value>
@@ -1068,11 +1035,11 @@
   <data name="Unable to join group." xml:space="preserve">
     <value>Δεν ήταν δυνατή η ένταξη στην ομάδα.</value>
   </data>
-  <data name="Unable to load earlier messages while offline." xml:space="preserve">
-    <value>Δεν είναι δυνατή η φόρτωση παλαιότερων μηνυμάτων ενώ είστε εκτός σύνδεσης.</value>
-  </data>
   <data name="Unable to load conversation details while offline." xml:space="preserve">
     <value>Δεν είναι δυνατή η φόρτωση των λεπτομερειών της συνομιλίας ενώ είστε εκτός σύνδεσης.</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>Δεν είναι δυνατή η φόρτωση παλαιότερων μηνυμάτων ενώ είστε εκτός σύνδεσης.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Δεν ήταν δυνατή η αφαίρεση επαφής.</value>
@@ -1155,6 +1122,9 @@
   <data name="Welcome back, {0}." xml:space="preserve">
     <value>Καλώς ήρθες ξανά, {0}.</value>
   </data>
+  <data name="Welcome back." xml:space="preserve">
+    <value>Καλώς ήρθατε ξανά.</value>
+  </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Γράψτε ένα μήνυμα...</value>
   </data>
@@ -1187,6 +1157,36 @@
   </data>
   <data name="Your Contacts" xml:space="preserve">
     <value>Οι Επαφές σας</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Μη υποστηριζόμενο τμήμα μηνύματος]</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>π.χ. Ομάδα Μηχανικών</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>Οι {0} πληκτρολογούν...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>Ο/Η {0} πληκτρολογεί...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} ταιριασμός</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} ταιριάζουν</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} μέλος</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} μέλη</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>Ο χρήστης {0} περιορίζει τα άμεσα μηνύματα από μη επαφές. Κοινοποιήστε τον αντιγραμμένο σύνδεσμο απευθείας.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>Ο/Η {0} περιορίζει τα άμεσα μηνύματα από μη επαφές. Μοιραστείτε αυτόν τον προσωπικό σύνδεσμο απευθείας:</value>
   </data>
 
 </root>

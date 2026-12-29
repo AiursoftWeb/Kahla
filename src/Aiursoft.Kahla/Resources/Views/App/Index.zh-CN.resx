@@ -408,6 +408,9 @@
   <data name="General" xml:space="preserve">
     <value>通用</value>
   </data>
+  <data name="Go to Group" xml:space="preserve">
+    <value>前往群组</value>
+  </data>
   <data name="Group Invitation" xml:space="preserve">
     <value>群组邀请</value>
   </data>
@@ -555,14 +558,14 @@
   <data name="Load earlier messages" xml:space="preserve">
     <value>加载更早的消息</value>
   </data>
+  <data name="Loading conversation details..." xml:space="preserve">
+    <value>正在加载会话详情...</value>
+  </data>
   <data name="Loading invitation..." xml:space="preserve">
     <value>正在加载邀请...</value>
   </data>
   <data name="Loading profile..." xml:space="preserve">
     <value>正在加载个人资料...</value>
-  </data>
-  <data name="Loading conversation details..." xml:space="preserve">
-    <value>正在加载会话详情...</value>
   </data>
   <data name="Loading..." xml:space="preserve">
     <value>加载中...</value>
@@ -710,9 +713,6 @@
   </data>
   <data name="Open" xml:space="preserve">
     <value>打开</value>
-  </data>
-  <data name="Go to Group" xml:space="preserve">
-    <value>前往群组</value>
   </data>
   <data name="Open Original" xml:space="preserve">
     <value>打开原文</value>
@@ -1035,11 +1035,11 @@
   <data name="Unable to join group." xml:space="preserve">
     <value>无法加入群组。</value>
   </data>
-  <data name="Unable to load earlier messages while offline." xml:space="preserve">
-    <value>离线时无法加载更早的消息。</value>
-  </data>
   <data name="Unable to load conversation details while offline." xml:space="preserve">
     <value>离线时无法加载会话详情。</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>离线时无法加载更早的消息。</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>无法移除联系人。</value>
@@ -1122,6 +1122,9 @@
   <data name="Welcome back, {0}." xml:space="preserve">
     <value>欢迎回来，{0}。</value>
   </data>
+  <data name="Welcome back." xml:space="preserve">
+    <value>欢迎回来。</value>
+  </data>
   <data name="Write a message..." xml:space="preserve">
     <value>输入消息...</value>
   </data>
@@ -1160,9 +1163,6 @@
   </data>
   <data name="e.g. Engineering Team" xml:space="preserve">
     <value>例如：工程团队</value>
-  </data>
-  <data name="Welcome back." xml:space="preserve">
-    <value>欢迎回来。</value>
   </data>
   <data name="{0} are typing..." xml:space="preserve">
     <value>{0} 正在输入...</value>

@@ -21,33 +21,6 @@
       <data name="({0} expired removed)" xml:space="preserve">
     <value>({0} 個の期限切れが削除されました)</value>
   </data>
-  <data name="[Unsupported message segment]" xml:space="preserve">
-    <value>[サポートされていないメッセージセグメント]</value>
-  </data>
-  <data name="{0} are typing..." xml:space="preserve">
-    <value>{0} さんが入力中...</value>
-  </data>
-  <data name="{0} is typing..." xml:space="preserve">
-    <value>{0} が入力中...</value>
-  </data>
-  <data name="{0} match" xml:space="preserve">
-    <value>{0}件の一致</value>
-  </data>
-  <data name="{0} matches" xml:space="preserve">
-    <value>{0}件の一致</value>
-  </data>
-  <data name="{0} member" xml:space="preserve">
-    <value>{0}人のメンバー</value>
-  </data>
-  <data name="{0} members" xml:space="preserve">
-    <value>{0} 人のメンバー</value>
-  </data>
-  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
-    <value>{0} は、非連絡先からのダイレクトメッセージを制限しています。コピーしたリンクを直接共有してください。</value>
-  </data>
-  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
-    <value>{0} は、非連絡先からのダイレクトメッセージを制限しています。この個人リンクを直接共有してください：</value>
-  </data>
   <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
     <value>0/{0} 配信済み{1} — プッシュゲートウェイがタイムアウトまたはサーバーから到達不能です。</value>
   </data>
@@ -270,14 +243,14 @@
   <data name="Copy message" xml:space="preserve">
     <value>メッセージをコピー</value>
   </data>
-  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
-    <value>グループを作成するか、連絡先からチームメイトを見つけましょう。</value>
-  </data>
   <data name="Create Group" xml:space="preserve">
     <value>グループを作成</value>
   </data>
   <data name="Create New Group" xml:space="preserve">
     <value>新しいグループを作成</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>グループを作成するか、連絡先からチームメイトを見つけましょう。</value>
   </data>
   <data name="Creating..." xml:space="preserve">
     <value>作成中...</value>
@@ -317,9 +290,6 @@
   </data>
   <data name="Drop files to send in {0}" xml:space="preserve">
     <value>{0}にファイルをドロップして送信</value>
-  </data>
-  <data name="e.g. Engineering Team" xml:space="preserve">
-    <value>例：エンジニアリングチーム</value>
   </data>
   <data name="Emoji" xml:space="preserve">
     <value>絵文字</value>
@@ -438,14 +408,8 @@
   <data name="General" xml:space="preserve">
     <value>一般</value>
   </data>
-  <data name="Group dissolved." xml:space="preserve">
-    <value>グループが解散しました。</value>
-  </data>
-  <data name="Group icon reset to member grid." xml:space="preserve">
-    <value>グループのアイコンをメンバーグリッドにリセットしました。</value>
-  </data>
-  <data name="Group icon updated." xml:space="preserve">
-    <value>グループアイコンを更新しました。</value>
+  <data name="Go to Group" xml:space="preserve">
+    <value>グループへ移動</value>
   </data>
   <data name="Group Invitation" xml:space="preserve">
     <value>グループ招待</value>
@@ -455,6 +419,15 @@
   </data>
   <data name="Group Settings" xml:space="preserve">
     <value>グループ設定</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>グループが解散しました。</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>グループのアイコンをメンバーグリッドにリセットしました。</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>グループアイコンを更新しました。</value>
   </data>
   <data name="Group settings updated." xml:space="preserve">
     <value>グループ設定が更新されました。</value>
@@ -480,20 +453,20 @@
   <data name="Invitation Expired" xml:space="preserve">
     <value>招待の有効期限が切れました</value>
   </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>招待が無効です</value>
+  </data>
   <data name="Invitation sent" xml:space="preserve">
     <value>招待を送信しました</value>
   </data>
   <data name="Invitation sent to {0}." xml:space="preserve">
     <value>招待を{0}に送信しました。</value>
   </data>
-  <data name="Invitation Unavailable" xml:space="preserve">
-    <value>招待が無効です</value>
-  </data>
   <data name="Invite" xml:space="preserve">
     <value>招待</value>
   </data>
-  <data name="Invite {0} to a Group" xml:space="preserve">
-    <value>{0}をグループに招待</value>
+  <data name="Invite People" xml:space="preserve">
+    <value>人を招待する</value>
   </data>
   <data name="Invite link copied." xml:space="preserve">
     <value>招待リンクをコピーしました。</value>
@@ -501,14 +474,14 @@
   <data name="Invite only" xml:space="preserve">
     <value>招待のみ</value>
   </data>
-  <data name="Invite People" xml:space="preserve">
-    <value>人を招待する</value>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>グループに招待</value>
   </data>
   <data name="Invite to {0}" xml:space="preserve">
     <value>{0}に招待</value>
   </data>
-  <data name="Invite to Group" xml:space="preserve">
-    <value>グループに招待</value>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>{0}をグループに招待</value>
   </data>
   <data name="Invited" xml:space="preserve">
     <value>招待済み</value>
@@ -522,14 +495,14 @@
   <data name="Join" xml:space="preserve">
     <value>参加</value>
   </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>グループに参加</value>
+  </data>
   <data name="Join a Group with an Invite" xml:space="preserve">
     <value>招待でグループに参加</value>
   </data>
   <data name="Join by Invite" xml:space="preserve">
     <value>招待で参加</value>
-  </data>
-  <data name="Join Group" xml:space="preserve">
-    <value>グループに参加</value>
   </data>
   <data name="Joined" xml:space="preserve">
     <value>参加済み</value>
@@ -546,6 +519,9 @@
   <data name="Jump to latest" xml:space="preserve">
     <value>最新へジャンプ</value>
   </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Kahla テスト通知</value>
+  </data>
   <data name="Kahla contact" xml:space="preserve">
     <value>Kahla コンタクト</value>
   </data>
@@ -555,17 +531,14 @@
   <data name="Kahla navigation and conversations" xml:space="preserve">
     <value>Kahlaのナビゲーションと会話</value>
   </data>
-  <data name="Kahla Test Notification" xml:space="preserve">
-    <value>Kahla テスト通知</value>
-  </data>
   <data name="Kick" xml:space="preserve">
     <value>キック</value>
   </data>
-  <data name="Language" xml:space="preserve">
-    <value>言語</value>
-  </data>
   <data name="LAST READ" xml:space="preserve">
     <value>最終確認</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>グループを離れる</value>
@@ -585,14 +558,14 @@
   <data name="Load earlier messages" xml:space="preserve">
     <value>以前のメッセージを読み込む</value>
   </data>
+  <data name="Loading conversation details..." xml:space="preserve">
+    <value>会話の詳細を読み込み中...</value>
+  </data>
   <data name="Loading invitation..." xml:space="preserve">
     <value>招待を読み込み中...</value>
   </data>
   <data name="Loading profile..." xml:space="preserve">
     <value>プロフィールを読み込み中...</value>
-  </data>
-  <data name="Loading conversation details..." xml:space="preserve">
-    <value>会話の詳細を読み込み中...</value>
   </data>
   <data name="Loading..." xml:space="preserve">
     <value>読み込み中...</value>
@@ -729,20 +702,17 @@
   <data name="Offline" xml:space="preserve">
     <value>オフライン</value>
   </data>
-  <data name="Offline — messages will queue locally" xml:space="preserve">
-    <value>オフライン — メッセージはローカルにキューされます</value>
-  </data>
   <data name="Offline Storage" xml:space="preserve">
     <value>オフラインストレージ</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>オフライン — メッセージはローカルにキューされます</value>
   </data>
   <data name="Online" xml:space="preserve">
     <value>オンライン</value>
   </data>
   <data name="Open" xml:space="preserve">
     <value>開く</value>
-  </data>
-  <data name="Go to Group" xml:space="preserve">
-    <value>グループへ移動</value>
   </data>
   <data name="Open Original" xml:space="preserve">
     <value>元を表示</value>
@@ -768,11 +738,11 @@
   <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
     <value>連絡先を選択するか、名前を検索して招待を送信してください。</value>
   </data>
-  <data name="Pin conversation" xml:space="preserve">
-    <value>会話をピン留め</value>
-  </data>
   <data name="Pin Kahla to home" xml:space="preserve">
     <value>Kahlaをホームにピン留め</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>会話をピン留め</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>ピン留め</value>
@@ -843,14 +813,14 @@
   <data name="Replying to {0} #{1}:" xml:space="preserve">
     <value>{0} #{1} に返信中:</value>
   </data>
-  <data name="Report {0}" xml:space="preserve">
-    <value>{0}を報告</value>
+  <data name="Report User" xml:space="preserve">
+    <value>ユーザーを報告する</value>
   </data>
   <data name="Report submitted." xml:space="preserve">
     <value>報告が送信されました。</value>
   </data>
-  <data name="Report User" xml:space="preserve">
-    <value>ユーザーを報告する</value>
+  <data name="Report {0}" xml:space="preserve">
+    <value>{0}を報告</value>
   </data>
   <data name="Reset to Grid" xml:space="preserve">
     <value>グリッドにリセット</value>
@@ -924,6 +894,9 @@
   <data name="Send" xml:space="preserve">
     <value>送信</value>
   </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>ボイスを送信</value>
+  </data>
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>グループ招待またはリンクを送信</value>
   </data>
@@ -932,9 +905,6 @@
   </data>
   <data name="Send test notification" xml:space="preserve">
     <value>テスト通知を送信</value>
-  </data>
-  <data name="Send Voice" xml:space="preserve">
-    <value>ボイスを送信</value>
   </data>
   <data name="Sending test notification..." xml:space="preserve">
     <value>テスト通知を送信中...</value>
@@ -960,9 +930,6 @@
   <data name="Settings" xml:space="preserve">
     <value>設定</value>
   </data>
-  <data name="Share {0}" xml:space="preserve">
-    <value>{0}を共有</value>
-  </data>
   <data name="Share Contact" xml:space="preserve">
     <value>連絡先を共有</value>
   </data>
@@ -972,11 +939,14 @@
   <data name="Share to Kahla" xml:space="preserve">
     <value>Kahlaに共有</value>
   </data>
-  <data name="Shared {0} to {1}." xml:space="preserve">
-    <value>{0}を{1}に共有しました。</value>
+  <data name="Share {0}" xml:space="preserve">
+    <value>{0}を共有</value>
   </data>
   <data name="Shared to {0}." xml:space="preserve">
     <value>{0}に共有しました。</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>{0}を{1}に共有しました。</value>
   </data>
   <data name="Show my online status" xml:space="preserve">
     <value>オンラインステータスを表示</value>
@@ -1019,9 +989,6 @@
   </data>
   <data name="Theme" xml:space="preserve">
     <value>テーマ</value>
-  </data>
-  <data name="Welcome back." xml:space="preserve">
-    <value>おかえりなさい。</value>
   </data>
   <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
     <value>この招待は無効、期限切れ、または別のアカウント用に発行されたものです。</value>
@@ -1068,11 +1035,11 @@
   <data name="Unable to join group." xml:space="preserve">
     <value>グループへの参加に失敗しました。</value>
   </data>
-  <data name="Unable to load earlier messages while offline." xml:space="preserve">
-    <value>オフラインのため、以前のメッセージを読み込めません。</value>
-  </data>
   <data name="Unable to load conversation details while offline." xml:space="preserve">
     <value>オフラインのため、会話の詳細を読み込めませんでした。</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>オフラインのため、以前のメッセージを読み込めません。</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>連絡先を削除できませんでした。</value>
@@ -1155,6 +1122,9 @@
   <data name="Welcome back, {0}." xml:space="preserve">
     <value>おかえりなさい、{0}。</value>
   </data>
+  <data name="Welcome back." xml:space="preserve">
+    <value>おかえりなさい。</value>
+  </data>
   <data name="Write a message..." xml:space="preserve">
     <value>メッセージを入力...</value>
   </data>
@@ -1187,6 +1157,36 @@
   </data>
   <data name="Your Contacts" xml:space="preserve">
     <value>マイ連絡先</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[サポートされていないメッセージセグメント]</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>例：エンジニアリングチーム</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} さんが入力中...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} が入力中...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0}件の一致</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0}件の一致</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0}人のメンバー</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} 人のメンバー</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} は、非連絡先からのダイレクトメッセージを制限しています。コピーしたリンクを直接共有してください。</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} は、非連絡先からのダイレクトメッセージを制限しています。この個人リンクを直接共有してください：</value>
   </data>
 
 </root>

@@ -21,33 +21,6 @@
       <data name="({0} expired removed)" xml:space="preserve">
     <value>({0} прострочено, видалено)</value>
   </data>
-  <data name="[Unsupported message segment]" xml:space="preserve">
-    <value>[Непідтримуваний сегмент повідомлення]</value>
-  </data>
-  <data name="{0} are typing..." xml:space="preserve">
-    <value>{0} друкують...</value>
-  </data>
-  <data name="{0} is typing..." xml:space="preserve">
-    <value>{0} друкує...</value>
-  </data>
-  <data name="{0} match" xml:space="preserve">
-    <value>{0} збіг</value>
-  </data>
-  <data name="{0} matches" xml:space="preserve">
-    <value>{0} збігів</value>
-  </data>
-  <data name="{0} member" xml:space="preserve">
-    <value>{0} учасник</value>
-  </data>
-  <data name="{0} members" xml:space="preserve">
-    <value>{0} учасників</value>
-  </data>
-  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
-    <value>{0} обмежує прямі повідомлення від користувачів, які не в контактах. Надішліть скопійоване посилання напряму.</value>
-  </data>
-  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
-    <value>{0} обмежує прямі повідомлення від неконтактів. Поділіться цим особистим посиланням безпосередньо:</value>
-  </data>
   <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
     <value>0/{0} доставлено{1} — шлюз push вийшов за час очікування або недоступний із сервера.</value>
   </data>
@@ -270,14 +243,14 @@
   <data name="Copy message" xml:space="preserve">
     <value>Копіювати повідомлення</value>
   </data>
-  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
-    <value>Створіть групу або знайдіть одноліків у контактах.</value>
-  </data>
   <data name="Create Group" xml:space="preserve">
     <value>Створити групу</value>
   </data>
   <data name="Create New Group" xml:space="preserve">
     <value>Створити нову групу</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>Створіть групу або знайдіть одноліків у контактах.</value>
   </data>
   <data name="Creating..." xml:space="preserve">
     <value>Створення...</value>
@@ -317,9 +290,6 @@
   </data>
   <data name="Drop files to send in {0}" xml:space="preserve">
     <value>Перетягніть файли, щоб надіслати в {0}</value>
-  </data>
-  <data name="e.g. Engineering Team" xml:space="preserve">
-    <value>напр. Інженерна команда</value>
   </data>
   <data name="Emoji" xml:space="preserve">
     <value>Емодзі</value>
@@ -438,14 +408,8 @@
   <data name="General" xml:space="preserve">
     <value>Загальні</value>
   </data>
-  <data name="Group dissolved." xml:space="preserve">
-    <value>Групу розформовано.</value>
-  </data>
-  <data name="Group icon reset to member grid." xml:space="preserve">
-    <value>Іконку групи скинуто до сітки учасників.</value>
-  </data>
-  <data name="Group icon updated." xml:space="preserve">
-    <value>Іконку групи оновлено.</value>
+  <data name="Go to Group" xml:space="preserve">
+    <value>Перейти до групи</value>
   </data>
   <data name="Group Invitation" xml:space="preserve">
     <value>Запрошення до групи</value>
@@ -455,6 +419,15 @@
   </data>
   <data name="Group Settings" xml:space="preserve">
     <value>Налаштування групи</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>Групу розформовано.</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>Іконку групи скинуто до сітки учасників.</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>Іконку групи оновлено.</value>
   </data>
   <data name="Group settings updated." xml:space="preserve">
     <value>Налаштування групи оновлено.</value>
@@ -480,20 +453,20 @@
   <data name="Invitation Expired" xml:space="preserve">
     <value>Запрошення прострочено</value>
   </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>Запрошення недоступне</value>
+  </data>
   <data name="Invitation sent" xml:space="preserve">
     <value>Запрошення надіслано</value>
   </data>
   <data name="Invitation sent to {0}." xml:space="preserve">
     <value>Запрошення надіслано {0}.</value>
   </data>
-  <data name="Invitation Unavailable" xml:space="preserve">
-    <value>Запрошення недоступне</value>
-  </data>
   <data name="Invite" xml:space="preserve">
     <value>Запросити</value>
   </data>
-  <data name="Invite {0} to a Group" xml:space="preserve">
-    <value>Запросити {0} до групи</value>
+  <data name="Invite People" xml:space="preserve">
+    <value>Запросити людей</value>
   </data>
   <data name="Invite link copied." xml:space="preserve">
     <value>Посилання-запрошення скопійовано.</value>
@@ -501,14 +474,14 @@
   <data name="Invite only" xml:space="preserve">
     <value>Лише за запрошенням</value>
   </data>
-  <data name="Invite People" xml:space="preserve">
-    <value>Запросити людей</value>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>Запросити до групи</value>
   </data>
   <data name="Invite to {0}" xml:space="preserve">
     <value>Запрошення до {0}</value>
   </data>
-  <data name="Invite to Group" xml:space="preserve">
-    <value>Запросити до групи</value>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>Запросити {0} до групи</value>
   </data>
   <data name="Invited" xml:space="preserve">
     <value>Запрошено</value>
@@ -522,14 +495,14 @@
   <data name="Join" xml:space="preserve">
     <value>Приєднатися</value>
   </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>Приєднатися до групи</value>
+  </data>
   <data name="Join a Group with an Invite" xml:space="preserve">
     <value>Приєднатися до групи за запрошенням</value>
   </data>
   <data name="Join by Invite" xml:space="preserve">
     <value>Приєднатися за запрошенням</value>
-  </data>
-  <data name="Join Group" xml:space="preserve">
-    <value>Приєднатися до групи</value>
   </data>
   <data name="Joined" xml:space="preserve">
     <value>Приєднано</value>
@@ -546,6 +519,9 @@
   <data name="Jump to latest" xml:space="preserve">
     <value>Перейти до останнього</value>
   </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>Тестове сповіщення Kahla</value>
+  </data>
   <data name="Kahla contact" xml:space="preserve">
     <value>Контакт Kahla</value>
   </data>
@@ -555,17 +531,14 @@
   <data name="Kahla navigation and conversations" xml:space="preserve">
     <value>Навігація Kahla та розмови</value>
   </data>
-  <data name="Kahla Test Notification" xml:space="preserve">
-    <value>Тестове сповіщення Kahla</value>
-  </data>
   <data name="Kick" xml:space="preserve">
     <value>Витіснити</value>
   </data>
-  <data name="Language" xml:space="preserve">
-    <value>Мова</value>
-  </data>
   <data name="LAST READ" xml:space="preserve">
     <value>ОСТАННЄ ПРОЧИТАНО</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Мова</value>
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Залишити групу</value>
@@ -585,14 +558,14 @@
   <data name="Load earlier messages" xml:space="preserve">
     <value>Завантажити попередні повідомлення</value>
   </data>
+  <data name="Loading conversation details..." xml:space="preserve">
+    <value>Завантаження деталей розмови...</value>
+  </data>
   <data name="Loading invitation..." xml:space="preserve">
     <value>Завантаження запрошення...</value>
   </data>
   <data name="Loading profile..." xml:space="preserve">
     <value>Завантаження профілю...</value>
-  </data>
-  <data name="Loading conversation details..." xml:space="preserve">
-    <value>Завантаження деталей розмови...</value>
   </data>
   <data name="Loading..." xml:space="preserve">
     <value>Завантаження...</value>
@@ -729,20 +702,17 @@
   <data name="Offline" xml:space="preserve">
     <value>Офлайн</value>
   </data>
-  <data name="Offline — messages will queue locally" xml:space="preserve">
-    <value>Офлайн — повідомлення зберігатимуться локально</value>
-  </data>
   <data name="Offline Storage" xml:space="preserve">
     <value>Офлайн-сховище</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>Офлайн — повідомлення зберігатимуться локально</value>
   </data>
   <data name="Online" xml:space="preserve">
     <value>У мережі</value>
   </data>
   <data name="Open" xml:space="preserve">
     <value>Відкрити</value>
-  </data>
-  <data name="Go to Group" xml:space="preserve">
-    <value>Перейти до групи</value>
   </data>
   <data name="Open Original" xml:space="preserve">
     <value>Відкрити оригінал</value>
@@ -768,11 +738,11 @@
   <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
     <value>Оберіть контакт або шукайте за ім&apos;ям, щоб надіслати запрошення.</value>
   </data>
-  <data name="Pin conversation" xml:space="preserve">
-    <value>Закріпити розмову</value>
-  </data>
   <data name="Pin Kahla to home" xml:space="preserve">
     <value>Закріпити Kahla на головному екрані</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>Закріпити розмову</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Закріплені</value>
@@ -843,14 +813,14 @@
   <data name="Replying to {0} #{1}:" xml:space="preserve">
     <value>Відповідь {0} #{1}:</value>
   </data>
-  <data name="Report {0}" xml:space="preserve">
-    <value>Поскаржитися на {0}</value>
+  <data name="Report User" xml:space="preserve">
+    <value>Пожалувати на користувача</value>
   </data>
   <data name="Report submitted." xml:space="preserve">
     <value>Звіт надіслано.</value>
   </data>
-  <data name="Report User" xml:space="preserve">
-    <value>Пожалувати на користувача</value>
+  <data name="Report {0}" xml:space="preserve">
+    <value>Поскаржитися на {0}</value>
   </data>
   <data name="Reset to Grid" xml:space="preserve">
     <value>Скинути до сітки</value>
@@ -924,6 +894,9 @@
   <data name="Send" xml:space="preserve">
     <value>Надіслати</value>
   </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>Надіслати голосове</value>
+  </data>
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>Надіслати запрошення в групу або посилання</value>
   </data>
@@ -932,9 +905,6 @@
   </data>
   <data name="Send test notification" xml:space="preserve">
     <value>Надіслати тестове сповіщення</value>
-  </data>
-  <data name="Send Voice" xml:space="preserve">
-    <value>Надіслати голосове</value>
   </data>
   <data name="Sending test notification..." xml:space="preserve">
     <value>Надсилання тестового сповіщення...</value>
@@ -960,9 +930,6 @@
   <data name="Settings" xml:space="preserve">
     <value>Налаштування</value>
   </data>
-  <data name="Share {0}" xml:space="preserve">
-    <value>Поділитися {0}</value>
-  </data>
   <data name="Share Contact" xml:space="preserve">
     <value>Поділитися контактом</value>
   </data>
@@ -972,11 +939,14 @@
   <data name="Share to Kahla" xml:space="preserve">
     <value>Поділитися в Kahla</value>
   </data>
-  <data name="Shared {0} to {1}." xml:space="preserve">
-    <value>Поділено {0} з {1}.</value>
+  <data name="Share {0}" xml:space="preserve">
+    <value>Поділитися {0}</value>
   </data>
   <data name="Shared to {0}." xml:space="preserve">
     <value>Поділено з {0}.</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>Поділено {0} з {1}.</value>
   </data>
   <data name="Show my online status" xml:space="preserve">
     <value>Показувати мій статус онлайн</value>
@@ -1019,9 +989,6 @@
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Тема</value>
-  </data>
-  <data name="Welcome back." xml:space="preserve">
-    <value>З поверненням.</value>
   </data>
   <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
     <value>Це запрошення недійсне, прострочене або було видане для іншого облікового запису.</value>
@@ -1068,11 +1035,11 @@
   <data name="Unable to join group." xml:space="preserve">
     <value>Не вдалося приєднатися до групи.</value>
   </data>
+  <data name="Unable to load conversation details while offline." xml:space="preserve">
+    <value>Не вдалося завантажити деталі розмови без з&apos;єднання.</value>
+  </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Не вдалося завантажити попередні повідомлення, оскільки ви перебуваєте офлайн.</value>
-  </data>
-  <data name="Unable to load conversation details while offline." xml:space="preserve">
-    <value>Не вдалося завантажити деталі розмови без з'єднання.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Не вдалося видалити контакт.</value>
@@ -1155,6 +1122,9 @@
   <data name="Welcome back, {0}." xml:space="preserve">
     <value>З поверненням, {0}.</value>
   </data>
+  <data name="Welcome back." xml:space="preserve">
+    <value>З поверненням.</value>
+  </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Напишіть повідомлення...</value>
   </data>
@@ -1187,6 +1157,36 @@
   </data>
   <data name="Your Contacts" xml:space="preserve">
     <value>Ваші контакти</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[Непідтримуваний сегмент повідомлення]</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>напр. Інженерна команда</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} друкують...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} друкує...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} збіг</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} збігів</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>{0} учасник</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>{0} учасників</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} обмежує прямі повідомлення від користувачів, які не в контактах. Надішліть скопійоване посилання напряму.</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} обмежує прямі повідомлення від неконтактів. Поділіться цим особистим посиланням безпосередньо:</value>
   </data>
 
 </root>

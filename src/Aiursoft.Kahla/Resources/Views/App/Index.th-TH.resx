@@ -21,33 +21,6 @@
       <data name="({0} expired removed)" xml:space="preserve">
     <value>({0} หมดอายุถูกลบ)</value>
   </data>
-  <data name="[Unsupported message segment]" xml:space="preserve">
-    <value>[ส่วนข้อความที่ไม่รองรับ]</value>
-  </data>
-  <data name="{0} are typing..." xml:space="preserve">
-    <value>{0} กำลังพิมพ์...</value>
-  </data>
-  <data name="{0} is typing..." xml:space="preserve">
-    <value>{0} กำลังพิมพ์...</value>
-  </data>
-  <data name="{0} match" xml:space="preserve">
-    <value>{0} รายการที่ตรงกัน</value>
-  </data>
-  <data name="{0} matches" xml:space="preserve">
-    <value>{0} ผลลัพธ์</value>
-  </data>
-  <data name="{0} member" xml:space="preserve">
-    <value>สมาชิก {0} คน</value>
-  </data>
-  <data name="{0} members" xml:space="preserve">
-    <value>สมาชิก {0} คน</value>
-  </data>
-  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
-    <value>{0} จำกัดข้อความส่วนตัวจากผู้ใช้ที่ไม่ได้ติดต่อกัน แบ่งปันลิงก์ที่คัดลอกแล้วโดยตรง</value>
-  </data>
-  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
-    <value>{0} จำกัดการส่งข้อความตรงจากผู้ใช้ที่ไม่ใช่รายชื่อติดต่อ กรุณาแชร์ลิงก์ส่วนตัวนี้โดยตรง:</value>
-  </data>
   <data name="0/{0} delivered{1} — push gateway timed out or unreachable from server." xml:space="preserve">
     <value>0/{0} ส่งสำเร็จ{1} — เกตเวย์การแจ้งเตือนหมดเวลาหรือไม่สามารถเข้าถึงได้จากเซิร์ฟเวอร์</value>
   </data>
@@ -270,14 +243,14 @@
   <data name="Copy message" xml:space="preserve">
     <value>คัดลอกข้อความ</value>
   </data>
-  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
-    <value>สร้างกลุ่มหรือค้นหาเพื่อนร่วมทีมในรายชื่อติดต่อ</value>
-  </data>
   <data name="Create Group" xml:space="preserve">
     <value>สร้างกลุ่ม</value>
   </data>
   <data name="Create New Group" xml:space="preserve">
     <value>สร้างกลุ่มใหม่</value>
+  </data>
+  <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
+    <value>สร้างกลุ่มหรือค้นหาเพื่อนร่วมทีมในรายชื่อติดต่อ</value>
   </data>
   <data name="Creating..." xml:space="preserve">
     <value>กำลังสร้าง...</value>
@@ -317,9 +290,6 @@
   </data>
   <data name="Drop files to send in {0}" xml:space="preserve">
     <value>ลากไฟล์มาเพื่อส่งใน {0}</value>
-  </data>
-  <data name="e.g. Engineering Team" xml:space="preserve">
-    <value>เช่น ทีมวิศวกรรม</value>
   </data>
   <data name="Emoji" xml:space="preserve">
     <value>อีโมจิ</value>
@@ -438,14 +408,8 @@
   <data name="General" xml:space="preserve">
     <value>ทั่วไป</value>
   </data>
-  <data name="Group dissolved." xml:space="preserve">
-    <value>กลุ่มถูกยุบแล้ว</value>
-  </data>
-  <data name="Group icon reset to member grid." xml:space="preserve">
-    <value>รีเซ็ตไอคอนกลุ่มเป็นกริดสมาชิกแล้ว</value>
-  </data>
-  <data name="Group icon updated." xml:space="preserve">
-    <value>อัปเดตไอคอนกลุ่มแล้ว</value>
+  <data name="Go to Group" xml:space="preserve">
+    <value>ไปยังกลุ่ม</value>
   </data>
   <data name="Group Invitation" xml:space="preserve">
     <value>คำเชิญเข้าร่วมกลุ่ม</value>
@@ -455,6 +419,15 @@
   </data>
   <data name="Group Settings" xml:space="preserve">
     <value>การตั้งค่ากลุ่ม</value>
+  </data>
+  <data name="Group dissolved." xml:space="preserve">
+    <value>กลุ่มถูกยุบแล้ว</value>
+  </data>
+  <data name="Group icon reset to member grid." xml:space="preserve">
+    <value>รีเซ็ตไอคอนกลุ่มเป็นกริดสมาชิกแล้ว</value>
+  </data>
+  <data name="Group icon updated." xml:space="preserve">
+    <value>อัปเดตไอคอนกลุ่มแล้ว</value>
   </data>
   <data name="Group settings updated." xml:space="preserve">
     <value>ตั้งค่ากลุ่มถูกอัปเดตแล้ว</value>
@@ -480,20 +453,20 @@
   <data name="Invitation Expired" xml:space="preserve">
     <value>คำเชิญหมดอายุแล้ว</value>
   </data>
+  <data name="Invitation Unavailable" xml:space="preserve">
+    <value>คำเชิญไม่พร้อมใช้งาน</value>
+  </data>
   <data name="Invitation sent" xml:space="preserve">
     <value>ส่งคำเชิญแล้ว</value>
   </data>
   <data name="Invitation sent to {0}." xml:space="preserve">
     <value>ส่งคำเชิญถึง {0} แล้ว</value>
   </data>
-  <data name="Invitation Unavailable" xml:space="preserve">
-    <value>คำเชิญไม่พร้อมใช้งาน</value>
-  </data>
   <data name="Invite" xml:space="preserve">
     <value>เชิญ</value>
   </data>
-  <data name="Invite {0} to a Group" xml:space="preserve">
-    <value>เชิญ {0} เข้าร่วมกลุ่ม</value>
+  <data name="Invite People" xml:space="preserve">
+    <value>เชิญผู้คน</value>
   </data>
   <data name="Invite link copied." xml:space="preserve">
     <value>คัดลอกลิงก์เชิญแล้ว</value>
@@ -501,14 +474,14 @@
   <data name="Invite only" xml:space="preserve">
     <value>เชิญเท่านั้น</value>
   </data>
-  <data name="Invite People" xml:space="preserve">
-    <value>เชิญผู้คน</value>
+  <data name="Invite to Group" xml:space="preserve">
+    <value>เชิญเข้าร่วมกลุ่ม</value>
   </data>
   <data name="Invite to {0}" xml:space="preserve">
     <value>เชิญเข้าร่วม {0}</value>
   </data>
-  <data name="Invite to Group" xml:space="preserve">
-    <value>เชิญเข้าร่วมกลุ่ม</value>
+  <data name="Invite {0} to a Group" xml:space="preserve">
+    <value>เชิญ {0} เข้าร่วมกลุ่ม</value>
   </data>
   <data name="Invited" xml:space="preserve">
     <value>ได้รับเชิญ</value>
@@ -522,14 +495,14 @@
   <data name="Join" xml:space="preserve">
     <value>เข้าร่วม</value>
   </data>
+  <data name="Join Group" xml:space="preserve">
+    <value>เข้าร่วมกลุ่ม</value>
+  </data>
   <data name="Join a Group with an Invite" xml:space="preserve">
     <value>เข้าร่วมกลุ่มด้วยการเชิญ</value>
   </data>
   <data name="Join by Invite" xml:space="preserve">
     <value>เข้าร่วมผ่านคำเชิญ</value>
-  </data>
-  <data name="Join Group" xml:space="preserve">
-    <value>เข้าร่วมกลุ่ม</value>
   </data>
   <data name="Joined" xml:space="preserve">
     <value>เข้าร่วมแล้ว</value>
@@ -546,6 +519,9 @@
   <data name="Jump to latest" xml:space="preserve">
     <value>กระโดดไปยังล่าสุด</value>
   </data>
+  <data name="Kahla Test Notification" xml:space="preserve">
+    <value>การแจ้งเตือนทดสอบ Kahla</value>
+  </data>
   <data name="Kahla contact" xml:space="preserve">
     <value>ติดต่อ Kahla</value>
   </data>
@@ -555,17 +531,14 @@
   <data name="Kahla navigation and conversations" xml:space="preserve">
     <value>การนำทาง Kahla และบทสนทนา</value>
   </data>
-  <data name="Kahla Test Notification" xml:space="preserve">
-    <value>การแจ้งเตือนทดสอบ Kahla</value>
-  </data>
   <data name="Kick" xml:space="preserve">
     <value>เตะ</value>
   </data>
-  <data name="Language" xml:space="preserve">
-    <value>ภาษา</value>
-  </data>
   <data name="LAST READ" xml:space="preserve">
     <value>อ่านล่าสุด</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>ภาษา</value>
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>ออกจากกลุ่ม</value>
@@ -585,14 +558,14 @@
   <data name="Load earlier messages" xml:space="preserve">
     <value>โหลดข้อความก่อนหน้า</value>
   </data>
+  <data name="Loading conversation details..." xml:space="preserve">
+    <value>กำลังโหลดรายละเอียดการสนทนา...</value>
+  </data>
   <data name="Loading invitation..." xml:space="preserve">
     <value>กำลังโหลดคำเชิญ...</value>
   </data>
   <data name="Loading profile..." xml:space="preserve">
     <value>กำลังโหลดโปรไฟล์...</value>
-  </data>
-  <data name="Loading conversation details..." xml:space="preserve">
-    <value>กำลังโหลดรายละเอียดการสนทนา...</value>
   </data>
   <data name="Loading..." xml:space="preserve">
     <value>กำลังโหลด...</value>
@@ -729,20 +702,17 @@
   <data name="Offline" xml:space="preserve">
     <value>ออฟไลน์</value>
   </data>
-  <data name="Offline — messages will queue locally" xml:space="preserve">
-    <value>ออฟไลน์ — ข้อความจะถูกเก็บในคิวในเครื่อง</value>
-  </data>
   <data name="Offline Storage" xml:space="preserve">
     <value>พื้นที่จัดเก็บข้อมูลแบบออฟไลน์</value>
+  </data>
+  <data name="Offline — messages will queue locally" xml:space="preserve">
+    <value>ออฟไลน์ — ข้อความจะถูกเก็บในคิวในเครื่อง</value>
   </data>
   <data name="Online" xml:space="preserve">
     <value>ออนไลน์</value>
   </data>
   <data name="Open" xml:space="preserve">
     <value>เปิด</value>
-  </data>
-  <data name="Go to Group" xml:space="preserve">
-    <value>ไปยังกลุ่ม</value>
   </data>
   <data name="Open Original" xml:space="preserve">
     <value>เปิดต้นฉบับ</value>
@@ -768,11 +738,11 @@
   <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
     <value>เลือกผู้ติดต่อหรือค้นหาตามชื่อเพื่อส่งคำเชิญ</value>
   </data>
-  <data name="Pin conversation" xml:space="preserve">
-    <value>ปักหมุดบทสนทนา</value>
-  </data>
   <data name="Pin Kahla to home" xml:space="preserve">
     <value>ปัก Kahla ไว้ที่หน้าหลัก</value>
+  </data>
+  <data name="Pin conversation" xml:space="preserve">
+    <value>ปักหมุดบทสนทนา</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>ปักหมุด</value>
@@ -843,14 +813,14 @@
   <data name="Replying to {0} #{1}:" xml:space="preserve">
     <value>กำลังตอบกลับ {0} #{1}:</value>
   </data>
-  <data name="Report {0}" xml:space="preserve">
-    <value>รายงาน {0}</value>
+  <data name="Report User" xml:space="preserve">
+    <value>รายงานผู้ใช้</value>
   </data>
   <data name="Report submitted." xml:space="preserve">
     <value>ส่งรายงานแล้ว</value>
   </data>
-  <data name="Report User" xml:space="preserve">
-    <value>รายงานผู้ใช้</value>
+  <data name="Report {0}" xml:space="preserve">
+    <value>รายงาน {0}</value>
   </data>
   <data name="Reset to Grid" xml:space="preserve">
     <value>รีเซ็ตเป็นตาราง</value>
@@ -924,6 +894,9 @@
   <data name="Send" xml:space="preserve">
     <value>ส่ง</value>
   </data>
+  <data name="Send Voice" xml:space="preserve">
+    <value>ส่งเสียง</value>
+  </data>
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>ส่งคำเชิญหรือลิงก์ของกลุ่ม</value>
   </data>
@@ -932,9 +905,6 @@
   </data>
   <data name="Send test notification" xml:space="preserve">
     <value>ส่งการแจ้งเตือนทดสอบ</value>
-  </data>
-  <data name="Send Voice" xml:space="preserve">
-    <value>ส่งเสียง</value>
   </data>
   <data name="Sending test notification..." xml:space="preserve">
     <value>กำลังส่งการแจ้งเตือนทดสอบ...</value>
@@ -960,9 +930,6 @@
   <data name="Settings" xml:space="preserve">
     <value>การตั้งค่า</value>
   </data>
-  <data name="Share {0}" xml:space="preserve">
-    <value>แชร์ {0}</value>
-  </data>
   <data name="Share Contact" xml:space="preserve">
     <value>แชร์ติดต่อ</value>
   </data>
@@ -972,11 +939,14 @@
   <data name="Share to Kahla" xml:space="preserve">
     <value>แชร์ไปยัง Kahla</value>
   </data>
-  <data name="Shared {0} to {1}." xml:space="preserve">
-    <value>แชร์ {0} ไปยัง {1} แล้ว.</value>
+  <data name="Share {0}" xml:space="preserve">
+    <value>แชร์ {0}</value>
   </data>
   <data name="Shared to {0}." xml:space="preserve">
     <value>แชร์ไปยัง {0} แล้ว</value>
+  </data>
+  <data name="Shared {0} to {1}." xml:space="preserve">
+    <value>แชร์ {0} ไปยัง {1} แล้ว.</value>
   </data>
   <data name="Show my online status" xml:space="preserve">
     <value>แสดงสถานะออนไลน์ของฉัน</value>
@@ -1019,9 +989,6 @@
   </data>
   <data name="Theme" xml:space="preserve">
     <value>ธีม</value>
-  </data>
-  <data name="Welcome back." xml:space="preserve">
-    <value>ยินดีต้อนรับกลับ</value>
   </data>
   <data name="This invitation is invalid, expired, or was issued for another account." xml:space="preserve">
     <value>คำเชิญนี้ไม่ถูกต้อง หมดอายุ หรือออกให้บัญชีอื่น</value>
@@ -1068,11 +1035,11 @@
   <data name="Unable to join group." xml:space="preserve">
     <value>เข้าร่วมกลุ่มไม่ได้</value>
   </data>
-  <data name="Unable to load earlier messages while offline." xml:space="preserve">
-    <value>ไม่สามารถโหลดข้อความก่อนหน้าได้ขณะออฟไลน์</value>
-  </data>
   <data name="Unable to load conversation details while offline." xml:space="preserve">
     <value>ไม่สามารถโหลดรายละเอียดการสนทนาขณะออฟไลน์ได้</value>
+  </data>
+  <data name="Unable to load earlier messages while offline." xml:space="preserve">
+    <value>ไม่สามารถโหลดข้อความก่อนหน้าได้ขณะออฟไลน์</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>ไม่สามารถลบผู้ติดต่อได้</value>
@@ -1155,6 +1122,9 @@
   <data name="Welcome back, {0}." xml:space="preserve">
     <value>ยินดีต้อนรับกลับ {0}</value>
   </data>
+  <data name="Welcome back." xml:space="preserve">
+    <value>ยินดีต้อนรับกลับ</value>
+  </data>
   <data name="Write a message..." xml:space="preserve">
     <value>พิมพ์ข้อความ...</value>
   </data>
@@ -1187,6 +1157,36 @@
   </data>
   <data name="Your Contacts" xml:space="preserve">
     <value>รายชื่อติดต่อของคุณ</value>
+  </data>
+  <data name="[Unsupported message segment]" xml:space="preserve">
+    <value>[ส่วนข้อความที่ไม่รองรับ]</value>
+  </data>
+  <data name="e.g. Engineering Team" xml:space="preserve">
+    <value>เช่น ทีมวิศวกรรม</value>
+  </data>
+  <data name="{0} are typing..." xml:space="preserve">
+    <value>{0} กำลังพิมพ์...</value>
+  </data>
+  <data name="{0} is typing..." xml:space="preserve">
+    <value>{0} กำลังพิมพ์...</value>
+  </data>
+  <data name="{0} match" xml:space="preserve">
+    <value>{0} รายการที่ตรงกัน</value>
+  </data>
+  <data name="{0} matches" xml:space="preserve">
+    <value>{0} ผลลัพธ์</value>
+  </data>
+  <data name="{0} member" xml:space="preserve">
+    <value>สมาชิก {0} คน</value>
+  </data>
+  <data name="{0} members" xml:space="preserve">
+    <value>สมาชิก {0} คน</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share the copied link directly." xml:space="preserve">
+    <value>{0} จำกัดข้อความส่วนตัวจากผู้ใช้ที่ไม่ได้ติดต่อกัน แบ่งปันลิงก์ที่คัดลอกแล้วโดยตรง</value>
+  </data>
+  <data name="{0} restricts direct messages from non-contacts. Share this personal link directly:" xml:space="preserve">
+    <value>{0} จำกัดการส่งข้อความตรงจากผู้ใช้ที่ไม่ใช่รายชื่อติดต่อ กรุณาแชร์ลิงก์ส่วนตัวนี้โดยตรง:</value>
   </data>
 
 </root>
