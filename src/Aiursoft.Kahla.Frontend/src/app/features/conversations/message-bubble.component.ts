@@ -75,7 +75,7 @@ interface TextChunk {
             [class.standalone-card]="isStandaloneCard()"
             (click)="onBubbleTap($event)"
           >
-            @if (isGroupChat() && !isMine() && !grouped() && !singleEmoji()) {
+            @if (isGroupChat() && !isMine() && !grouped()) {
               <div class="group-sender-name">{{ senderName() }}</div>
             }
 
