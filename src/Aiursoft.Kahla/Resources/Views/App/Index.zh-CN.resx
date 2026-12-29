@@ -933,11 +933,11 @@
   <data name="Share Contact" xml:space="preserve">
     <value>分享联系人</value>
   </data>
-  <data name="Share {0} with..." xml:space="preserve">
-    <value>将 {0} 推荐给...</value>
-  </data>
   <data name="Share to Kahla" xml:space="preserve">
     <value>分享到 Kahla</value>
+  </data>
+  <data name="Share {0} with..." xml:space="preserve">
+    <value>将 {0} 推荐给...</value>
   </data>
   <data name="Shared to {0}." xml:space="preserve">
     <value>已分享至 {0}。</value>

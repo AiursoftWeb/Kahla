@@ -933,14 +933,14 @@
   <data name="Share Contact" xml:space="preserve">
     <value>Kişiyi Paylaş</value>
   </data>
-  <data name="Share {0} with..." xml:space="preserve">
-    <value>{0} kişisini şununla paylaş...</value>
-  </data>
   <data name="Share to Kahla" xml:space="preserve">
     <value>Kahla&apos;ya Paylaş</value>
   </data>
   <data name="Share {0}" xml:space="preserve">
     <value>{0} Paylaş</value>
+  </data>
+  <data name="Share {0} with..." xml:space="preserve">
+    <value>{0} kişisini şununla paylaş...</value>
   </data>
   <data name="Shared to {0}." xml:space="preserve">
     <value>{0} ile paylaşıldı.</value>
