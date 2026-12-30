@@ -1,0 +1,109 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.page-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-app);
+}
+
+.back-icon-mobile {
+  display: none;
+}
+
+.settings-stream {
+  width: 100%;
+  padding-bottom: 24px;
+}
+
+.toggle-row,
+.language-row {
+  cursor: pointer;
+}
+
+.language-select {
+  width: auto;
+  max-width: min(300px, 68vw);
+  min-width: 0;
+  flex-shrink: 1;
+  height: 34px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.language-select:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.row-meta-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-inline-end: 4px;
+}
+
+.profile-row {
+  flex-wrap: wrap;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.profile-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--accent-soft);
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.bio-row {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.device-row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.menu-row:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+@media (max-width: 768px) {
+  .close-icon-desktop {
+    display: none;
+  }
+
+  .back-icon-mobile {
+    display: inline;
+  }
+}
