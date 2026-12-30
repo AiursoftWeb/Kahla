@@ -18,8 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation.</value>
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>"Fire-and-forget" support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>A built-in Role-Based Access Control (RBAC) system for fine-grained permission management.</value>
@@ -45,6 +45,9 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>AI-Powered Translations</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Acceptable Use &amp; Safety</value>
+  </data>
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>Achieve more with Aiursoft Template</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>Admin site included</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>Adults only (18+). Operated by AIURSOFT LIMITED.</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -213,6 +219,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>Coverage Report</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>Cross Platform</value>
   </data>
@@ -329,6 +338,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>Fast, offline-first business messaging.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Fast, reliable cross-platform messaging by Aiursoft.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Feature tests available</value>
@@ -498,6 +510,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>K8s / Swarm Ready</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>Legal and support links</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Lint Check</value>
   </data>
@@ -630,6 +648,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>Pre-configured pipelines for dev/prod</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Privacy Notice</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>Quality Gate</value>
   </data>
@@ -644,6 +665,9 @@
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Read the documentation</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>Report Abuse</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>Requires Laravel Socialite configuration</value>
@@ -672,6 +696,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>Shift with confidence</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>Sign in to your account to continue</value>
   </data>
@@ -692,6 +719,9 @@
   </data>
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>An intelligent dark mode that automatically adapts to the user&apos;s system settings.</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>Source Code</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>Standard OpenID</value>
@@ -743,6 +773,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Terminus integration available</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Terms of Service</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>Test slices with MockMvc</value>
@@ -855,5 +888,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>java.time API available</value>
   </data>
-
 </root>

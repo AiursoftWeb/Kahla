@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Giới thiệu về Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Chính sách sử dụng &amp; An toàn</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Tài khoản &amp; Hồ sơ</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>Quay lại các cuộc trò chuyện</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>Trước khi sử dụng kahla.aiursoft.com, vui lòng xác nhận bạn đáp ứng yêu cầu độ tuổi và đồng ý với quy định dịch vụ của chúng tôi. Tin nhắn và tệp được mã hóa khi truyền tải nhưng không mã hóa đầu cuối, và tệp đính kèm tự động hết hạn sau 120 ngày.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>Tiểu sử — chia sẻ đôi chút về bản thân...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>Các phần danh bạ</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Tiếp tục vào Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>Thông tin hội thoại</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>Nhóm</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>Tôi xác nhận mình từ 18 tuổi trở lên, đã đọc và đồng ý với Điều khoản dịch vụ, Chính sách sử dụng hợp lệ và Thông báo quyền riêng tư của Kahla.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Hình ảnh</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Rời nhóm</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>Pháp lý &amp; Chính sách</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Sáng</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Quyền riêng tư</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Thông báo quyền riêng tư</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>Nhóm riêng tư yêu cầu mã mời từ một thành viên.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>Chạm vào bên dưới để tham gia nhóm này</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Điều khoản dịch vụ</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Đã gửi thông báo thử nghiệm.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Không thể tải các tin nhắn trước đó khi ngoại tuyến.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>Hiện không thể lưu xác nhận của bạn. Vui lòng thử lại.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Không thể xóa liên hệ.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>Chào mừng trở lại.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Chào mừng đến với Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Viết tin nhắn...</value>

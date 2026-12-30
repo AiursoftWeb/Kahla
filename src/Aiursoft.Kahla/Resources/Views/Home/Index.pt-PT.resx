@@ -18,8 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Suporte &quot;Fire-and-forget&quot; para tarefas de longa duração (como e-mails ou IA), com uma interface gráfica para gestão de filas, processamento paralelo e cancelamento.</value>
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>Suporte "Fire-and-forget" para tarefas de longa duração (como e-mails ou IA), com uma interface gráfica para gestão de filas, processamento paralelo e cancelamento.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Um sistema integrado de Controlo de Acesso Baseado em Funções (RBAC) para gestão de permissões de granularidade fina.</value>
@@ -45,6 +45,9 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Traduções com Inteligência Artificial</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Utilização aceitável e segurança</value>
+  </data>
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>Alcance mais com o Aiursoft Template</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>Site de administração incluído</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>Apenas para adultos (18+). Operado pela AIURSOFT LIMITED.</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -213,6 +219,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>Relatório de Cobertura</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>Criar uma conta</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>Multiplataforma</value>
   </data>
@@ -329,6 +338,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>Mensagens empresariais rápidas e offline-first.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Mensagens multiplataforma rápidas e fiáveis da Aiursoft.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Testes de funcionalidade disponíveis</value>
@@ -498,6 +510,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>Pronto para K8s / Swarm</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>Ligações legais e de suporte</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Verificação de Lint</value>
   </data>
@@ -630,6 +648,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>Pipelines pré-configuradas para dev/prod</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Aviso de privacidade</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>Controlo de Qualidade</value>
   </data>
@@ -644,6 +665,9 @@
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Ler o documento</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>Denunciar abuso</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>Requer configuração do Laravel Socialite</value>
@@ -672,6 +696,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>Mude com confiança</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Iniciar sessão</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>Inicie sessão na sua conta para continuar</value>
   </data>
@@ -692,6 +719,9 @@
   </data>
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Modo escuro inteligente que se adapta automaticamente às definições do sistema do utilizador.</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>Código Fonte</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>OpenID Padrão</value>
@@ -743,6 +773,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Integração com o Terminus disponível</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Termos de serviço</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>Testes por camadas (test slices) com o MockMvc</value>
@@ -855,5 +888,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>API java.time disponível</value>
   </data>
-
 </root>

@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Tentang Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Penggunaan yang Dapat Diterima &amp; Keamanan</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Akun &amp; Profil</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>Kembali ke percakapan</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>Sebelum menggunakan kahla.aiursoft.com, harap konfirmasi bahwa Anda memenuhi syarat usia dan menyetujui aturan layanan kami. Pesan dan file dienkripsi saat transmisi namun tidak dienkripsi ujung-ke-ujung, dan lampiran obrolan otomatis kedaluwarsa setelah 120 hari.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>Bio — ceritakan sedikit tentang dirimu...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>Bagian Kontak</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Lanjutkan ke Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>Info Percakapan</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>Grup</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>Saya mengonfirmasi bahwa saya berusia minimal 18 tahun, serta telah membaca dan menyetujui Ketentuan Layanan, Kebijakan Penggunaan yang Dapat Diterima, dan Pemberitahuan Privasi Kahla.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Gambar</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Keluar dari Grup</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>Hukum &amp; Kebijakan</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Terang</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Privasi</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Pemberitahuan Privasi</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>Grup privat memerlukan kode undangan dari anggota.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>Ketuk di bawah untuk bergabung ke grup ini</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Ketentuan Layanan</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Notifikasi uji terkirim.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Tidak dapat memuat pesan sebelumnya saat offline.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>Tidak dapat mencatat konfirmasi Anda saat ini. Silakan coba lagi.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Gagal menghapus kontak.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>Selamat datang kembali.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Selamat datang di Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Tulis pesan...</value>

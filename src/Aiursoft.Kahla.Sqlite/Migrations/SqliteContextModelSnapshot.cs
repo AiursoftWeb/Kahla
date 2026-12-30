@@ -403,6 +403,13 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("AcceptedLegalTermsAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AcceptedLegalTermsVersion")
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("INTEGER");
 

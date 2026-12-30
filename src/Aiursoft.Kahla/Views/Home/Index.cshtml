@@ -1,62 +1,94 @@
-@inject IOptions<AppSettings> AppSettings
+@using System.Globalization
 @using Aiursoft.Kahla.Configuration
+@using Aiursoft.WebTools.OfficialPlugins
+@using Microsoft.AspNetCore.Localization
 @using Microsoft.Extensions.Options
-@model Aiursoft.Kahla.Models.AccountViewModels.LoginViewModel
-
-@* ReSharper disable once Razor.SectionNotResolved *@
-@section styles {
-    <link rel="stylesheet" href="~/styles/site.css" />
-    <link rel="stylesheet" href="~/styles/marketing.css" />
+@inject IOptions<AppSettings> AppSettings
+@model Aiursoft.UiStack.Layout.UiStackLayoutViewModel
+@{
+    Layout = null;
+    var currentCulture = ViewContext.HttpContext.Features
+        .Get<IRequestCultureFeature>()?
+        .RequestCulture.Culture.Name ?? CultureInfo.CurrentUICulture.Name;
+    var isRtl = currentCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
 }
+<!DOCTYPE html>
+<html lang="@currentCulture" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>@Localizer["Aiursoft Kahla"]</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="apple-touch-icon" href="~/apple-touch-icon.png" />
+    <link rel="stylesheet" href="~/styles/landing.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="kahla-landing-page">
+        <main class="kahla-landing-hero">
+            <div class="kahla-landing-card">
+                <img src="~/logo.svg" alt="@Localizer["Aiursoft Kahla"]" width="96" height="96" class="kahla-landing-logo" />
+                <h1 id="main-slogan" class="kahla-landing-title">@Localizer["Aiursoft Kahla"]</h1>
+                <p class="kahla-landing-subtitle">
+                    @Localizer["Fast, reliable cross-platform messaging by Aiursoft."]
+                </p>
 
-<main class="d-flex flex-column min-vh-100 bg-light">
-    <div class="container d-flex flex-column flex-grow-1 justify-content-center py-5">
-        <div class="row justify-content-center">
-            <div class="col-sm-10 col-md-8 col-lg-5 col-xl-4">
-                <div class="text-center mb-4">
-                    <img src="~/logo.svg" alt="Aiursoft Kahla" width="56" height="56" class="mb-3" />
-                    <h1 id="main-slogan" class="h2 mb-1">@Localizer["Aiursoft Kahla"]</h1>
-                    <p class="text-muted mb-0">@Localizer["Fast, offline-first business messaging."]</p>
+                <div class="kahla-landing-actions">
+                    <a
+                        id="landing-sign-in-btn"
+                        asp-controller="Account"
+                        asp-action="Login"
+                        asp-route-returnurl="/app"
+                        class="kahla-landing-btn-primary"
+                    >
+                        @Localizer["Sign in"]
+                    </a>
+
+                    @if (AppSettings.Value.LocalEnabled && AppSettings.Value.Local.AllowRegister)
+                    {
+                        <a
+                            asp-controller="Account"
+                            asp-action="Register"
+                            asp-route-returnurl="/app"
+                            class="kahla-landing-secondary-link"
+                        >
+                            @Localizer["Create an account"]
+                        </a>
+                    }
                 </div>
 
-                <div class="card shadow-sm border-0">
-                    <div class="card-body p-4">
-                        <div class="text-center mb-4">
-                            <h2 class="h4 mb-1">@Localizer["Welcome back!"]</h2>
-                            <p class="text-muted small mb-0">@Localizer["Sign in to your account to continue"]</p>
-                        </div>
+                <p class="kahla-landing-notice">
+                    @Localizer["Adults only (18+). Operated by AIURSOFT LIMITED."]
+                </p>
+            </div>
+        </main>
 
-                        <form asp-controller="Account" asp-action="Login" asp-route-returnurl="@ViewData["ReturnUrl"]" method="post">
-                            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        <footer class="kahla-landing-footer">
+            <div class="kahla-landing-footer-inner">
+                <nav class="kahla-footer-links" aria-label="@Localizer["Legal and support links"]">
+                    <a href="/terms">@Localizer["Terms of Service"]</a>
+                    <a href="/aup">@Localizer["Acceptable Use & Safety"]</a>
+                    <a href="/privacy">@Localizer["Privacy Notice"]</a>
+                    <a href="mailto:leadership@aiursoft.com">@Localizer["Report Abuse"]</a>
+                    <a href="https://github.com/aiursoftweb/kahla" target="_blank" rel="noopener noreferrer">@Localizer["Source Code"]</a>
+                </nav>
 
-                            <div class="mb-3">
-                                <label asp-for="EmailOrUserName" class="form-label">@Localizer["Email or Username"]</label>
-                                <input asp-for="EmailOrUserName" class="form-control form-control-lg" placeholder="@Localizer["Enter your email or username"]" />
-                                <span asp-validation-for="EmailOrUserName" class="text-danger"></span>
-                            </div>
-
-                            <div class="mb-3">
-                                <label asp-for="Password" class="form-label">@Localizer["Password"]</label>
-                                <input asp-for="Password" class="form-control form-control-lg" placeholder="@Localizer["Enter your password"]" />
-                                <span asp-validation-for="Password" class="text-danger"></span>
-                            </div>
-
-                            <div class="d-grid gap-2 mt-4">
-                                <button type="submit" class="btn btn-lg btn-primary">@Localizer["Login"]</button>
-                            </div>
-                        </form>
-
-                        @if (AppSettings.Value.Local.AllowRegister)
-                        {
-                            <div class="text-center mt-3">
-                                @Localizer["Don't have an account?"] <a asp-controller="Account" asp-action="Register" asp-route-returnurl="@ViewData["ReturnUrl"]">@Localizer["Sign up"]</a>
-                            </div>
-                        }
-                    </div>
+                <div class="kahla-footer-meta">
+                    <span>© @DateTime.UtcNow.Year AIURSOFT LIMITED</span>
+                    <form asp-controller="Culture" asp-action="Set" method="post" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">
+                        <select name="culture" data-auto-submit="true" class="kahla-lang-select" aria-label="@Localizer["Language"]">
+                            @foreach (var culture in LocalizationPlugin.SupportedCultures)
+                            {
+                                <option value="@culture.Key" selected="@(culture.Key == currentCulture ? "selected" : null)">
+                                    @culture.Value
+                                </option>
+                            }
+                        </select>
+                    </form>
                 </div>
             </div>
-        </div>
+        </footer>
     </div>
-
-    <vc:marketing-footer></vc:marketing-footer>
-</main>
+    <script src="~/scripts/auto-submit.js" asp-append-version="true"></script>
+</body>
+</html>

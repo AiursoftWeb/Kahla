@@ -27,7 +27,7 @@ export class KahlaRealtimeService implements OnDestroy {
   private pongTimer: ReturnType<typeof setTimeout> | null = null;
   private lastInboundAt = 0;
   private reconnectAttempt = 0;
-  private stopped = false;
+  private stopped = true;
 
   readonly connectionState = signal<ConnectionState>('offline');
   readonly frames$ = new Subject<WsServerFrame>();
@@ -35,6 +35,7 @@ export class KahlaRealtimeService implements OnDestroy {
   readonly disconnected$ = new Subject<void>();
 
   private readonly handleOnline = () => {
+    if (this.stopped) return;
     this.reconnectAttempt = 0;
     if (this.ws?.readyState === WebSocket.OPEN) {
       this.sendHeartbeatProbe(KahlaRealtimeService.VISIBILITY_PROBE_TIMEOUT_MS);

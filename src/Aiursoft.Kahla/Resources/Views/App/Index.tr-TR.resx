@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Kahla Hakkında</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Kabul Edilebilir Kullanım ve Güvenlik</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Hesap ve Profil</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>Sohbetlere geri dön</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>kahla.aiursoft.com hizmetini kullanmadan önce yaş şartını sağladığınızı ve barındırılan hizmet kurallarını kabul ettiğinizi onaylayın. Mesajlar ve dosyalar aktarım sırasında şifrelenir ancak uçtan uca şifreli değildir ve sohbet ekleri 120 gün sonra otomatik olarak silinir.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>Biyografi — başkalarına kendinizden biraz bahsedin...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>Kişiler bölümleri</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Kahla ile Devam Et</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>Sohbet Bilgisi</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>Gruplar</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>En az 18 yaşında olduğumu ve Kahla Hizmet Şartları, Kabul Edilebilir Kullanım Politikası ile Gizlilik Bildirimi metinlerini okuyup kabul ettiğimi onaylıyorum.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Görsel</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Grubu Terk Et</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>Yasal Bilgiler ve Politikalar</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Açık</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Gizlilik</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Gizlilik Bildirimi</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>Özel gruplara katılmak için bir üyeden davet kodu gerekir.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>Bu gruba katılmak için aşağıya dokunun</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Hizmet Şartları</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Test bildirimi gönderildi.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Çevrimdışıyken önceki mesajlar yüklenemedi.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>Onayınız şu anda kaydedilemedi. Lütfen tekrar deneyin.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Kişi silinemedi.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>Tekrar hoş geldiniz.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Aiursoft Kahla'ya Hoş Geldiniz</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Bir mesaj yazın...</value>

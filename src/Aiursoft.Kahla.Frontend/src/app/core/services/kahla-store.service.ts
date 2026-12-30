@@ -90,6 +90,14 @@ export class KahlaStoreService {
 
   readonly joinedThreadIds = computed(() => new Set(this.threads().map((th) => th.id)));
 
+  readonly needsLegalAcceptance = computed(() => {
+    const me = this.session();
+    if (!me || !me.requiredLegalTermsVersion) {
+      return false;
+    }
+    return me.acceptedLegalTermsVersion !== me.requiredLegalTermsVersion;
+  });
+
   private static readonly MAX_LIVE_MESSAGES_WINDOW = 300;
   private static readonly MAX_IDB_MESSAGES_PER_THREAD = 2500;
   private static readonly MAX_PUSH_BATCH_COMMITS = 50;
@@ -147,81 +155,28 @@ export class KahlaStoreService {
     return raw ? raw : null;
   }
 
-  async initialize(): Promise<void> {
-    if (this.initialized) return;
-    this.initialized = true;
+  private isLegalTermsAccepted(me: SessionMe | null | undefined): boolean {
+    if (!me) return false;
+    if (!me.requiredLegalTermsVersion) return true;
+    return me.acceptedLegalTermsVersion === me.requiredLegalTermsVersion;
+  }
 
-    const bootUserId = this.readBootUserId();
-    if (bootUserId) {
-      // 1. Scope IndexedDB strictly to the server-authenticated user ID before reading any offline cache/outbox.
-      await this.idb.configureUserScope(bootUserId);
-
-      const [cachedMe, cachedThreads, cachedOutbox, cachedThemeId] = await Promise.all([
-        this.idb.getMeta<SessionMe>('session_me'),
-        this.idb.getThreads(),
-        this.idb.getAllOutbox(),
-        this.idb.getMeta<number>('theme_id')
-      ]);
-
-      if (cachedMe && cachedMe.id === bootUserId) {
-        this.session.set(cachedMe);
-        if (cachedThreads.length > 0) {
-          this.threads.set(this.sortThreads(cachedThreads));
-        }
-        for (const item of cachedOutbox) {
-          if (item.status === 'sending') {
-            const normalized: OutboxCommit = { ...item, status: 'pending' };
-            this.allOutbox.set(normalized.id, normalized);
-            void this.idb.putOutboxItem(normalized);
-          } else {
-            this.allOutbox.set(item.id, item);
-          }
-          this.persistedOutboxIds.add(item.id);
-        }
-      } else if (cachedMe && cachedMe.id !== bootUserId) {
-        await this.idb.clearAll();
-      }
-
-      this.applyThemeId(this.themeService.resolveInitialThemeId(cachedThemeId), false);
-      this.syncDocumentBadge();
-
-      // 2. Register /app/-scoped Service Worker quietly
-      this.pushService.registerServiceWorker();
-
-      // 3. Connect WebSocket and refresh session/threads/contacts in parallel
-      this.realtime.start();
-      await this.refreshSessionAndThreads();
-      return;
-    }
-
-    // Fallback when shell HTML did not supply data-user-id (e.g., standalone dev harness):
-    // confirm identity via getMe() BEFORE reading any outbox or connecting WebSocket.
-    this.applyThemeId(this.themeService.resolveInitialThemeId(null), false);
-    this.pushService.registerServiceWorker();
-    try {
-      const me = await this.api.getMe();
-      this.syncCsrfToken(me.csrfToken);
-      await this.idb.configureUserScope(me.id);
-      this.session.set(me);
-      this.sessionVerified = true;
-      await this.idb.setMeta('session_me', me);
-      const cachedOutbox = await this.idb.getAllOutbox();
-      for (const item of cachedOutbox) {
-        const normalized: OutboxCommit = item.status === 'sending' ? { ...item, status: 'pending' } : item;
+  private async hydrateOutboxFromIdb(): Promise<void> {
+    const cachedOutbox = await this.idb.getAllOutbox();
+    for (const item of cachedOutbox) {
+      if (item.status === 'sending') {
+        const normalized: OutboxCommit = { ...item, status: 'pending' };
         this.allOutbox.set(normalized.id, normalized);
-        this.persistedOutboxIds.add(normalized.id);
+        void this.idb.putOutboxItem(normalized);
+      } else {
+        this.allOutbox.set(item.id, item);
       }
-      this.realtime.start();
-      await this.refreshSessionAndThreads();
-    } catch {
-      // Auth interceptor handles 401 redirect cleanly.
+      this.persistedOutboxIds.add(item.id);
     }
   }
 
-  async refreshSessionAndThreads(): Promise<void> {
-    const previousId = this.session()?.id ?? this.readBootUserId();
-    const [meResult] = await Promise.allSettled([
-      this.api.getMe(),
+  private async loadPostLegalSessionData(): Promise<void> {
+    await Promise.allSettled([
       (async () => {
         try {
           const prefs = await this.api.getPreferences();
@@ -234,35 +189,88 @@ export class KahlaStoreService {
       this.refreshThreads(true),
       this.refreshContactsAndBlocks()
     ]);
+  }
 
-    if (meResult.status === 'fulfilled') {
-      const me = meResult.value;
-      this.syncCsrfToken(me.csrfToken);
-      if (previousId && previousId !== me.id) {
-        this.sessionVerified = false;
-        this.realtime.stop();
-        await this.resetLocalUserData();
-        await this.idb.configureUserScope(me.id);
-        this.session.set(me);
-        await this.idb.setMeta('session_me', me);
-        const userOutbox = await this.idb.getAllOutbox();
-        for (const item of userOutbox) {
-          const normalized: OutboxCommit = item.status === 'sending' ? { ...item, status: 'pending' } : item;
-          this.allOutbox.set(normalized.id, normalized);
-          this.persistedOutboxIds.add(normalized.id);
+  async initialize(): Promise<void> {
+    if (this.initialized) return;
+    this.initialized = true;
+
+    const bootUserId = this.readBootUserId();
+    if (bootUserId) {
+      // 1. Scope IndexedDB strictly to the server-authenticated user ID before reading any offline cache/outbox.
+      await this.idb.configureUserScope(bootUserId);
+
+      const [cachedMe, cachedThreads, cachedThemeId] = await Promise.all([
+        this.idb.getMeta<SessionMe>('session_me'),
+        this.idb.getThreads(),
+        this.idb.getMeta<number>('theme_id')
+      ]);
+
+      if (cachedMe && cachedMe.id === bootUserId) {
+        this.session.set(cachedMe);
+        if (this.isLegalTermsAccepted(cachedMe)) {
+          if (cachedThreads.length > 0) {
+            this.threads.set(this.sortThreads(cachedThreads));
+          }
+          await this.hydrateOutboxFromIdb();
         }
-        this.sessionVerified = true;
-        this.realtime.start();
-        await Promise.all([this.refreshThreads(true), this.refreshContactsAndBlocks()]);
-        this.flushAllVerifiedOutbox();
-        return;
+      } else if (cachedMe && cachedMe.id !== bootUserId) {
+        await this.idb.clearAll();
       }
-      await this.idb.configureUserScope(me.id);
-      this.session.set(me);
-      this.sessionVerified = true;
-      await this.idb.setMeta('session_me', me);
-      this.flushAllVerifiedOutbox();
+
+      this.applyThemeId(this.themeService.resolveInitialThemeId(cachedThemeId), false);
+      this.syncDocumentBadge();
+
+      // 2. Register /app/-scoped Service Worker quietly
+      this.pushService.registerServiceWorker();
+
+      // 3. Verify session and 18+ legal terms acceptance BEFORE opening WebSocket or calling business APIs.
+      await this.refreshSessionAndThreads();
+      return;
     }
+
+    // Fallback when shell HTML did not supply data-user-id (e.g., standalone dev harness):
+    // confirm identity and 18+ legal acceptance via getMe() BEFORE reading outbox or connecting WebSocket.
+    this.applyThemeId(this.themeService.resolveInitialThemeId(null), false);
+    this.pushService.registerServiceWorker();
+    await this.refreshSessionAndThreads();
+  }
+
+  async refreshSessionAndThreads(): Promise<void> {
+    const previousId = this.session()?.id ?? this.readBootUserId();
+    let me: SessionMe;
+    try {
+      me = await this.api.getMe();
+    } catch {
+      // Offline or 401 (handled by auth interceptor).
+      return;
+    }
+
+    this.syncCsrfToken(me.csrfToken);
+    const switchedUser = Boolean(previousId && previousId !== me.id);
+    if (switchedUser) {
+      this.sessionVerified = false;
+      this.realtime.stop();
+      await this.resetLocalUserData();
+    }
+
+    await this.idb.configureUserScope(me.id);
+    this.session.set(me);
+    this.sessionVerified = true;
+    await this.idb.setMeta('session_me', me);
+
+    if (!this.isLegalTermsAccepted(me)) {
+      this.realtime.stop();
+      return;
+    }
+
+    if (switchedUser || this.allOutbox.size === 0) {
+      await this.hydrateOutboxFromIdb();
+    }
+
+    this.realtime.start();
+    await this.loadPostLegalSessionData();
+    this.flushAllVerifiedOutbox();
   }
 
   private syncCsrfToken(token?: string): void {
@@ -277,7 +285,7 @@ export class KahlaStoreService {
   }
 
   private flushAllVerifiedOutbox(): void {
-    if (!this.sessionVerified || this.connectionState() !== 'connected') {
+    if (!this.sessionVerified || this.needsLegalAcceptance() || this.connectionState() !== 'connected') {
       return;
     }
     const threadIds = new Set<number>();
@@ -1183,6 +1191,29 @@ export class KahlaStoreService {
       this.threadWriteTimer = null;
     }
     this.pendingThreadWrites.clear();
+  }
+
+  async acceptLegalTerms(): Promise<boolean> {
+    const me = this.session();
+    const version = me?.requiredLegalTermsVersion;
+    if (!me || !version) {
+      return true;
+    }
+    try {
+      const res = await this.api.acceptLegalTerms(version);
+      if (res.code !== 0 && res.code !== 2) {
+        return false;
+      }
+      const updated: SessionMe = { ...me, acceptedLegalTermsVersion: version };
+      this.session.set(updated);
+      await this.idb.setMeta('session_me', updated);
+      await this.hydrateOutboxFromIdb();
+      this.realtime.start();
+      void this.loadPostLegalSessionData().then(() => this.flushAllVerifiedOutbox());
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   private compareThreads(a: ThreadSummary, b: ThreadSummary): number {

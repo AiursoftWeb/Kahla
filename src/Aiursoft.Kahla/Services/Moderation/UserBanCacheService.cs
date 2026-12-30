@@ -7,7 +7,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.Kahla.Services.Moderation;
 
-public sealed record UserBanCacheEntry(bool Exists, bool IsBanned, DateTime? BannedUntilUtc, long ExpiresAtMs);
+public sealed record UserBanCacheEntry(
+    bool Exists,
+    bool IsBanned,
+    DateTime? BannedUntilUtc,
+    string? AcceptedLegalTermsVersion,
+    long ExpiresAtMs);
 
 /// <summary>
 /// Bounded short-TTL cache for user global ban status and OIDC subject hashing pepper.
@@ -45,6 +50,21 @@ public class UserBanCacheService : ISingletonDependency
         return entry == null || !entry.Exists || IsEntryCurrentlyBanned(entry, DateTime.UtcNow);
     }
 
+    public async Task<bool> HasAcceptedCurrentLegalTermsAsync(
+        string userId,
+        TemplateDbContext dbContext,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrEmpty(userId))
+        {
+            return false;
+        }
+
+        var entry = await GetOrLoadEntryAsync(userId, dbContext, cancellationToken);
+        return entry is { Exists: true } &&
+               string.Equals(entry.AcceptedLegalTermsVersion, User.CurrentLegalTermsVersion, StringComparison.Ordinal);
+    }
+
     private async Task<UserBanCacheEntry?> GetOrLoadEntryAsync(
         string userId,
         TemplateDbContext dbContext,
@@ -64,12 +84,17 @@ public class UserBanCacheService : ISingletonDependency
         var state = await dbContext.Users
             .AsNoTracking()
             .Where(u => u.Id == userId)
-            .Select(u => new { u.IsBanned, u.BannedUntilUtc })
+            .Select(u => new { u.IsBanned, u.BannedUntilUtc, u.AcceptedLegalTermsVersion })
             .FirstOrDefaultAsync(cancellationToken);
 
         return state == null
-            ? SetCache(userId, exists: false, isBanned: false, bannedUntilUtc: null)
-            : SetCache(userId, exists: true, isBanned: state.IsBanned, bannedUntilUtc: state.BannedUntilUtc);
+            ? SetCache(userId, exists: false, isBanned: false, bannedUntilUtc: null, acceptedLegalTermsVersion: null)
+            : SetCache(
+                userId,
+                exists: true,
+                isBanned: state.IsBanned,
+                bannedUntilUtc: state.BannedUntilUtc,
+                acceptedLegalTermsVersion: state.AcceptedLegalTermsVersion);
     }
 
     private static bool IsEntryCurrentlyBanned(UserBanCacheEntry entry, DateTime utcNow) =>
@@ -82,7 +107,8 @@ public class UserBanCacheService : ISingletonDependency
             return;
         }
 
-        SetCache(userId, exists: true, isBanned: isBanned, bannedUntilUtc: bannedUntilUtc);
+        var existingVersion = _cache.TryGetValue(userId, out var existing) ? existing.AcceptedLegalTermsVersion : null;
+        SetCache(userId, exists: true, isBanned: isBanned, bannedUntilUtc: bannedUntilUtc, acceptedLegalTermsVersion: existingVersion);
     }
 
     public void SetDeletedState(string userId)
@@ -92,7 +118,7 @@ public class UserBanCacheService : ISingletonDependency
             return;
         }
 
-        SetCache(userId, exists: false, isBanned: false, bannedUntilUtc: null);
+        SetCache(userId, exists: false, isBanned: false, bannedUntilUtc: null, acceptedLegalTermsVersion: null);
     }
 
     public void Invalidate(string userId)
@@ -144,7 +170,12 @@ public class UserBanCacheService : ISingletonDependency
         return Convert.ToHexString(digest).ToLowerInvariant();
     }
 
-    private UserBanCacheEntry SetCache(string userId, bool exists, bool isBanned, DateTime? bannedUntilUtc)
+    private UserBanCacheEntry SetCache(
+        string userId,
+        bool exists,
+        bool isBanned,
+        DateTime? bannedUntilUtc,
+        string? acceptedLegalTermsVersion)
     {
         if (_cache.Count >= MaxEntries && !_cache.ContainsKey(userId))
         {
@@ -158,7 +189,12 @@ public class UserBanCacheService : ISingletonDependency
             }
         }
 
-        var entry = new UserBanCacheEntry(exists, isBanned, bannedUntilUtc, Environment.TickCount64 + TtlMs);
+        var entry = new UserBanCacheEntry(
+            exists,
+            isBanned,
+            bannedUntilUtc,
+            acceptedLegalTermsVersion,
+            Environment.TickCount64 + TtlMs);
         _cache[userId] = entry;
         return entry;
     }

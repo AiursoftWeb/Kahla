@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Over Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Aanvaardbaar gebruik en veiligheid</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Account en profiel</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>Terug naar gesprekken</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>Bevestig voordat u kahla.aiursoft.com gebruikt dat u aan de leeftijdsvereiste voldoet en akkoord gaat met onze regels. Berichten en bestanden worden tijdens verzending versleuteld maar zijn niet end-to-end versleuteld, en chatbijlagen vervallen automatisch na 120 dagen.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>Bio — vertel anderen een beetje over jezelf...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>Contactsecties</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Doorgaan naar Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>Gespreksinfo</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>Groepen</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>Ik bevestig dat ik ten minste 18 jaar oud ben en dat ik de Servicevoorwaarden, het Beleid voor aanvaardbaar gebruik en de Privacyverklaring van Kahla heb gelezen en accepteer.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Afbeelding</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Groep verlaten</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>Juridisch en beleid</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Licht</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Privacy</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Privacyverklaring</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>Privé groepen vereisen een uitnodigingscode van een lid.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>Tik hieronder om deze groep te joinen</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Servicevoorwaarden</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Testmelding verzonden.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Eerdere berichten konden niet worden geladen tijdens het offline zijn.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>Kan uw bevestiging nu niet opslaan. Probeer het opnieuw.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Contact kan niet worden verwijderd.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>Welkom terug.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Welkom bij Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Schrijf een bericht...</value>

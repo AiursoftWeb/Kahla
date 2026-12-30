@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Σχετικά με το Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Αποδεκτή χρήση και ασφάλεια</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Λογαριασμός &amp; Προφίλ</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>Επιστροφή στις συνομιλίες</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>Πριν χρησιμοποιήσετε το kahla.aiursoft.com επιβεβαιώστε ότι πληροίτε την προϋπόθεση ηλικίας και συμφωνείτε με τους κανόνες της υπηρεσίας. Τα μηνύματα και τα αρχεία κρυπτογραφούνται κατά τη μεταφορά αλλά δεν διαθέτουν κρυπτογράφηση από άκρο σε άκρο, ενώ τα συνημμένα λήγουν αυτόματα μετά από 120 ημέρες.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>Βιογραφικό — πείτε στους άλλους λίγα λόγια για τον εαυτό σας...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>Τμήματα επαφών</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Συνέχεια στο Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>Πληροφορίες συνομιλίας</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>Ομάδες</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>Επιβεβαιώνω ότι είμαι τουλάχιστον 18 ετών και ότι έχω διαβάσει και αποδέχομαι τους Όρους Χρήσης, την Πολιτική Αποδεκτής Χρήσης και τη Δήλωση Απορρήτου του Kahla.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Εικόνα</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Έξοδος από Ομάδα</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>Νομικά και πολιτικές</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Φωτεινό</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Ιδιωτικότητα</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Δήλωση απορρήτου</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>Τα ιδιωτικά ομάδες απαιτούν κωδικό πρόσκλησης από μέλος.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>Αγγίξτε παρακάτω για να συμμετάσχετε σε αυτή την ομάδα</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Όροι χρήσης</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Η ειδοποίηση δοκιμής εστάλη.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Δεν είναι δυνατή η φόρτωση παλαιότερων μηνυμάτων ενώ είστε εκτός σύνδεσης.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>Δεν ήταν δυνατή η καταχώριση της επιβεβαίωσής σας αυτή τη στιγμή. Προσπαθήστε ξανά.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Δεν ήταν δυνατή η αφαίρεση επαφής.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>Καλώς ήρθατε ξανά.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Καλώς ήρθατε στο Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Γράψτε ένα μήνυμα...</value>

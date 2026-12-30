@@ -1,0 +1,133 @@
+@using System.Globalization
+@using Microsoft.AspNetCore.Localization
+@model Aiursoft.UiStack.Layout.UiStackLayoutViewModel
+@{
+    Layout = null;
+    var currentCulture = ViewContext.HttpContext.Features
+        .Get<IRequestCultureFeature>()?
+        .RequestCulture.Culture.Name ?? CultureInfo.CurrentUICulture.Name;
+    var isRtl = currentCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="@currentCulture" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>@Localizer["Kahla Terms of Service"] - Aiursoft Kahla</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/styles/landing.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="kahla-legal-page">
+        <header class="kahla-legal-header">
+            <div class="kahla-legal-header-inner">
+                <a href="/" class="kahla-legal-brand">
+                    <img src="~/logo.svg" alt="Aiursoft Kahla" width="28" height="28" />
+                    <span>Aiursoft Kahla</span>
+                </a>
+                <nav class="kahla-legal-nav" aria-label="@Localizer["Legal documents"]">
+                    <a href="/terms" aria-current="page">@Localizer["Terms of Service"]</a>
+                    <a href="/aup">@Localizer["Acceptable Use & Safety"]</a>
+                    <a href="/privacy">@Localizer["Privacy Notice"]</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="kahla-legal-main">
+            <article class="kahla-legal-article">
+                <h1>Kahla Terms of Service</h1>
+                <div class="kahla-legal-meta">
+                    <p><strong>Last Updated:</strong> December 2026</p>
+                    <p><strong>Operator:</strong> AIURSOFT LIMITED (Hong Kong Special Administrative Region)</p>
+                    <p><strong>Applies To:</strong> The sole official hosted Kahla messaging service operated by AIURSOFT LIMITED at <code>https://kahla.aiursoft.com</code> ("Kahla" or the "Service").</p>
+                </div>
+
+                <h2>1. Scope &amp; Open-Source Software Distinction</h2>
+                <ol>
+                    <li><strong>Official Hosted Service:</strong> These Terms of Service ("Terms") form a legally binding agreement between you and <strong>AIURSOFT LIMITED</strong> governing your access to and use of the official hosted Kahla service at <code>https://kahla.aiursoft.com</code> (including its web application, PWA, WebSocket real-time transport, private file Vault, and Web Push notification features).</li>
+                    <li><strong>Self-Hosted Open-Source Software:</strong> Kahla's source code is separately published under the MIT License (<a href="https://github.com/aiursoftweb/kahla" target="_blank" rel="noopener noreferrer">github.com/aiursoftweb/kahla</a>). These Terms do not restrict the rights granted by that open-source license. If you deploy or use a self-hosted Kahla server operated by yourself or a third party, AIURSOFT LIMITED is not the operator or data controller of that instance, and these Terms do not apply to it.</li>
+                    <li><strong>Companion Policies:</strong> By signing in to or using Kahla, you also agree to our <a href="/aup"><strong>Kahla Acceptable Use Policy &amp; Safety Notice</strong></a> (<code>/aup</code>) and acknowledge our <a href="/privacy"><strong>Kahla Privacy Notice</strong></a> (<code>/privacy</code>), both of which are incorporated into these Terms by reference.</li>
+                </ol>
+
+                <h2>2. Eligibility &amp; Minimum Age (18+)</h2>
+                <ol>
+                    <li><strong>Adults Only (18+):</strong> You must be at least <strong>18 years old</strong> (and of legal age of majority in your jurisdiction) to create an account or use <code>https://kahla.aiursoft.com</code>.</li>
+                    <li><strong>No Minors Permitted:</strong> Kahla is strictly intended for adult users and is not directed to, designed for, or available to anyone under 18. By using Kahla, you represent and warrant that you are at least 18 years old. If we learn that an account belongs to someone under 18, we will promptly suspend and remove the account in accordance with applicable law.</li>
+                    <li><strong>Account Security:</strong> Access to <code>kahla.aiursoft.com</code> is authenticated through your central Aiursoft ID (<code>auth.aiursoft.com</code>). You are responsible for safeguarding your credentials, hardware keys, and registered devices, and for all activity conducted under your account. You may not create new accounts or use alternate credentials to circumvent a suspension or ban.</li>
+                </ol>
+
+                <h2>3. Your Content &amp; Operational License</h2>
+                <ol>
+                    <li><strong>Ownership:</strong> You retain all ownership rights in the messages, images, voice recordings, files, avatars, and other content ("User Content") you transmit or upload through Kahla.</li>
+                    <li><strong>License to Operate:</strong> To deliver, display, synchronize across your devices, compress and strip EXIF metadata from images where applicable, generate previews, secure the platform, and comply with law, you grant AIURSOFT LIMITED a worldwide, non-exclusive, royalty-free license to host, store, transmit, copy, display, and technically process your User Content strictly as necessary to operate, protect, and enforce the Service.</li>
+                    <li><strong>Not End-to-End Encrypted:</strong> Kahla encrypts network connections in transit (HTTPS/WSS) and encrypts offline Web Push notification payloads (RFC 8291), <strong>but messages and files stored on Kahla servers are not end-to-end encrypted</strong>. Do not transmit content through Kahla that you require to be cryptographically unreadable by the service operator.</li>
+                    <li><strong>Your Responsibility:</strong> You represent that you hold all necessary rights to share your User Content and that your User Content complies with our Acceptable Use Policy and all applicable laws.</li>
+                </ol>
+
+                <h2>4. Storage Limits, 120-Day Attachment Expiry &amp; Availability</h2>
+                <ol>
+                    <li><strong>120-Day Attachment Expiry:</strong> Files, images, audio, and other attachments uploaded to chat conversations (the private Vault) are automatically and permanently purged <strong>120 days</strong> after upload (along with derived preview and compressed caches), unless placed under an active Legal Hold. Text messages, avatars, and group icons do not expire on a 120-day schedule. <strong>Kahla is a messaging service, not a permanent file storage or backup service</strong>—you are responsible for saving local copies of important files.</li>
+                    <li><strong>Upload Quotas &amp; Rate Limits:</strong> To maintain service reliability and prevent abuse, AIURSOFT LIMITED enforces reasonable technical limits on the free hosted Service, including a maximum attachment upload size of <strong>20 MB per file</strong>, upload/message rate limits, and group creation limits.</li>
+                    <li><strong>Modifications &amp; Discontinuation:</strong> We may update, limit, or discontinue features of the free hosted Service at any time. Where reasonably practicable, we will give advance notice before permanently discontinuing the hosted Service.</li>
+                </ol>
+
+                <h2>5. Acceptable Use, Moderation, Suspension &amp; Appeals</h2>
+                <ol>
+                    <li><strong>Compliance with AUP:</strong> You must strictly comply with the <a href="/aup"><strong>Kahla Acceptable Use Policy &amp; Safety Notice</strong></a>. Zero-tolerance violations—including Child Sexual Abuse Material (CSAM) or exploitation (CSEA), terrorism, credible threats of violence, fraud, malware distribution, or ban evasion—will result in immediate account termination and, where required or appropriate, reporting to law enforcement authorities.</li>
+                    <li><strong>Enforcement Actions:</strong> Upon receiving an abuse report, external legal notice, or detecting a violation, we may take proportionate enforcement actions, including:
+                        <ul>
+                            <li>Quarantining or removing reported content or attachments;</li>
+                            <li>Restricting group discovery/join settings, muting members, or dissolving violating threads;</li>
+                            <li>Temporarily suspending or permanently banning your Kahla account and recording a salted one-way cryptographic hash of your authentication subject (<code>sub</code>) to block re-registration;</li>
+                            <li>Preserving relevant report records and quarantined evidence snapshots under a Legal Hold as described in our Privacy Notice and AUP.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Statement of Reasons &amp; Appeals:</strong> Except where prohibited by law or where notice would impede a criminal investigation or child safety response, we will inform affected users of account termination or content removal decisions with a brief statement of reasons and instructions to appeal via <a href="mailto:leadership@aiursoft.com"><code>leadership@aiursoft.com</code></a>.</li>
+                </ol>
+
+                <h2>6. Account Deletion &amp; Survival</h2>
+                <ol>
+                    <li><strong>Deleting Your Kahla Data:</strong> You may delete your Kahla profile data at any time through Account Management (<code>/Manage/DeleteAccount</code>). Deleting your Kahla data immediately removes your Kahla profile, avatar, bio, contacts, block list, registered push devices, group memberships, and local browser cache, while preserving conversation continuity for other participants by attributing previously sent messages to <strong>"Deleted User"</strong>. Deleting Kahla data does not automatically delete your central Aiursoft ID (<code>auth.aiursoft.com</code>); instructions for full Aiursoft ID deletion are set out in our <a href="/privacy">Kahla Privacy Notice</a>.</li>
+                    <li><strong>Survival:</strong> Provisions concerning intellectual property, Legal Holds and safety record retention, disclaimers, limitation of liability, and governing law survive termination or account deletion.</li>
+                </ol>
+
+                <h2>7. Disclaimers &amp; Limitation of Liability</h2>
+                <ol>
+                    <li><strong>"AS IS" Service:</strong> The free hosted Kahla Service is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, non-infringement, or uninterrupted availability.</li>
+                    <li><strong>Third-Party User Conduct:</strong> AIURSOFT LIMITED does not routinely monitor private messages and is not responsible for the conduct or content of other users. Please use built-in privacy, blocking, and reporting tools whenever needed.</li>
+                    <li><strong>Limitation of Liability:</strong> To the maximum extent permitted by applicable law, AIURSOFT LIMITED and its directors, officers, and employees shall not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or any loss of data, messages, attachments, profits, or goodwill arising out of or related to your use of or inability to use Kahla. To the extent liability cannot be excluded under applicable law, our aggregate liability for all claims relating to the free hosted Service shall not exceed <strong>USD 50</strong> (or the amount you paid us specifically for Kahla in the preceding 12 months, if greater).</li>
+                    <li><strong>Mandatory Consumer Rights Preserved:</strong> Nothing in these Terms excludes or limits any statutory right or liability (including liability for fraud, or for death or personal injury caused by negligence) that cannot lawfully be excluded under the mandatory laws of your jurisdiction (including mandatory Hong Kong, EU, or UK consumer protection laws).</li>
+                </ol>
+
+                <h2>8. Changes to These Terms</h2>
+                <p>We may revise these Terms from time to time to reflect legal, safety, or product changes. For material updates affecting your rights or obligations, we will update the "Last Updated" date and provide reasonable advance notice (via an in-app notice or email to your registered address). Continued use of Kahla after the effective date constitutes acceptance of the updated Terms.</p>
+
+                <h2>9. Governing Law &amp; Jurisdiction</h2>
+                <p>These Terms are governed by and construed in accordance with the laws of the <strong>Hong Kong Special Administrative Region</strong>, without regard to conflict-of-law principles, and subject to mandatory consumer protection rules in your country of residence. Disputes shall be subject to the non-exclusive jurisdiction of the courts of Hong Kong S.A.R., without prejudice to any mandatory right of consumers in the EU, UK, or other jurisdictions to bring claims in their local courts.</p>
+
+                <h2>10. Contact Us</h2>
+                <ul>
+                    <li><strong>Operator:</strong> AIURSOFT LIMITED (Hong Kong)</li>
+                    <li><strong>Legal, Abuse, Safety &amp; Privacy Contact:</strong> <a href="mailto:leadership@aiursoft.com"><code>leadership@aiursoft.com</code></a></li>
+                </ul>
+            </article>
+        </main>
+
+        <footer class="kahla-landing-footer">
+            <div class="kahla-landing-footer-inner">
+                <nav class="kahla-footer-links">
+                    <a href="/">@Localizer["Home"]</a>
+                    <a href="/terms">@Localizer["Terms of Service"]</a>
+                    <a href="/aup">@Localizer["Acceptable Use & Safety"]</a>
+                    <a href="/privacy">@Localizer["Privacy Notice"]</a>
+                    <a href="mailto:leadership@aiursoft.com">@Localizer["Report Abuse"]</a>
+                </nav>
+                <div class="kahla-footer-meta">
+                    <span>© @DateTime.UtcNow.Year AIURSOFT LIMITED</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

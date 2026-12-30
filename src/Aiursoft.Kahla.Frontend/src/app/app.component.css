@@ -716,3 +716,179 @@
   }
 }
 
+.legal-gate-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px max(24px, env(safe-area-inset-bottom, 0px));
+  background: rgba(8, 15, 24, 0.76);
+  backdrop-filter: blur(4px);
+}
+
+.legal-gate-card {
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.legal-gate-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.legal-gate-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: transparent;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.legal-gate-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.legal-gate-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary, var(--text-muted));
+}
+
+.legal-gate-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.legal-gate-links a {
+  color: var(--accent, #0284c7);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-gate-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.legal-gate-check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--input-bg);
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.legal-gate-check input[type="checkbox"]:checked {
+  background: var(--accent, #0284c7);
+  border-color: var(--accent, #0284c7);
+}
+
+.legal-gate-check input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border-right: 2px solid var(--text-bubble-out, #ffffff);
+  border-bottom: 2px solid var(--text-bubble-out, #ffffff);
+  transform: rotate(45deg);
+}
+
+.legal-gate-check input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent, #0284c7);
+  outline-offset: 2px;
+}
+
+.legal-gate-error {
+  font-size: 13px;
+  color: var(--danger, #e53935);
+  font-weight: 500;
+}
+
+.legal-gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.legal-gate-primary-btn {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent, #0284c7);
+  color: var(--text-bubble-out, #ffffff);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.legal-gate-primary-btn:hover:not(:disabled) {
+  background: var(--accent-hover, #0369a1);
+}
+
+.legal-gate-primary-btn:disabled {
+  opacity: 0.78;
+  background: var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.legal-gate-signout-btn {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid var(--border-strong, var(--border-subtle));
+  border-radius: 10px;
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.legal-gate-signout-btn:hover {
+  background: var(--bg-surface-hover);
+}
+

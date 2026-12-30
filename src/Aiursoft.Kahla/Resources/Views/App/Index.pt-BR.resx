@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Sobre o Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Uso aceitável e segurança</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Conta e Perfil</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>Voltar às conversas</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>Antes de usar kahla.aiursoft.com, confirme que você atende ao requisito de idade e concorda com as regras do serviço hospedado. Mensagens e arquivos são criptografados em trânsito, mas não de ponta a ponta, e os anexos expiram automaticamente após 120 dias.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>Bio — conte um pouco sobre você...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>Seções de contatos</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Continuar para o Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>Informações da conversa</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>Grupos</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>Confirmo que tenho pelo menos 18 anos e que li e concordo com os Termos de Serviço, a Política de Uso Aceitável e o Aviso de Privacidade do Kahla.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Imagem</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Sair do Grupo</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>Jurídico e políticas</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Claro</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Privacidade</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Aviso de privacidade</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>Grupos privados exigem um código de convite de um membro.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>Toque abaixo para entrar neste grupo</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Termos de serviço</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Notificação de teste enviada.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Não foi possível carregar mensagens anteriores enquanto offline.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>Não foi possível registrar sua confirmação agora. Tente novamente.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Não foi possível remover o contato.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>Bem-vindo de volta.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Bem-vindo ao Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Escreva uma mensagem...</value>

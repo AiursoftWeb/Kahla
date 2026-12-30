@@ -1,0 +1,136 @@
+@using System.Globalization
+@using Microsoft.AspNetCore.Localization
+@model Aiursoft.UiStack.Layout.UiStackLayoutViewModel
+@{
+    Layout = null;
+    var currentCulture = ViewContext.HttpContext.Features
+        .Get<IRequestCultureFeature>()?
+        .RequestCulture.Culture.Name ?? CultureInfo.CurrentUICulture.Name;
+    var isRtl = currentCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="@currentCulture" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>@Localizer["Kahla Acceptable Use Policy & Safety Notice"] - Aiursoft Kahla</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/styles/landing.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="kahla-legal-page">
+        <header class="kahla-legal-header">
+            <div class="kahla-legal-header-inner">
+                <a href="/" class="kahla-legal-brand">
+                    <img src="~/logo.svg" alt="Aiursoft Kahla" width="28" height="28" />
+                    <span>Aiursoft Kahla</span>
+                </a>
+                <nav class="kahla-legal-nav" aria-label="@Localizer["Legal documents"]">
+                    <a href="/terms">@Localizer["Terms of Service"]</a>
+                    <a href="/aup" aria-current="page">@Localizer["Acceptable Use & Safety"]</a>
+                    <a href="/privacy">@Localizer["Privacy Notice"]</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="kahla-legal-main">
+            <article class="kahla-legal-article">
+                <h1>Kahla Acceptable Use Policy &amp; Safety Notice</h1>
+                <div class="kahla-legal-meta">
+                    <p><strong>Last Updated:</strong> December 2026</p>
+                    <p><strong>Operator:</strong> AIURSOFT LIMITED (Hong Kong Special Administrative Region)</p>
+                    <p><strong>Applies To:</strong> <code>https://kahla.aiursoft.com</code></p>
+                </div>
+
+                <h2>1. Purpose</h2>
+                <p>Kahla is built for respectful, reliable communication among adult users (18+). This Acceptable Use Policy &amp; Safety Notice ("AUP") defines prohibited content and conduct on <code>https://kahla.aiursoft.com</code>, sets out how anyone can report illegal or harmful content, and explains how AIURSOFT LIMITED enforces safety rules.</p>
+
+                <h2>2. Strictly Prohibited Content &amp; Conduct</h2>
+                <p>You may <strong>not</strong> use Kahla to create, upload, store, send, share, solicit, or facilitate any of the following:</p>
+
+                <h3>A. Zero-Tolerance Illegal Content (Immediate Ban &amp; Law Enforcement Escalation)</h3>
+                <ol>
+                    <li><strong>Child Sexual Abuse Material (CSAM) &amp; Exploitation (CSEA):</strong> Any imagery, video, audio, text, link, grooming behavior, or solicitation involving the sexual exploitation or abuse of anyone under 18. We maintain <strong>absolute zero tolerance</strong>. We will immediately suspend accounts, quarantine reported material under a Legal Hold, and report suspected CSAM/CSEA to competent law enforcement authorities (including the Hong Kong Police Force and, where applicable, NCMEC / IWF or competent EU/UK authorities).</li>
+                    <li><strong>Terrorism &amp; Violent Extremism:</strong> Content promoting, recruiting for, instructing, or inciting terrorist acts or violent extremism.</li>
+                    <li><strong>Credible Threats, Human Trafficking &amp; Self-Harm:</strong> Credible threats of physical violence, doxxing intended to cause physical harm, human trafficking, or encouraging or instructing suicide or self-harm.</li>
+                </ol>
+
+                <h3>B. Fraud, Malware &amp; Security Abuse</h3>
+                <ol start="4">
+                    <li><strong>Malware &amp; Cyberattacks:</strong> Uploading or distributing viruses, ransomware, spyware, phishing pages, credential-harvesting links, or probing/exploiting Kahla or third-party infrastructure.</li>
+                    <li><strong>Financial Fraud &amp; Scams:</strong> Impersonation for financial gain, investment or crypto scams, romance scams, phishing, or trafficking in stolen credentials or payment instruments.</li>
+                    <li><strong>Platform &amp; Quota Abuse:</strong> Using Kahla's private Vault as a public file-sharing host, automated scraping, spam flooding, botnets, or attempting to bypass rate limits, the <strong>20 MB per-file</strong> upload limit, or an active account suspension/ban.</li>
+                </ol>
+
+                <h3>C. Harassment, Non-Consensual Content &amp; Intellectual Property Infringement</h3>
+                <ol start="7">
+                    <li><strong>Harassment &amp; Abuse:</strong> Persistent harassment, stalking, hate speech inciting violence or hatred, or sharing non-consensual intimate imagery.</li>
+                    <li><strong>Intellectual Property &amp; Unlawful Material:</strong> Unauthorized distribution of copyrighted works (piracy), counterfeit goods, or any content unlawful under Hong Kong law or the applicable laws of jurisdictions where the Service is accessed.</li>
+                </ol>
+
+                <h2>3. Built-In User Safety Controls</h2>
+                <p>Kahla provides user-controlled safety tools directly in the app:</p>
+                <ul>
+                    <li><strong>Anti-Forced-Group &amp; Discovery Controls:</strong> Decide whether others can search for your profile or message/invite you directly in <strong>Settings &rarr; Privacy</strong>.</li>
+                    <li><strong>Instant Blocking:</strong> Block any user to prevent further direct messages or contact requests.</li>
+                    <li><strong>In-App Reporting:</strong> Report abusive users, threads, or messages directly inside Kahla.</li>
+                </ul>
+
+                <h2>4. Reporting Illegal Content or Abuse (Notice-and-Action)</h2>
+                <p>Both <strong>Kahla users</strong> and <strong>non-users, victims, rights holders, trusted flaggers, and competent authorities</strong> may report suspected illegal content or AUP violations:</p>
+                <ul>
+                    <li><strong>In-App (Logged-In Users):</strong> Use the in-app <strong>Report</strong> button on a user profile or thread.</li>
+                    <li><strong>Public Abuse, Illegal Content &amp; Copyright Email (DSA Art. 16 / UK OSA Single Point of Contact):</strong> Email <a href="mailto:leadership@aiursoft.com"><code>leadership@aiursoft.com</code></a>.</li>
+                </ul>
+
+                <h3>What to Include in an Email Notice</h3>
+                <p>Please include:</p>
+                <ol>
+                    <li>A clear explanation of why the content is illegal or violates this AUP (use <code>[URGENT SAFETY]</code> in the subject line for suspected CSAM or imminent danger to life/safety);</li>
+                    <li>Specific identifying details (such as username/handle, thread ID or invite link, approximate timestamp, and description of the offending message or file—<strong>never attach or forward CSAM imagery via email</strong>);</li>
+                    <li>For copyright notices: identification of the copyrighted work, the specific infringing material, your contact details, and a good-faith statement of ownership or authorization;</li>
+                    <li>Your contact email address (unless reporting anonymously for safety reasons) and a good-faith confirmation that the notice is accurate.</li>
+                </ol>
+
+                <h2>5. Review, Removal, Legal Hold &amp; Appeals</h2>
+                <ol>
+                    <li><strong>Metadata-First Moderation:</strong> AIURSOFT LIMITED does not routinely browse private conversations. Our governance dashboard operates on a metadata-first basis; we inspect or quarantine specific reported content only as reasonably necessary to investigate an abuse report, act on a legal notice, prevent imminent harm, or comply with law.</li>
+                    <li><strong>Response Targets:</strong>
+                        <ul>
+                            <li><strong>CSAM / CSEA / Imminent Threat to Life:</strong> Prioritized immediately upon notice, targeting initial containment and quarantine within <strong>24 hours</strong> (and as rapidly as practicable).</li>
+                            <li><strong>Other Illegal Content &amp; AUP Notices:</strong> Reviewed in good faith without undue delay (typically within <strong>1–5 business days</strong>).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Enforcement Measures:</strong> Depending on severity, we may quarantine or remove specific reported messages or attachments, restrict group discovery/join permissions, dissolve an abusive thread, temporarily suspend an account, or permanently ban the user (recording a salted one-way SHA-256 hash of their authentication subject to prevent ban evasion).</li>
+                    <li><strong>Legal Hold &amp; Law Enforcement Cooperation (DSA Art. 18):</strong> Upon receiving a credible report of CSAM, terrorism, serious threats to life or safety, or a valid legal preservation order, we immediately cut off user access to the offending material and place relevant report metadata and quarantined snapshots under a <strong>Legal Hold</strong> for up to <strong>180 days</strong> (or until the investigation or legal process concludes). Deleting an account does <strong>not</strong> erase active abuse reports, ban hashes, or material under Legal Hold.</li>
+                    <li><strong>Statement of Reasons &amp; Appeals (DSA Art. 17):</strong> When we restrict or terminate your account or remove/dissolve your thread for an AUP violation, we will provide a brief statement of reasons (unless prohibited by law). If you believe an enforcement action was taken in error, you may submit a human-reviewed appeal within <strong>30 days</strong> by emailing <a href="mailto:leadership@aiursoft.com"><code>leadership@aiursoft.com</code></a> with <code>[Appeal]</code> in the subject line and supporting context.</li>
+                    <li><strong>Abuse of Reporting:</strong> Submitting knowingly false or malicious reports to harass other users may itself result in account suspension.</li>
+                </ol>
+
+                <h2>6. Regulatory &amp; Law Enforcement Single Point of Contact</h2>
+                <p>Competent authorities (including Hong Kong authorities, EU Member State authorities under DSA Art. 11, and UK Ofcom) may contact AIURSOFT LIMITED in <strong>English or Chinese</strong> at:</p>
+                <ul>
+                    <li><strong>Email:</strong> <a href="mailto:leadership@aiursoft.com"><code>leadership@aiursoft.com</code></a></li>
+                    <li><strong>Entity:</strong> AIURSOFT LIMITED, Hong Kong S.A.R.</li>
+                </ul>
+            </article>
+        </main>
+
+        <footer class="kahla-landing-footer">
+            <div class="kahla-landing-footer-inner">
+                <nav class="kahla-footer-links">
+                    <a href="/">@Localizer["Home"]</a>
+                    <a href="/terms">@Localizer["Terms of Service"]</a>
+                    <a href="/aup">@Localizer["Acceptable Use & Safety"]</a>
+                    <a href="/privacy">@Localizer["Privacy Notice"]</a>
+                    <a href="mailto:leadership@aiursoft.com">@Localizer["Report Abuse"]</a>
+                </nav>
+                <div class="kahla-footer-meta">
+                    <span>© @DateTime.UtcNow.Year AIURSOFT LIMITED</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

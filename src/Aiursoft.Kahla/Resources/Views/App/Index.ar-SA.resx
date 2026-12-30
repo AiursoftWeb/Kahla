@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>حول Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>سياسة الاستخدام المقبول والسلامة</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>الحساب والملف الشخصي</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>العودة إلى المحادثات</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>قبل استخدام kahla.aiursoft.com يرجى تأكيد استيفاء شرط الأهلية والموافقة على قواعد الخدمة المستضافة. يتم تشفير الرسائل والملفات أثناء النقل لكنها ليست مشفرة من طرف إلى طرف، وتنتهي صلاحية مرفقات الدردشة تلقائيا بعد 120 يوما.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>نبذة — أخبر الآخرين عن نفسك قليلاً...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>أقسام جهات الاتصال</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>المتابعة إلى Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>معلومات المحادثة</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>المجموعات</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>أؤكد أن عمري 18 عاما على الأقل، وقد قرأت ووافقت على شروط خدمة Kahla وسياسة الاستخدام المقبول وإشعار خصوصية Kahla.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>صورة</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>مغادرة المجموعة</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>الشؤون القانونية والسياسات</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>فاتح</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>الخصوصية</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>إشعار الخصوصية</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>تتطلب المجموعات الخاصة رمز دعوة من أحد الأعضاء.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>انقر أدناه للانضمام إلى هذه المجموعة</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>شروط الخدمة</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>تم إرسال إشعار الاختبار.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>تعذر تحميل الرسائل السابقة أثناء عدم الاتصال.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>تعذر تسجيل تأكيدك الآن. يرجى المحاولة مرة أخرى.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>تعذّر إزالة جهة الاتصال.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>مرحبًا بعودتك.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>مرحبا بك في Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>اكتب رسالة...</value>

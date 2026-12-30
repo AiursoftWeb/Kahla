@@ -64,6 +64,7 @@ public class KahlaWave1SecurityAndLegalTests : TestBase
             ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
         }));
         Assert.AreEqual(HttpStatusCode.Found, register.StatusCode);
+        await AcceptCurrentLegalTermsAsync(client);
 
         var meResp = await client.GetAsync("/api/session/me");
         meResp.EnsureSuccessStatusCode();
@@ -294,7 +295,24 @@ public class KahlaWave1SecurityAndLegalTests : TestBase
         }));
         Assert.AreEqual(HttpStatusCode.Found, deletePost.StatusCode);
 
-        // Admin dissolves the thread AND runs OrphanChatStorageCleanupJob -> legal-hold evidence MUST survive!
+        // Admin cannot dissolve the thread while LegalHold is active -> redirected back to Details
+        var blockedDissolve = await PostForm("/Threads/Dissolve", new Dictionary<string, string>
+        {
+            ["id"] = group.Id.ToString()
+        });
+        AssertRedirect(blockedDissolve, $"/Threads/Details/{group.Id}");
+
+        // Once moderator releases LegalHold on the report, dissolving the thread succeeds AND
+        // the already-quarantined EvidenceHold file in Vault/legal-hold/ STILL survives dissolve + cleanup job!
+        var releaseHold = await PostForm("/Reports/UpdateStatus", new Dictionary<string, string>
+        {
+            ["id"] = reportId.ToString(),
+            ["status"] = "Resolved",
+            ["legalHold"] = "false",
+            ["resolutionNotes"] = "Evidence quarantined; releasing hold for thread dissolution."
+        });
+        AssertRedirect(releaseHold, "/Reports?filter=pending");
+
         var dissolveResp = await PostForm("/Threads/Dissolve", new Dictionary<string, string>
         {
             ["id"] = group.Id.ToString()
@@ -313,7 +331,7 @@ public class KahlaWave1SecurityAndLegalTests : TestBase
             Assert.IsNull(savedReport.TargetId, "TargetId should be SetNull after target account deletion.");
             Assert.AreEqual(bob.UserId, savedReport.TargetUserIdSnapshot);
             Assert.IsFalse(string.IsNullOrWhiteSpace(savedReport.TargetOidcSubHashSnapshot));
-            Assert.IsTrue(savedReport.LegalHold);
+            Assert.IsFalse(savedReport.LegalHold);
             Assert.AreEqual(1, savedReport.EvidenceHolds.Count());
 
             var hold = savedReport.EvidenceHolds.Single();

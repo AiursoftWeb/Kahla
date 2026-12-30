@@ -18,8 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>오래 실행되는 작업(예: 이메일 또는 AI)에 대한 &quot;Fire-and-forget&quot; 지원, 대기열 관리, 병렬 처리 및 취소 기능이 있는 GUI를 특징으로 합니다.</value>
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>오래 실행되는 작업(예: 이메일 또는 AI)에 대한 "Fire-and-forget" 지원, 대기열 관리, 병렬 처리 및 취소 기능이 있는 GUI를 특징으로 합니다.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>세분화된 권한 관리를 위한 내장형 역할 기반 접근 제어(RBAC) 시스템.</value>
@@ -45,6 +45,9 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>AI 기반 번역</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>허용되는 사용 정책 및 안전</value>
+  </data>
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>Aiursoft 템플릿으로 더 많은 성과를 이루세요</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>관리 사이트 포함됨</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>만 18세 이상 성인 전용. 운영: AIURSOFT LIMITED.</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -213,6 +219,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>커버리지 리포트</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>계정 만들기</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>크로스 플랫폼</value>
   </data>
@@ -329,6 +338,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>빠르고 오프라인 우선인 비즈니스 메시징.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Aiursoft의 빠르고 안정적인 크로스 플랫폼 메신저입니다.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>기능 테스트 사용 가능</value>
@@ -498,6 +510,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>K8s / Swarm 준비 완료</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>법적 고지 및 지원 링크</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>린트 체크</value>
   </data>
@@ -630,6 +648,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>개발/운영을 위한 사전 설정된 파이프라인</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>개인정보 처리방침</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>품질 게이트</value>
   </data>
@@ -644,6 +665,9 @@
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>문서 읽기</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>남용 신고</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>Laravel Socialite 설정 필요</value>
@@ -672,6 +696,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>자신 있게 전환하세요</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>로그인</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>계속하려면 계정에 로그인하세요</value>
   </data>
@@ -692,6 +719,9 @@
   </data>
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>사용자의 시스템 설정에 자동으로 적응하는 스마트 다크 모드.</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>소스 코드</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>표준 OpenID</value>
@@ -743,6 +773,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Terminus 통합 지원 가능</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>서비스 약관</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>MockMvc로 슬라이스 테스트</value>
@@ -855,5 +888,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>java.time API 사용 가능</value>
   </data>
-
 </root>

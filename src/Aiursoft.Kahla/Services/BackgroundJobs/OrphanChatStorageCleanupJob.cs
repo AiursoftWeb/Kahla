@@ -311,6 +311,13 @@ public class OrphanChatStorageCleanupJob(
         }
 
         var retentionCutoff = DateTime.UtcNow.AddDays(-retentionDays);
+        var legalHoldThreadIds = (await dbContext.Reports
+            .AsNoTracking()
+            .Where(r => r.LegalHold && r.TargetThreadId != null)
+            .Select(r => r.TargetThreadId!.Value)
+            .Distinct()
+            .ToListAsync(cancellationToken))
+            .ToHashSet();
         var deleted = 0;
 
         foreach (var threadDir in Directory.EnumerateDirectories(chatVaultRoot))
@@ -320,6 +327,14 @@ public class OrphanChatStorageCleanupJob(
             var threadName = Path.GetFileName(threadDir);
             if (!int.TryParse(threadName, out var threadId))
             {
+                continue;
+            }
+
+            if (legalHoldThreadIds.Contains(threadId))
+            {
+                logger.LogInformation(
+                    "OrphanChatStorageCleanupJob: skipping expired attachment cleanup for thread {ThreadId} due to active Legal Hold.",
+                    threadId);
                 continue;
             }
 

@@ -185,6 +185,7 @@ public partial class Startup : IWebStartup
         app.UseRouting();
         app.UseAuthentication();
         app.UseAuthorization();
+        app.UseMiddleware<LegalTermsEnforcementMiddleware>();
         app.UseWebSockets();
         app.MapDefaultControllerRoute();
     }

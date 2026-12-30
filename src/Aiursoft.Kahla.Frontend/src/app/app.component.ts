@@ -31,6 +31,9 @@ export class AppComponent implements OnInit, OnDestroy {
   readonly contactsSubTab = signal<ContactsSubTab>('people');
   readonly currentUrl = signal('/conversations');
   readonly leftTab = signal<LeftTab>('kahla');
+  readonly legalChecked = signal(false);
+  readonly acceptingLegal = signal(false);
+  readonly legalError = signal<string | null>(null);
 
   private navSub?: Subscription;
   private viewportRafId: number | null = null;
@@ -304,6 +307,22 @@ export class AppComponent implements OnInit, OnDestroy {
       return d.toLocaleTimeString(getCurrentLocale(), { hour: '2-digit', minute: '2-digit' });
     }
     return d.toLocaleDateString(getCurrentLocale(), { month: 'short', day: 'numeric' });
+  }
+
+  async onAcceptLegalTerms(): Promise<void> {
+    if (!this.legalChecked() || this.acceptingLegal()) {
+      return;
+    }
+    this.acceptingLegal.set(true);
+    this.legalError.set(null);
+    try {
+      const ok = await this.store.acceptLegalTerms();
+      if (!ok) {
+        this.legalError.set(t('legalGate.failed', 'Unable to record your confirmation right now. Please try again.'));
+      }
+    } finally {
+      this.acceptingLegal.set(false);
+    }
   }
 
   async onSignOut(event: Event, form: HTMLFormElement): Promise<void> {

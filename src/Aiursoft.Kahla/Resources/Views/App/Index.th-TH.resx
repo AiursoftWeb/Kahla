@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>เกี่ยวกับ Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>นโยบายการใช้งานที่ยอมรับได้และความปลอดภัย</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>บัญชีและโปรไฟล์</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>กลับไปที่บทสนทนา</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>ก่อนใช้งาน kahla.aiursoft.com โปรดยืนยันว่าคุณมีคุณสมบัติครบตามเกณฑ์อายุและยอมรับกฎของบริการ ข้อความและไฟล์มีการเข้ารหัสระหว่างการส่งแต่ไม่ได้เข้ารหัสแบบต้นทางถึงปลายทาง และไฟล์แนบจะหมดอายุโดยอัตโนมัติหลังจาก 120 วัน</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>โปรไฟล์ — บอกคนอื่นเกี่ยวกับตัวคุณเล็กน้อย...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>ส่วนติดต่อ</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>ดำเนินการต่อไปยัง Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>ข้อมูลการสนทนา</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>กลุ่ม</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>ข้าพเจ้ายืนยันว่ามีอายุอย่างน้อย 18 ปี และได้อ่านและยอมรับข้อกำหนดการให้บริการ นโยบายการใช้งานที่ยอมรับได้ และประกาศความเป็นส่วนตัวของ Kahla แล้ว</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>รูปภาพ</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>ออกจากกลุ่ม</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>กฎหมายและนโยบาย</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>สว่าง</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>ความเป็นส่วนตัว</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>ประกาศความเป็นส่วนตัว</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>กลุ่มส่วนตัวต้องใช้รหัสเชิญจากสมาชิก</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>แตะด้านล่างเพื่อเข้าร่วมกลุ่มนี้</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>ข้อกำหนดการให้บริการ</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>ส่งการแจ้งเตือนทดสอบแล้ว</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>ไม่สามารถโหลดข้อความก่อนหน้าได้ขณะออฟไลน์</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>ไม่สามารถบันทึกการยืนยันของคุณได้ในขณะนี้ โปรดลองอีกครั้ง</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>ไม่สามารถลบผู้ติดต่อได้</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>ยินดีต้อนรับกลับ</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>ยินดีต้อนรับสู่ Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>พิมพ์ข้อความ...</value>

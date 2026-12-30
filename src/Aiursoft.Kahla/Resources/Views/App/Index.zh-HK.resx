@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>關於 Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>可接受使用政策及安全</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>帳戶與個人檔案</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>返回對話列表</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>使用 kahla.aiursoft.com 前，請確認您符合使用資格並同意託管服務規則。本託管服務上的訊息與檔案在傳輸中加密，但並非端對端加密，聊天附件將於 120 天後自動過期清除。</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>個人簡介 — 向其他人介紹一下你自己...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>聯絡人分區</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>繼續進入 Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>對話資訊</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>群組</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>本人確認已年滿 18 歲，並已閱讀及同意《Kahla 服務條款》、《可接受使用政策》與《Kahla 私隱聲明》。</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>圖片</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>離開群組</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>法律條款及政策</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>淺色</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>私隱</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>私隱聲明</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>私人群組需要成員提供的邀請碼。</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>輕點下方加入此群組</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>服務條款</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>測試通知已發送。</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>離線時無法載入较早訊息。</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>暫時未能記錄您的確認，請稍後重試。</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>無法移除聯絡人。</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>歡迎回來。</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>歡迎使用 Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>寫則訊息...</value>
