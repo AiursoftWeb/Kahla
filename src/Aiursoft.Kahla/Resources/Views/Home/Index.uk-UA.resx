@@ -18,8 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Підтримка &quot;Fire-and-forget&quot; для довготривалих завдань (наприклад, електронні листи або штучний інтелект), із графічним інтерфейсом для управління чергою, паралельною обробкою та відміною.</value>
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>Підтримка "Fire-and-forget" для довготривалих завдань (наприклад, електронні листи або штучний інтелект), із графічним інтерфейсом для управління чергою, паралельною обробкою та відміною.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Вбудована система контролю доступу на основі ролей (RBAC) для деталізованого управління дозволами.</value>
@@ -45,6 +45,9 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Переклади на основі ШІ</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Правила використання та безпека</value>
+  </data>
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>Досягайте більшого з Aiursoft Template</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>Адмін-панель у складі</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>Лише для дорослих (18+). Оператор: AIURSOFT LIMITED.</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -213,6 +219,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>Звіт про покриття</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>Створити обліковий запис</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>Мультиплатформеність</value>
   </data>
@@ -329,6 +338,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>Швидкі бізнес-повідомлення з пріоритетом офлайн-режиму.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Швидкий і надійний кросплатформний обмін повідомленнями від Aiursoft.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Доступні функціональні тести</value>
@@ -498,6 +510,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>Готовність до K8s / Swarm</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>Мова</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>Юридичні посилання та підтримка</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Перевірка лінтів</value>
   </data>
@@ -630,6 +648,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>Попередньо налаштовані конвеєри для dev/prod</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Повідомлення про конфіденційність</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>Контроль якості</value>
   </data>
@@ -644,6 +665,9 @@
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Прочитати документацію</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>Повідомити про зловживання</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>Потребує налаштування Laravel Socialite</value>
@@ -672,6 +696,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>Переміщуйтесь із впевненістю</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Увійти</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>Увійдіть у свій акаунт, щоб продовжити</value>
   </data>
@@ -692,6 +719,9 @@
   </data>
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Розумний темний режим, який автоматично адаптується до системних налаштувань користувача.</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>Вихідний код</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>Стандартний OpenID</value>
@@ -743,6 +773,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Інтеграція з Terminus доступна</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Умови використання</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>Тестування фрагментів за допомогою MockMvc</value>
@@ -855,5 +888,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>Доступний API java.time</value>
   </data>
-
 </root>

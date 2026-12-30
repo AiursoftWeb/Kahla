@@ -18,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>支持“即发即弃”的长运行任务（如邮件发送或 AI 推理），内置队列管理、并行处理及任务取消的可视化面板。</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
@@ -45,6 +45,9 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>AI 驱动翻译</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>可接受使用政策与安全</value>
+  </data>
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>借助 Aiursoft Template 成就更多可能</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>包含管理站点</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>仅限成年人（18+）使用。由 AIURSOFT LIMITED 运营。</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -213,6 +219,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>覆盖率报告</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>创建账号</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>跨平台</value>
   </data>
@@ -329,6 +338,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>快速、离线优先的商业即时通讯。</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>由 Aiursoft 打造的快速、可靠跨平台即时通讯。</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>提供功能测试</value>
@@ -498,6 +510,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>K8s / Swarm 就绪</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>法务与支持链接</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Lint 检查</value>
   </data>
@@ -630,6 +648,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>预配置的 Dev/Prod 流水线</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>隐私声明</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>质量门禁</value>
   </data>
@@ -644,6 +665,9 @@
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>阅读文档</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>举报滥用</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>需要配置 Laravel Socialite</value>
@@ -672,6 +696,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>无忧迁移</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>登录</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>登录您的账户以继续</value>
   </data>
@@ -692,6 +719,9 @@
   </data>
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>智能深色模式，可自动适应用户的系统设置。</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>源代码</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>标准 OpenID</value>
@@ -743,6 +773,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Terminus 集成可用</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>服务条款</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>使用 MockMvc 测试切片</value>
@@ -855,5 +888,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>提供 java.time API</value>
   </data>
-
 </root>

@@ -10,6 +10,7 @@ using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.Kahla.Services.Messages;
+using Aiursoft.Kahla.Services.Moderation;
 using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
 using Aiursoft.WebTools.OfficialPlugins;
@@ -34,6 +35,7 @@ public class SessionApiController(
     StorageService storageService,
     GlobalSettingsService globalSettingsService,
     UserDisplayCacheService userDisplayCache,
+    UserBanCacheService userBanCache,
     KahlaRealtimeHub realtimeHub,
     IAntiforgery antiforgery,
     IOptions<AppSettings> appSettings) : ControllerBase
@@ -126,6 +128,7 @@ public class SessionApiController(
         user.AcceptedLegalTermsAtUtc = DateTime.UtcNow;
         user.AcceptedLegalTermsVersion = Entities.User.CurrentLegalTermsVersion;
         await userManager.UpdateAsync(user);
+        userBanCache.Invalidate(user.Id);
         return this.Protocol(Code.JobDone, "Legal terms accepted.");
     }
 

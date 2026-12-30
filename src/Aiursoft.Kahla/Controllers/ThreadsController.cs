@@ -8,6 +8,7 @@ using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace Aiursoft.Kahla.Controllers;
 
@@ -18,7 +19,8 @@ public class ThreadsController(
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
     ThreadHeadWriteBehindService threadHeadBuffer,
-    ThreadLifecycleService threadLifecycle) : Controller
+    ThreadLifecycleService threadLifecycle,
+    IStringLocalizer<ThreadsController> localizer) : Controller
 {
     public const int PageSize = 50;
     public const int MembersPageSize = 50;
@@ -233,7 +235,7 @@ public class ThreadsController(
             .AnyAsync(r => r.TargetThreadId == id && r.LegalHold);
         if (hasLegalHold)
         {
-            TempData["ErrorMessage"] = "Cannot dissolve this thread while an active Legal Hold is attached. Quarantine evidence and release the Legal Hold on the Reports page first.";
+            TempData["ErrorMessage"] = localizer["Cannot dissolve this thread while an active Legal Hold is attached. Quarantine evidence and release the Legal Hold on the Reports page first."].Value;
             return RedirectToAction(nameof(Details), new { id });
         }
 

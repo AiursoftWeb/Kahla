@@ -18,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>長時間実行タスク（メールやAIなど）に対する「Fire-and-forget」サポート。キュー管理、並列処理、キャンセルを備えたGUIを備えています。</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
@@ -45,6 +45,9 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>AIによる翻訳</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>利用規定と安全ガイドライン</value>
+  </data>
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Templateでさらに多くのことを実現</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>管理サイトが含まれています</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>成人向け（18歳以上）。運営：AIURSOFT LIMITED。</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -213,6 +219,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>カバレッジレポート</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>アカウントを作成</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>クロスプラットフォーム</value>
   </data>
@@ -329,6 +338,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>高速・オフラインファーストのビジネスメッセージング。</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Aiursoftによる高速で信頼性の高いクロスプラットフォームメッセージング。</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>機能テスト利用可能</value>
@@ -498,6 +510,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>K8s / Swarm 対応済み</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>法務およびサポートリンク</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Lintチェック</value>
   </data>
@@ -630,6 +648,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>開発/本番環境用の事前設定済みパイプライン</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>プライバシー通知</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>品質ゲート</value>
   </data>
@@ -644,6 +665,9 @@
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>ドキュメントを読む</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>不正行為を報告</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>Laravel Socialite の設定が必要です</value>
@@ -672,6 +696,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>自信を持って移行</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>続行するにはアカウントにサインインしてください</value>
   </data>
@@ -692,6 +719,9 @@
   </data>
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>ユーザーのシステム設定に自動的に適応するスマートダークモード。</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>ソースコード</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>標準 OpenID</value>
@@ -743,6 +773,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Terminus統合機能利用可能</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>利用規約</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>MockMvcでテストスライスを行う</value>
@@ -855,5 +888,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>java.time API 利用可能</value>
   </data>
-
 </root>

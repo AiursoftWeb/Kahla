@@ -51,6 +51,7 @@ public class KahlaPerfWave5Tests : TestBase
             ["__RequestVerificationToken"] = m.Groups[1].Value
         }));
         Assert.AreEqual(HttpStatusCode.Found, reg.StatusCode);
+        await AcceptCurrentLegalTermsAsync(client);
 
         var meJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await client.GetStringAsync("/api/session/me"))!;
         return new UserSession(client, cookies, meJson["id"]!.ToString()!);

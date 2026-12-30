@@ -18,8 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Υποστήριξη &quot;Fire-and-forget&quot; για μακροχρόνιες εργασίες (όπως email ή AI), με GUI για διαχείριση ουράς, παράλληλη επεξεργασία και ακύρωση.</value>
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>Υποστήριξη "Fire-and-forget" για μακροχρόνιες εργασίες (όπως email ή AI), με GUI για διαχείριση ουράς, παράλληλη επεξεργασία και ακύρωση.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Ένα ενσωματωμένο σύστημα Ελέγχου Πρόσβασης Βάσει Ρόλων (RBAC) για λεπτομερή διαχείριση δικαιωμάτων.</value>
@@ -45,6 +45,9 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Μεταφράσεις με Τεχνητή Νοημοσύνη</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Αποδεκτή χρήση και ασφάλεια</value>
+  </data>
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>Κερδίστε περισσότερα με το Aiursoft Template</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>Περιλαμβάνεται το διαχειριστικό site</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>Μόνο για ενήλικες (18+). Λειτουργεί από την AIURSOFT LIMITED.</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -213,6 +219,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>Αναφορά κάλυψης</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>Δημιουργία λογαριασμού</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>Διαπλατφορμικό</value>
   </data>
@@ -329,6 +338,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>Γρήγορη επιχειρηματική ανταλλαγή μηνυμάτων με προτεραιότητα στη λειτουργία εκτός σύνδεσης.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Γρήγορη και αξιόπιστη ανταλλαγή μηνυμάτων σε πολλές πλατφόρμες από την Aiursoft.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Διαθέσιμες δοκιμές λειτουργιών</value>
@@ -498,6 +510,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>Έτοιμο για K8s / Swarm</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>Γλώσσα</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>Νομικοί σύνδεσμοι και υποστήριξη</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Έλεγχος Lint</value>
   </data>
@@ -630,6 +648,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>Προκαθορισμένες αλυσίδες για dev/prod</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Δήλωση απορρήτου</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>Πύλη Ποιότητας</value>
   </data>
@@ -644,6 +665,9 @@
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Διαβάστε το έγγραφο</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>Αναφορά κατάχρησης</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>Απαιτεί ρύθμιση Laravel Socialite</value>
@@ -672,6 +696,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>Μετακινηθείτε με αυτοπεποίθηση</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>Συνδεθείτε στον λογαριασμό σας για να συνεχίσετε</value>
   </data>
@@ -692,6 +719,9 @@
   </data>
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Έξυπνη λειτουργία σκούρου θέματος που προσαρμόζεται αυτόματα στις ρυθμίσεις συστήματος του χρήστη.</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>Πηγαίος Κώδικας</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>Standard OpenID</value>
@@ -743,6 +773,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Διαθέσιμη ενσωμάτωση Terminus</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Όροι χρήσης</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>Τμηματικές δοκιμές (test slices) με το MockMvc</value>
@@ -855,5 +888,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>Διαθέσιμο API java.time</value>
   </data>
-
 </root>

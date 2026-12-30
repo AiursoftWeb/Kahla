@@ -18,8 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Dukungan &quot;Fire-and-forget&quot; untuk tugas berjalan panjang (seperti email atau AI), dilengkapi antarmuka GUI untuk manajemen antrian, pemrosesan paralel, dan pembatalan.</value>
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>Dukungan "Fire-and-forget" untuk tugas berjalan panjang (seperti email atau AI), dilengkapi antarmuka GUI untuk manajemen antrian, pemrosesan paralel, dan pembatalan.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Sistem Role-Based Access Control (RBAC) bawaan untuk manajemen izin yang terperinci.</value>
@@ -45,6 +45,9 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Terjemahan Berbasis AI</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Penggunaan yang Dapat Diterima &amp; Keamanan</value>
+  </data>
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>Raih lebih banyak dengan Aiursoft Template</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>Situs admin disertakan</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>Khusus dewasa (18+). Dioperasikan oleh AIURSOFT LIMITED.</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -213,6 +219,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>Laporan Cakupan</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>Buat akun</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>Multi-Platform</value>
   </data>
@@ -329,6 +338,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>Pesan bisnis cepat, offline-first.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Pesan lintas platform yang cepat dan andal dari Aiursoft.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Uji fitur tersedia</value>
@@ -498,6 +510,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>Siap untuk K8s / Swarm</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>Tautan hukum dan dukungan</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Cek Lint</value>
   </data>
@@ -630,6 +648,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>Pipeline yang telah dikonfigurasi sebelumnya untuk dev/prod</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Pemberitahuan Privasi</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>Gate Kualitas</value>
   </data>
@@ -644,6 +665,9 @@
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Baca dokumen</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>Laporkan Penyalahgunaan</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>Memerlukan konfigurasi Laravel Socialite</value>
@@ -672,6 +696,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>Berpindah dengan percaya diri</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Masuk</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>Masuk ke akun Anda untuk melanjutkan</value>
   </data>
@@ -692,6 +719,9 @@
   </data>
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Mode gelap cerdas yang secara otomatis menyesuaikan dengan pengaturan sistem pengguna.</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>Kode Sumber</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>OpenID Standar</value>
@@ -743,6 +773,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Integrasi Terminus tersedia</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Ketentuan Layanan</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>Pengujian parsial (test slices) dengan MockMvc</value>
@@ -855,5 +888,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>API java.time tersedia</value>
   </data>
-
 </root>

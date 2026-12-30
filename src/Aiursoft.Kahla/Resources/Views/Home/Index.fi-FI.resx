@@ -18,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>Tuki pitkäkestoisille tehtäville (esimerkiksi sähköposteille tai AI:lle), jossa on käyttöliittymä jonon hallintaan, rinnakkaisprosessointiin ja peruutukseen.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
@@ -45,6 +45,9 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Tehokäännökset tekoälyllä</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Hyväksyttävä käyttö ja turvallisuus</value>
+  </data>
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>Saavuta enemmän Aiursoft Templatella</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>Hallintaportaali sisältyy</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>Vain aikuisille (18+). Ylläpitäjä: AIURSOFT LIMITED.</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -213,6 +219,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>Kattavuusraportti</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>Luo tili</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>Useita alustoja</value>
   </data>
@@ -329,6 +338,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>Nopea, offline-painotteleva liiketoimintaviestintä.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Nopeaa ja luotettavaa monialustaista viestintää Aiursoftilta.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Ominaisuustestit saatavilla</value>
@@ -498,6 +510,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>K8s / Swarm -valmis</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>Oikeudelliset ja tukilinkit</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Lint-tarkistus</value>
   </data>
@@ -630,6 +648,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>Ennalta määritellyt putket kehitys- ja tuotantoympäristöihin</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Tietosuojaseloste</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>Laatuportti</value>
   </data>
@@ -644,6 +665,9 @@
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Lue dokumentti</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>Ilmoita väärinkäytöstä</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>Vaatii Laravel Socialite -konfiguraation</value>
@@ -672,6 +696,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>Siirry luottavasti</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Kirjaudu sisään</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>Kirjaudu tilillesi jatkaaksesi</value>
   </data>
@@ -692,6 +719,9 @@
   </data>
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Älykäs tumma tila, joka mukautuu automaattisesti käyttäjän järjestelmäasetuksiin.</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>Lähdekoodi</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>Standard OpenID</value>
@@ -743,6 +773,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Terminus-integraatio saatavilla</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Käyttöehdot</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>Testaa osia MockMvc:lla</value>
@@ -855,5 +888,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>java.time API käytettävissä</value>
   </data>
-
 </root>

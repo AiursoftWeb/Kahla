@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.RegularExpressions;
 using Aiursoft.DbTools;
 using Aiursoft.Kahla.Entities;
+using Aiursoft.Kahla.SDK.Models.AddressModels;
 using static Aiursoft.WebTools.Extends;
 
 namespace Aiursoft.Kahla.Tests.IntegrationTests;
@@ -129,7 +130,17 @@ public abstract class TestBase
         }
     }
 
-    protected async Task LoginAsAdmin()
+    protected async Task AcceptCurrentLegalTermsAsync(HttpClient client)
+    {
+        var acceptResponse = await client.PostAsJsonAsync("/api/session/accept-legal-terms", new AcceptLegalTermsRequest
+        {
+            Version = User.CurrentLegalTermsVersion,
+            ConfirmedAge18AndTerms = true
+        });
+        acceptResponse.EnsureSuccessStatusCode();
+    }
+
+    protected async Task LoginAsAdmin(bool acceptLegalTerms = true)
     {
         var loginResponse = await PostForm("/Account/Login", new Dictionary<string, string>
         {
@@ -137,9 +148,13 @@ public abstract class TestBase
             { "Password", "Admin@123456!" }
         });
         Assert.AreEqual(HttpStatusCode.Found, loginResponse.StatusCode);
+        if (acceptLegalTerms)
+        {
+            await AcceptCurrentLegalTermsAsync(Http);
+        }
     }
 
-    protected async Task<(string email, string password)> RegisterAndLoginAsync()
+    protected async Task<(string email, string password)> RegisterAndLoginAsync(bool acceptLegalTerms = true)
     {
         var email = $"test-{Guid.NewGuid()}@aiursoft.com";
         var password = "Test-Password-123";
@@ -151,6 +166,11 @@ public abstract class TestBase
             { "ConfirmPassword", password }
         });
         Assert.AreEqual(HttpStatusCode.Found, registerResponse.StatusCode);
+
+        if (acceptLegalTerms)
+        {
+            await AcceptCurrentLegalTermsAsync(Http);
+        }
 
         return (email, password);
     }

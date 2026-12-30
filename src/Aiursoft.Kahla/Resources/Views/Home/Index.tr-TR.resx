@@ -18,8 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Uzun süreli görevler (örneğin e-postalar veya AI) için &quot;Fire-and-forget&quot; desteği, kuyruk yönetimi, paralel işlem ve iptal için bir GUI ile birlikte.</value>
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>Uzun süreli görevler (örneğin e-postalar veya AI) için "Fire-and-forget" desteği, kuyruk yönetimi, paralel işlem ve iptal için bir GUI ile birlikte.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>İnce taneli izin yönetimi için yerleşik bir Rol Tabanlı Erişim Kontrolü (RBAC) sistemi.</value>
@@ -45,6 +45,9 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Yapay Zeka Destekli Çeviriler</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Kabul Edilebilir Kullanım ve Güvenlik</value>
+  </data>
   <data name="Achieve more with Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template ile daha fazlasını başarın</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>Yönetim sitesi dahil</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>Yalnızca yetişkinler içindir (18+). AIURSOFT LIMITED tarafından işletilmektedir.</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -213,6 +219,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>Kapsam Raporu</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>Hesap oluştur</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>Çapraz Platform</value>
   </data>
@@ -329,6 +338,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>Hızlı, çevrimdışı öncelikli iş mesajlaşması.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Aiursoft tarafından sunulan hızlı ve güvenilir çok platformlu mesajlaşma.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Özellik testleri mevcut</value>
@@ -498,6 +510,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>K8s / Swarm Hazır</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>Yasal bağlantılar ve destek</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Lint Kontrolü</value>
   </data>
@@ -630,6 +648,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>Geliştirme/üretim için önceden yapılandırılmış boru hatları</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Gizlilik Bildirimi</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>Kalite Kapısı</value>
   </data>
@@ -644,6 +665,9 @@
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Belgeyi okuyun</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>Kötüye Kullanımı Bildir</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>Laravel Socialite yapılandırması gerektirir</value>
@@ -672,6 +696,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>Güvenle geçiş yapın</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Giriş Yap</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>Devam etmek için hesabınıza giriş yapın</value>
   </data>
@@ -692,6 +719,9 @@
   </data>
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Kullanıcının sistem ayarlarına otomatik olarak uyum sağlayan akıllı karanlık mod.</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>Kaynak Kodu</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>Standart OpenID</value>
@@ -743,6 +773,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Terminus entegrasyonu mevcut</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Hizmet Şartları</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>MockMvc ile dilim testleri</value>
@@ -855,5 +888,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>java.time API mevcut</value>
   </data>
-
 </root>

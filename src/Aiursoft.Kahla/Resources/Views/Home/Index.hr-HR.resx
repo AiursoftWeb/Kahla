@@ -18,8 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>&quot;Fire-and-forget&quot; podrška za duge zadatke (poput e-pošte ili AI), s grafičkim sučeljem za upravljanje redom, paralelnu obradu i otkazivanje.</value>
+  <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
+    <value>"Fire-and-forget" podrška za duge zadatke (poput e-pošte ili AI), s grafičkim sučeljem za upravljanje redom, paralelnu obradu i otkazivanje.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Ugrađeni sustav za upravljanje pristupom temeljen na ulogama (RBAC) za precizno upravljanje dopuštenjima.</value>
@@ -36,11 +36,17 @@
   <data name="AI Readable" xml:space="preserve">
     <value>Čitljivo za AI</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Prihvatljiva upotreba i sigurnost</value>
+  </data>
   <data name="Actuator health endpoints built-in" xml:space="preserve">
     <value>Ugrađene točke za provjeru stanja aktuatora</value>
   </data>
   <data name="Admin site included" xml:space="preserve">
     <value>Uključeno administrativno sučelje</value>
+  </data>
+  <data name="Adults only (18+). Operated by AIURSOFT LIMITED." xml:space="preserve">
+    <value>Samo za odrasle (18+). Upravlja AIURSOFT LIMITED.</value>
   </data>
   <data name="Aiursoft Kahla" xml:space="preserve">
     <value>Aiursoft Kahla</value>
@@ -177,6 +183,9 @@
   <data name="Coverage Report" xml:space="preserve">
     <value>Izvještaj o pokrivenosti</value>
   </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>Izradi račun</value>
+  </data>
   <data name="Cross Platform" xml:space="preserve">
     <value>Višeplatformski</value>
   </data>
@@ -281,6 +290,9 @@
   </data>
   <data name="Fast, offline-first business messaging." xml:space="preserve">
     <value>Brza poslovna poruka bez potrebe za internetom.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Brza i pouzdana višeplatformska razmjena poruka tvrtke Aiursoft.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Dostupni testovi značajki</value>
@@ -432,6 +444,12 @@
   <data name="K8s / Swarm Ready" xml:space="preserve">
     <value>K8s / Swarm spremno</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="Legal and support links" xml:space="preserve">
+    <value>Pravne poveznice i podrška</value>
+  </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Provjera koda</value>
   </data>
@@ -546,6 +564,9 @@
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>Unaprijed konfigurirani pipelineovi za dev/prod</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Obavijest o privatnosti</value>
+  </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>Kontrola kvalitete</value>
   </data>
@@ -557,6 +578,9 @@
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC ovlaštenje</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>Prijavi zlouporabu</value>
   </data>
   <data name="Requires Laravel Socialite config" xml:space="preserve">
     <value>Zahtijeva Laravel Socialite konfiguraciju</value>
@@ -579,6 +603,9 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>Pomaknite se s povjerenjem</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Prijava</value>
+  </data>
   <data name="Sign in to your account to continue" xml:space="preserve">
     <value>Prijavite se na svoj račun za nastavak</value>
   </data>
@@ -596,6 +623,9 @@
   </data>
   <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Pametni tamni način rada koji se prilagođava postavkama sustava korisnika.</value>
+  </data>
+  <data name="Source Code" xml:space="preserve">
+    <value>Izvorni kod</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
     <value>Standardni OpenID</value>
@@ -644,6 +674,9 @@
   </data>
   <data name="Terminus integration available" xml:space="preserve">
     <value>Terminus integracija dostupna</value>
+  </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Uvjeti pružanja usluge</value>
   </data>
   <data name="Test slices with MockMvc" xml:space="preserve">
     <value>Test slices s MockMvc-om</value>
@@ -732,5 +765,4 @@
   <data name="java.time API available" xml:space="preserve">
     <value>java.time API dostupan</value>
   </data>
-
 </root>

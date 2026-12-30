@@ -18,8 +18,14 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Aiursoft Kahla - Fast, offline-first business messaging." xml:space="preserve">
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Prihvatljiva upotreba i sigurnost</value>
+  </data>
+  <data name="Aiursoft Kahla - Fast, offline-first business messaging." xml:space="preserve">
     <value>Aiursoft Kahla - Brza poslovna poruka bez potrebe za internetskom vezom.</value>
+  </data>
+  <data name="Aiursoft Kahla - Fast, reliable cross-platform messaging." xml:space="preserve">
+    <value>Aiursoft Kahla - Brza i pouzdana razmjena poruka na više platformi.</value>
   </data>
   <data name="Aiursoft Template - A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
     <value>Aiursoft Template - Moderna, bogata funkcijama i visoko proširiva osnova za vašu sljedeću web aplikaciju.</value>
@@ -45,8 +51,14 @@
   <data name="Licence" xml:space="preserve">
     <value>Licenca</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Obavijest o privatnosti</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>Projekt</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>Prijavi zlouporabu</value>
   </data>
   <data name="Report an Issue" xml:space="preserve">
     <value>Prijavite problem</value>
@@ -60,5 +72,7 @@
   <data name="Source Code" xml:space="preserve">
     <value>Izvorni kod</value>
   </data>
-
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Uvjeti pružanja usluge</value>
+  </data>
 </root>

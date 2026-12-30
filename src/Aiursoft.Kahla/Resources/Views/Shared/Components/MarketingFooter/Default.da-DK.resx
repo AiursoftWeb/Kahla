@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Aiursoft" xml:space="preserve">
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Acceptabel brug og sikkerhed</value>
+  </data>
+  <data name="Aiursoft" xml:space="preserve">
     <value>Aiursoft</value>
   </data>
   <data name="Aiursoft Kahla - Fast, offline-first business messaging." xml:space="preserve">
     <value>Aiursoft Kahla - Hurtig, offline-first forretningsbeskedservice.</value>
+  </data>
+  <data name="Aiursoft Kahla - Fast, reliable cross-platform messaging." xml:space="preserve">
+    <value>Aiursoft Kahla - Hurtig og pålidelig beskedtjeneste på tværs af platforme.</value>
   </data>
   <data name="Aiursoft Template - A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
     <value>Aiursoft Template - Et moderne, funktionsrigt og meget udvideligt fundament til din næste webapplikation.</value>
@@ -48,8 +54,14 @@
   <data name="Licence" xml:space="preserve">
     <value>Licens</value>
   </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Privatlivsmeddelelse</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>Projekt</value>
+  </data>
+  <data name="Report Abuse" xml:space="preserve">
+    <value>Rapportér misbrug</value>
   </data>
   <data name="Report an Issue" xml:space="preserve">
     <value>Rapporter et problem</value>
@@ -63,5 +75,7 @@
   <data name="Source Code" xml:space="preserve">
     <value>Kildekode</value>
   </data>
-
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Servicevilkår</value>
+  </data>
 </root>

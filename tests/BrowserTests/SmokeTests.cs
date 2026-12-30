@@ -291,6 +291,7 @@ public class SmokeTests : BrowserTestBase
                 ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
             }));
             Assert.AreEqual(HttpStatusCode.Found, regResp.StatusCode);
+            await AcceptCurrentLegalTermsAsync(client);
 
             var grantResp = await client.PostAsync("/api/storage/avatar/upload-token", null);
             grantResp.EnsureSuccessStatusCode();
@@ -487,6 +488,7 @@ public class SmokeTests : BrowserTestBase
                 ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
             }));
             Assert.AreEqual(HttpStatusCode.Found, regResp.StatusCode);
+            await AcceptCurrentLegalTermsAsync(client);
 
             var meJson = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await client.GetStringAsync("/api/session/me"))!;
             return (client, cookies, email, meJson["id"]!.ToString()!);
@@ -820,6 +822,7 @@ public class SmokeTests : BrowserTestBase
             ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
         }));
         Assert.AreEqual(HttpStatusCode.Found, bobReg.StatusCode);
+        await AcceptCurrentLegalTermsAsync(bobClient);
         var bobMe = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await bobClient.GetStringAsync("/api/session/me"))!;
         var bobId = bobMe["id"]!.ToString()!;
         await bobClient.PutAsJsonAsync("/api/session/preferences", new { bio = "Classic Kahla teammate" });
@@ -940,6 +943,7 @@ public class SmokeTests : BrowserTestBase
                 ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
             }));
             Assert.AreEqual(HttpStatusCode.Found, reg.StatusCode);
+            await AcceptCurrentLegalTermsAsync(client);
             var me = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await client.GetStringAsync("/api/session/me"))!;
             return (client, me["id"]!.ToString()!, userName, email);
         }
@@ -1131,6 +1135,7 @@ public class SmokeTests : BrowserTestBase
             ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
         }));
         Assert.AreEqual(HttpStatusCode.Found, aliceReg.StatusCode);
+        await AcceptCurrentLegalTermsAsync(aliceClient);
 
         var grpResp = await aliceClient.PostAsJsonAsync("/api/threads/group", new
         {
@@ -1303,6 +1308,7 @@ public class SmokeTests : BrowserTestBase
                 ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
             }));
             Assert.AreEqual(HttpStatusCode.Found, reg.StatusCode);
+            await AcceptCurrentLegalTermsAsync(client);
             var me = JsonConvert.DeserializeObject<Dictionary<string, object?>>(await client.GetStringAsync("/api/session/me"))!;
             return (client, me["id"]!.ToString()!, userName, email);
         }

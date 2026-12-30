@@ -49,6 +49,7 @@ public class KahlaPerfWave4Tests : TestBase
             ["__RequestVerificationToken"] = m.Groups[1].Value
         }));
         Assert.AreEqual(HttpStatusCode.Found, reg.StatusCode);
+        await AcceptCurrentLegalTermsAsync(client);
 
         return new UserSession(client, cookies);
     }

@@ -130,6 +130,7 @@ public class KahlaSqliteCompatibilityTests : TestBase
             ["__RequestVerificationToken"] = tokenMatch.Groups[1].Value
         }));
         Assert.AreEqual(HttpStatusCode.Found, register.StatusCode);
+        await AcceptCurrentLegalTermsAsync(client);
 
         var meResp = await client.GetAsync("/api/session/me");
         meResp.EnsureSuccessStatusCode();
