@@ -11,7 +11,7 @@ We are committed to creating a positive and inclusive environment where all part
 To ensure that the software we develop aligns with the Aiursoft Principles and serves all users equally well, we uphold the following:
 
 1. **Offline Functionality**  
-   Any compiled artifacts of the software must be capable of performing their full functions without requiring an internet connection.
+   Core local features of compiled software artifacts should function without requiring an internet connection (excluding features that inherently depend on remote online services).
 
 2. **Local Compilation in Aiursoft**  
    The source code of the software must be capable of being compiled locally within Aiursoft's infrastructure without requiring an internet connection.
