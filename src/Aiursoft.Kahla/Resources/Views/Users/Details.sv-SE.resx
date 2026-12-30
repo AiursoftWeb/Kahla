@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>Profildetaljer</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>Suspendera användare</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>Avstängd</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>Den här användaren har inga effektiva behörigheter.</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>Den här användaren har inte tilldelats några roller.</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>Lyfta användarbann</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>Användardetaljer:</value>

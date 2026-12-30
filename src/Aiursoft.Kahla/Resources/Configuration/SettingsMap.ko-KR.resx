@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>개인 채팅 첨부 파일의 최대 파일 크기(메가바이트, 1~500 MB 범위 내로 제한됨).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>중재 대상 해시 페퍼</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>브라우저 Web Push 알림 서명에 사용되는 개인 키입니다. 비어 있으면 첫 시작 시 자동으로 생성됩니다.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>브라우저 Web Push 구독에 사용되는 공개 키. 비어 있으면 첫 시작 시 자동으로 생성됩니다.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>명문 PII를 저장하지 않고 차단된 외부 OIDC 주체를 해시하는 데 사용되는 비밀 서버 페퍼. 비어 있으면 처음 사용할 때 자동으로 생성됩니다.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>중국 대륙 사용자를 위한 ICP 라이선스 번호. 비워두면 숨깁니다.</value>

@@ -21,11 +21,20 @@
       <data name="Invalid login attempt. Please check username and password." xml:space="preserve">
     <value>Tentativa de início de sessão inválida. Por favor, verifique o nome de utilizador e a palavra-passe.</value>
   </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Terminar sessão</value>
+  </data>
   <data name="The username already exists. Please try another username." xml:space="preserve">
     <value>O nome de utilizador já existe. Por favor, tente outro nome de utilizador.</value>
   </data>
   <data name="This account has been locked out, please try again later." xml:space="preserve">
     <value>Esta conta foi bloqueada, por favor tente novamente mais tarde.</value>
+  </data>
+  <data name="This account has been suspended." xml:space="preserve">
+    <value>Esta conta foi suspensa.</value>
+  </data>
+  <data name="This email address is already registered." xml:space="preserve">
+    <value>Este endereço de e-mail já está registado.</value>
   </data>
 
 </root>

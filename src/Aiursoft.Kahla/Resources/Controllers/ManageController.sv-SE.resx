@@ -21,6 +21,9 @@
       <data name="An error has occurred." xml:space="preserve">
     <value>Ett fel har uppstått.</value>
   </data>
+  <data name="Avatar path must belong to your own avatar folder." xml:space="preserve">
+    <value>Avatar-sökvägen måste tillhöra din egen avatar-mapp.</value>
+  </data>
   <data name="The file is not a valid image." xml:space="preserve">
     <value>Filen är inte en giltig bild.</value>
   </data>

@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>Thông tin Hồ sơ</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>Tạm đình chỉ người dùng</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>Đã bị đình chỉ</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>Người dùng này không có quyền hạn hiệu lực nào.</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>Người dùng này chưa được gán bất kỳ vai trò nào.</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>Bỏ cấm người dùng</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>Thông tin Người dùng:</value>

@@ -18,7 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Cannot dissolve this thread while an active Legal Hold is attached. Quarantine evidence and release the Legal Hold on the Reports page first." xml:space="preserve">
+      <data name="Cannot dissolve this thread while an active Legal Hold is attached. Quarantine evidence and release the Legal Hold on the Reports page first." xml:space="preserve">
     <value>सक्रिय लीगल होल्ड लागू होने के दौरान इस थ्रेड को भंग नहीं किया जा सकता। पहले रिपोर्ट पृष्ठ पर साक्ष्य को क्वारंटीन करें और लीगल होल्ड हटाएँ।</value>
   </data>
+
 </root>

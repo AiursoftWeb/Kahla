@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>个人资料详情</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>暂停用户</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>已封禁</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>该用户暂无有效权限。</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>该用户尚未被分配任何角色。</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>解除用户封禁</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>用户详情：</value>

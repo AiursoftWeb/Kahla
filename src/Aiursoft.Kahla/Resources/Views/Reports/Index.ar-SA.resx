@@ -36,8 +36,14 @@
   <data name="Dismissed" xml:space="preserve">
     <value>مرفوضة</value>
   </data>
+  <data name="Evidence" xml:space="preserve">
+    <value>أدلة</value>
+  </data>
   <data name="ID" xml:space="preserve">
     <value>المعرف</value>
+  </data>
+  <data name="Legal Hold" xml:space="preserve">
+    <value>الحجز القانوني</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>التالي</value>

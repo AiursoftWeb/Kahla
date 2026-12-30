@@ -1015,7 +1015,7 @@
     <value>تم إرسال إشعار الاختبار.</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>لم يتم تحميل تلك الرسالة بعد — انقر على "تحميل الرسائل السابقة".</value>
+    <value>لم يتم تحميل تلك الرسالة بعد — انقر على &quot;تحميل الرسائل السابقة&quot;.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>المظهر</value>

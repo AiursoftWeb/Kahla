@@ -18,7 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Cannot dissolve this thread while an active Legal Hold is attached. Quarantine evidence and release the Legal Hold on the Reports page first." xml:space="preserve">
+      <data name="Cannot dissolve this thread while an active Legal Hold is attached. Quarantine evidence and release the Legal Hold on the Reports page first." xml:space="preserve">
     <value>Tidak dapat membubarkan utas ini saat Penahanan Hukum aktif masih terpasang. Karantina bukti dan lepaskan Penahanan Hukum di halaman Laporan terlebih dahulu.</value>
   </data>
+
 </root>

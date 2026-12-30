@@ -33,6 +33,12 @@
   <data name="Delete Account Data" xml:space="preserve">
     <value>アカウントデータを削除する</value>
   </data>
+  <data name="Deleting your Kahla data immediately removes your Kahla profile, avatar, bio, contacts, block list, registered push devices, group memberships, and local browser cache. It does not delete your central Aiursoft ID (auth.aiursoft.com); signing in again will create a new empty Kahla profile. To delete your Aiursoft ID or submit a data export/erasure request, contact leadership@aiursoft.com." xml:space="preserve">
+    <value>Kahlaデータの削除は、Kahlaのプロフィール、アバター、自己紹介、連絡先、ブロックリスト、登録済みプッシュデバイス、グループ参加情報、およびローカルブラウザキャッシュを即座に削除します。中央Aiursoft ID（auth.aiursoft.com）は削除されません。再度サインインすると、新しい空のKahlaプロフィールが作成されます。Aiursoft IDの削除またはデータのエクスポート/消去リクエストを行う場合は、leadership@aiursoft.com までご連絡ください。</value>
+  </data>
+  <data name="Messages you already sent in shared or direct conversations will remain visible to other participants as &quot;Deleted User&quot; to preserve conversation history (attachments expire automatically after 120 days). In accordance with GDPR Article 17(3)(b)/(e) and applicable safety laws, abuse reports, moderation/ban identifiers (stored as salted hashes), and any content subject to an active legal hold or safety investigation are retained for up to 180 days (or until the investigation/legal process concludes) and cannot be erased by deleting your account." xml:space="preserve">
+    <value>共有またはダイレクトの会話で既に送信したメッセージは、会話履歴を保持するため、他の参加者には「削除済みユーザー」として表示され続けます（添付ファイルは120日後に自動的に失効します）。GDPR第17条第3項(b)/(e)および適用可能な安全法に基づき、苦情報告、モデレーション/BAN識別子（ソルト付きハッシュとして保存）、および有効な法的保全または安全調査の対象となっているコンテンツは、最大180日間（または調査/法的プロセスが終了するまで）保持され、アカウントを削除しても消去できません。</value>
+  </data>
   <data name="This action will permanently erase all your data from our servers. This includes your profile, comments, likes, and favorites. This action cannot be undone." xml:space="preserve">
     <value>この操作により、すべてのデータが当社のサーバーから完全に削除されます。これには、プロフィール、コメント、いいね！、お気に入りなどが含まれます。この操作は取り消せません。</value>
   </data>

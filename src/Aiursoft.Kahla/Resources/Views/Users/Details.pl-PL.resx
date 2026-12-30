@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>Szczegóły profilu</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>Zawieś użytkownika</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>Zawieszony</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>Ten użytkownik nie ma żadnych obowiązujących uprawnień.</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>Ten użytkownik nie ma przypisanych żadnych ról.</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>Odblokuj użytkownika</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>Dane użytkownika:</value>

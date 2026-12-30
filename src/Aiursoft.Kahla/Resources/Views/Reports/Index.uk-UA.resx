@@ -36,8 +36,14 @@
   <data name="Dismissed" xml:space="preserve">
     <value>Відхилено</value>
   </data>
+  <data name="Evidence" xml:space="preserve">
+    <value>Довідка</value>
+  </data>
   <data name="ID" xml:space="preserve">
     <value>ID</value>
+  </data>
+  <data name="Legal Hold" xml:space="preserve">
+    <value>Юридична тримка</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>Далі</value>

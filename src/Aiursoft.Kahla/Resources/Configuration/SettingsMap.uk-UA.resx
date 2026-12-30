@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Максимальний розмір файлу в мегабайтах для вкладень у приватних чатах (обмежено діапазоном від 1 до 500 МБ).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>Спеціалізований ключ хешування об&apos;єктів модерації</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Приватний ключ, що використовується для підпису сповіщень Web Push у браузері. Автоматично генерується при першому запуску, якщо порожній.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Публічний ключ, що використовується для підписок браузера на Web Push. Автоматично генерується при першому запуску, якщо порожній.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>Секретний серверний перчик, що використовується для хешування заборонених зовнішніх OIDC-суб’єктів без зберігання PII у відкритому тексті. Автоматично генерується при першому використанні, якщо поле порожнє.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Номер ліцензії ICP для користувачів материкового Китаю. Залиште порожнім, щоб приховати.</value>

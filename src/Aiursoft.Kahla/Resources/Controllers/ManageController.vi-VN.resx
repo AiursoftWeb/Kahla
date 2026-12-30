@@ -21,6 +21,9 @@
       <data name="An error has occurred." xml:space="preserve">
     <value>Đã xảy ra lỗi.</value>
   </data>
+  <data name="Avatar path must belong to your own avatar folder." xml:space="preserve">
+    <value>Đường dẫn avatar phải thuộc thư mục avatar của chính bạn.</value>
+  </data>
   <data name="The file is not a valid image." xml:space="preserve">
     <value>Tệp không phải là một hình ảnh hợp lệ.</value>
   </data>

@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Maximal filstor i megabyte för bilagor i privata chattar (begränsad mellan 1 och 500 MB).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>Peppar för hashning av modereringsämnen</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Privat nyckel som används för att signera webpush-aviseringar i webbläsaren. Genereras automatiskt vid första start om fältet är tomt.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Offentlig nyckel som används för webbläsarens Web Push-prenumerationer. Genereras automatiskt vid första start om den är tom.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>Sekret serverpeppar som används för att hasha förbjudna externa OIDC-subjekt utan att lagra PII i klartext. Genereras automatiskt vid första användningen om den är tom.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP-licensnummer för användare i Kina. Lämna tomt för att dölja.</value>

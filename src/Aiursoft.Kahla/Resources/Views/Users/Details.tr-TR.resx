@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>Profil Detayları</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>Kullanıcıyı Askıya Al</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>Askıya Alındı</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>Bu kullanıcının etkin izinleri bulunmamaktadır.</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>Bu kullanıcıya herhangi bir rol atanmamıştır.</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>Kullanıcıyı Askıdan Kaldır</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>Kullanıcı Detayları:</value>

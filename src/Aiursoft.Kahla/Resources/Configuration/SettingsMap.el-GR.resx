@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Μέγιστο μέγεθος αρχείου σε megabytes (MB) για συνημμένα ιδιωτικών συνομιλιών (περιορίζεται μεταξύ 1 και 500 MB).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>Πεπών (Pepper) για κατάταξη υποκειμένων διαχείρισης</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Ιδιωτικό κλειδί που χρησιμοποιείται για την υπογραφή ειδοποιήσεων Web Push του περιηγητή. Δημιουργείται αυτόματα κατά την πρώτη εκκίνηση αν είναι κενό.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Δημόσιο κλειδί για συνδρομές Web Push του προγράμματος περιήγησης. Δημιουργείται αυτόματα στην πρώτη εκκίνηση αν είναι κενό.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>Μυστικό server pepper που χρησιμοποιείται για τον υπολογισμό hash απαγορευμένων εξωτερικών OIDC subjects χωρίς αποθήκευση PII σε μορφή κειμένου. Δημιουργείται αυτόματα κατά την πρώτη χρήση εάν είναι κενό.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Ο αριθμός άδειας ICP για χρήστες της κυρίως Κίνας. Αφήστε κενό για να κρυφτεί.</value>

@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>私聊附件的最大文件大小（以 MB 为单位），取值范围限制在 1 到 500 MB 之间。</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>审核主题哈希盐值</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>用于签名浏览器 Web Push 通知的私钥。如果为空，将在首次启动时自动生成。</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>用于浏览器 Web Push 订阅的公钥。如果为空，将在首次启动时自动生成。</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>用于对被封禁的外部 OIDC 主体进行哈希运算的机密服务器胡椒值，无需存储明文 PII。如果为空，则会在首次使用时自动生成。</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>中国大陆用户使用的 ICP 备案号。留空以隐藏。</value>

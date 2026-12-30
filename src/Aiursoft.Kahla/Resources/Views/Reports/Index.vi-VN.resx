@@ -36,8 +36,14 @@
   <data name="Dismissed" xml:space="preserve">
     <value>Đã loại bỏ</value>
   </data>
+  <data name="Evidence" xml:space="preserve">
+    <value>Bằng chứng</value>
+  </data>
   <data name="ID" xml:space="preserve">
     <value>ID</value>
+  </data>
+  <data name="Legal Hold" xml:space="preserve">
+    <value>Giữ pháp lý</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>Tiếp theo</value>

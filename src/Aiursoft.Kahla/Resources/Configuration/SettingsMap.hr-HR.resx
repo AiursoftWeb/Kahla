@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Maksimalna veličina datoteke u megabajtima za privitke u privatnim chatovima (ograničeno između 1 i 500 MB).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>Solj za heširanje predmeta umjeravanja</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Privatni ključ koji se koristi za potpisivanje Web Push obavijesti preglednika. Automatski se generira pri prvom pokretanju ako je prazan.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Javni ključ korišten za pretplate preglednika na Web Push. Automatski se generira pri prvom pokretanju ako je prazan.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>Tajna poslužiteljska paparika (pepper) koristi se za heširanje zabranjenih vanjskih OIDC subjekata bez spremanja PII podataka u obliku čistog teksta. Automatski se generira pri prvom korištenju ako je prazna.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP broj licence za korisnike u kontinentalnoj Kini. Ostavite prazno za sakrivanje.</value>

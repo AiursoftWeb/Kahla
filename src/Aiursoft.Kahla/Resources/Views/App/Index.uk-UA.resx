@@ -211,7 +211,7 @@
     <value>Підключення...</value>
   </data>
   <data name="Connection" xml:space="preserve">
-    <value>З'єднання</value>
+    <value>З&apos;єднання</value>
   </data>
   <data name="Contact" xml:space="preserve">
     <value>Контакт</value>
@@ -697,7 +697,7 @@
     <value>Не знайдено користувачів</value>
   </data>
   <data name="No matching users found. Try a different name or username." xml:space="preserve">
-    <value>Не знайдено відповідних користувачів. Спробуйте інше ім'я або ім'я користувача.</value>
+    <value>Не знайдено відповідних користувачів. Спробуйте інше ім&apos;я або ім&apos;я користувача.</value>
   </data>
   <data name="No messages yet. Start talking!" xml:space="preserve">
     <value>Повідомлень ще немає. Почніть спілкування!</value>
@@ -757,7 +757,7 @@
     <value>Фото та відео ({0})</value>
   </data>
   <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
-    <value>Оберіть контакт або шукайте за ім'ям, щоб надіслати запрошення.</value>
+    <value>Оберіть контакт або шукайте за ім&apos;ям, щоб надіслати запрошення.</value>
   </data>
   <data name="Pin Kahla to home" xml:space="preserve">
     <value>Закріпити Kahla на головному екрані</value>
@@ -811,7 +811,7 @@
     <value>Отримуйте сповіщення про повідомлення в реальному часі в цьому браузері.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
-    <value>Повторне з'єднання...</value>
+    <value>Повторне з&apos;єднання...</value>
   </data>
   <data name="Record voice message" xml:space="preserve">
     <value>Записати голосове повідомлення</value>
@@ -862,7 +862,7 @@
     <value>Зберегти налаштування</value>
   </data>
   <data name="Saved offline · will send when online" xml:space="preserve">
-    <value>Збережено офлайн · надішлемо, коли з'явиться з'єднання</value>
+    <value>Збережено офлайн · надішлемо, коли з&apos;явиться з&apos;єднання</value>
   </data>
   <data name="Saving..." xml:space="preserve">
     <value>Збереження...</value>
@@ -874,7 +874,7 @@
     <value>Пошук</value>
   </data>
   <data name="Search by display name or username to invite someone." xml:space="preserve">
-    <value>Шукайте за відображуваним ім'ям або іменем користувача, щоб запросити когось.</value>
+    <value>Шукайте за відображуваним ім&apos;ям або іменем користувача, щоб запросити когось.</value>
   </data>
   <data name="Search cached messages..." xml:space="preserve">
     <value>Пошук кешованих повідомлень...</value>
@@ -895,7 +895,7 @@
     <value>Пошук повідомлень</value>
   </data>
   <data name="Search people by name or username..." xml:space="preserve">
-    <value>Пошук людей за іменем або ім'ям користувача...</value>
+    <value>Пошук людей за іменем або ім&apos;ям користувача...</value>
   </data>
   <data name="Search public groups by name..." xml:space="preserve">
     <value>Пошук публічних груп за назвою...</value>
@@ -1042,7 +1042,7 @@
     <value>Спробуйте пошук у глобальному каталозі.</value>
   </data>
   <data name="Type a display name or username to start searching." xml:space="preserve">
-    <value>Введіть відображуване ім'я або ім'я користувача, щоб розпочати пошук.</value>
+    <value>Введіть відображуване ім&apos;я або ім&apos;я користувача, щоб розпочати пошук.</value>
   </data>
   <data name="Unable to add contact." xml:space="preserve">
     <value>Не вдалося додати контакт.</value>
@@ -1066,7 +1066,7 @@
     <value>Не вдалося приєднатися до групи.</value>
   </data>
   <data name="Unable to load conversation details while offline." xml:space="preserve">
-    <value>Не вдалося завантажити деталі розмови без з'єднання.</value>
+    <value>Не вдалося завантажити деталі розмови без з&apos;єднання.</value>
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Не вдалося завантажити попередні повідомлення, оскільки ви перебуваєте офлайн.</value>
@@ -1126,7 +1126,7 @@
     <value>Користувачі</value>
   </data>
   <data name="Users you block cannot message you directly or appear in search." xml:space="preserve">
-    <value>Користувачів, яких ви заблокували, не можуть надсилати вам повідомлення напряму або з'являтися в пошуку.</value>
+    <value>Користувачів, яких ви заблокували, не можуть надсилати вам повідомлення напряму або з&apos;являтися в пошуку.</value>
   </data>
   <data name="Video" xml:space="preserve">
     <value>Відео</value>

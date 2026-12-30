@@ -21,11 +21,20 @@
       <data name="Invalid login attempt. Please check username and password." xml:space="preserve">
     <value>محاولة تسجيل دخول غير صالحة. يرجى التحقق من اسم المستخدم وكلمة المرور.</value>
   </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
   <data name="The username already exists. Please try another username." xml:space="preserve">
     <value>اسم المستخدم موجود بالفعل. يرجى تجربة اسم مستخدم آخر.</value>
   </data>
   <data name="This account has been locked out, please try again later." xml:space="preserve">
     <value>تم حظر هذا الحساب، يرجى المحاولة مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="This account has been suspended." xml:space="preserve">
+    <value>تم تعليق هذا الحساب.</value>
+  </data>
+  <data name="This email address is already registered." xml:space="preserve">
+    <value>هذا البريد الإلكتروني مسجّل بالفعل.</value>
   </data>
 
 </root>

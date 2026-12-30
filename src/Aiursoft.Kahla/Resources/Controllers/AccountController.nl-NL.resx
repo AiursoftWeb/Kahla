@@ -21,11 +21,20 @@
       <data name="Invalid login attempt. Please check username and password." xml:space="preserve">
     <value>Ongeldige inlogpoging. Controleer de gebruikersnaam en het wachtwoord.</value>
   </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Uitloggen</value>
+  </data>
   <data name="The username already exists. Please try another username." xml:space="preserve">
     <value>De gebruikersnaam bestaat al. Probeer een andere gebruikersnaam.</value>
   </data>
   <data name="This account has been locked out, please try again later." xml:space="preserve">
     <value>Dit account is geblokkeerd, probeer het later opnieuw.</value>
+  </data>
+  <data name="This account has been suspended." xml:space="preserve">
+    <value>Dit account is geschorst.</value>
+  </data>
+  <data name="This email address is already registered." xml:space="preserve">
+    <value>Dit e-mailadres is al geregistreerd.</value>
   </data>
 
 </root>

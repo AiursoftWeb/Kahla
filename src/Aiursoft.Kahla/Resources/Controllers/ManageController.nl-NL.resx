@@ -21,6 +21,9 @@
       <data name="An error has occurred." xml:space="preserve">
     <value>Er is een fout opgetreden.</value>
   </data>
+  <data name="Avatar path must belong to your own avatar folder." xml:space="preserve">
+    <value>Het avatarpad moet in uw eigen avatarmap bevinden.</value>
+  </data>
   <data name="The file is not a valid image." xml:space="preserve">
     <value>Het bestand is geen geldige afbeelding.</value>
   </data>

@@ -466,7 +466,7 @@
     <value>Afbeelding bijgevoegd ({0})</value>
   </data>
   <data name="Images, videos, audio, and documents supported" xml:space="preserve">
-    <value>Afbeeldingen, video's, audio en documenten worden ondersteund</value>
+    <value>Afbeeldingen, video&apos;s, audio en documenten worden ondersteund</value>
   </data>
   <data name="In group" xml:space="preserve">
     <value>In groep</value>
@@ -706,7 +706,7 @@
     <value>Nog geen andere gesprekken om mee te delen.</value>
   </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
-    <value>Er zijn nog geen foto's of video's geladen.</value>
+    <value>Er zijn nog geen foto&apos;s of video&apos;s geladen.</value>
   </data>
   <data name="Not Now" xml:space="preserve">
     <value>Niet nu</value>
@@ -754,7 +754,7 @@
     <value>Mensen op Kahla</value>
   </data>
   <data name="Photos &amp; Videos ({0})" xml:space="preserve">
-    <value>Foto's &amp; video's ({0})</value>
+    <value>Foto&apos;s &amp; video&apos;s ({0})</value>
   </data>
   <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
     <value>Kies een contact of zoek op naam om een uitnodiging te versturen.</value>
@@ -1015,7 +1015,7 @@
     <value>Testmelding verzonden.</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Dat bericht is nog niet geladen — klik op "Eerdere berichten laden".</value>
+    <value>Dat bericht is nog niet geladen — klik op &quot;Eerdere berichten laden&quot;.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Thema</value>
