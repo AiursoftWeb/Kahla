@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using Aiursoft.Kahla.Configuration;
 using Aiursoft.Kahla.Entities;
@@ -119,7 +120,7 @@ public class ModerationService(
             "[ModerationAudit] User {UserId} banned (category={Category}, until={Until}, reportId={ReportId}).",
             user.Id,
             normalizedCategory,
-            normalizedUntil?.ToString("O") ?? "permanent",
+            normalizedUntil?.ToString("O", CultureInfo.InvariantCulture) ?? "permanent",
             relatedReportId);
     }
 
