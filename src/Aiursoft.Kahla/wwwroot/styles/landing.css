@@ -89,10 +89,16 @@ a:hover {
     width: 96px;
     height: 96px;
     border-radius: 24px;
-    background: #ffffff;
-    padding: 12px;
-    box-shadow: var(--kahla-shadow);
-    border: 1px solid var(--kahla-border);
+    background: transparent;
+    padding: 0;
+    border: none;
+    filter: drop-shadow(0 10px 22px rgba(15, 23, 42, 0.14));
+}
+
+@media (prefers-color-scheme: dark) {
+    .kahla-landing-logo {
+        filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.45));
+    }
 }
 
 .kahla-landing-title {
@@ -268,8 +274,8 @@ a:hover {
     width: 28px;
     height: 28px;
     border-radius: 7px;
-    background: #ffffff;
-    padding: 2px;
+    background: transparent;
+    padding: 0;
 }
 
 .kahla-legal-nav {

@@ -2,6 +2,7 @@
 
 :root,
 [data-theme='light'] {
+  color-scheme: light;
   --primary-1: #83b6d3;
   --primary-2: #38cbf0;
   --primary-3: #18a4f9;
@@ -49,6 +50,7 @@
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
   --bg-app: #2c3e50;
   --bg-surface: #2f3640;
   --bg-surface-hover: #374554;
