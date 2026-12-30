@@ -10,6 +10,7 @@ namespace Aiursoft.Kahla.Entities;
 public class User : IdentityUser
 {
     public const string DefaultAvatarPath = "avatar/default-avatar.jpg";
+    public const string CurrentLegalTermsVersion = "2026-12-30-v1";
 
     [MaxLength(30)]
     [MinLength(2)]
@@ -40,6 +41,11 @@ public class User : IdentityUser
     public string? BanReason { get; set; }
 
     public DateTime? BannedUntilUtc { get; set; }
+
+    public DateTime? AcceptedLegalTermsAtUtc { get; set; }
+
+    [MaxLength(32)]
+    public string? AcceptedLegalTermsVersion { get; set; }
 
     public bool IsCurrentlyBanned(DateTime utcNow) =>
         IsBanned && (!BannedUntilUtc.HasValue || BannedUntilUtc.Value > utcNow);

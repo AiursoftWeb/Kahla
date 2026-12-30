@@ -424,6 +424,13 @@ namespace Aiursoft.Kahla.MySql.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("varchar(255)");
 
+                    b.Property<DateTime?>("AcceptedLegalTermsAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("AcceptedLegalTermsVersion")
+                        .HasMaxLength(32)
+                        .HasColumnType("varchar(32)");
+
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 

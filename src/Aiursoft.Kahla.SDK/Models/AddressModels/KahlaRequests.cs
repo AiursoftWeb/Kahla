@@ -111,3 +111,12 @@ public class CreateReportRequest
     [StringLength(500, MinimumLength = 3)]
     public required string Reason { get; set; }
 }
+
+public class AcceptLegalTermsRequest
+{
+    [Required]
+    [StringLength(32, MinimumLength = 1)]
+    public required string Version { get; set; }
+
+    public bool ConfirmedAge18AndTerms { get; set; }
+}
