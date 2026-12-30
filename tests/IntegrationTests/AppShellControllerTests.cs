@@ -7,13 +7,17 @@ namespace Aiursoft.Kahla.Tests.IntegrationTests;
 public class AppShellControllerTests : TestBase
 {
     [TestMethod]
-    public async Task AnonymousRootShowsLoginAndAppRedirectsToLogin()
+    public async Task AnonymousRootShowsLandingPageAndAppRedirectsToLogin()
     {
         var rootResponse = await Http.GetAsync("/");
         Assert.AreEqual(HttpStatusCode.OK, rootResponse.StatusCode);
         var rootHtml = await rootResponse.Content.ReadAsStringAsync();
-        Assert.Contains("EmailOrUserName", rootHtml);
         Assert.Contains("/Account/Login", rootHtml);
+        Assert.Contains("/terms", rootHtml);
+        Assert.Contains("/aup", rootHtml);
+        Assert.Contains("/privacy", rootHtml);
+        Assert.Contains("leadership@aiursoft.com", rootHtml);
+        Assert.Contains("AIURSOFT LIMITED", rootHtml);
 
         var appResponse = await Http.GetAsync("/app");
         AssertRedirect(appResponse, "/Account/Login?ReturnUrl=%2Fapp");

@@ -463,3 +463,64 @@
   />
 }
 
+@if (store.needsLegalAcceptance()) {
+  <div id="kahla-legal-gate" class="legal-gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-gate-title">
+    <div class="legal-gate-card">
+      <div class="legal-gate-header">
+        <img src="/logo.svg" alt="Aiursoft Kahla" width="44" height="44" class="legal-gate-logo" />
+        <h2 id="legal-gate-title" class="legal-gate-title">
+          {{ t('legalGate.title', 'Welcome to Aiursoft Kahla') }}
+        </h2>
+      </div>
+
+      <p class="legal-gate-body">
+        {{ t('legalGate.body', 'Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days.') }}
+      </p>
+
+      <div class="legal-gate-links">
+        <a href="/terms" target="_blank" rel="noopener noreferrer">{{ t('legal.terms', 'Terms of Service') }}</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/aup" target="_blank" rel="noopener noreferrer">{{ t('legal.aup', 'Acceptable Use & Safety') }}</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/privacy" target="_blank" rel="noopener noreferrer">{{ t('legal.privacy', 'Privacy Notice') }}</a>
+      </div>
+
+      <label class="legal-gate-check">
+        <input
+          id="legal-gate-checkbox"
+          type="checkbox"
+          [checked]="legalChecked()"
+          (change)="legalChecked.set($any($event.target).checked)"
+        />
+        <span>{{ t('legalGate.checkbox', 'I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice.') }}</span>
+      </label>
+
+      @if (legalError(); as err) {
+        <div class="legal-gate-error" role="alert">{{ err }}</div>
+      }
+
+      <div class="legal-gate-actions">
+        <button
+          id="legal-gate-continue-btn"
+          type="button"
+          class="legal-gate-primary-btn"
+          [disabled]="!legalChecked() || acceptingLegal()"
+          (click)="onAcceptLegalTerms()"
+        >
+          {{ t('legalGate.continue', 'Continue to Kahla') }}
+        </button>
+
+        <form
+          #legalSignOutForm
+          method="post"
+          action="/Account/LogOff"
+          (submit)="onSignOut($event, legalSignOutForm)"
+        >
+          <input type="hidden" name="__RequestVerificationToken" [value]="store.csrfToken()" />
+          <button type="submit" class="legal-gate-signout-btn">{{ t('me.signOut', 'Sign out') }}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+}
+

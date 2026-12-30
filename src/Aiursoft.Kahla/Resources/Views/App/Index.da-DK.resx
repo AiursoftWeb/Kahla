@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Om Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Acceptabel brug og sikkerhed</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Konto &amp; profil</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>Tilbage til samtaler</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>Før du bruger kahla.aiursoft.com, skal du bekræfte, at du opfylder vores alderskrav og accepterer reglerne for den hostede tjeneste. Beskeder og filer krypteres under overførsel, men er ikke ende-til-ende-krypterede, og chatvedhæftninger udløber automatisk efter 120 dage.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>Bio — fortæl andre lidt om dig selv...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>Kontaktsektioner</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Fortsæt til Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>Samtaleinfo</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>Grupper</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>Jeg bekræfter, at jeg er mindst 18 år gammel, og at jeg har læst og accepteret Kahlas servicevilkår, politik for acceptabel brug og privatlivsmeddelelse.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Billede</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Forlad gruppe</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>Juridisk og politikker</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Lys</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Privatliv</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Privatlivsmeddelelse</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>Private grupper kræver en invitationskode fra et medlem.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>Tryk nedenfor for at deltage i denne gruppe</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Servicevilkår</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Testnotifikation sendt.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Kan ikke indlæse tidligere beskeder, mens du er offline.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>Kunne ikke registrere din bekræftelse lige nu. Prøv igen.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Kunne ikke fjerne kontakt.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>Velkommen tilbage.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Velkommen til Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Skriv en besked...</value>

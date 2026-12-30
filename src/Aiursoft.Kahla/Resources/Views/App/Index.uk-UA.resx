@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Про Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Правила використання та безпека</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Акаунт та профіль</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>Назад до розмов</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>Перед використанням kahla.aiursoft.com підтвердьте відповідність віковим вимогам і згоду з правилами сервісу. Повідомлення та файли шифруються під час передачі, але не мають наскрізного шифрування, а вкладення автоматично видаляються через 120 днів.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>Біо — розкажіть іншим трохи про себе...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>Розділи контактів</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Перейти до Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>Інформація про розмову</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>Групи</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>Я підтверджую, що мені виповнилося 18 років, і я ознайомився та погоджуюся з Умовами використання, Правилами прийнятного використання та Повідомленням про конфіденційність Kahla.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Зображення</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Залишити групу</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>Правова інформація та політики</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Світлий</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Конфіденційність</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Повідомлення про конфіденційність</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>Приватні групи вимагають код запрошення від учасника.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>Натисніть нижче, щоб приєднатися до цієї групи</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Умови використання</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Тестову сповіщення надіслано.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Не вдалося завантажити попередні повідомлення, оскільки ви перебуваєте офлайн.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>Зараз не вдалося зберегти ваше підтвердження. Спробуйте ще раз.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Не вдалося видалити контакт.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>З поверненням.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Ласкаво просимо до Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Напишіть повідомлення...</value>

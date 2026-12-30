@@ -1,22 +1,19 @@
-using Aiursoft.Kahla.Configuration;
-using Aiursoft.Kahla.Entities;
-using Aiursoft.Kahla.Models.AccountViewModels;
-using Aiursoft.Kahla.Services;
+using Aiursoft.UiStack.Layout;
 using Aiursoft.WebTools.Attributes;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Localization;
 
 namespace Aiursoft.Kahla.Controllers;
 
+[AllowAnonymous]
 [LimitPerMin]
-public class HomeController(
-    IOptions<AppSettings> appSettings,
-    SignInManager<User> signInManager) : Controller
+public class HomeController(IStringLocalizer<HomeController> localizer) : Controller
 {
-    private readonly AppSettings _appSettings = appSettings.Value;
+    private const string StrictPublicPageCsp =
+        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'";
 
+    [HttpGet]
     public IActionResult Index()
     {
         if (User.Identity?.IsAuthenticated == true)
@@ -24,15 +21,10 @@ public class HomeController(
             return Redirect("/app");
         }
 
-        if (_appSettings.OIDCEnabled)
+        Response.Headers["Content-Security-Policy"] = StrictPublicPageCsp;
+        return View(new UiStackLayoutViewModel
         {
-            var provider = OpenIdConnectDefaults.AuthenticationScheme;
-            var redirectUrl = Url.Action(nameof(AccountController.ExternalLoginCallback), "Account", new { returnUrl = "/app" });
-            var properties = signInManager.ConfigureExternalAuthenticationProperties(provider, redirectUrl);
-            return new ChallengeResult(provider, properties);
-        }
-
-        ViewData["ReturnUrl"] = "/app";
-        return this.SimpleView(new LoginViewModel());
+            PageTitle = localizer["Aiursoft Kahla"]
+        });
     }
 }

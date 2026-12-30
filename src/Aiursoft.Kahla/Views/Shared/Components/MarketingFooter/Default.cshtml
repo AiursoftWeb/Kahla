@@ -1,18 +1,20 @@
 @model Aiursoft.Kahla.Views.Shared.Components.MarketingFooter.MarketingFooterViewModel
 @using Microsoft.AspNetCore.Localization
-<footer class="py-4 bg-dark">
+<footer class="py-4 bg-dark" style="padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;">
     <div class="container">
         <div class="row align-items-center g-3">
-            <div class="col-12 col-md-5 d-flex align-items-center gap-3">
+            <div class="col-12 col-md-4 d-flex align-items-center gap-3">
                 <img src="@Model.LogoUrl" alt="logo" style="width: 24px; height: 24px;" loading="lazy" />
                 <p class="text-white-50 mb-0 small">
-                    @Localizer["Aiursoft Kahla - Fast, offline-first business messaging."]
+                    @Localizer["Aiursoft Kahla - Fast, reliable cross-platform messaging."]
                 </p>
             </div>
-            <div class="col-12 col-md-4 d-flex justify-content-md-center gap-3 small">
-                <a href="https://github.com/aiursoftweb/kahla" target="_blank" class="text-white-50">@Localizer["Source Code"]</a>
-                <a href="https://github.com/aiursoftweb/kahla/issues" target="_blank" class="text-white-50">@Localizer["Report an Issue"]</a>
-                <a href="https://github.com/aiursoftweb/kahla/blob/master/LICENSE" target="_blank" class="text-white-50">@Localizer["Licence"]</a>
+            <div class="col-12 col-md-5 d-flex flex-wrap justify-content-md-center gap-3 small">
+                <a href="/terms" class="text-white-50">@Localizer["Terms of Service"]</a>
+                <a href="/aup" class="text-white-50">@Localizer["Acceptable Use & Safety"]</a>
+                <a href="/privacy" class="text-white-50">@Localizer["Privacy Notice"]</a>
+                <a href="mailto:leadership@aiursoft.com" class="text-white-50">@Localizer["Report Abuse"]</a>
+                <a href="https://github.com/aiursoftweb/kahla" target="_blank" rel="noopener noreferrer" class="text-white-50">@Localizer["Source Code"]</a>
             </div>
             <div class="col-12 col-md-3 d-flex justify-content-md-end">
                 @{

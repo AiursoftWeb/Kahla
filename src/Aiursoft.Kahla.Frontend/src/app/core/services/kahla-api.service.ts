@@ -73,6 +73,13 @@ export class KahlaApiService {
     return this.get<SessionMe>('/api/session/me');
   }
 
+  acceptLegalTerms(version: string): Promise<AiurResponse> {
+    return this.post<AiurResponse>('/api/session/accept-legal-terms', {
+      version,
+      confirmedAge18AndTerms: true
+    });
+  }
+
   getPreferences(): Promise<UserPreferences> {
     return this.get<UserPreferences>('/api/session/preferences');
   }

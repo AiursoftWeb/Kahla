@@ -3,6 +3,11 @@
 @model Aiursoft.Kahla.Models.ThreadsViewModels.DetailsViewModel
 @inject StorageService StorageService
 
+@if (TempData["ErrorMessage"] is string errorMessage && !string.IsNullOrWhiteSpace(errorMessage))
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+
 <div class="row mb-2 mb-xl-3 align-items-center">
     <div class="col-auto d-flex align-items-center gap-3">
         <img src="@StorageService.RelativePathToInternetUrl(Model.Thread.IconFilePath)?w=96&square=true" alt="@Model.Thread.Name" class="rounded-circle" width="48" height="48" />

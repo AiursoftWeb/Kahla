@@ -90,6 +90,14 @@ export class KahlaStoreService {
 
   readonly joinedThreadIds = computed(() => new Set(this.threads().map((th) => th.id)));
 
+  readonly needsLegalAcceptance = computed(() => {
+    const me = this.session();
+    if (!me || !me.requiredLegalTermsVersion) {
+      return false;
+    }
+    return me.acceptedLegalTermsVersion !== me.requiredLegalTermsVersion;
+  });
+
   private static readonly MAX_LIVE_MESSAGES_WINDOW = 300;
   private static readonly MAX_IDB_MESSAGES_PER_THREAD = 2500;
   private static readonly MAX_PUSH_BATCH_COMMITS = 50;
@@ -1183,6 +1191,26 @@ export class KahlaStoreService {
       this.threadWriteTimer = null;
     }
     this.pendingThreadWrites.clear();
+  }
+
+  async acceptLegalTerms(): Promise<boolean> {
+    const me = this.session();
+    const version = me?.requiredLegalTermsVersion;
+    if (!me || !version) {
+      return true;
+    }
+    try {
+      const res = await this.api.acceptLegalTerms(version);
+      if (res.code !== 0 && res.code !== 2) {
+        return false;
+      }
+      const updated: SessionMe = { ...me, acceptedLegalTermsVersion: version };
+      this.session.set(updated);
+      await this.idb.setMeta('session_me', updated);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   private compareThreads(a: ThreadSummary, b: ThreadSummary): number {

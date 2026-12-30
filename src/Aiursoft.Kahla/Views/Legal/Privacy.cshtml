@@ -1,0 +1,219 @@
+@using System.Globalization
+@using Microsoft.AspNetCore.Localization
+@model Aiursoft.UiStack.Layout.UiStackLayoutViewModel
+@{
+    Layout = null;
+    var currentCulture = ViewContext.HttpContext.Features
+        .Get<IRequestCultureFeature>()?
+        .RequestCulture.Culture.Name ?? CultureInfo.CurrentUICulture.Name;
+    var isRtl = currentCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="@currentCulture" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>@Localizer["Kahla Privacy Notice"] - Aiursoft Kahla</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/styles/landing.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="kahla-legal-page">
+        <header class="kahla-legal-header">
+            <div class="kahla-legal-header-inner">
+                <a href="/" class="kahla-legal-brand">
+                    <img src="~/logo.svg" alt="Aiursoft Kahla" width="28" height="28" />
+                    <span>Aiursoft Kahla</span>
+                </a>
+                <nav class="kahla-legal-nav" aria-label="@Localizer["Legal documents"]">
+                    <a href="/terms">@Localizer["Terms of Service"]</a>
+                    <a href="/aup">@Localizer["Acceptable Use & Safety"]</a>
+                    <a href="/privacy" aria-current="page">@Localizer["Privacy Notice"]</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="kahla-legal-main">
+            <article class="kahla-legal-article">
+                <h1>Kahla Privacy Notice</h1>
+                <div class="kahla-legal-meta">
+                    <p><strong>Last Updated:</strong> December 2026</p>
+                    <p><strong>Data Controller / Data User:</strong> <strong>AIURSOFT LIMITED</strong> (Hong Kong Special Administrative Region)</p>
+                    <p><strong>Scope:</strong> This Privacy Notice applies exclusively to the sole official hosted Kahla messaging service operated by AIURSOFT LIMITED at <code>https://kahla.aiursoft.com</code>. It supplements the general <a href="https://www.aiursoft.com/privacy" target="_blank" rel="noopener noreferrer">Aiursoft Privacy Policy</a> and controls where Kahla-specific messaging practices differ. It does <strong>not</strong> apply to self-hosted or third-party Kahla servers.</p>
+                </div>
+
+                <h2>1. Who We Are &amp; How to Contact Us</h2>
+                <ul>
+                    <li><strong>Data Controller (GDPR) / Data User (HK PDPO):</strong> <strong>AIURSOFT LIMITED</strong> (incorporated in Hong Kong S.A.R.)</li>
+                    <li><strong>Privacy, DSAR, Abuse &amp; Safety Contact:</strong> <a href="mailto:leadership@aiursoft.com"><code>leadership@aiursoft.com</code></a></li>
+                </ul>
+
+                <h2>2. Personal Information We Collect (HK PDPO PICS &amp; GDPR Art. 13)</h2>
+                <p>When you sign in to and use <code>https://kahla.aiursoft.com</code>, we process the following categories of personal data:</p>
+                <ol>
+                    <li><strong>Account &amp; Identity Data (via Aiursoft ID / OIDC):</strong> Username, display name, email address, OIDC subject identifier (<code>sub</code>), role claims, avatar image, optional bio (up to 200 characters), and application/privacy preferences (theme, language, online-status visibility, searchability, direct-message and invite controls).</li>
+                    <li><strong>Messages &amp; Shared Files (Server-Stored, Not End-to-End Encrypted):</strong>
+                        <ul>
+                            <li>Text messages, replies, forwards, timestamps, read-receipt offsets, and thread membership metadata stored in server-side databases (MySQL and ArrayDb partitions).</li>
+                            <li>Uploaded images, files, and voice recordings (up to <strong>20 MB per file</strong> on the hosted service) stored in our private server-side <strong>Vault</strong>, along with automatically generated compressed and EXIF-stripped image caches.</li>
+                            <li><strong>Transparency Notice:</strong> Traffic to Kahla is encrypted in transit (HTTPS/WSS), <strong>but Kahla is not end-to-end encrypted</strong>. Messages and files are stored on our servers so you can synchronize conversations across browsers and devices.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Contacts, Blocks &amp; Safety Reports:</strong> Your contact list, blocked-user list, group memberships, and abuse reports submitted by or about your account (including report reason, timestamp, referenced thread/message metadata, and moderation outcomes).</li>
+                    <li><strong>Device &amp; Offline Web Push Data (Optional / Opt-In):</strong> Only if you explicitly enable Web Push notifications, we store your device friendly name, registration IP address, timestamp, browser push endpoint URL, and public encryption keys (<code>p256dh</code> / <code>auth</code>).</li>
+                    <li><strong>Local Browser Cache (On Your Device):</strong> Kahla uses browser <strong>IndexedDB</strong> and a Service Worker (<code>/app/sw.js</code>) locally on your device to cache messages and an offline outbox for fast offline-first browsing and local search.</li>
+                    <li><strong>Security &amp; Infrastructure Access Logs:</strong> Reverse-proxy HTTP access logs (Caddy/ClickHouse) containing IP address, timestamp, request path, status code, and User-Agent, plus application error logs used for security, rate limiting, abuse prevention, and diagnostics.</li>
+                </ol>
+                <p>Core Account &amp; Identity Data is mandatory to authenticate and provide the Service. Optional fields (avatar, bio, Web Push notifications) are voluntary and can be omitted or removed at any time.</p>
+
+                <h2>3. Purposes &amp; Legal Bases for Processing (GDPR Art. 6 &amp; HK PDPO DPP1)</h2>
+                <div class="kahla-legal-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Processing Activity</th>
+                                <th>Purpose</th>
+                                <th>Legal Basis (GDPR)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Authentication, messaging, file Vault, group sync, read status</td>
+                                <td>Provide the core Kahla messaging Service you requested</td>
+                                <td><strong>Performance of a contract</strong> (Art. 6(1)(b))</td>
+                            </tr>
+                            <tr>
+                                <td>Offline browser Web Push notifications</td>
+                                <td>Deliver offline message notifications to your chosen devices</td>
+                                <td><strong>Explicit consent</strong> (Art. 6(1)(a)) — withdraw anytime by removing the device in Settings</td>
+                            </tr>
+                            <tr>
+                                <td>Security logs, rate limiting, blocking, moderation &amp; ban-evasion prevention</td>
+                                <td>Protect the Service, prevent spam/fraud, and stop banned users from re-registering</td>
+                                <td><strong>Legitimate interests</strong> (Art. 6(1)(f)) &amp; <strong>Legal obligation</strong> (Art. 6(1)(c))</td>
+                            </tr>
+                            <tr>
+                                <td>Investigating illegal content / CSAM reports, Legal Holds &amp; lawful disclosures</td>
+                                <td>Comply with child-safety, criminal, and online-safety laws (HK Cap. 579, EU DSA, UK OSA)</td>
+                                <td><strong>Legal obligation</strong> (Art. 6(1)(c)) &amp; <strong>Establishment/defense of legal claims</strong> (Art. 17(3)(e))</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>We <strong>do not</strong> sell your personal data, <strong>do not</strong> load third-party advertising trackers, and <strong>do not</strong> use your private messages or uploaded files to train AI models.</p>
+
+                <h2>4. Web Push Notifications &amp; Third-Party Push Relays</h2>
+                <p>If you opt in to Web Push notifications:</p>
+                <ul>
+                    <li>Kahla encrypts notification payloads (<code>title</code>, <code>body</code>, <code>threadId</code>) on our server using <strong>RFC 8291 (<code>aes128gcm</code>)</strong> and authenticates via <strong>RFC 8292 (VAPID ES256)</strong> (<code>mailto:leadership@aiursoft.com</code>) before transmitting to your browser vendor's push relay (such as Google Firebase Cloud Messaging, Apple Push Notification Service, or Mozilla Autopush).</li>
+                    <li>Because payloads are encrypted between Kahla's server and your browser, <strong>the third-party push relay cannot read the plaintext message content</strong>, though it processes technical routing metadata (push endpoint, timing, encrypted payload size) under its own privacy policy.</li>
+                    <li>You may withdraw consent anytime by removing the device under <strong>Settings &rarr; Notification</strong> or revoking notification permissions in your browser. Dead/unsubscribed endpoints (<code>404</code>/<code>410</code>) are pruned automatically.</li>
+                </ul>
+
+                <h2>5. Data Retention Schedule</h2>
+                <div class="kahla-legal-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data Category</th>
+                                <th>Retention Period</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Chat Attachments (Private Vault)</strong></td>
+                                <td><strong>120 days</strong> (automatic expiry)</td>
+                                <td>Images, files, voice recordings, and derived compressed/EXIF-stripped caches in <code>Vault/chat</code> are automatically purged <strong>120 days</strong> after upload (unless placed under an active Legal Hold).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chat Text Messages (ArrayDb)</strong></td>
+                                <td>Duration of the conversation</td>
+                                <td>Text messages do <strong>not</strong> expire on a 120-day timer. They remain in the thread until the thread is dissolved, removed by moderation, or cleared via a valid targeted request.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Profile, Avatars &amp; Group Icons</strong></td>
+                                <td>While account / thread is active</td>
+                                <td>Removed when replaced, when you delete your Kahla data, or when a group is dissolved (orphaned files are cleaned after a short grace period).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Security &amp; HTTP Access Logs</strong></td>
+                                <td>Up to <strong>120 days</strong></td>
+                                <td>Server HTTP access and application logs in ClickHouse/Caddy follow Aiursoft's 120-day retention schedule.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Abuse Reports &amp; Moderation Records</strong></td>
+                                <td><strong>180 days</strong> (or until resolution)</td>
+                                <td>Resolved/closed abuse report records are retained for <strong>180 days</strong> for audit and appeal handling.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Legal Hold / Active Investigations</strong></td>
+                                <td><strong>180 days</strong> or until legal/investigation closure</td>
+                                <td>Content and metadata placed under an active Legal Hold (e.g., suspected CSAM, serious illegal content, or law enforcement preservation request) bypass the 120-day Vault purge and are isolated in a restricted quarantine store (<code>Vault/legal-hold/</code>) strictly until the investigation or legal process concludes, then securely destroyed.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ban-Evasion Prevention Hashes</strong></td>
+                                <td>Duration of the ban</td>
+                                <td>For temporarily or permanently banned accounts, we retain only a <strong>salted one-way SHA-256 hash</strong> of the OIDC subject identifier (<code>sub</code>), ban category, and expiry timestamp to block re-registration—never plaintext profile details of deleted accounts.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>6. Account Deletion, Message Anonymization &amp; Legal Hold Exceptions</h2>
+                <p>You may delete your Kahla profile data at any time via <strong>Account Management &rarr; Delete Account (<code>/Manage/DeleteAccount</code>)</strong>:</p>
+                <ol>
+                    <li><strong>Immediately Erased:</strong> Your Kahla profile record, avatar file, bio, contacts, block list, registered Web Push devices, group memberships, and local browser IndexedDB cache (upon sign-out/deletion).</li>
+                    <li><strong>Central Aiursoft ID Separate:</strong> Deleting your Kahla data removes your Kahla profile only and does <strong>not</strong> automatically delete your central Aiursoft ID (<code>auth.aiursoft.com</code>); signing in again will create a new empty Kahla profile. To delete your central Aiursoft ID completely, contact <a href="mailto:leadership@aiursoft.com"><code>leadership@aiursoft.com</code></a>.</li>
+                    <li><strong>Conversation Continuity ("Deleted User"):</strong> Consistent with GDPR Art. 17(3)(a) and Art. 6(1)(f), messages you previously sent in direct or group conversations remain visible to other participants attributed to <strong>"Deleted User"</strong> (severing links to your name, email, and avatar) to preserve conversation history for other participants. Uploaded chat attachments expire automatically after <strong>120 days</strong>. If a specific past message or attachment contains sensitive personal data you wish to have removed, please delete it before deleting your account or submit a targeted erasure request to <a href="mailto:leadership@aiursoft.com"><code>leadership@aiursoft.com</code></a>.</li>
+                    <li><strong>Mandatory Legal &amp; Safety Retention Exceptions:</strong> Pursuant to <strong>GDPR Art. 17(3)(b) &amp; (e)</strong>, <strong>HK PDPO Section 58</strong>, and applicable online-safety laws, deleting your account <strong>cannot erase</strong> existing abuse reports, active Legal Hold evidence snapshots, or ban-evasion subject hashes.</li>
+                </ol>
+
+                <h2>7. Sub-Processors, Disclosures &amp; International Transfers</h2>
+                <p>We share personal data with third parties only as necessary to operate and protect the Service or comply with law:</p>
+                <ul>
+                    <li><strong>Hosting Infrastructure:</strong> Vultr (hosting <code>kahla.aiursoft.com</code> servers and storage volumes, currently in the Netherlands/EU).</li>
+                    <li><strong>Edge Network &amp; DDoS Protection:</strong> Cloudflare, Inc. (global reverse proxy, TLS termination, WAF, and Turnstile anti-bot protection).</li>
+                    <li><strong>Identity Provider:</strong> AIURSOFT LIMITED's self-hosted Authentik server (<code>auth.aiursoft.com</code>).</li>
+                    <li><strong>Browser Web Push Relays (Opt-In Only):</strong> Google (FCM), Apple (APNs), or Mozilla (Autopush), receiving RFC 8291 encrypted payloads only.</li>
+                    <li><strong>Law Enforcement &amp; Safety Disclosures:</strong> Competent courts, law enforcement agencies, or child-safety clearinghouses (such as the Hong Kong Police Force, NCMEC, or competent EU/UK authorities) where required by valid legal process or to address suspected CSAM or imminent threat to life or safety.</li>
+                </ul>
+                <p>Because AIURSOFT LIMITED is established in Hong Kong and operates global infrastructure, personal data may be transferred across borders. Where EU/UK GDPR applies, we rely on appropriate safeguards (including Standard Contractual Clauses with infrastructure providers and contract performance necessity under GDPR Art. 49(1)(b) where applicable).</p>
+
+                <h2>8. Strictly Adults Only (18+)</h2>
+                <p><code>https://kahla.aiursoft.com</code> is strictly limited to users aged <strong>18 and older</strong>. We do not knowingly collect personal data from anyone under 18. If you believe a person under 18 has registered an account, please email <a href="mailto:leadership@aiursoft.com"><code>leadership@aiursoft.com</code></a> so we can promptly verify and remove the account and data.</p>
+
+                <h2>9. Your Privacy Rights (HK PDPO &amp; EU/UK GDPR)</h2>
+                <p>Depending on your jurisdiction, you have the right to:</p>
+                <ul>
+                    <li><strong>Access &amp; Portability</strong> (HK PDPO DPP6 / GDPR Art. 15 &amp; 20): Request confirmation of whether we process your personal data and obtain a copy of your Kahla data.</li>
+                    <li><strong>Rectification</strong> (HK PDPO DPP6 / GDPR Art. 16): Update inaccurate profile details directly in Settings / Aiursoft ID or by contacting us.</li>
+                    <li><strong>Erasure</strong> (GDPR Art. 17): Delete your Kahla data via <code>/Manage/DeleteAccount</code> or request complete Aiursoft ID erasure via email, subject to Section 6 legal exceptions.</li>
+                    <li><strong>Withdraw Consent &amp; Object / Restrict</strong> (GDPR Art. 7, 18, 21): Disable Web Push anytime in Settings, adjust privacy toggles, or object to processing based on legitimate interests.</li>
+                    <li><strong>Lodge a Complaint:</strong> Contact the <strong>Office of the Privacy Commissioner for Personal Data (PCPD)</strong> in Hong Kong (<a href="https://www.pcpd.org.hk" target="_blank" rel="noopener noreferrer">pcpd.org.hk</a>), your local EU supervisory authority, or the UK ICO.</li>
+                </ul>
+                <p>To submit a Data Subject Access, Export, or Erasure Request (DSAR), email <a href="mailto:leadership@aiursoft.com"><code>leadership@aiursoft.com</code></a> from your registered email address. We verify identity and respond within <strong>30 calendar days</strong> (and within 40 days under HK PDPO, targeting &le; 30 days globally) at no charge for standard requests.</p>
+
+                <h2>10. Updates to This Privacy Notice</h2>
+                <p>We may update this Privacy Notice as Kahla evolves or legal requirements change. We will update the "Last Updated" date and notify users of material changes before they take effect.</p>
+            </article>
+        </main>
+
+        <footer class="kahla-landing-footer">
+            <div class="kahla-landing-footer-inner">
+                <nav class="kahla-footer-links">
+                    <a href="/">@Localizer["Home"]</a>
+                    <a href="/terms">@Localizer["Terms of Service"]</a>
+                    <a href="/aup">@Localizer["Acceptable Use & Safety"]</a>
+                    <a href="/privacy">@Localizer["Privacy Notice"]</a>
+                    <a href="mailto:leadership@aiursoft.com">@Localizer["Report Abuse"]</a>
+                </nav>
+                <div class="kahla-footer-meta">
+                    <span>© @DateTime.UtcNow.Year AIURSOFT LIMITED</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

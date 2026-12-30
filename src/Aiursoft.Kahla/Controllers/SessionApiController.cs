@@ -98,8 +98,35 @@ public class SessionApiController(
             projectName,
             culture,
             csrfToken,
+            acceptedLegalTermsVersion = user.AcceptedLegalTermsVersion,
+            requiredLegalTermsVersion = Entities.User.CurrentLegalTermsVersion,
             supportedCultures = SupportedCulturesPayload
         });
+    }
+
+    [HttpPost("accept-legal-terms")]
+    public async Task<IActionResult> AcceptLegalTerms([FromBody] AcceptLegalTermsRequest request)
+    {
+        var user = await userManager.GetUserAsync(User);
+        if (user == null)
+        {
+            return Unauthorized();
+        }
+
+        if (!request.ConfirmedAge18AndTerms)
+        {
+            return this.Protocol(Code.InvalidInput, "You must confirm that you are at least 18 years old and agree to the legal terms.");
+        }
+
+        if (!string.Equals(request.Version.Trim(), Entities.User.CurrentLegalTermsVersion, StringComparison.Ordinal))
+        {
+            return this.Protocol(Code.InvalidInput, "The legal terms version is out of date. Please reload and try again.");
+        }
+
+        user.AcceptedLegalTermsAtUtc = DateTime.UtcNow;
+        user.AcceptedLegalTermsVersion = Entities.User.CurrentLegalTermsVersion;
+        await userManager.UpdateAsync(user);
+        return this.Protocol(Code.JobDone, "Legal terms accepted.");
     }
 
     [HttpGet("preferences")]

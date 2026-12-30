@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>कहला के बारे में</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>स्वीकार्य उपयोग और सुरक्षा</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>खाता और प्रोफ़ाइल</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>बातचीतों पर वापस जाएँ</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>kahla.aiursoft.com का उपयोग करने से पहले कृपया पुष्टि करें कि आप हमारी पात्रता शर्त पूरी करते हैं और होस्ट की गई सेवा के नियमों से सहमत हैं। इस सेवा पर संदेश और फ़ाइलें ट्रांसमिशन के दौरान एन्क्रिप्ट होती हैं लेकिन एंड-टू-एंड एन्क्रिप्टेड नहीं हैं, और चैट अटैचमेंट 120 दिनों के बाद स्वतः समाप्त हो जाते हैं।</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>बायो — दूसरों को अपने बारे में थोड़ा सा बताएं...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>संपर्क खंड</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Kahla पर जारी रखें</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>संवाद जानकारी</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>समूह</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>मैं पुष्टि करता हूं कि मेरी आयु कम से कम 18 वर्ष है और मैंने Kahla सेवा की शर्तें, स्वीकार्य उपयोग नीति और गोपनीयता सूचना पढ़ ली है और उनसे सहमत हूं।</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>छवि</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>समूह छोड़ें</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>कानूनी और नीतियां</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>हल्का</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>गोपनीयता</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>गोपनीयता सूचना</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>निजी समूहों के लिए किसी सदस्य से आमंत्रण कोड आवश्यक है।</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>इस समूह से जुड़ने के लिए नीचे टैप करें</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>सेवा की शर्तें</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>परीक्षण सूचना भेजी गई।</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>ऑफ़लाइन रहते हुए पिछले संदेश लोड नहीं किए जा सके।</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>अभी आपकी पुष्टि सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>संपर्क हटाने में असमर्थ।</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>वापसी पर स्वागत है।</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Aiursoft Kahla में आपका स्वागत है</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>संदेश लिखें...</value>

@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Despre Kahla</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Utilizare acceptabilă și siguranță</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Cont &amp; Profil</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>Înapoi la conversații</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>Înainte de a utiliza kahla.aiursoft.com, confirmați că îndepliniți cerința de vârstă și sunteți de acord cu regulile serviciului găzduit. Mesajele și fișierele sunt criptate în tranzit, dar nu sunt criptate capăt-la-capăt, iar atașamentele expiră automat după 120 de zile.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>Bio — spune-le celorlalți puțin despre tine...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>Secțiuni de contacte</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Continuați către Kahla</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>Informații despre conversație</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>Grupuri</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>Confirm că am cel puțin 18 ani și că am citit și sunt de acord cu Termenii de utilizare, Politica de utilizare acceptabilă și Notificarea de confidențialitate Kahla.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Imagine</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Părăsește grupul</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>Juridic și politici</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Luminos</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Confidențialitate</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Notificare de confidențialitate</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>Grupurile private necesită un cod de invitație de la un membru.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>Atingeți mai jos pentru a alătura acestui grup</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Termeni de utilizare</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Notificare de test trimisă.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Nu se pot încărca mesaje anterioare în timp ce sunteți offline.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>Nu s-a putut înregistra confirmarea acum. Vă rugăm să încercați din nou.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Nu se poate șterge contactul.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>Bine ai revenit.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Bun venit la Aiursoft Kahla</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Scrie un mesaj...</value>

@@ -28,6 +28,8 @@ export interface SessionMe {
   projectName: string;
   culture?: string;
   csrfToken?: string;
+  acceptedLegalTermsVersion?: string | null;
+  requiredLegalTermsVersion?: string;
   supportedCultures?: SupportedCulture[];
 }
 

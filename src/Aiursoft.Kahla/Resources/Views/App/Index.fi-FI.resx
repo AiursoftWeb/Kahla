@@ -30,6 +30,9 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Tietoja Kahlasta</value>
   </data>
+  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+    <value>Hyväksyttävä käyttö ja turvallisuus</value>
+  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Tili ja profiili</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Back to conversations" xml:space="preserve">
     <value>Takaisin keskusteluihin</value>
+  </data>
+  <data name="Before using kahla.aiursoft.com, please confirm that you meet our eligibility requirement and agree to our hosted service rules. Messages and files on this hosted service are encrypted in transit but are not end-to-end encrypted, and chat attachments expire automatically after 120 days." xml:space="preserve">
+    <value>Vahvista ennen kahla.aiursoft.com -palvelun käyttöä, että täytät kelpoisuusvaatimukset ja hyväksyt palvelun säännöt. Viestit ja tiedostot salataan siirron aikana, mutta ne eivät ole päästä päähän -salattuja, ja liitteet vanhenevat automaattisesti 120 päivän kuluttua.</value>
   </data>
   <data name="Bio — tell others a little about yourself..." xml:space="preserve">
     <value>Bio — kerro muista hieman itsestäsi...</value>
@@ -224,6 +230,9 @@
   </data>
   <data name="Contacts sections" xml:space="preserve">
     <value>Yhteystietojen osiot</value>
+  </data>
+  <data name="Continue to Kahla" xml:space="preserve">
+    <value>Jatka Kahlaan</value>
   </data>
   <data name="Conversation Info" xml:space="preserve">
     <value>Keskustelun tiedot</value>
@@ -447,6 +456,9 @@
   <data name="Groups" xml:space="preserve">
     <value>Ryhmät</value>
   </data>
+  <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
+    <value>Vahvistan olevani vähintään 18-vuotias ja lukeneeni sekä hyväksyväni Kahlan käyttöehdot, hyväksyttävän käytön politiikan ja tietosuojaselosteen.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Kuva</value>
   </data>
@@ -554,6 +566,9 @@
   </data>
   <data name="Leave Group" xml:space="preserve">
     <value>Poistu ryhmästä</value>
+  </data>
+  <data name="Legal &amp; Policies" xml:space="preserve">
+    <value>Oikeudelliset tiedot ja käytännöt</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Vaalea</value>
@@ -767,6 +782,9 @@
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Tietosuoja</value>
+  </data>
+  <data name="Privacy Notice" xml:space="preserve">
+    <value>Tietosuojaseloste</value>
   </data>
   <data name="Private groups require an invite code from a member." xml:space="preserve">
     <value>Yksityisryhmiin vaaditaan kutsukoodi jäseneltä.</value>
@@ -990,6 +1008,9 @@
   <data name="Tap below to join this group" xml:space="preserve">
     <value>Napauta alla liittyäksesi tähän ryhmään</value>
   </data>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>Käyttöehdot</value>
+  </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Testihavainto lähetetty.</value>
   </data>
@@ -1049,6 +1070,9 @@
   </data>
   <data name="Unable to load earlier messages while offline." xml:space="preserve">
     <value>Aikaisempien viestien lataaminen ei onnistu ilman verkkoyhteyttä.</value>
+  </data>
+  <data name="Unable to record your confirmation right now. Please try again." xml:space="preserve">
+    <value>Vahvistuksen tallentaminen ei onnistunut juuri nyt. Yritä uudelleen.</value>
   </data>
   <data name="Unable to remove contact." xml:space="preserve">
     <value>Yhteystietoa ei voitu poistaa.</value>
@@ -1133,6 +1157,9 @@
   </data>
   <data name="Welcome back." xml:space="preserve">
     <value>Tervetuloa takaisin.</value>
+  </data>
+  <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
+    <value>Tervetuloa Aiursoft Kahlaan</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Kirjoita viesti...</value>

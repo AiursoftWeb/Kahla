@@ -17,7 +17,7 @@ public class SmokeTests : BrowserTestBase
     {
         await NavigateAsync("/");
         await Expect(Page.Locator("#main-slogan")).ToBeVisibleAsync();
-        await Expect(Page.Locator("#EmailOrUserName")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#landing-sign-in-btn")).ToBeVisibleAsync();
 
         const string assetRoot = "/node_modules/@aiursoft/uistack/dist/";
         var css = Page.WaitForResponseAsync(response => new Uri(response.Url).AbsolutePath == assetRoot + "css/app.css");
@@ -35,10 +35,12 @@ public class SmokeTests : BrowserTestBase
     {
         // Admin signs in directly on "/" and lands on /app#/conversations
         await NavigateAsync("/");
+        await Page.Locator("#landing-sign-in-btn").ClickAsync();
         await Page.Locator("#EmailOrUserName").FillAsync("admin@default.com");
         await Page.Locator("#Password").FillAsync("Admin@123456!");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
         await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync("admin@default.com");
 
         // Admin sees the Admin button on /app#/about and can jump to /Dashboard/Index
@@ -53,6 +55,7 @@ public class SmokeTests : BrowserTestBase
         // Admin can jump back to /app from the ERP dashboard
         await Page.Locator("a[href='/app']").First.ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         // Sign out and register a regular consumer user who must NOT see Admin button
         await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
@@ -66,6 +69,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
         await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync(email);
 
         await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
@@ -86,6 +90,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
         await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync(email);
         await Expect(Page.Locator("#kahla-conn-status")).ToHaveAttributeAsync("data-state", "connected");
 
@@ -228,10 +233,12 @@ public class SmokeTests : BrowserTestBase
     public async Task OwnerErpModerationAndThreadsGovernanceFlow()
     {
         await NavigateAsync("/");
+        await Page.Locator("#landing-sign-in-btn").ClickAsync();
         await Page.Locator("#EmailOrUserName").FillAsync("admin@default.com");
         await Page.Locator("#Password").FillAsync("Admin@123456!");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         await NavigateAsync("/Dashboard/Index");
         await Expect(Page.Locator("h1.display-4")).ToBeVisibleAsync();
@@ -327,10 +334,12 @@ public class SmokeTests : BrowserTestBase
 
             // Owner sees 3-tile grid in conversation list and thread drawer
             await NavigateAsync("/");
+            await Page.Locator("#landing-sign-in-btn").ClickAsync();
             await Page.Locator("#EmailOrUserName").FillAsync(ownerEmail);
             await Page.Locator("#Password").FillAsync("Test-Password-123");
             await Page.Locator("button[type=submit]").ClickAsync();
             await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+            await AcceptLegalGateIfVisibleAsync(Page);
 
             var threadRow = Page.Locator($".thread-item[data-thread-id='{threadId}']");
             var listGrid = threadRow.Locator(".avatar-grid[data-grid-count='3']");
@@ -359,11 +368,13 @@ public class SmokeTests : BrowserTestBase
             await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
             await Page.Locator("form[action='/Account/LogOff'] button[type=submit]").ClickAsync();
             await Expect(Page).ToHaveURLAsync(new Regex("/$", RegexOptions.IgnoreCase));
+            await Page.Locator("#landing-sign-in-btn").ClickAsync();
 
             await Page.Locator("#EmailOrUserName").FillAsync(member1Email);
             await Page.Locator("#Password").FillAsync("Test-Password-123");
             await Page.Locator("button[type=submit]").ClickAsync();
             await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+            await AcceptLegalGateIfVisibleAsync(Page);
 
             var memberRow = Page.Locator($".thread-item[data-thread-id='{threadId}']");
             await Expect(memberRow).ToBeVisibleAsync();
@@ -383,6 +394,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         // Create Source Group
         await Page.Locator("#btn-new-group").ClickAsync();
@@ -501,10 +513,12 @@ public class SmokeTests : BrowserTestBase
 
             // Sign in as Alice in browser and open the DM thread
             await NavigateAsync("/");
+            await Page.Locator("#landing-sign-in-btn").ClickAsync();
             await Page.Locator("#EmailOrUserName").FillAsync(aliceEmail);
             await Page.Locator("#Password").FillAsync("Test-Password-123");
             await Page.Locator("button[type=submit]").ClickAsync();
             await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+            await AcceptLegalGateIfVisibleAsync(Page);
 
             var dmRow = Page.Locator($".thread-item[data-thread-id='{threadId}']");
             await Expect(dmRow).ToBeVisibleAsync();
@@ -563,6 +577,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         await Page.Locator("#btn-new-group").ClickAsync();
         await Page.Locator("#new-group-name-input").FillAsync("Mobile Keyboard Test");
@@ -739,6 +754,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         await Page.Locator("#btn-new-group").ClickAsync();
         await Page.Locator("#new-group-name-input").FillAsync("Double Pointer Test");
@@ -829,6 +845,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         // Open Tab 2 (Contacts Hub)
         await Page.Locator("a.kahla-nav-link[data-route='contacts']").ClickAsync();
@@ -944,6 +961,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         await Page.Locator("button:has-text('New Group')").First.ClickAsync();
         await Page.Locator("#new-group-name-input").FillAsync("Weekend Hiking");
@@ -999,6 +1017,7 @@ public class SmokeTests : BrowserTestBase
             await bobPage.Locator("#Password").FillAsync("Test-Password-123");
             await bobPage.Locator("button[type=submit]").ClickAsync();
             await Expect(bobPage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+            await AcceptLegalGateIfVisibleAsync(bobPage);
 
             await bobPage.GotoAsync($"{Http.BaseAddress}app#/conversations/{dmId}");
             var bobCard = bobPage.Locator("[data-card-type='group-invitation']").First;
@@ -1033,6 +1052,7 @@ public class SmokeTests : BrowserTestBase
             await charliePage.Locator("#Password").FillAsync("Test-Password-123");
             await charliePage.Locator("button[type=submit]").ClickAsync();
             await Expect(charliePage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+            await AcceptLegalGateIfVisibleAsync(charliePage);
 
             await charliePage.GotoAsync($"{Http.BaseAddress}app/invite?token={Uri.EscapeDataString(charlieToken)}");
             await Expect(charliePage.Locator("#invite-landing-card")).ToBeVisibleAsync();
@@ -1159,6 +1179,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         await Page.WaitForFunctionAsync("() => window.__kahlaWsConnectCount >= 1");
 
@@ -1216,6 +1237,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         var initialLang = await Page.EvaluateAsync<string>("() => document.documentElement.lang");
         Assert.AreEqual("en-US", initialLang);
@@ -1320,6 +1342,7 @@ public class SmokeTests : BrowserTestBase
             await bobPage.Locator("#Password").FillAsync("Test-Password-123");
             await bobPage.Locator("button[type=submit]").ClickAsync();
             await Expect(bobPage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+            await AcceptLegalGateIfVisibleAsync(bobPage);
 
             await bobPage.GotoAsync($"{Http.BaseAddress}app#/conversations/{dmId}");
             await bobPage.Locator("#chat-composer-input").FillAsync("Hello from Bob in DM");
@@ -1342,6 +1365,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         await Page.GotoAsync($"{Http.BaseAddress}app#/conversations/{dmId}");
         await Expect(Page.Locator("[data-offset='0']")).ToContainTextAsync("Hello from Bob in DM");
@@ -1418,6 +1442,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         await Page.Locator("#btn-new-group").ClickAsync();
         await Page.Locator("#new-group-name-input").FillAsync("Zero CLS Media Room");
@@ -1573,6 +1598,7 @@ public class SmokeTests : BrowserTestBase
         await mobilePage.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await mobilePage.Locator("button[type=submit]").ClickAsync();
         await Expect(mobilePage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(mobilePage);
 
         await mobilePage.Locator("#btn-new-group").TapAsync();
         await mobilePage.Locator("#new-group-name-input").FillAsync("Keep Keyboard Open");
@@ -1673,6 +1699,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         await Page.Locator("#btn-new-group").ClickAsync();
         await Page.Locator("#new-group-name-input").FillAsync("Classic Easter Egg");
@@ -1740,6 +1767,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         await Page.Locator("#btn-new-group").ClickAsync();
         await Page.Locator("#new-group-name-input").FillAsync("Role Governance Group");
@@ -1765,6 +1793,7 @@ public class SmokeTests : BrowserTestBase
         await bobPage.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await bobPage.Locator("button[type=submit]").ClickAsync();
         await Expect(bobPage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(bobPage);
 
         var joinStatus = await bobPage.EvaluateAsync<int>($$"""
             async () => {
@@ -1884,6 +1913,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
         await Page.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+        await AcceptLegalGateIfVisibleAsync(Page);
 
         // 1. Switch to Crimson Dark and verify Theme page shows Crimson + Appearance (never Communist / Accent color)
         await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
@@ -1956,6 +1986,111 @@ public class SmokeTests : BrowserTestBase
         // User must STILL be authenticated (LogOff card did not force-logout!)
         var meCheck = await Page.APIRequest.GetAsync("/api/session/me");
         Assert.IsTrue(meCheck.Ok, "User must remain signed in after viewing a contact-card with avatar=/Account/LogOff.");
+    }
+
+
+    [TestMethod]
+    public async Task Wave2LandingLegalPagesAnd18PlusGateFlow()
+    {
+        // 1. Anonymous landing page (desktop + mobile viewport) renders Logo, Sign in, and unclipped footer legal links
+        await NavigateAsync("/");
+        await Expect(Page.Locator("#main-slogan")).ToHaveTextAsync("Aiursoft Kahla");
+        await Expect(Page.Locator("#landing-sign-in-btn")).ToBeVisibleAsync();
+        await Expect(Page.Locator("footer a[href='/terms']")).ToBeVisibleAsync();
+        await Expect(Page.Locator("footer a[href='/aup']")).ToBeVisibleAsync();
+        await Expect(Page.Locator("footer a[href='/privacy']")).ToBeVisibleAsync();
+        await Expect(Page.Locator("footer a[href='mailto:leadership@aiursoft.com']")).ToBeVisibleAsync();
+
+        // Check mobile 390x844 dark scheme: footer stays inside document width and fully visible on scroll
+        await using var mobileCtx = await Context.Browser!.NewContextAsync(new BrowserNewContextOptions
+        {
+            BaseURL = Http.BaseAddress!.ToString(),
+            ViewportSize = new ViewportSize { Width = 390, Height = 844 },
+            ColorScheme = ColorScheme.Dark
+        });
+        var mobilePage = await mobileCtx.NewPageAsync();
+        await mobilePage.GotoAsync("/");
+        await Expect(mobilePage.Locator("#landing-sign-in-btn")).ToBeVisibleAsync();
+        var mobileFooter = mobilePage.Locator("footer.kahla-landing-footer");
+        await mobileFooter.ScrollIntoViewIfNeededAsync();
+        await Expect(mobileFooter.Locator("a[href='/privacy']")).ToBeVisibleAsync();
+        var horizontalOverflow = await mobilePage.EvaluateAsync<bool>("() => document.documentElement.scrollWidth > window.innerWidth + 1");
+        Assert.IsFalse(horizontalOverflow, "Mobile landing page must not horizontally overflow.");
+
+        // 2. Anonymous legal trio pages render HTTP 200 without auth
+        foreach (var (path, expectedText) in new[]
+                 {
+                     ("/terms", "Kahla Terms of Service"),
+                     ("/aup", "Kahla Acceptable Use Policy"),
+                     ("/privacy", "Kahla Privacy Notice")
+                 })
+        {
+            await NavigateAsync(path);
+            await Expect(Page.Locator("article.kahla-legal-article h1")).ToContainTextAsync(expectedText);
+            await Expect(Page.Locator("article.kahla-legal-article")).ToContainTextAsync("leadership@aiursoft.com");
+        }
+
+        // 3. First entry into /app shows blocking 18+ & Legal Terms gate; button stays disabled until checked
+        await NavigateAsync("/");
+        var email = $"wave2-gate-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(email);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        var gate = Page.Locator("#kahla-legal-gate");
+        await Expect(gate).ToBeVisibleAsync();
+        await Expect(gate.Locator("a[href='/terms']")).ToBeVisibleAsync();
+        await Expect(gate.Locator("a[href='/aup']")).ToBeVisibleAsync();
+        await Expect(gate.Locator("a[href='/privacy']")).ToBeVisibleAsync();
+
+        var checkbox = Page.Locator("#legal-gate-checkbox");
+        var continueBtn = Page.Locator("#legal-gate-continue-btn");
+        await Expect(checkbox).Not.ToBeCheckedAsync();
+        await Expect(continueBtn).ToBeDisabledAsync();
+
+        await checkbox.CheckAsync();
+        await Expect(continueBtn).ToBeEnabledAsync();
+        await continueBtn.ClickAsync();
+        await Expect(gate).ToBeHiddenAsync();
+
+        // 4. Reloading /app must NOT show the 18+ gate again (persisted in DB)
+        await Page.ReloadAsync();
+        await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync(email);
+        await Expect(gate).ToBeHiddenAsync();
+
+        // 5. About and Settings expose Terms / AUP / Privacy links
+        await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
+        await Page.Locator("a[data-route='about']").ClickAsync();
+        await Expect(Page.Locator("#view-about a[href='/terms']")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#view-about a[href='/aup']")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#view-about a[href='/privacy']")).ToBeVisibleAsync();
+
+        await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
+        await Page.Locator("a[data-route='settings']").ClickAsync();
+        await Expect(Page.Locator("#view-settings a[href='/terms']")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#view-settings a[href='/aup']")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#view-settings a[href='/privacy']")).ToBeVisibleAsync();
+    }
+
+    private static async Task AcceptLegalGateIfVisibleAsync(IPage page)
+    {
+        var gate = page.Locator("#kahla-legal-gate");
+        // Wait briefly for /api/session/me hydration so the modal either renders or confirms already accepted.
+        try
+        {
+            await gate.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 3000 });
+        }
+        catch (TimeoutException)
+        {
+            return;
+        }
+
+        await page.Locator("#legal-gate-checkbox").CheckAsync();
+        await page.Locator("#legal-gate-continue-btn").ClickAsync();
+        await Expect(gate).ToBeHiddenAsync();
     }
 
     private async Task SignInThroughBrowserAsync()

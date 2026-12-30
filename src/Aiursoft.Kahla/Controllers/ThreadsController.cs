@@ -231,6 +231,11 @@ public class ThreadsController(
         var hasLegalHold = await dbContext.Reports
             .AsNoTracking()
             .AnyAsync(r => r.TargetThreadId == id && r.LegalHold);
+        if (hasLegalHold)
+        {
+            TempData["ErrorMessage"] = "Cannot dissolve this thread while an active Legal Hold is attached. Quarantine evidence and release the Legal Hold on the Reports page first.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
 
         var memberUserIds = await dbContext.UserThreadRelations
             .AsNoTracking()
@@ -241,8 +246,8 @@ public class ThreadsController(
         dbContext.ChatThreads.Remove(thread);
         await dbContext.SaveChangesAsync();
 
-        // Broadcast ThreadDissolved and clean up Vault/chat/{id} (never touches Vault/legal-hold/ or LegalHold threads).
-        await threadLifecycle.OnThreadDissolvedAsync(id, memberUserIds, preserveStorageForLegalHold: hasLegalHold);
+        // Broadcast ThreadDissolved and clean up Vault/chat/{id} (never touches Vault/legal-hold/).
+        await threadLifecycle.OnThreadDissolvedAsync(id, memberUserIds);
 
         return RedirectToAction(nameof(Index));
     }
