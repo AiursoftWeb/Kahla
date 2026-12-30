@@ -1729,6 +1729,136 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task ThreadDrawerRolePromotionAndRapidThemeSwitchPersistenceFlow()
+    {
+        // 1. Register Owner (Alice) and create a direct-joinable group
+        await NavigateAsync("/");
+        var ownerEmail = $"rolea-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(ownerEmail);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        await Page.Locator("#btn-new-group").ClickAsync();
+        await Page.Locator("#new-group-name-input").FillAsync("Role Governance Group");
+        await Page.Locator("input[name='newGroupDirectJoin']").CheckAsync();
+        await Page.Locator("#btn-create-group-submit").ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Role Governance Group");
+
+        var threadUrl = Page.Url;
+        var threadId = int.Parse(threadUrl.Split('/').Last());
+
+        // 2. Register Member (Bob) in an isolated context and join the group via API
+        await using var bobContext = await Context.Browser!.NewContextAsync(new BrowserNewContextOptions
+        {
+            BaseURL = Http.BaseAddress!.ToString(),
+            ViewportSize = new ViewportSize { Width = 1280, Height = 800 }
+        });
+        var bobPage = await bobContext.NewPageAsync();
+        await bobPage.GotoAsync("/");
+        var bobEmail = $"roleb-{Guid.NewGuid():N}@aiursoft.com";
+        await bobPage.Locator("a[href*='/Account/Register']").ClickAsync();
+        await bobPage.Locator("#Email").FillAsync(bobEmail);
+        await bobPage.Locator("#Password").FillAsync("Test-Password-123");
+        await bobPage.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await bobPage.Locator("button[type=submit]").ClickAsync();
+        await Expect(bobPage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        var joinStatus = await bobPage.EvaluateAsync<int>($$"""
+            async () => {
+                const r = await fetch('/api/threads/{{threadId}}/join', { method: 'POST' });
+                return r.status;
+            }
+            """);
+        Assert.IsTrue(joinStatus is >= 200 and < 300, $"Bob failed to join group: HTTP {joinStatus}");
+
+        // 3. Owner opens ThreadDrawer: verify Bob starts as regular Member (only 1 role-tag: Owner),
+        //    promotes Bob to Admin (USER_THREAD_ROLE.Admin = 0), then demotes back to Member.
+        await Page.Locator("#btn-thread-menu").ClickAsync();
+        await Page.Locator("#btn-thread-info").ClickAsync();
+        var drawer = Page.Locator("kahla-thread-drawer");
+        var roleTags = drawer.Locator(".role-tag");
+        var promoteBtn = drawer.Locator(".member-actions .action-compact").First;
+        await Expect(promoteBtn).ToBeVisibleAsync();
+        await Expect(roleTags).ToHaveCountAsync(1);
+        await Expect(roleTags.First).ToHaveTextAsync("Owner");
+        await Expect(promoteBtn).ToHaveTextAsync("Admin");
+
+        await promoteBtn.ClickAsync();
+        await Expect(roleTags).ToHaveCountAsync(2);
+        await Expect(roleTags.Nth(1)).ToHaveTextAsync("Admin");
+        await Expect(promoteBtn).ToHaveTextAsync("Demote");
+
+        await promoteBtn.ClickAsync();
+        await Expect(roleTags).ToHaveCountAsync(1);
+        await Expect(promoteBtn).ToHaveTextAsync("Admin");
+
+        // 4. Rapid 0ms theme color + dark mode clicks with an artificially delayed first PUT must
+        //    serialize cleanly so Sakura Dark persists across full page reload.
+        await Page.GotoAsync("/app#/theme");
+        await Expect(Page.Locator("#view-theme")).ToBeVisibleAsync();
+
+        var firstPutRelease = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var putBodies = new List<string>();
+        await Page.RouteAsync("**/api/session/preferences", async route =>
+        {
+            if (string.Equals(route.Request.Method, "PUT", StringComparison.OrdinalIgnoreCase))
+            {
+                var body = route.Request.PostData ?? string.Empty;
+                int index;
+                lock (putBodies)
+                {
+                    putBodies.Add(body);
+                    index = putBodies.Count;
+                }
+
+                if (index == 1)
+                {
+                    await firstPutRelease.Task;
+                }
+            }
+
+            await route.ContinueAsync();
+        });
+
+        try
+        {
+            // Click Sakura (themeId=3) and immediately Dark (themeId=5) before the first PUT finishes
+            await Page.Locator("[data-theme-color='sakura']").ClickAsync();
+            await Page.Locator("[data-theme-mode='dark']").ClickAsync();
+            await Task.Delay(120);
+            firstPutRelease.TrySetResult();
+
+            // Wait until the serialized second PUT (themeId=5) has settled on the server
+            var deadline = DateTime.UtcNow.AddSeconds(5);
+            while (DateTime.UtcNow < deadline)
+            {
+                int count;
+                lock (putBodies) count = putBodies.Count;
+                if (count >= 2) break;
+                await Task.Delay(50);
+            }
+            await Task.Delay(250);
+        }
+        finally
+        {
+            firstPutRelease.TrySetResult();
+            await Page.UnrouteAsync("**/api/session/preferences");
+        }
+
+        await Page.ReloadAsync();
+        await Expect(Page.Locator("#view-theme")).ToBeVisibleAsync();
+        await Expect(Page.Locator("[data-theme-color='sakura']")).ToHaveClassAsync(new Regex(@"\bselected\b"));
+        await Expect(Page.Locator("[data-theme-mode='dark']")).ToHaveClassAsync(new Regex(@"\bselected\b"));
+        Assert.AreEqual("dark", await Page.EvaluateAsync<string>("() => document.documentElement.dataset.theme ?? ''"));
+        Assert.IsTrue(
+            (await Page.EvaluateAsync<string>("() => document.documentElement.className")).Contains("sakura", StringComparison.OrdinalIgnoreCase),
+            "Expected Sakura theme class to persist after reload.");
+    }
+
+    [TestMethod]
     public async Task AvatarCanBeUploadedAndReplacedThroughTheBrowser()
     {
         await SignInThroughBrowserAsync();

@@ -1,0 +1,248 @@
+<div id="view-discover" class="page-wrap">
+  <header class="kahla-topbar kahla-topbar-float">
+    <button
+      type="button"
+      id="btn-discover-back"
+      class="kahla-topbar-btn"
+      [title]="t('common.backToContacts', 'Back to Contacts')"
+      [attr.aria-label]="t('common.backToContacts', 'Back to Contacts')"
+      (click)="closePage()"
+    >
+      <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="kahla-topbar-title">{{ t('common.addNew', 'Add New') }}</span>
+    <span style="width: 34px;" aria-hidden="true"></span>
+  </header>
+
+  <div class="page-scroll">
+    <div class="subtab-bar" role="tablist" [attr.aria-label]="t('discover.sectionsAria', 'Discover sections')">
+      <button
+        type="button"
+        id="discover-tab-users"
+        role="tab"
+        class="subtab-btn"
+        [class.active]="activeTab() === 'users'"
+        [attr.aria-selected]="activeTab() === 'users'"
+        (click)="activeTab.set('users')"
+      >
+        <span>{{ t('discover.tabUsers', 'Users') }}</span>
+        @if (searchedOnce()) {
+          <span class="subtab-count">{{ searchUsers().length }}</span>
+        }
+      </button>
+      <button
+        type="button"
+        id="discover-tab-groups"
+        role="tab"
+        class="subtab-btn"
+        [class.active]="activeTab() === 'groups'"
+        [attr.aria-selected]="activeTab() === 'groups'"
+        (click)="activeTab.set('groups')"
+      >
+        <span>{{ t('discover.tabGroups', 'Public Groups') }}</span>
+        @if (searchedOnce()) {
+          <span class="subtab-count">{{ searchThreads().length }}</span>
+        }
+      </button>
+      <button
+        type="button"
+        id="discover-tab-invite"
+        role="tab"
+        class="subtab-btn"
+        [class.active]="activeTab() === 'invite'"
+        [attr.aria-selected]="activeTab() === 'invite'"
+        (click)="activeTab.set('invite')"
+      >
+        <span>{{ t('discover.tabInvite', 'Join by Invite') }}</span>
+      </button>
+    </div>
+
+    @if (activeTab() !== 'invite') {
+      <div class="search-panel">
+        <form class="search-form" (submit)="submitSearch($event)">
+          <div class="search-input-wrap">
+            <svg class="search-glyph" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              id="discover-search-input"
+              class="input search-field"
+              type="search"
+              [ngModel]="searchQuery()"
+              (ngModelChange)="onQueryChange($event)"
+              name="searchQuery"
+              [placeholder]="activeTab() === 'users' ? t('discover.searchUsersPlaceholder', 'Search people by name or username...') : t('discover.searchGroupsPlaceholder', 'Search public groups by name...')"
+              autocomplete="off"
+            />
+            @if (searchQuery()) {
+              <button
+                type="button"
+                class="clear-btn"
+                [attr.aria-label]="t('common.clearSearch', 'Clear search')"
+                (click)="clearSearch()"
+              >
+                &times;
+              </button>
+            }
+          </div>
+          <button
+            type="submit"
+            id="btn-discover-search"
+            class="btn btn-primary"
+            [disabled]="searching() || !searchQuery().trim()"
+          >
+            {{ searching() ? t('common.searching', 'Searching...') : t('common.search', 'Search') }}
+          </button>
+        </form>
+      </div>
+
+      @if (activeTab() === 'users') {
+        @if (!searchedOnce() && !searching()) {
+          <div class="empty-state discover-empty">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.42;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            <div style="font-weight: 500;">{{ t('discover.findPeopleTitle', 'Find people on Kahla') }}</div>
+            <div class="muted" style="font-size: 13px;">{{ t('discover.findPeopleHint', 'Type a display name or username to start searching.') }}</div>
+          </div>
+        } @else if (searchUsers().length === 0 && !searching()) {
+          <div class="empty-state discover-empty">
+            <div style="font-weight: 500;">{{ t('discover.noUsersTitle', 'No matching users') }}</div>
+            <div class="muted" style="font-size: 13px;">{{ t('discover.noUsersHint', 'Try a different keyword or check Public Groups.') }}</div>
+          </div>
+        } @else if (searchUsers().length > 0) {
+          <div class="menu-group">
+            @for (user of searchUsers(); track user.id) {
+              <div
+                class="menu-row result-row clickable-row"
+                [attr.data-discover-user-id]="user.id"
+                role="button"
+                tabindex="0"
+                (click)="openProfile(user.id)"
+                (keydown.enter)="openProfile(user.id)"
+              >
+                <div class="avatar-presence-wrap">
+                  <img [src]="user.avatarUrl" [alt]="user.displayName" class="avatar" />
+                  <span
+                    class="presence-dot"
+                    [class.online]="store.isUserOnline(user.id, user.isOnline)"
+                    aria-hidden="true"
+                  ></span>
+                </div>
+                <div class="menu-row-body">
+                  <div class="result-name-line">
+                    <span class="person-name truncate">{{ user.displayName }}</span>
+                    @if (contactIds().has(user.id)) {
+                      <span class="badge badge-muted">{{ t('common.contact', 'Contact') }}</span>
+                    }
+                  </div>
+                  <div class="menu-row-sub truncate">&#64;{{ user.userName }}</div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-primary"
+                  (click)="startDirect($event, user.id)"
+                >
+                  {{ t('common.message', 'Message') }}
+                </button>
+              </div>
+            }
+          </div>
+        }
+      } @else {
+        @if (!searchedOnce() && !searching()) {
+          <div class="empty-state discover-empty">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.42;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div style="font-weight: 500;">{{ t('discover.findGroupsTitle', 'Discover public groups') }}</div>
+            <div class="muted" style="font-size: 13px;">{{ t('discover.findGroupsHint', 'Search searchable group chats and join in one click.') }}</div>
+          </div>
+        } @else if (searchThreads().length === 0 && !searching()) {
+          <div class="empty-state discover-empty">
+            <div style="font-weight: 500;">{{ t('discover.noGroupsTitle', 'No matching public groups') }}</div>
+            <div class="muted" style="font-size: 13px;">{{ t('discover.noGroupsHint', 'Private groups require an invite code from a member.') }}</div>
+          </div>
+        } @else if (searchThreads().length > 0) {
+          <div class="menu-group">
+            @for (group of searchThreads(); track group.id) {
+              <div class="menu-row result-row" [attr.data-discover-group-id]="group.id">
+                <img [src]="group.iconUrl" [alt]="group.name" class="avatar" />
+                <div class="menu-row-body">
+                  <div class="person-name truncate">{{ group.name }}</div>
+                  <div class="menu-row-sub">{{ t('common.membersCount', '{0} members', group.memberCount) }}</div>
+                </div>
+                @if (group.joined) {
+                  <button type="button" class="btn btn-sm" (click)="openThread(group.id)">{{ t('common.open', 'Open') }}</button>
+                } @else if (group.allowDirectJoinWithoutInvitation) {
+                  <button type="button" class="btn btn-sm btn-primary" (click)="joinGroup(group.id)">{{ t('common.join', 'Join') }}</button>
+                } @else {
+                  <span class="badge badge-muted">{{ t('discover.inviteOnly', 'Invite only') }}</span>
+                }
+              </div>
+            }
+          </div>
+        }
+      }
+    } @else {
+      <div class="menu-section-title">{{ t('discover.joinWithInviteTitle', 'Join a Group with an Invite') }}</div>
+      <div class="menu-group">
+        <div class="menu-row invite-form-row">
+          <form class="search-form" (submit)="inspectInvite($event)">
+            <input
+              id="soft-invite-token-input"
+              class="input"
+              type="text"
+              [(ngModel)]="inviteToken"
+              name="inviteToken"
+              [placeholder]="t('discover.invitePlaceholder', 'Paste invite link or code...')"
+            />
+            <button
+              type="submit"
+              id="btn-inspect-invite"
+              class="btn btn-primary"
+              [disabled]="inspectingInvite() || !inviteToken.trim()"
+            >
+              {{ inspectingInvite() ? t('discover.checking', 'Checking...') : t('discover.preview', 'Preview') }}
+            </button>
+          </form>
+        </div>
+      </div>
+
+      @if (invitePreview(); as preview) {
+        <article class="invite-preview-card">
+          <div class="invite-preview-bar" [class.joined]="preview.alreadyJoined"></div>
+          <div class="invite-preview-eyebrow">
+            <span class="eyebrow-text">{{ t('invite.groupInvitation', 'Group Invitation') }}</span>
+            @if (preview.alreadyJoined) {
+              <span class="preview-pill joined">{{ t('invite.joinedBadge', 'Joined') }}</span>
+            } @else if (expiryLabel(preview.expireTime); as exp) {
+              <span class="preview-pill" [class.expired]="exp.expired">{{ exp.label }}</span>
+            }
+          </div>
+          <div class="invite-preview-body">
+            <img [src]="preview.threadIconUrl" [alt]="preview.threadName" class="invite-preview-avatar" />
+            <div class="invite-preview-meta">
+              <div class="invite-preview-name truncate">{{ preview.threadName }}</div>
+              <div class="invite-preview-sub">
+                {{ preview.memberCount === 1 ? t('common.memberCount', '{0} member', preview.memberCount) : t('common.membersCount', '{0} members', preview.memberCount) }}
+              </div>
+              <div class="invite-preview-inviter">
+                <img [src]="preview.inviter.avatarUrl" [alt]="preview.inviter.displayName" class="mini-inviter-avatar" />
+                <span class="truncate">{{ t('invite.invitedBy', 'Invited by {0}', preview.inviter.displayName) }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="invite-preview-footer">
+            <button
+              type="button"
+              id="btn-accept-invite"
+              class="btn btn-primary invite-preview-cta"
+              [disabled]="completingInvite() || (!preview.alreadyJoined && expiryLabel(preview.expireTime).expired)"
+              (click)="acceptInvite()"
+            >
+              {{ preview.alreadyJoined ? t('invite.openGroup', 'Go to Group') : completingInvite() ? t('invite.joining', 'Joining...') : expiryLabel(preview.expireTime).expired ? t('invite.expired', 'Invitation Expired') : t('invite.joinGroup', 'Join Group') }}
+            </button>
+          </div>
+        </article>
+      }
+
+      <p class="menu-hint">{{ t('discover.inviteHint', 'Paste an invite link or code shared by a group member to preview the group before joining.') }}</p>
+    }
+  </div>
+</div>
