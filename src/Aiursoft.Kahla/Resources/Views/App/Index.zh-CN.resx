@@ -715,7 +715,7 @@
     <value>打开</value>
   </data>
   <data name="Open Original" xml:space="preserve">
-    <value>打开原文</value>
+    <value>查看原图</value>
   </data>
   <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
     <value>打开 ERP 门户以管理用户、角色、作业和服务器配置</value>

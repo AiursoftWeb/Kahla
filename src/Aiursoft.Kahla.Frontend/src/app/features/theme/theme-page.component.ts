@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { t } from '../../core/i18n/i18n';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
@@ -227,17 +227,19 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
     }
   `]
 })
-export class ThemePageComponent implements OnInit {
+export class ThemePageComponent {
   private readonly api = inject(KahlaApiService);
   private readonly router = inject(Router);
   readonly store = inject(KahlaStoreService);
   readonly t = t;
 
   readonly palettes = KAHLA_COLOR_PALETTES;
-  readonly themeId = signal<number>(0);
 
-  readonly selectedColorIndex = computed(() => Math.floor(this.themeId() / 3));
-  readonly selectedMode = computed<KahlaThemeMode>(() => (this.themeId() % 3) as KahlaThemeMode);
+  private pendingPersistThemeId: number | null = null;
+  private persistingTheme = false;
+
+  readonly selectedColorIndex = computed(() => Math.floor(this.store.themeId() / 3));
+  readonly selectedMode = computed<KahlaThemeMode>(() => (this.store.themeId() % 3) as KahlaThemeMode);
 
   paletteLabel(key: string, fallback: string): string {
     switch (key) {
@@ -254,10 +256,6 @@ export class ThemePageComponent implements OnInit {
       default:
         return fallback;
     }
-  }
-
-  ngOnInit(): void {
-    this.themeId.set(this.store.themeId());
   }
 
   closePage(): void {
@@ -278,13 +276,30 @@ export class ThemePageComponent implements OnInit {
 
   private applyAndPersist(rawId: number): void {
     const normalized = normalizeThemeId(rawId);
-    this.themeId.set(normalized);
     this.store.applyThemeId(normalized, true);
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       return;
     }
-    void this.api.updatePreferences({ themeId: normalized }).catch(() => {
-      // Theme remains applied locally when offline
-    });
+    this.pendingPersistThemeId = normalized;
+    if (!this.persistingTheme) {
+      void this.flushPendingThemePersist();
+    }
+  }
+
+  private async flushPendingThemePersist(): Promise<void> {
+    this.persistingTheme = true;
+    try {
+      while (this.pendingPersistThemeId !== null) {
+        const nextThemeId = this.pendingPersistThemeId;
+        this.pendingPersistThemeId = null;
+        try {
+          await this.api.updatePreferences({ themeId: nextThemeId });
+        } catch {
+          // Theme remains applied locally when offline
+        }
+      }
+    } finally {
+      this.persistingTheme = false;
+    }
   }
 }
