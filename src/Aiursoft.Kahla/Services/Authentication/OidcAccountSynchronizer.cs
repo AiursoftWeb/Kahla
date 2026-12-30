@@ -1,8 +1,10 @@
 using System.Security.Cryptography;
 using System.Text;
+using Aiursoft.Kahla.Configuration;
 using Aiursoft.Scanner.Abstractions;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.Services.Messages;
+using Aiursoft.Kahla.Services.Moderation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,6 +23,7 @@ public class OidcAccountSynchronizer(
     RoleManager<IdentityRole> roleManager,
     TemplateDbContext dbContext,
     UserDisplayCacheService userDisplayCache,
+    UserBanCacheService banCache,
     ILogger<OidcAccountSynchronizer> logger) : IScopedDependency
 {
     public async Task<IdentityResult> SynchronizeAsync(
@@ -63,12 +66,44 @@ public class OidcAccountSynchronizer(
 
     private async Task<IdentityResult> SynchronizeCoreAsync(OidcUserProfile profile)
     {
+        // Line 1: Reject banned OIDC subjects BEFORE looking up or provisioning any local user
+        // so deleting a banned account cannot respawn a fresh account on next sign-in.
+        var pepper = banCache.TryGetCachedPepper();
+        if (string.IsNullOrWhiteSpace(pepper))
+        {
+            pepper = await dbContext.GlobalSettings
+                .AsNoTracking()
+                .Where(s => s.Key == SettingsMap.OidcBanPepper)
+                .Select(s => s.Value)
+                .FirstOrDefaultAsync();
+        }
+
+        if (!string.IsNullOrWhiteSpace(pepper))
+        {
+            var subjectHash = UserBanCacheService.ComputeSubjectHash(pepper, profile.LoginProvider, profile.ProviderKey);
+            var utcNow = DateTime.UtcNow;
+            var isBannedSubject = await dbContext.BannedOidcSubjects
+                .AsNoTracking()
+                .AnyAsync(b => b.SubjectHash == subjectHash && (!b.ExpiresAtUtc.HasValue || b.ExpiresAtUtc.Value > utcNow));
+            if (isBannedSubject)
+            {
+                logger.LogWarning("Rejected OIDC sign-in for banned subject on provider {Provider}.", profile.LoginProvider);
+                return Failed("AccountBanned", "This account has been suspended.");
+            }
+        }
+
         var localUser = await userManager.FindByLoginAsync(profile.LoginProvider, profile.ProviderKey);
         var needsLoginBinding = localUser is null;
 
         if (localUser is null)
         {
             localUser = await userManager.FindByEmailAsync(profile.Email);
+        }
+
+        if (localUser is not null && localUser.IsCurrentlyBanned(DateTime.UtcNow))
+        {
+            logger.LogWarning("Rejected OIDC sign-in for suspended local user {UserId}.", localUser.Id);
+            return Failed("AccountBanned", "This account has been suspended.");
         }
 
         if (localUser is null)

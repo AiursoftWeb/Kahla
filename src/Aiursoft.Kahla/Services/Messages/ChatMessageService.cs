@@ -1,10 +1,12 @@
 using System.Collections.Concurrent;
+using System.Text.Json;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models;
 using Aiursoft.Kahla.SDK.Models.AddressModels;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services.FileStorage;
+using Aiursoft.Kahla.Services.Moderation;
 using Aiursoft.Kahla.Services.Push;
 using Aiursoft.Scanner.Abstractions;
 using Microsoft.EntityFrameworkCore;
@@ -50,6 +52,7 @@ public class ChatMessageService(
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
     UserDisplayCacheService userDisplayCache,
+    UserBanCacheService banCache,
     ReadIndexWriteBehindService readIndexBuffer,
     ThreadHeadWriteBehindService threadHeadBuffer,
     PushDeviceRegistryService pushDeviceRegistry,
@@ -142,6 +145,11 @@ public class ChatMessageService(
         if (inputs.Count > MaxBatchCommits)
         {
             return new SendMessagesResult(Code.InvalidInput, $"Cannot send more than {MaxBatchCommits} messages in a single batch.", 0, 0, []);
+        }
+
+        if (await banCache.IsUserBannedAsync(currentUserId, dbContext, cancellationToken))
+        {
+            return new SendMessagesResult(Code.Unauthorized, "Your account has been suspended.", 0, 0, []);
         }
 
         var snapshot = await memberCache.GetAccessSnapshotAsync(threadId, dbContext, cancellationToken);
@@ -238,14 +246,14 @@ public class ChatMessageService(
                 }
             }
 
-            var previewSource = string.IsNullOrWhiteSpace(input.Preview) ? input.Content : input.Preview;
+            var previewSource = DeriveTrustedPreview(input.Content, input.Preview);
             entities[i] = new MessageInDatabaseEntity
             {
                 PartitionId = threadId,
                 MessageId = messageId,
                 SenderIdBytes = senderBytes,
                 SendTime = nowUtc,
-                Flags = input.Flags,
+                Flags = input.Flags & 0x00FF,
                 PreviewBytes = MessageInDatabaseEntity.EncodePreview(previewSource),
                 Content = input.Content,
                 AtsStored = MessageInDatabaseEntity.EncodeAts(normalizedAts)
@@ -262,8 +270,9 @@ public class ChatMessageService(
             readIndexBuffer.RecordRead(currentUserId, threadId, appendResult.TotalCount);
         }
 
-        var senderInfo = await userDisplayCache.GetUserAsync(currentUserId, dbContext, cancellationToken)
-                         ?? new UserDisplayEntry("Deleted User", User.DefaultAvatarPath);
+        var resolvedSender = await userDisplayCache.GetUserAsync(currentUserId, dbContext, cancellationToken);
+        var senderDeleted = resolvedSender == null;
+        var senderInfo = resolvedSender ?? new UserDisplayEntry("Deleted User", User.DefaultAvatarPath);
         var senderAvatarUrl = $"{storageService.RelativePathToInternetUrl(senderInfo.AvatarRelativePath, httpContext)}?w=128&square=true";
         var allCommits = new List<ChatMessageCommit>(appendResult.Outcomes.Count);
         var newlyAppendedCommits = new List<ChatMessageCommit>(appendResult.NewlyAppendedCount);
@@ -282,6 +291,7 @@ public class ChatMessageService(
                 SenderId = currentUserId,
                 SenderDisplayName = senderInfo.DisplayName,
                 SenderAvatarUrl = senderAvatarUrl,
+                SenderDeleted = senderDeleted,
                 Content = e.Content,
                 Preview = e.GetPreview(),
                 Ats = ats,
@@ -356,7 +366,7 @@ public class ChatMessageService(
         string title,
         string body)
     {
-        var payload = System.Text.Json.JsonSerializer.Serialize(new
+        var payload = JsonSerializer.Serialize(new
         {
             title,
             body,
@@ -482,9 +492,11 @@ public class ChatMessageService(
             var senderId = decodedSenderIds[i];
             string displayName;
             string avatarUrl;
+            bool isSenderDeleted;
 
             if (users.TryGetValue(senderId, out var userInfo))
             {
+                isSenderDeleted = false;
                 displayName = userInfo.DisplayName;
                 if (!avatarUrlCache.TryGetValue(userInfo.AvatarRelativePath, out avatarUrl!))
                 {
@@ -494,6 +506,7 @@ public class ChatMessageService(
             }
             else
             {
+                isSenderDeleted = true;
                 displayName = "Deleted User";
                 avatarUrl = defaultAvatarUrl;
             }
@@ -506,6 +519,7 @@ public class ChatMessageService(
                 SenderId = senderId,
                 SenderDisplayName = displayName,
                 SenderAvatarUrl = avatarUrl,
+                SenderDeleted = isSenderDeleted,
                 Content = e.Content,
                 Preview = e.GetPreview(),
                 Ats = e.GetAts(),
@@ -515,5 +529,97 @@ public class ChatMessageService(
         }
 
         return result;
+    }
+
+    /// <summary>
+    /// Derives a trustworthy message preview directly from the message body when content is a v2 JSON envelope,
+    /// preventing senders from spoofing WebPush or conversation list previews with misleading phishing text.
+    /// </summary>
+    private static string DeriveTrustedPreview(string content, string? fallbackPreview)
+    {
+        var trimmed = content.Trim();
+        if (trimmed.StartsWith('{'))
+        {
+            try
+            {
+                using var doc = JsonDocument.Parse(trimmed);
+                if (doc.RootElement.ValueKind == JsonValueKind.Object &&
+                    doc.RootElement.TryGetProperty("segments", out var segments) &&
+                    segments.ValueKind == JsonValueKind.Array &&
+                    segments.GetArrayLength() > 0)
+                {
+                    var parts = new List<string>(2);
+                    foreach (var seg in segments.EnumerateArray())
+                    {
+                        if (seg.ValueKind != JsonValueKind.Object ||
+                            !seg.TryGetProperty("type", out var typeProp) ||
+                            typeProp.ValueKind != JsonValueKind.String)
+                        {
+                            continue;
+                        }
+
+                        var segType = typeProp.GetString();
+                        switch (segType)
+                        {
+                            case "text":
+                                if (seg.TryGetProperty("content", out var textProp) && textProp.ValueKind == JsonValueKind.String)
+                                {
+                                    var text = textProp.GetString()?.Trim();
+                                    if (!string.IsNullOrEmpty(text))
+                                    {
+                                        parts.Add(text);
+                                    }
+                                }
+                                break;
+                            case "image":
+                                parts.Add("[Image]");
+                                break;
+                            case "voice":
+                                parts.Add("[Voice]");
+                                break;
+                            case "video":
+                                parts.Add("[Video]");
+                                break;
+                            case "file":
+                                if (seg.TryGetProperty("content", out var fileObj) &&
+                                    fileObj.ValueKind == JsonValueKind.Object &&
+                                    fileObj.TryGetProperty("fileName", out var fn) &&
+                                    fn.ValueKind == JsonValueKind.String &&
+                                    !string.IsNullOrWhiteSpace(fn.GetString()))
+                                {
+                                    parts.Add($"[File: {fn.GetString()!.Trim()}]");
+                                }
+                                else
+                                {
+                                    parts.Add("[File]");
+                                }
+                                break;
+                            case "contact-card":
+                                parts.Add("[Contact]");
+                                break;
+                            case "thread-invitation":
+                                parts.Add("[Group Invitation]");
+                                break;
+                        }
+
+                        if (parts.Count >= 3)
+                        {
+                            break;
+                        }
+                    }
+
+                    if (parts.Count > 0)
+                    {
+                        return string.Join(' ', parts);
+                    }
+                }
+            }
+            catch (JsonException)
+            {
+                // Non-JSON plain text falls through below.
+            }
+        }
+
+        return string.IsNullOrWhiteSpace(trimmed) ? (fallbackPreview ?? string.Empty) : trimmed;
     }
 }

@@ -173,6 +173,15 @@ public class ThreadsApiController(
             }
         }
 
+        var blockedPeerIds = dmPeers.Count == 0
+            ? new HashSet<string>(StringComparer.Ordinal)
+            : (await dbContext.BlockRecords
+                .AsNoTracking()
+                .Where(b => b.CreatorId == currentUserId || b.TargetId == currentUserId)
+                .Select(b => b.CreatorId == currentUserId ? b.TargetId : b.CreatorId)
+                .Distinct()
+                .ToListAsync()).ToHashSet(StringComparer.Ordinal);
+
         var items = relations.Select(r =>
         {
             var count = memberCounts.GetValueOrDefault(r.ThreadId, 1);
@@ -182,7 +191,7 @@ public class ThreadsApiController(
                 ? mapper.BuildGroupAvatarUrls(r.Thread, r, memberRows, HttpContext)
                 : [];
             bool? peerIsOnline = peer != null
-                ? !peer.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(peer.Id)
+                ? !blockedPeerIds.Contains(peer.Id) && !peer.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(peer.Id)
                 : null;
             return mapper.ToThreadSummary(r.Thread, r, count, peer, HttpContext, head, memberAvatars, peerIsOnline);
         })
@@ -301,10 +310,23 @@ public class ThreadsApiController(
     public async Task<IActionResult> CreateGroup([FromBody] CreateGroupThreadRequest request)
     {
         var currentUserId = userManager.GetUserId(User)!;
+        var isThreadManager = User.HasClaim(AppPermissions.Type, AppPermissionNames.CanManageThreads);
         var allowCreateGroup = await globalSettingsService.GetBoolSettingAsync(SettingsMap.AllowUserCreateGroup);
-        if (!allowCreateGroup && !User.HasClaim(AppPermissions.Type, AppPermissionNames.CanManageThreads))
+        if (!allowCreateGroup && !isThreadManager)
         {
             return this.Protocol(Code.Unauthorized, "Creating new group threads is currently disabled by the server administrator.");
+        }
+
+        if (!isThreadManager)
+        {
+            const int maxOwnedGroupsPerUser = 100;
+            var ownedGroupCount = await dbContext.ChatThreads
+                .AsNoTracking()
+                .CountAsync(t => !t.IsDirectMessage && t.OwnerUserId == currentUserId);
+            if (ownedGroupCount >= maxOwnedGroupsPerUser)
+            {
+                return this.Protocol(Code.TooManyRequests, $"You can own at most {maxOwnedGroupsPerUser} group threads.");
+            }
         }
 
         var trimmedName = request.Name.Trim();
@@ -385,8 +407,13 @@ public class ThreadsApiController(
                 .FirstOrDefaultAsync()
             : null;
         var memberAvatars = await threadReadService.LoadSingleGroupCollageAvatarsAsync(thread, myRelation, HttpContext);
+        var peerBlocked = peer != null && await dbContext.BlockRecords
+            .AsNoTracking()
+            .AnyAsync(b =>
+                (b.CreatorId == currentUserId && b.TargetId == peer.Id) ||
+                (b.CreatorId == peer.Id && b.TargetId == currentUserId));
         bool? peerIsOnline = peer != null
-            ? !peer.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(peer.Id)
+            ? !peerBlocked && !peer.EnableHideMyOnlineStatus && realtimeHub.IsUserVisiblyOnline(peer.Id)
             : null;
         return this.Protocol(mapper.ToThreadDetail(
             thread, myRelation, memberCount, peer, HttpContext, "Thread details retrieved.",
@@ -486,7 +513,12 @@ public class ThreadsApiController(
 
             if (request.ReadMessageIndex.HasValue && request.ReadMessageIndex.Value > 0)
             {
-                readIndexBuffer.RecordRead(currentUserId, threadId, request.ReadMessageIndex.Value);
+                var totalCount = messageStorage.GetCount(threadId);
+                var clampedReadIndex = Math.Min(request.ReadMessageIndex.Value, totalCount);
+                if (clampedReadIndex > 0)
+                {
+                    readIndexBuffer.RecordRead(currentUserId, threadId, clampedReadIndex);
+                }
             }
 
             return this.Protocol(Code.JobDone, "Updated thread state.");
@@ -501,10 +533,15 @@ public class ThreadsApiController(
 
         if (request.Muted.HasValue) myRelation.Muted = request.Muted.Value;
         if (request.Pinned.HasValue) myRelation.Pinned = request.Pinned.Value;
+        var currentTotalCount = messageStorage.GetCount(threadId);
         var effectiveReadIndex = readIndexBuffer.GetEffectiveReadIndex(currentUserId, threadId, myRelation.ReadMessageIndex);
-        if (request.ReadMessageIndex.HasValue && request.ReadMessageIndex.Value > effectiveReadIndex)
+        if (request.ReadMessageIndex.HasValue)
         {
-            effectiveReadIndex = request.ReadMessageIndex.Value;
+            var clampedRequestIndex = Math.Min(request.ReadMessageIndex.Value, currentTotalCount);
+            if (clampedRequestIndex > effectiveReadIndex)
+            {
+                effectiveReadIndex = clampedRequestIndex;
+            }
         }
 
         if (effectiveReadIndex > myRelation.ReadMessageIndex)
@@ -513,7 +550,7 @@ public class ThreadsApiController(
         }
 
         await dbContext.SaveChangesAsync();
-        if (request.ReadMessageIndex.HasValue && request.ReadMessageIndex.Value > 0)
+        if (request.ReadMessageIndex.HasValue && effectiveReadIndex > 0)
         {
             readIndexBuffer.RecordRead(currentUserId, threadId, effectiveReadIndex);
         }
@@ -546,9 +583,15 @@ public class ThreadsApiController(
             return this.Protocol(Code.Unauthorized, "Only the thread owner can dissolve this thread.");
         }
 
+        var memberUserIds = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .Where(r => r.ThreadId == threadId)
+            .Select(r => r.UserId)
+            .ToListAsync();
+
         dbContext.ChatThreads.Remove(thread);
         await dbContext.SaveChangesAsync();
-        await threadLifecycle.OnThreadDissolvedAsync(threadId);
+        await threadLifecycle.OnThreadDissolvedAsync(threadId, memberUserIds);
         return this.Protocol(Code.JobDone, "Thread dissolved.");
     }
 }

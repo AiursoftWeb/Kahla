@@ -462,29 +462,58 @@ public class ImageProcessingService(
         return result;
     }
 
+    public const int MaxOutputDimension = SizeCalculator.MaxSize; // 2048
+    public const long MaxOutputPixels = 4_194_304; // 2048 * 2048
+    public const int MaxUpscaleDimension = 256; // Allow small avatar/icon normalization up to 256px while blocking OOM upscale attacks
+
     private static SKBitmap ResizeBitmap(SKBitmap source, int targetWidth, int targetHeight)
     {
         if (targetWidth <= 0 && targetHeight <= 0)
             return source;
 
+        var maxAllowedW = Math.Min(MaxOutputDimension, Math.Max(source.Width, MaxUpscaleDimension));
+        var maxAllowedH = Math.Min(MaxOutputDimension, Math.Max(source.Height, MaxUpscaleDimension));
+        var cappedW = targetWidth > 0 ? Math.Min(targetWidth, maxAllowedW) : 0;
+        var cappedH = targetHeight > 0 ? Math.Min(targetHeight, maxAllowedH) : 0;
+
         int finalWidth, finalHeight;
 
-        if (targetWidth <= 0)
+        if (cappedW <= 0)
         {
-            var ratio = (float)targetHeight / source.Height;
-            finalWidth = Math.Max(1, (int)(source.Width * ratio));
-            finalHeight = targetHeight;
+            var ratio = (double)cappedH / source.Height;
+            finalWidth = Math.Max(1, (int)Math.Round(source.Width * ratio));
+            finalHeight = cappedH;
         }
-        else if (targetHeight <= 0)
+        else if (cappedH <= 0)
         {
-            var ratio = (float)targetWidth / source.Width;
-            finalWidth = targetWidth;
-            finalHeight = Math.Max(1, (int)(source.Height * ratio));
+            var ratio = (double)cappedW / source.Width;
+            finalWidth = cappedW;
+            finalHeight = Math.Max(1, (int)Math.Round(source.Height * ratio));
         }
         else
         {
-            finalWidth = targetWidth;
-            finalHeight = targetHeight;
+            finalWidth = cappedW;
+            finalHeight = cappedH;
+        }
+
+        // Guard against extreme aspect ratios causing excessive output height/width or pixel count.
+        if (finalWidth > MaxOutputDimension || finalHeight > MaxOutputDimension)
+        {
+            var scale = Math.Min((double)MaxOutputDimension / finalWidth, (double)MaxOutputDimension / finalHeight);
+            finalWidth = Math.Max(1, (int)Math.Floor(finalWidth * scale));
+            finalHeight = Math.Max(1, (int)Math.Floor(finalHeight * scale));
+        }
+
+        if ((long)finalWidth * finalHeight > MaxOutputPixels)
+        {
+            var scale = Math.Sqrt(MaxOutputPixels / ((double)finalWidth * finalHeight));
+            finalWidth = Math.Max(1, (int)Math.Floor(finalWidth * scale));
+            finalHeight = Math.Max(1, (int)Math.Floor(finalHeight * scale));
+        }
+
+        if (finalWidth == source.Width && finalHeight == source.Height)
+        {
+            return source;
         }
 
         var result = new SKBitmap(finalWidth, finalHeight);

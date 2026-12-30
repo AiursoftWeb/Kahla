@@ -24,7 +24,7 @@ public class WebPushSenderService(
     IHttpClientFactory httpClientFactory,
     ILogger<WebPushSenderService> logger) : IScopedDependency
 {
-    public const string DefaultSubject = "mailto:admin@aiursoft.com";
+    public const string DefaultSubject = "mailto:leadership@aiursoft.com";
     private const uint DefaultRecordSize = 4096;
     private const int AuthTagBytes = 16;
     private const int SaltBytes = 16;
@@ -75,7 +75,7 @@ public class WebPushSenderService(
         return true;
     }
 
-    private static bool IsDisallowedIp(IPAddress address)
+    public static bool IsDisallowedIp(IPAddress address)
     {
         if (address.IsIPv4MappedToIPv6)
         {
@@ -93,25 +93,31 @@ public class WebPushSenderService(
         if (address.AddressFamily == AddressFamily.InterNetwork)
         {
             var b = address.GetAddressBytes();
-            // 0.0.0.0/8, 10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16
+            // 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10 (CGNAT/Tailscale), 127.0.0.0/8,
+            // 169.254.0.0/16 (link-local/metadata), 172.16.0.0/12, 192.0.0.0/24,
+            // 192.168.0.0/16, 198.18.0.0/15, 224.0.0.0/4 (multicast) and >= 240.0.0.0/4 (reserved)
             return b[0] == 0 ||
                    b[0] == 10 ||
+                   (b[0] == 100 && b[1] >= 64 && b[1] <= 127) ||
                    b[0] == 127 ||
                    (b[0] == 169 && b[1] == 254) ||
                    (b[0] == 172 && b[1] >= 16 && b[1] <= 31) ||
-                   (b[0] == 192 && b[1] == 168);
+                   (b[0] == 192 && b[1] == 0 && b[2] == 0) ||
+                   (b[0] == 192 && b[1] == 168) ||
+                   (b[0] == 198 && (b[1] == 18 || b[1] == 19)) ||
+                   b[0] >= 224;
         }
 
         if (address.AddressFamily == AddressFamily.InterNetworkV6)
         {
-            if (address.IsIPv6LinkLocal || address.IsIPv6SiteLocal)
+            if (address.IsIPv6LinkLocal || address.IsIPv6SiteLocal || address.IsIPv6Multicast)
             {
                 return true;
             }
 
             var b = address.GetAddressBytes();
-            // fc00::/7 Unique Local Addresses
-            return (b[0] & 0xFE) == 0xFC;
+            // fc00::/7 Unique Local Addresses, ff00::/8 multicast
+            return (b[0] & 0xFE) == 0xFC || b[0] == 0xFF;
         }
 
         return true;

@@ -3,6 +3,7 @@ using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.Models.UsersViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.Messages;
+using Aiursoft.Kahla.Services.Moderation;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Mvc;
@@ -23,7 +24,7 @@ public class UsersController(
     UserManager<User> userManager,
     TemplateDbContext context,
     UserDisplayCacheService userDisplayCache,
-    ThreadMemberCacheService memberCache,
+    ModerationService moderationService,
     IStringLocalizer<AppPermissions> permissionLocalizer)
     : Controller
 {
@@ -272,9 +273,57 @@ public class UsersController(
         {
             return NotFound();
         }
-        await userManager.DeleteAsync(user);
-        userDisplayCache.Invalidate(user.Id);
-        memberCache.InvalidateAllForUser(user.Id);
+        await moderationService.PurgeUserPiiAndDeleteAsync(user, HttpContext.RequestAborted);
         return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = AppPermissionNames.CanEditUsers)]
+    public async Task<IActionResult> Ban(
+        string id,
+        string reasonCategory = "PolicyViolation",
+        string? reasonDetail = null,
+        int? durationDays = null,
+        int? relatedReportId = null)
+    {
+        var currentUserId = userManager.GetUserId(User);
+        if (string.Equals(currentUserId, id, StringComparison.Ordinal))
+        {
+            return BadRequest("You cannot ban your own account.");
+        }
+
+        var user = await userManager.FindByIdAsync(id);
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        DateTime? untilUtc = durationDays is > 0
+            ? DateTime.UtcNow.AddDays(Math.Min(durationDays.Value, 3650))
+            : null;
+        await moderationService.BanUserAsync(
+            user,
+            reasonCategory,
+            reasonDetail,
+            untilUtc,
+            relatedReportId,
+            HttpContext.RequestAborted);
+        return RedirectToAction(nameof(Details), new { id = user.Id });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = AppPermissionNames.CanEditUsers)]
+    public async Task<IActionResult> Unban(string id)
+    {
+        var user = await userManager.FindByIdAsync(id);
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        await moderationService.UnbanUserAsync(user, HttpContext.RequestAborted);
+        return RedirectToAction(nameof(Details), new { id = user.Id });
     }
 }

@@ -29,6 +29,12 @@ public class ContactsApiController(
     public async Task<IActionResult> List()
     {
         var currentUserId = userManager.GetUserId(User)!;
+        var blockedUserIds = (await dbContext.BlockRecords
+            .AsNoTracking()
+            .Where(b => b.CreatorId == currentUserId || b.TargetId == currentUserId)
+            .Select(b => b.CreatorId == currentUserId ? b.TargetId : b.CreatorId)
+            .Distinct()
+            .ToListAsync()).ToHashSet(StringComparer.Ordinal);
         var contacts = await dbContext.ContactRecords
             .AsNoTracking()
             .Where(c => c.CreatorId == currentUserId)
@@ -39,7 +45,10 @@ public class ContactsApiController(
         var items = contacts
             .Select(c => new ContactView
             {
-                User = mapper.ToPublicUser(c.Target, HttpContext, realtimeHub.IsUserVisiblyOnline(c.TargetId)),
+                User = mapper.ToPublicUser(
+                    c.Target,
+                    HttpContext,
+                    !blockedUserIds.Contains(c.TargetId) && realtimeHub.IsUserVisiblyOnline(c.TargetId)),
                 AddTime = c.AddTime
             })
             .ToList();

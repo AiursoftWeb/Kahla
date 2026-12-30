@@ -171,12 +171,20 @@ public class SessionApiController(
                     .AsNoTracking()
                     .Where(r => r.UserId == user.Id && r.Thread.IsDirectMessage)
                     .Select(r => r.ThreadId);
-                var peerIds = await dbContext.UserThreadRelations
+                var blockedPeerIds = (await dbContext.BlockRecords
+                    .AsNoTracking()
+                    .Where(b => b.CreatorId == user.Id || b.TargetId == user.Id)
+                    .Select(b => b.CreatorId == user.Id ? b.TargetId : b.CreatorId)
+                    .Distinct()
+                    .ToListAsync()).ToHashSet(StringComparer.Ordinal);
+                var peerIds = (await dbContext.UserThreadRelations
                     .AsNoTracking()
                     .Where(r => r.UserId != user.Id && dmThreadIds.Contains(r.ThreadId))
                     .Select(r => r.UserId)
                     .Distinct()
-                    .ToListAsync();
+                    .ToListAsync())
+                    .Where(id => !blockedPeerIds.Contains(id))
+                    .ToList();
                 if (peerIds.Count > 0)
                 {
                     await realtimeHub.BroadcastPresenceAsync(peerIds, user.Id, newVisible.Value);

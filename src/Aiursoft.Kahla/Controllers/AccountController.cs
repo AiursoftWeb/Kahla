@@ -2,6 +2,7 @@ using Aiursoft.Kahla.Configuration;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.Models.AccountViewModels;
 using Aiursoft.Kahla.Services;
+using Aiursoft.UiStack.Layout;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
@@ -72,6 +73,13 @@ public class AccountController(
                 return this.StackView(new LoginViewModel());
             }
 
+            if (possibleUser.IsCurrentlyBanned(DateTime.UtcNow))
+            {
+                logger.LogWarning("Rejected login attempt for suspended account {UserId}.", possibleUser.Id);
+                ModelState.AddModelError(string.Empty, localizer["This account has been suspended."]);
+                return this.StackView(model);
+            }
+
             var result =
                 await signInManager.PasswordSignInAsync(possibleUser, model.Password!, _appSettings.PersistsSignIn, lockoutOnFailure: true);
             if (result.Succeeded)
@@ -122,10 +130,26 @@ public class AccountController(
         ViewData["ReturnUrl"] = returnUrl;
         if (ModelState.IsValid)
         {
+            var existingByEmail = await userManager.FindByEmailAsync(model.Email!);
+            if (existingByEmail != null)
+            {
+                ModelState.AddModelError(string.Empty, localizer["This email address is already registered."]);
+                return this.StackView(model);
+            }
+
+            var emailPrefix = model.Email!.Split('@')[0];
+            var candidateUserName = emailPrefix;
+            if (await userManager.FindByNameAsync(candidateUserName) != null)
+            {
+                var suffix = Guid.NewGuid().ToString("N")[..8];
+                var prefixTrimmed = emailPrefix.Length > 20 ? emailPrefix[..20] : emailPrefix;
+                candidateUserName = $"{prefixTrimmed}-{suffix}";
+            }
+
             var user = new User
             {
-                UserName = model.Email!.Split('@')[0],
-                DisplayName = model.Email!.Split('@')[0],
+                UserName = candidateUserName,
+                DisplayName = emailPrefix,
                 Email = model.Email,
             };
             var result = await userManager.CreateAsync(user, model.Password!);
@@ -154,7 +178,21 @@ public class AccountController(
 
     [ExcludeFromCodeCoverage]
     [Authorize]
-    public async Task<IActionResult> LogOff()
+    [HttpGet]
+    public IActionResult LogOff()
+    {
+        return this.StackView(new UiStackLayoutViewModel
+        {
+            PageTitle = localizer["Sign out"]
+        });
+    }
+
+    [ExcludeFromCodeCoverage]
+    [Authorize]
+    [HttpPost]
+    [ActionName("LogOff")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> LogOffPost()
     {
         if (_appSettings.OIDCEnabled)
         {

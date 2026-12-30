@@ -1,0 +1,18 @@
+@model UiStackLayoutViewModel
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">@Localizer["Sign out"]</h5>
+            </div>
+            <div class="card-body">
+                <p>@Localizer["Are you sure you want to sign out of Kahla?"]</p>
+                <form asp-controller="Account" asp-action="LogOff" method="post">
+                    <button type="submit" class="btn btn-danger">@Localizer["Sign out"]</button>
+                    <a href="/app" class="btn btn-outline-secondary ms-2">@Localizer["Cancel"]</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

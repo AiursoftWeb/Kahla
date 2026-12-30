@@ -102,6 +102,21 @@
                                         <span class="badge bg-secondary">@Localizer["Dismissed"]</span>
                                         break;
                                 }
+                                @if (report.LegalHold)
+                                {
+                                    <span class="badge bg-danger ms-1">@Localizer["Legal Hold"]</span>
+                                }
+                                @if (report.EvidenceHoldIds.Count > 0)
+                                {
+                                    <div class="mt-1">
+                                        @foreach (var evId in report.EvidenceHoldIds)
+                                        {
+                                            <a asp-action="DownloadEvidence" asp-route-evidenceId="@evId" class="badge bg-dark text-decoration-none me-1">
+                                                @Localizer["Evidence"] #@evId
+                                            </a>
+                                        }
+                                    </div>
+                                }
                             </td>
                             <td>
                                 <label data-utc-time="@report.ReportTime.ToHtmlDateTime()" class="text-monospace mb-0"></label>

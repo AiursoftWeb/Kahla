@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
@@ -27,19 +28,23 @@ namespace Aiursoft.Kahla.Controllers.Api;
 [ApiController]
 [ApiExceptionHandler(PassthroughRemoteErrors = true, PassthroughAiurServerException = true)]
 [ApiModelStateChecker]
-public class StorageApiController(
+public partial class StorageApiController(
     TemplateDbContext dbContext,
     UserManager<User> userManager,
     StorageService storageService,
+    UserUploadQuotaService uploadQuota,
     ThreadMemberCacheService memberCache,
     GlobalSettingsService globalSettingsService) : ControllerBase
 {
+    [GeneratedRegex(@"^(?:[0-9a-fA-F]{32}_)+", RegexOptions.CultureInvariant)]
+    private static partial Regex LeadingGuidPrefixRegex();
+
     private const int AvatarMaxSizeInMb = 5;
     private const int ThreadIconMaxSizeInMb = 5;
     private const int ChatImageMaxSizeInMb = 20;
-    private const int ChatAudioMaxSizeInMb = 30;
-    private const int ChatVideoMaxSizeInMb = 100;
-    private const int ChatFileMaxSizeInMb = 100;
+    private const int ChatAudioMaxSizeInMb = 20;
+    private const int ChatVideoMaxSizeInMb = 20;
+    private const int ChatFileMaxSizeInMb = 20;
 
     private const string AvatarAllowedExtensions = "jpg jpeg png webp";
     private const string ChatImageAllowedExtensions = "jpg jpeg png gif webp bmp";
@@ -50,6 +55,11 @@ public class StorageApiController(
     public IActionResult GetAvatarUploadToken()
     {
         var currentUserId = userManager.GetUserId(User)!;
+        if (!uploadQuota.CanStartUpload(currentUserId))
+        {
+            return this.Protocol(Code.TooManyRequests, "Daily upload quota exceeded. Please try again later.");
+        }
+
         var subfolder = $"avatar/{currentUserId}";
         var uploadUrl = storageService.GetUploadUrl(
             subfolder,
@@ -65,7 +75,7 @@ public class StorageApiController(
             Subfolder = subfolder,
             IsVault = false,
             MaxSizeInMb = AvatarMaxSizeInMb,
-            ExpireTime = DateTime.UtcNow.AddMinutes(60)
+            ExpireTime = DateTime.UtcNow.AddMinutes(15)
         });
     }
 
@@ -90,6 +100,11 @@ public class StorageApiController(
             return this.Protocol(Code.Unauthorized, "Only thread administrators can upload a thread icon.");
         }
 
+        if (!uploadQuota.CanStartUpload(currentUserId))
+        {
+            return this.Protocol(Code.TooManyRequests, "Daily upload quota exceeded. Please try again later.");
+        }
+
         var subfolder = $"thread-icons/{threadId}";
         var uploadUrl = storageService.GetUploadUrl(
             subfolder,
@@ -105,7 +120,7 @@ public class StorageApiController(
             Subfolder = subfolder,
             IsVault = false,
             MaxSizeInMb = ThreadIconMaxSizeInMb,
-            ExpireTime = DateTime.UtcNow.AddMinutes(60)
+            ExpireTime = DateTime.UtcNow.AddMinutes(15)
         });
     }
 
@@ -150,6 +165,11 @@ public class StorageApiController(
                 return this.Protocol(Code.InvalidInput, $"Unsupported attachment kind '{kind}'.");
         }
 
+        if (!uploadQuota.CanStartUpload(currentUserId))
+        {
+            return this.Protocol(Code.TooManyRequests, "Daily upload quota exceeded. Please try again later.");
+        }
+
         var configuredMax = await globalSettingsService.GetIntSettingAsync(SettingsMap.MaxChatAttachmentSizeMb);
         var effectiveCap = configuredMax > 0 ? Math.Clamp(configuredMax, 1, 500) : ChatFileMaxSizeInMb;
         maxSizeInMb = Math.Min(maxSizeInMb, effectiveCap);
@@ -169,7 +189,7 @@ public class StorageApiController(
             Subfolder = subfolder,
             IsVault = true,
             MaxSizeInMb = maxSizeInMb,
-            ExpireTime = DateTime.UtcNow.AddMinutes(60)
+            ExpireTime = DateTime.UtcNow.AddMinutes(15)
         });
     }
 
@@ -306,8 +326,32 @@ public class StorageApiController(
             return this.Protocol(Code.InvalidInput, $"Attachment exceeds the maximum allowed size of {effectiveCapMb} MB.");
         }
 
-        // 4. Copy into target thread's isolated Vault namespace
-        var safeFileName = Path.GetFileName(normalizedSource);
+        if (!uploadQuota.TryConsumeUpload(currentUserId, fileLength))
+        {
+            return this.Protocol(Code.TooManyRequests, "Daily upload quota exceeded. Please try again later.");
+        }
+
+        // 4. Copy into target thread's isolated Vault namespace, stripping repeated forward GUID prefixes and capping length
+        var rawFileName = Path.GetFileName(normalizedSource);
+        var strippedName = LeadingGuidPrefixRegex().Replace(rawFileName, string.Empty);
+        if (string.IsNullOrWhiteSpace(strippedName))
+        {
+            strippedName = "attachment" + Path.GetExtension(rawFileName);
+        }
+
+        var ext = Path.GetExtension(strippedName);
+        if (ext.Length > 24)
+        {
+            ext = ext[..24];
+        }
+
+        var stem = Path.GetFileNameWithoutExtension(strippedName);
+        if (stem.Length > 100)
+        {
+            stem = stem[..100];
+        }
+
+        var safeFileName = string.IsNullOrWhiteSpace(stem) ? "attachment" + ext : stem + ext;
         var destLogicalPath = $"chat/{threadId}/{DateTime.UtcNow:yyyy/MM/dd}/{Guid.NewGuid():N}_{safeFileName}";
         var destPhysical = storageService.GetFilePhysicalPath(destLogicalPath, isVault: true);
         var destDir = Path.GetDirectoryName(destPhysical);

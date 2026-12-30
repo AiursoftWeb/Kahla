@@ -118,6 +118,14 @@ public class ThreadMembersApiController(
             return this.Protocol(Code.NoActionTaken, "You are already a member of this thread.");
         }
 
+        var isBannedFromThread = await dbContext.ThreadBans
+            .AsNoTracking()
+            .AnyAsync(b => b.ThreadId == thread.Id && b.UserId == currentUserId);
+        if (isBannedFromThread)
+        {
+            return this.Protocol(Code.Unauthorized, "You have been removed from this thread and cannot rejoin.");
+        }
+
         dbContext.UserThreadRelations.Add(new UserThreadRelation
         {
             UserId = currentUserId,
@@ -233,6 +241,19 @@ public class ThreadMembersApiController(
         }
 
         dbContext.UserThreadRelations.Remove(targetRelation);
+        var existingBan = await dbContext.ThreadBans
+            .AsNoTracking()
+            .AnyAsync(b => b.ThreadId == threadId && b.UserId == targetUserId);
+        if (!existingBan)
+        {
+            dbContext.ThreadBans.Add(new ThreadBan
+            {
+                ThreadId = threadId,
+                UserId = targetUserId,
+                BannedByUserId = currentUserId
+            });
+        }
+
         await dbContext.SaveChangesAsync();
         threadLifecycle.OnMemberRemoved(targetUserId, threadId);
         return this.Protocol(Code.JobDone, "Successfully removed member from thread.");

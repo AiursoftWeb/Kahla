@@ -14,9 +14,14 @@ public class ReportItemViewModel
     public required string TargetEmail { get; init; }
     public int? TargetThreadId { get; init; }
     public string? TargetThreadName { get; init; }
+    public string? TargetAttachmentPathSnapshot { get; init; }
     public required string Reason { get; init; }
     public ReportStatus Status { get; init; }
+    public bool LegalHold { get; init; }
+    public string? ResolutionNotes { get; init; }
     public DateTime ReportTime { get; init; }
+    public DateTime RetentionUntilUtc { get; init; }
+    public List<int> EvidenceHoldIds { get; init; } = [];
 }
 
 public class IndexViewModel : UiStackLayoutViewModel

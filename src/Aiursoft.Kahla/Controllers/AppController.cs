@@ -1,10 +1,12 @@
 using System.Globalization;
+using System.Security.Claims;
 using Aiursoft.Kahla.Configuration;
 using Aiursoft.Kahla.Models.AppViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Aiursoft.WebTools.OfficialPlugins;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +16,8 @@ namespace Aiursoft.Kahla.Controllers;
 [LimitPerMin]
 public class AppController(
     AppShellAssetService shellAssetService,
-    GlobalSettingsService globalSettingsService) : Controller
+    GlobalSettingsService globalSettingsService,
+    IAntiforgery antiforgery) : Controller
 {
     [HttpGet]
     [Route("app")]
@@ -48,6 +51,17 @@ public class AppController(
 
         var isRightToLeft = CultureInfo.GetCultureInfo(currentCulture).TextInfo.IsRightToLeft;
 
+        var antiforgeryTokens = antiforgery.GetAndStoreTokens(HttpContext);
+        var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+
+        var inlineScriptHashes = assets.InlineScriptCspHashes.Count > 0
+            ? " " + string.Join(' ', assets.InlineScriptCspHashes)
+            : string.Empty;
+        Response.Headers["Content-Security-Policy"] =
+            $"default-src 'self'; script-src 'self'{inlineScriptHashes}; style-src 'self' 'unsafe-inline'; " +
+            "img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; " +
+            "connect-src 'self' ws: wss:; worker-src 'self'; object-src 'none'; " +
+            "base-uri 'self'; frame-ancestors 'self'";
         Response.Headers["Cache-Control"] = "no-cache";
         Response.Headers.Vary = "Cookie, Accept-Language";
 
@@ -57,7 +71,9 @@ public class AppController(
             BodyAssetsHtml = assets.BodyAssetsHtml,
             ProjectName = projectName,
             CurrentCulture = currentCulture,
-            IsRightToLeft = isRightToLeft
+            IsRightToLeft = isRightToLeft,
+            CurrentUserId = currentUserId,
+            AntiforgeryToken = antiforgeryTokens.RequestToken ?? string.Empty
         });
     }
 
