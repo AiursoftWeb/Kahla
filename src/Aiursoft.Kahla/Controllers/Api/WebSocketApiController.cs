@@ -5,6 +5,7 @@ using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Services.Push;
+using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -14,6 +15,7 @@ using Newtonsoft.Json;
 namespace Aiursoft.Kahla.Controllers.Api;
 
 [Authorize]
+[LimitPerMin(60)]
 [Route("api/ws")]
 [ApiController]
 public class WebSocketApiController(
@@ -34,6 +36,13 @@ public class WebSocketApiController(
             return;
         }
 
+        if (!IsAllowedWebSocketOrigin(HttpContext.Request))
+        {
+            logger.LogWarning("Rejected cross-origin WebSocket upgrade from Origin '{Origin}'.", Request.Headers.Origin.ToString());
+            HttpContext.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
+
         var currentUserId = userManager.GetUserId(User)!;
         var currentUser = await userManager.FindByIdAsync(currentUserId);
         if (currentUser == null)
@@ -42,20 +51,40 @@ public class WebSocketApiController(
             return;
         }
 
+        if (currentUser.IsCurrentlyBanned(DateTime.UtcNow))
+        {
+            HttpContext.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
+
+        if (realtimeHub.GetActiveSessionCount(currentUserId) >= KahlaRealtimeHub.MaxSessionsPerUser)
+        {
+            HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+            return;
+        }
+
         var socket = await HttpContext.AcceptWebSocketClient();
-        var (session, transitionedOnline) = realtimeHub.RegisterSession(
+        var registration = realtimeHub.TryRegisterSession(
             currentUserId,
             socket,
             currentUser.DisplayName,
             currentUser.EnableHideMyOnlineStatus);
+        if (registration == null)
+        {
+            await socket.Close();
+            return;
+        }
+
+        var (session, transitionedOnline) = registration.Value;
+        Task onlineBroadcastTask = Task.CompletedTask;
         try
         {
+            using var inboundSubscription = socket.Subscribe(rawFrame => HandleClientFrameAsync(session, rawFrame, HttpContext));
             if (transitionedOnline)
             {
-                await BroadcastPresenceToDmPeersAsync(currentUserId, isOnline: true);
+                onlineBroadcastTask = BroadcastPresenceToDmPeersAsync(currentUserId, isOnline: true);
             }
 
-            using var inboundSubscription = socket.Subscribe(rawFrame => HandleClientFrameAsync(session, rawFrame, HttpContext));
             await socket.Listen(MaxInboundFrameBytes, HttpContext.RequestAborted);
         }
         finally
@@ -63,9 +92,34 @@ public class WebSocketApiController(
             await session.DisposeAsync();
             if (session.TransitionedVisibleOffline)
             {
+                await onlineBroadcastTask;
                 await BroadcastPresenceToDmPeersAsync(currentUserId, isOnline: false);
             }
         }
+    }
+
+    private static bool IsAllowedWebSocketOrigin(HttpRequest request)
+    {
+        if (!request.Headers.TryGetValue("Origin", out var originValues))
+        {
+            // Non-browser WebSocket clients (e.g. native SDK/CLI) may omit Origin.
+            return true;
+        }
+
+        var rawOrigin = originValues.ToString().Trim();
+        if (string.IsNullOrEmpty(rawOrigin))
+        {
+            return true;
+        }
+
+        if (!Uri.TryCreate(rawOrigin, UriKind.Absolute, out var originUri))
+        {
+            return false;
+        }
+
+        var originHost = HostString.FromUriComponent(originUri);
+        return string.Equals(originUri.Scheme, request.Scheme, StringComparison.OrdinalIgnoreCase) &&
+               string.Equals(originHost.Value, request.Host.Value, StringComparison.OrdinalIgnoreCase);
     }
 
     private async Task BroadcastPresenceToDmPeersAsync(string userId, bool isOnline)
@@ -78,12 +132,20 @@ public class WebSocketApiController(
                 .AsNoTracking()
                 .Where(r => r.UserId == userId && r.Thread.IsDirectMessage)
                 .Select(r => r.ThreadId);
-            var peerIds = await dbContext.UserThreadRelations
+            var blockedPeerIds = (await dbContext.BlockRecords
+                .AsNoTracking()
+                .Where(b => b.CreatorId == userId || b.TargetId == userId)
+                .Select(b => b.CreatorId == userId ? b.TargetId : b.CreatorId)
+                .Distinct()
+                .ToListAsync(CancellationToken.None)).ToHashSet(StringComparer.Ordinal);
+            var peerIds = (await dbContext.UserThreadRelations
                 .AsNoTracking()
                 .Where(r => r.UserId != userId && dmThreadIds.Contains(r.ThreadId))
                 .Select(r => r.UserId)
                 .Distinct()
-                .ToListAsync(CancellationToken.None);
+                .ToListAsync(CancellationToken.None))
+                .Where(id => !blockedPeerIds.Contains(id))
+                .ToList();
             if (peerIds.Count > 0)
             {
                 await realtimeHub.BroadcastPresenceAsync(peerIds, userId, isOnline);
@@ -138,9 +200,24 @@ public class WebSocketApiController(
             return;
         }
 
+        var normalizedType = frame.Type.Trim().ToLowerInvariant();
+        if (normalizedType != WsFrameTypes.Ping &&
+            normalizedType != WsFrameTypes.Typing &&
+            !session.TryConsumeFrameQuota(isPush: normalizedType == WsFrameTypes.Push))
+        {
+            session.SendFrame(new WsServerFrame
+            {
+                Type = WsFrameTypes.Error,
+                ThreadId = frame.ThreadId,
+                ErrorCode = "TooManyRequests",
+                Message = "WebSocket frame rate limit exceeded. Please slow down."
+            });
+            return;
+        }
+
         try
         {
-            switch (frame.Type.Trim().ToLowerInvariant())
+            switch (normalizedType)
             {
                 case WsFrameTypes.Ping:
                     session.SendFrame(new WsServerFrame { Type = WsFrameTypes.Pong });

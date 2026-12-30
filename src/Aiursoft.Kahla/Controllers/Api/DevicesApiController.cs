@@ -27,6 +27,8 @@ public class DevicesApiController(
     WebPushSenderService webPushSender,
     PushDeviceRegistryService pushDeviceRegistry) : ControllerBase
 {
+    public const int MaxDevicesPerUser = 20;
+
     [HttpGet("vapid-public-key")]
     public async Task<IActionResult> GetVapidPublicKey()
     {
@@ -93,6 +95,16 @@ public class DevicesApiController(
                 Code = Code.JobDone,
                 Message = "Device push subscription updated."
             });
+        }
+
+        var existingCount = await dbContext.Devices
+            .AsNoTracking()
+            .CountAsync(d => d.OwnerId == currentUserId);
+        if (existingCount >= MaxDevicesPerUser)
+        {
+            return this.Protocol(
+                Code.InvalidInput,
+                $"You can register at most {MaxDevicesPerUser} push devices. Remove an unused device first.");
         }
 
         var device = new Device

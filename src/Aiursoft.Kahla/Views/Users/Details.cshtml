@@ -29,6 +29,26 @@
                 </a>
                 <h5 class="card-title mb-0">@Model.User.DisplayName</h5>
                 <div class="text-muted mb-2">@Model.User.Email</div>
+                @if (Model.User.IsCurrentlyBanned(DateTime.UtcNow))
+                {
+                    <div class="badge bg-danger mb-2">@Localizer["Suspended"]</div>
+                    @if (!string.IsNullOrWhiteSpace(Model.User.BanReason))
+                    {
+                        <div class="small text-danger mb-2">@Model.User.BanReason</div>
+                    }
+                    <form asp-action="Unban" method="post" class="mt-2">
+                        <input type="hidden" name="id" value="@Model.User.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-success">@Localizer["Unban User"]</button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-action="Ban" method="post" class="mt-2">
+                        <input type="hidden" name="id" value="@Model.User.Id" />
+                        <input type="hidden" name="reasonCategory" value="PolicyViolation" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">@Localizer["Suspend User"]</button>
+                    </form>
+                }
             </div>
         </div>
     </div>

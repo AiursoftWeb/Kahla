@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kahla-app-shell-v6';
+const CACHE_NAME = 'kahla-app-shell-v8';
 const APP_SHELL_TIMEOUT_MS = 1500;
 const APP_SHELL_URLS = [
   '/app',

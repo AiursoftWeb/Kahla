@@ -1,7 +1,9 @@
+using System.Security.Claims;
 using Aiursoft.CSTools.Models;
 using Aiursoft.CSTools.Tools;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
+using Aiursoft.Kahla.Services.Moderation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
@@ -15,6 +17,7 @@ namespace Aiursoft.Kahla.Controllers;
 public class FilesController(
     ImageProcessingService imageCompressor,
     FileDeliveryPolicy deliveryPolicy,
+    UserUploadQuotaService uploadQuota,
     ILogger<FilesController> logger,
     StorageService storage) : ControllerBase
 {
@@ -109,6 +112,12 @@ public class FilesController(
             return PayloadTooLarge();
         }
 
+        var uploaderUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(uploaderUserId) && !uploadQuota.TryConsumeUpload(uploaderUserId, file.Length))
+        {
+            return StatusCode(StatusCodes.Status429TooManyRequests, "Daily upload quota exceeded.");
+        }
+
         var fileName = GetSafeFileName(file.FileName, uploadPolicy.ReplaceSpacesWithHyphens);
         if (fileName is null)
         {
@@ -146,6 +155,13 @@ public class FilesController(
         [FromRoute] string folderNames,
         [FromQuery] string token)
     {
+        var normalizedPath = ChatStorageCleanupService.NormalizeScopedLogicalPath(folderNames);
+        if (normalizedPath != null &&
+            normalizedPath.StartsWith($"{EvidenceHoldService.LegalHoldSubfolder}/", StringComparison.OrdinalIgnoreCase))
+        {
+            return Forbid();
+        }
+
         if (!storage.ValidateToken(
                 folderNames,
                 token,

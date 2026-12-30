@@ -13,8 +13,12 @@ public class AvatarTests : TestBase
     {
         // 1. Register and Login
         await RegisterAndLoginAsync();
+        var meResp = await Http.GetAsync("/api/session/me");
+        meResp.EnsureSuccessStatusCode();
+        var meDoc = System.Text.Json.JsonDocument.Parse(await meResp.Content.ReadAsStringAsync());
+        var currentUserId = meDoc.RootElement.GetProperty("id").GetString()!;
 
-        // 2. Upload a file
+        // 2. Upload a file into the current user's own avatar folder
         // 1x1 transparent GIF
         var gifBytes = Convert.FromBase64String("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7");
         var fileContent = new ByteArrayContent(gifBytes);
@@ -24,7 +28,7 @@ public class AvatarTests : TestBase
         multipartContent.Add(fileContent, "file", "avatar.gif");
 
         var storage = GetService<StorageService>();
-        var uploadUrl = storage.GetUploadUrl("avatars", isVault: false);
+        var uploadUrl = storage.GetUploadUrl($"avatar/{currentUserId}", isVault: false);
         var uploadResponse = await Http.PostAsync(uploadUrl, multipartContent);
         uploadResponse.EnsureSuccessStatusCode();
 

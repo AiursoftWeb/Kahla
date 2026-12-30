@@ -91,24 +91,29 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
       justify-content: center;
     }
 
-    .welcome-pill {
+    .welcome-pill,
+    a.welcome-pill,
+    a.welcome-pill:visited {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       height: 34px;
       padding: 0 18px;
       border-radius: 17px;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-strong, var(--border-subtle));
       background: var(--bg-surface);
-      color: var(--text-secondary);
+      color: var(--text-primary);
+      text-decoration: none;
       font-size: 13px;
       font-weight: 500;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-      transition: background 0.14s ease, color 0.14s ease;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
-    .welcome-pill:hover {
+    .welcome-pill:hover,
+    a.welcome-pill:hover {
       background: var(--bg-surface-hover);
+      border-color: var(--primary-2);
       color: var(--text-primary);
     }
 

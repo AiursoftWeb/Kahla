@@ -24,13 +24,24 @@ public class ThreadLifecycleService(
         realtimeHub.DetachUserFromThread(userId, threadId);
     }
 
-    public async Task OnThreadDissolvedAsync(int threadId)
+    public async Task OnThreadDissolvedAsync(
+        int threadId,
+        IReadOnlyList<string>? memberUserIds = null,
+        bool preserveStorageForLegalHold = false)
     {
+        if (memberUserIds is { Count: > 0 })
+        {
+            await realtimeHub.BroadcastThreadDissolvedAsync(threadId, memberUserIds);
+        }
+
         memberCache.Invalidate(threadId);
         readIndexBuffer.ClearForThread(threadId);
         threadHeadBuffer.ClearForThread(threadId);
         realtimeHub.RemoveThreadChannel(threadId);
-        await messageStorage.DeleteThreadPartitionAsync(threadId);
-        chatStorageCleanup.DeleteThreadStorageDirectories(threadId);
+        if (!preserveStorageForLegalHold)
+        {
+            await messageStorage.DeleteThreadPartitionAsync(threadId);
+            chatStorageCleanup.DeleteThreadStorageDirectories(threadId);
+        }
     }
 }

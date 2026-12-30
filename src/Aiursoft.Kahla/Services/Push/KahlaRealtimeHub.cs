@@ -17,6 +17,8 @@ public sealed record UserChannelEvent(int? SourceThreadId, ReadOnlyMemory<byte> 
 public sealed class KahlaWebSocketSession : IAsyncDisposable
 {
     private const int MaxOutboundQueueCapacity = 512;
+    private const int MaxFramesPerMinute = 240;
+    private const int MaxPushFramesPerMinute = 90;
 
     private readonly KahlaRealtimeHub _hub;
     private readonly ObservableWebSocket _socket;
@@ -24,6 +26,10 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
     private readonly Channel<ReadOnlyMemory<byte>> _outbound;
     private readonly CancellationTokenSource _cts = new();
     private readonly Task _drainTask;
+    private readonly object _rateLock = new();
+    private long _rateWindowStartMs = Environment.TickCount64;
+    private int _framesInWindow;
+    private int _pushFramesInWindow;
     private int _disposed;
     private int _activeThreadId = -1;
     private long _lastTypingTickMs = -10_000;
@@ -84,6 +90,40 @@ public sealed class KahlaWebSocketSession : IAsyncDisposable
 
         return Interlocked.CompareExchange(ref _lastTypingTickMs, now, prev) == prev;
     }
+
+    internal bool TryConsumeFrameQuota(bool isPush)
+    {
+        var now = Environment.TickCount64;
+        lock (_rateLock)
+        {
+            if (now - _rateWindowStartMs >= 60_000)
+            {
+                _rateWindowStartMs = now;
+                _framesInWindow = 0;
+                _pushFramesInWindow = 0;
+            }
+
+            if (_framesInWindow >= MaxFramesPerMinute)
+            {
+                return false;
+            }
+
+            if (isPush && _pushFramesInWindow >= MaxPushFramesPerMinute)
+            {
+                return false;
+            }
+
+            _framesInWindow++;
+            if (isPush)
+            {
+                _pushFramesInWindow++;
+            }
+
+            return true;
+        }
+    }
+
+    internal Task ForceCloseAsync() => AbortSlowSocketAsync();
 
     public int? ActiveThreadId
     {
@@ -220,8 +260,13 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
     private readonly ConcurrentDictionary<string, UserPresenceBucket> _users = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<int, ThreadPresenceBucket> _threads = new();
 
+    public const int MaxSessionsPerUser = 10;
+
     public bool IsUserOnline(string userId) =>
         _users.TryGetValue(userId, out var bucket) && Volatile.Read(ref bucket.SessionCount) > 0;
+
+    public int GetActiveSessionCount(string userId) =>
+        _users.TryGetValue(userId, out var bucket) ? Volatile.Read(ref bucket.SessionCount) : 0;
 
     public bool IsUserVisiblyOnline(string userId) =>
         _users.TryGetValue(userId, out var bucket) &&
@@ -254,6 +299,81 @@ public class KahlaRealtimeHub(ILogger<KahlaRealtimeHub> logger) : ISingletonDepe
 
     public static ReadOnlyMemory<byte> SerializeFrameUtf8(WsServerFrame frame) =>
         Encoding.UTF8.GetBytes(SerializeFrame(frame));
+
+    public (KahlaWebSocketSession Session, bool TransitionedVisibleOnline)? TryRegisterSession(
+        string userId,
+        ObservableWebSocket socket,
+        string displayName = "",
+        bool hideOnlineStatus = false)
+    {
+        while (true)
+        {
+            var bucket = _users.GetOrAdd(userId, static _ => new UserPresenceBucket());
+            lock (bucket.Lock)
+            {
+                if (bucket.Removed)
+                {
+                    continue;
+                }
+
+                if (bucket.Sessions.Count >= MaxSessionsPerUser)
+                {
+                    return null;
+                }
+
+                var session = new KahlaWebSocketSession(this, userId, displayName, socket, logger);
+                var wasVisiblyOnline = bucket.Sessions.Count > 0 && !bucket.HideOnlineStatus;
+                Volatile.Write(ref bucket.HideOnlineStatus, hideOnlineStatus);
+                session.UserSubscription = bucket.Channel.Subscribe(session.UserConsumer);
+                bucket.Sessions.Add(session);
+                Volatile.Write(ref bucket.SessionCount, bucket.Sessions.Count);
+                var isVisiblyOnline = !hideOnlineStatus;
+                return (session, !wasVisiblyOnline && isVisiblyOnline);
+            }
+        }
+    }
+
+    public async Task DisconnectAllSessionsForUserAsync(string userId)
+    {
+        if (string.IsNullOrEmpty(userId) || !_users.TryGetValue(userId, out var bucket))
+        {
+            return;
+        }
+
+        KahlaWebSocketSession[] sessions;
+        lock (bucket.Lock)
+        {
+            sessions = bucket.Sessions.ToArray();
+        }
+
+        foreach (var session in sessions)
+        {
+            await session.ForceCloseAsync();
+        }
+    }
+
+    public async Task BroadcastThreadDissolvedAsync(int threadId, IReadOnlyList<string> memberUserIds)
+    {
+        var payload = SerializeFrameUtf8(new WsServerFrame
+        {
+            Type = WsFrameTypes.ThreadDissolved,
+            ThreadId = threadId
+        });
+
+        if (_threads.TryGetValue(threadId, out var threadBucket))
+        {
+            await threadBucket.Channel.BroadcastAsync(payload);
+        }
+
+        var evt = new UserChannelEvent(threadId, payload);
+        foreach (var memberId in memberUserIds)
+        {
+            if (_users.TryGetValue(memberId, out var userBucket))
+            {
+                await userBucket.Channel.BroadcastAsync(evt);
+            }
+        }
+    }
 
     public (KahlaWebSocketSession Session, bool TransitionedVisibleOnline) RegisterSession(
         string userId,

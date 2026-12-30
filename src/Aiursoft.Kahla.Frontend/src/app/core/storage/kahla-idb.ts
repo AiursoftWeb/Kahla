@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { ChatMessageCommit, OutboxCommit, ThreadSummary } from '../models/api.models';
 import { decodeMessageEnvelope } from '../protocol/message-protocol';
 
-const DB_NAME = 'kahla-offline-v1';
+const LEGACY_DB_NAME = 'kahla-offline-v1';
+const DB_PREFIX = 'kahla-offline-v2-';
 const DB_VERSION = 1;
 
 const STORE_THREADS = 'threads';
@@ -10,31 +11,104 @@ const STORE_MESSAGES = 'messages';
 const STORE_OUTBOX = 'outbox';
 const STORE_META = 'meta';
 
+function buildScopedDbName(userId: string | null): string | null {
+  const trimmed = userId?.trim();
+  if (!trimmed) {
+    return null;
+  }
+  const safe = trimmed.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 80);
+  return safe ? `${DB_PREFIX}${safe}` : null;
+}
+
 /**
  * Native browser IndexedDB persistence mirroring ArrayDb's [threadId, offset] layout
- * plus a persistent offline outbox queue for instant offline thread switching and tunnel resilience.
+ * plus a persistent offline outbox queue, strictly isolated per authenticated user ID so
+ * shared browsers never leak cached conversations or flush another user's outbox.
  */
 @Injectable({ providedIn: 'root' })
 export class KahlaIndexedDbService {
+  private activeDbName: string | null = null;
   private dbPromise: Promise<IDBDatabase | null> | null = null;
   private readonly memThreads = new Map<number, ThreadSummary>();
   private readonly memMessages = new Map<number, Map<number, ChatMessageCommit>>();
   private readonly memOutbox = new Map<string, OutboxCommit>();
   private readonly memMeta = new Map<string, unknown>();
 
+  async configureUserScope(userId: string | null): Promise<void> {
+    const targetName = buildScopedDbName(userId);
+    if (targetName === this.activeDbName) {
+      return;
+    }
+
+    await this.closeCurrentConnection();
+    this.memThreads.clear();
+    this.memMessages.clear();
+    this.memOutbox.clear();
+    this.memMeta.clear();
+    this.activeDbName = targetName;
+  }
+
+  private async closeCurrentConnection(): Promise<void> {
+    const pending = this.dbPromise;
+    this.dbPromise = null;
+    if (!pending) {
+      return;
+    }
+    try {
+      const db = await pending;
+      db?.close();
+    } catch {
+      // Ignore close errors.
+    }
+  }
+
+  async deleteCurrentDatabase(): Promise<void> {
+    const dbName = this.activeDbName;
+    await this.closeCurrentConnection();
+    this.memThreads.clear();
+    this.memMessages.clear();
+    this.memOutbox.clear();
+    this.memMeta.clear();
+
+    if (typeof indexedDB === 'undefined') {
+      return;
+    }
+
+    const targets = new Set<string>([LEGACY_DB_NAME]);
+    if (dbName) {
+      targets.add(dbName);
+    }
+
+    await Promise.all(
+      Array.from(targets).map(
+        (name) =>
+          new Promise<void>((resolve) => {
+            try {
+              const req = indexedDB.deleteDatabase(name);
+              req.onsuccess = () => resolve();
+              req.onerror = () => resolve();
+              req.onblocked = () => resolve();
+            } catch {
+              resolve();
+            }
+          })
+      )
+    );
+  }
+
   private open(): Promise<IDBDatabase | null> {
     if (this.dbPromise) {
       return this.dbPromise;
     }
 
-    if (typeof indexedDB === 'undefined') {
-      this.dbPromise = Promise.resolve(null);
-      return this.dbPromise;
+    if (typeof indexedDB === 'undefined' || !this.activeDbName) {
+      return Promise.resolve(null);
     }
 
+    const dbNameToOpen = this.activeDbName;
     this.dbPromise = new Promise<IDBDatabase | null>((resolve) => {
       try {
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        const request = indexedDB.open(dbNameToOpen, DB_VERSION);
         request.onupgradeneeded = () => {
           const db = request.result;
           if (!db.objectStoreNames.contains(STORE_THREADS)) {

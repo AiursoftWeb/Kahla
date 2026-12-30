@@ -22,6 +22,49 @@ namespace Aiursoft.Kahla.MySql.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.BannedOidcSubject", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("ExpiresAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ReasonCategory")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("varchar(128)");
+
+                    b.Property<string>("ReasonDetail")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int?>("RelatedReportId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SubjectHash")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("varchar(128)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAtUtc");
+
+                    b.HasIndex("RelatedReportId");
+
+                    b.HasIndex("SubjectHash")
+                        .IsUnique();
+
+                    b.ToTable("BannedOidcSubjects");
+                });
+
             modelBuilder.Entity("Aiursoft.Kahla.Entities.BlockRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -205,6 +248,57 @@ namespace Aiursoft.Kahla.MySql.Migrations
                     b.ToTable("Devices");
                 });
 
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.EvidenceHold", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("FileSizeBytes")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("LegalHold")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("OriginalAttachmentPath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("varchar(512)");
+
+                    b.Property<string>("QuarantinedPath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("varchar(512)");
+
+                    b.Property<int>("ReportId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Sha256Hash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAtUtc");
+
+                    b.HasIndex("ReportId");
+
+                    b.ToTable("EvidenceHolds");
+                });
+
             modelBuilder.Entity("Aiursoft.Kahla.Entities.GlobalSetting", b =>
                 {
                     b.Property<string>("Key")
@@ -226,6 +320,9 @@ namespace Aiursoft.Kahla.MySql.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("LegalHold")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("Reason")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -234,31 +331,92 @@ namespace Aiursoft.Kahla.MySql.Migrations
                     b.Property<DateTime>("ReportTime")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<string>("ResolutionNotes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.Property<DateTime>("RetentionUntilUtc")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<string>("TargetAttachmentPathSnapshot")
+                        .HasMaxLength(512)
+                        .HasColumnType("varchar(512)");
+
                     b.Property<string>("TargetId")
-                        .IsRequired()
                         .HasMaxLength(64)
                         .HasColumnType("varchar(64)");
+
+                    b.Property<int?>("TargetMessageOffset")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TargetOidcSubHashSnapshot")
+                        .HasMaxLength(128)
+                        .HasColumnType("varchar(128)");
 
                     b.Property<int?>("TargetThreadId")
                         .HasColumnType("int");
 
+                    b.Property<string>("TargetUserIdSnapshot")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
                     b.Property<string>("TriggerId")
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<string>("TriggerUserIdSnapshot")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RetentionUntilUtc");
+
+                    b.HasIndex("TargetId");
+
+                    b.HasIndex("TargetThreadId");
+
+                    b.HasIndex("TriggerId", "TargetId", "Status");
+
+                    b.ToTable("Reports");
+                });
+
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.ThreadBan", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("BanTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("BannedByUserId")
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<int>("ThreadId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
                         .IsRequired()
                         .HasMaxLength(64)
                         .HasColumnType("varchar(64)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TargetId");
+                    b.HasIndex("UserId");
 
-                    b.HasIndex("TargetThreadId");
+                    b.HasIndex("ThreadId", "UserId")
+                        .IsUnique();
 
-                    b.HasIndex("TriggerId");
-
-                    b.ToTable("Reports");
+                    b.ToTable("ThreadBans");
                 });
 
             modelBuilder.Entity("Aiursoft.Kahla.Entities.User", b =>
@@ -279,6 +437,13 @@ namespace Aiursoft.Kahla.MySql.Migrations
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("varchar(150)");
+
+                    b.Property<string>("BanReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime?>("BannedUntilUtc")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<string>("Bio")
                         .HasMaxLength(200)
@@ -310,6 +475,9 @@ namespace Aiursoft.Kahla.MySql.Migrations
                         .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("EnableHideMyOnlineStatus")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsBanned")
                         .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("LockoutEnabled")
@@ -536,6 +704,16 @@ namespace Aiursoft.Kahla.MySql.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.BannedOidcSubject", b =>
+                {
+                    b.HasOne("Aiursoft.Kahla.Entities.Report", "RelatedReport")
+                        .WithMany()
+                        .HasForeignKey("RelatedReportId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("RelatedReport");
+                });
+
             modelBuilder.Entity("Aiursoft.Kahla.Entities.BlockRecord", b =>
                 {
                     b.HasOne("Aiursoft.Kahla.Entities.User", "Creator")
@@ -595,13 +773,23 @@ namespace Aiursoft.Kahla.MySql.Migrations
                     b.Navigation("Owner");
                 });
 
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.EvidenceHold", b =>
+                {
+                    b.HasOne("Aiursoft.Kahla.Entities.Report", "Report")
+                        .WithMany("EvidenceHolds")
+                        .HasForeignKey("ReportId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Report");
+                });
+
             modelBuilder.Entity("Aiursoft.Kahla.Entities.Report", b =>
                 {
                     b.HasOne("Aiursoft.Kahla.Entities.User", "Target")
                         .WithMany("ByReported")
                         .HasForeignKey("TargetId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Aiursoft.Kahla.Entities.ChatThread", "TargetThread")
                         .WithMany()
@@ -611,14 +799,32 @@ namespace Aiursoft.Kahla.MySql.Migrations
                     b.HasOne("Aiursoft.Kahla.Entities.User", "Trigger")
                         .WithMany("Reported")
                         .HasForeignKey("TriggerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Target");
 
                     b.Navigation("TargetThread");
 
                     b.Navigation("Trigger");
+                });
+
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.ThreadBan", b =>
+                {
+                    b.HasOne("Aiursoft.Kahla.Entities.ChatThread", "Thread")
+                        .WithMany()
+                        .HasForeignKey("ThreadId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.Kahla.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Thread");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Aiursoft.Kahla.Entities.UserThreadRelation", b =>
@@ -694,6 +900,11 @@ namespace Aiursoft.Kahla.MySql.Migrations
             modelBuilder.Entity("Aiursoft.Kahla.Entities.ChatThread", b =>
                 {
                     b.Navigation("Members");
+                });
+
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.Report", b =>
+                {
+                    b.Navigation("EvidenceHolds");
                 });
 
             modelBuilder.Entity("Aiursoft.Kahla.Entities.User", b =>

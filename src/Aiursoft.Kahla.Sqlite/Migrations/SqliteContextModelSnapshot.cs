@@ -17,6 +17,47 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.BannedOidcSubject", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ExpiresAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ReasonCategory")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ReasonDetail")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("RelatedReportId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SubjectHash")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAtUtc");
+
+                    b.HasIndex("RelatedReportId");
+
+                    b.HasIndex("SubjectHash")
+                        .IsUnique();
+
+                    b.ToTable("BannedOidcSubjects");
+                });
+
             modelBuilder.Entity("Aiursoft.Kahla.Entities.BlockRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -192,6 +233,55 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                     b.ToTable("Devices");
                 });
 
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.EvidenceHold", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("FileSizeBytes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("LegalHold")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("OriginalAttachmentPath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("QuarantinedPath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ReportId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Sha256Hash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAtUtc");
+
+                    b.HasIndex("ReportId");
+
+                    b.ToTable("EvidenceHolds");
+                });
+
             modelBuilder.Entity("Aiursoft.Kahla.Entities.GlobalSetting", b =>
                 {
                     b.Property<string>("Key")
@@ -211,6 +301,9 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("LegalHold")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Reason")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -219,31 +312,90 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                     b.Property<DateTime>("ReportTime")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ResolutionNotes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("RetentionUntilUtc")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("TargetAttachmentPathSnapshot")
+                        .HasMaxLength(512)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("TargetId")
-                        .IsRequired()
                         .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("TargetMessageOffset")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TargetOidcSubHashSnapshot")
+                        .HasMaxLength(128)
                         .HasColumnType("TEXT");
 
                     b.Property<int?>("TargetThreadId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("TargetUserIdSnapshot")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("TriggerId")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TriggerUserIdSnapshot")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RetentionUntilUtc");
+
+                    b.HasIndex("TargetId");
+
+                    b.HasIndex("TargetThreadId");
+
+                    b.HasIndex("TriggerId", "TargetId", "Status");
+
+                    b.ToTable("Reports");
+                });
+
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.ThreadBan", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("BanTime")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("BannedByUserId")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ThreadId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("UserId")
                         .IsRequired()
                         .HasMaxLength(64)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TargetId");
+                    b.HasIndex("UserId");
 
-                    b.HasIndex("TargetThreadId");
+                    b.HasIndex("ThreadId", "UserId")
+                        .IsUnique();
 
-                    b.HasIndex("TriggerId");
-
-                    b.ToTable("Reports");
+                    b.ToTable("ThreadBans");
                 });
 
             modelBuilder.Entity("Aiursoft.Kahla.Entities.User", b =>
@@ -263,6 +415,13 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                     b.Property<string>("AvatarRelativePath")
                         .IsRequired()
                         .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("BanReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("BannedUntilUtc")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Bio")
@@ -295,6 +454,9 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("EnableHideMyOnlineStatus")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsBanned")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("LockoutEnabled")
@@ -515,6 +677,16 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.BannedOidcSubject", b =>
+                {
+                    b.HasOne("Aiursoft.Kahla.Entities.Report", "RelatedReport")
+                        .WithMany()
+                        .HasForeignKey("RelatedReportId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("RelatedReport");
+                });
+
             modelBuilder.Entity("Aiursoft.Kahla.Entities.BlockRecord", b =>
                 {
                     b.HasOne("Aiursoft.Kahla.Entities.User", "Creator")
@@ -574,13 +746,23 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                     b.Navigation("Owner");
                 });
 
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.EvidenceHold", b =>
+                {
+                    b.HasOne("Aiursoft.Kahla.Entities.Report", "Report")
+                        .WithMany("EvidenceHolds")
+                        .HasForeignKey("ReportId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Report");
+                });
+
             modelBuilder.Entity("Aiursoft.Kahla.Entities.Report", b =>
                 {
                     b.HasOne("Aiursoft.Kahla.Entities.User", "Target")
                         .WithMany("ByReported")
                         .HasForeignKey("TargetId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Aiursoft.Kahla.Entities.ChatThread", "TargetThread")
                         .WithMany()
@@ -590,14 +772,32 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                     b.HasOne("Aiursoft.Kahla.Entities.User", "Trigger")
                         .WithMany("Reported")
                         .HasForeignKey("TriggerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Target");
 
                     b.Navigation("TargetThread");
 
                     b.Navigation("Trigger");
+                });
+
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.ThreadBan", b =>
+                {
+                    b.HasOne("Aiursoft.Kahla.Entities.ChatThread", "Thread")
+                        .WithMany()
+                        .HasForeignKey("ThreadId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.Kahla.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Thread");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Aiursoft.Kahla.Entities.UserThreadRelation", b =>
@@ -673,6 +873,11 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
             modelBuilder.Entity("Aiursoft.Kahla.Entities.ChatThread", b =>
                 {
                     b.Navigation("Members");
+                });
+
+            modelBuilder.Entity("Aiursoft.Kahla.Entities.Report", b =>
+                {
+                    b.Navigation("EvidenceHolds");
                 });
 
             modelBuilder.Entity("Aiursoft.Kahla.Entities.User", b =>

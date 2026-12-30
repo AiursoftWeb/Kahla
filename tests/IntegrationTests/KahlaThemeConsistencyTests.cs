@@ -11,7 +11,7 @@ public partial class KahlaThemeConsistencyTests
         "kahla",
         "sakura",
         "violet",
-        "communist",
+        "crimson",
         "grass",
         "yellow"
     ];

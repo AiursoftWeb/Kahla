@@ -101,6 +101,12 @@ public class CreateReportRequest
 
     public int? TargetThreadId { get; set; }
 
+    [Range(0, int.MaxValue)]
+    public int? TargetMessageOffset { get; set; }
+
+    [StringLength(512)]
+    public string? TargetAttachmentPath { get; set; }
+
     [Required]
     [StringLength(500, MinimumLength = 3)]
     public required string Reason { get; set; }

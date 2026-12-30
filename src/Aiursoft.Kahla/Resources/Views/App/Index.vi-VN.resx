@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Giới thiệu về Kahla</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>Màu nhấn</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Tài khoản &amp; Hồ sơ</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>Tài khoản &amp; Bảo mật</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>Tài khoản &amp; Trạng thái</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>Cuộc trò chuyện đang hoạt động</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>Bất kỳ ai cũng có thể tham gia mà không cần lời mời</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Giao diện</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>Đính kèm hình ảnh, video hoặc tệp</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>Xác nhận giải tán</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Đã kết nối</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>Đang kết nối...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>Liên hệ</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>Đang tạo...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>Trò chuyện đa nền tảng, ưu tiên ngoại tuyến, được hỗ trợ bởi Aiursoft ArrayDb, AiurObserver WebSockets và IndexedDB của trình duyệt.</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>Đỏ thẫm</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Tối</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>Không thể tải ảnh đại diện lên.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Nhắn tin đa nền tảng nhanh chóng và đáng tin cậy từ Aiursoft.</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>Tệp</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>Tin nhắn</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Tin nhắn #{0} chưa được tải — nhấp vào &quot;Tải tin nhắn trước đó&quot;.</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>Nhắn tin liên hệ</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>Tin nhắn để chia sẻ</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>Tin nhắn được lưu cục bộ trong IndexedDB và đồng bộ theo thời gian thực qua WebSockets của ArrayDb.</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>Quyền truy cập micro đã bị từ chối.</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>WebSocket đaplex ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>Tắt tiếng cuộc trò chuyện</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>Ngoại tuyến</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>Lưu trữ ngoại tuyến</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>Ngoại tuyến — tin nhắn sẽ được xếp hàng cục bộ</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>Mở bản gốc</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>Mở cổng ERP để quản lý người dùng, vai trò, công việc và cấu hình máy chủ</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>Mở cổng quản trị để quản lý người dùng, vai trò, tác vụ và cài đặt máy chủ</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>Vận hành bởi</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>Chủ sở hữu</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>Đang xếp hàng</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>Truyền tải thời gian thực</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>Nhận thông báo tin nhắn theo thời gian thực trên trình duyệt này.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>Đang kết nối lại...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>Đang thu âm {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>Đăng ký trình duyệt này bằng khóa VAPID cấu hình không</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Xóa</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>Trả lời tin nhắn</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>Đang trả lời {0} #{1}:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>Đang trả lời {0}:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>Báo cáo người dùng</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>Quay lại</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>An toàn &amp; Báo cáo vi phạm</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>Lưu cài đặt</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>Gửi lời mời hoặc liên kết nhóm</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>Gửi tin nhắn để bắt đầu cuộc trò chuyện.</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>Gửi thất bại</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>Yêu cầu đẩy thử nghiệm từ máy chủ thất bại.</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>Phiên &amp; Runtime</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Cài đặt</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Đã gửi thông báo thử nghiệm.</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Tin nhắn đó chưa được tải — nhấp vào "Tải tin nhắn trước đó".</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Giao diện</value>

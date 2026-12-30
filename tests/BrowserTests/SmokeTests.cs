@@ -114,8 +114,8 @@ public class SmokeTests : BrowserTestBase
             ("sakura", "dark", "#cf4c78"),
             ("violet", "light", "#5f4b8b"),
             ("violet", "dark", "#5f4b8b"),
-            ("communist", "light", "#df2710"),
-            ("communist", "dark", "#c92014"),
+            ("crimson", "light", "#df2710"),
+            ("crimson", "dark", "#c92014"),
             ("grass", "light", "#409344"),
             ("grass", "dark", "#409344"),
             ("yellow", "light", "#d4a00a"),
@@ -132,13 +132,13 @@ public class SmokeTests : BrowserTestBase
             StringAssert.Contains(headerBg, expectedHex, $"--header-bg top stop mismatch for {color}-{mode}: {headerBg}");
         }
 
-        // Verify cold reload keeps Communist Dark theme-color aligned via theme-init.js
-        await Page.Locator("[data-theme-color='communist']").ClickAsync();
+        // Verify cold reload keeps Crimson Dark theme-color aligned via theme-init.js
+        await Page.Locator("[data-theme-color='crimson']").ClickAsync();
         await Page.Locator("[data-theme-mode='dark']").ClickAsync();
         await Expect(Page.Locator("meta[name='theme-color']")).ToHaveAttributeAsync("content", "#c92014");
         await Page.ReloadAsync();
         await Expect(Page.Locator("#view-theme")).ToBeVisibleAsync();
-        await Expect(Page.Locator("html")).ToHaveClassAsync(new Regex("theme-communist-dark"));
+        await Expect(Page.Locator("html")).ToHaveClassAsync(new Regex("theme-crimson-dark"));
         await Expect(Page.Locator("meta[name='theme-color']")).ToHaveAttributeAsync("content", "#c92014");
 
         await Page.Locator("[data-theme-color='kahla']").ClickAsync();
@@ -1873,6 +1873,91 @@ public class SmokeTests : BrowserTestBase
         await ExpectCurrentAvatarAsync("replacement-avatar.png");
     }
 
+    [TestMethod]
+    public async Task Wave1FrontendSecurityAndUiQuickHealFlow()
+    {
+        await NavigateAsync("/");
+        var email = $"wave1ui-{Guid.NewGuid():N}@aiursoft.com";
+        await Page.Locator("a[href*='/Account/Register']").ClickAsync();
+        await Page.Locator("#Email").FillAsync(email);
+        await Page.Locator("#Password").FillAsync("Test-Password-123");
+        await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
+        await Page.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
+
+        // 1. Switch to Crimson Dark and verify Theme page shows Crimson + Appearance (never Communist / Accent color)
+        await Page.Locator("a.kahla-nav-link[data-route='me']").ClickAsync();
+        await Page.Locator("a[data-route='theme']").ClickAsync();
+        await Expect(Page.Locator("#view-theme")).ToBeVisibleAsync();
+        var themeText = await Page.Locator("#view-theme").InnerTextAsync();
+        Assert.Contains("Crimson", themeText);
+        Assert.Contains("Appearance", themeText);
+        Assert.DoesNotContain("Communist", themeText);
+        Assert.DoesNotContain("Accent color", themeText);
+        await Page.Locator("[data-theme-color='crimson']").ClickAsync();
+        await Page.Locator("[data-theme-mode='dark']").ClickAsync();
+
+        // 2. Verify About page has zero internal developer jargon & no bare ()
+        await Page.Locator("a[data-route='about']").ClickAsync();
+        await Expect(Page.Locator("#view-about")).ToBeVisibleAsync();
+        var aboutText = await Page.Locator("#view-about").InnerTextAsync();
+        Assert.Contains("AIURSOFT LIMITED", aboutText);
+        Assert.Contains("leadership@aiursoft.com", aboutText);
+        Assert.DoesNotContain("IndexedDB", aboutText);
+        Assert.DoesNotContain("ArrayDb", aboutText);
+        Assert.DoesNotContain("Multiplexed WebSocket", aboutText);
+        Assert.DoesNotContain("()", aboutText);
+
+        // 3. Verify Settings page hides dead email notifications switch & VAPID dev jargon
+        await Page.Locator("a[data-route='settings']").ClickAsync();
+        await Expect(Page.Locator("#view-settings")).ToBeVisibleAsync();
+        var settingsText = await Page.Locator("#view-settings").InnerTextAsync();
+        Assert.DoesNotContain("Enable email notifications", settingsText);
+        Assert.DoesNotContain("VAPID", settingsText);
+
+        // 4. Verify Dark Welcome page Find Contacts button is visible with readable non-black foreground
+        await Page.Locator("a.kahla-nav-link[data-route='conversations']").ClickAsync();
+        var findContactsBtn = Page.Locator("a.welcome-pill");
+        await Expect(findContactsBtn).ToBeVisibleAsync();
+        var colorInfo = await findContactsBtn.EvaluateAsync<string>(
+            "el => getComputedStyle(el).color + '|' + getComputedStyle(el).backgroundColor");
+        var parts = colorInfo.Split('|');
+        Assert.AreNotEqual(parts[0], parts[1], $"Find Contacts text and background must contrast: {colorInfo}");
+
+        // 5. Create group, verify empty chat state has no IndexedDB/ArrayDb jargon, then inject poison-pill & LogOff-card messages
+        await Page.Locator("#btn-new-group").ClickAsync();
+        await Page.Locator("#new-group-name-input").FillAsync("Security Hardening Room");
+        await Page.Locator("#btn-create-group-submit").ClickAsync();
+        await Expect(Page.Locator("#active-thread-name")).ToHaveTextAsync("Security Hardening Room");
+        var emptyStateText = await Page.Locator("#chat-message-list").InnerTextAsync();
+        Assert.DoesNotContain("IndexedDB", emptyStateText);
+        Assert.DoesNotContain("ArrayDb", emptyStateText);
+
+        var threadId = int.Parse(Regex.Match(Page.Url, @"/conversations/(\d+)").Groups[1].Value);
+        // Send a poison-pill image segment (content: null) + malicious contact card with /Account/LogOff + external tracking URL
+        var pushResp = await Page.APIRequest.PostAsync($"/api/messages/{threadId}", new()
+        {
+            DataObject = new
+            {
+                commits = new object[]
+                {
+                    new { content = "{\"version\":2,\"segments\":[{\"type\":\"image\",\"content\":null}]}" },
+                    new { content = "{\"version\":2,\"segments\":[{\"type\":\"contact-card\",\"content\":{\"userid\":\"u1\",\"name\":\"Trap LogOff\",\"avatar\":\"/Account/LogOff\"}}]}" },
+                    new { content = "{\"version\":2,\"segments\":[{\"type\":\"contact-card\",\"content\":{\"userid\":\"u2\",\"name\":\"Trap Pixel\",\"avatar\":\"https://evil.example/pixel.png\"}}]}" }
+                }
+            }
+        });
+        Assert.IsTrue(pushResp.Ok, $"Push test messages failed: HTTP {pushResp.Status}");
+
+        await Expect(Page.Locator("[data-offset='0']")).ToBeVisibleAsync();
+        await Expect(Page.Locator("[data-offset='1'] img.contact-card-avatar")).ToHaveAttributeAsync("src", "/logo.svg");
+        await Expect(Page.Locator("[data-offset='2'] img.contact-card-avatar")).ToHaveAttributeAsync("src", "/logo.svg");
+
+        // User must STILL be authenticated (LogOff card did not force-logout!)
+        var meCheck = await Page.APIRequest.GetAsync("/api/session/me");
+        Assert.IsTrue(meCheck.Ok, "User must remain signed in after viewing a contact-card with avatar=/Account/LogOff.");
+    }
+
     private async Task SignInThroughBrowserAsync()
     {
         await NavigateAsync("/Manage/Index");
@@ -1891,7 +1976,6 @@ public class SmokeTests : BrowserTestBase
         bitmap.Erase(color);
         using var image = SKImage.FromBitmap(bitmap);
         using var png = image.Encode(SKEncodedImageFormat.Png, 100);
-        var avatarPath = $"avatar/{name}";
         var form = Page.Locator("form[action='/Manage/ChangeAvatar']");
         var uploader = form.Locator(".dropify-wrapper");
         await Expect(uploader).ToBeVisibleAsync();
@@ -1903,10 +1987,10 @@ public class SmokeTests : BrowserTestBase
                 MimeType = "image/png",
                 Buffer = png.ToArray()
             }),
-            response => response.Request.Method == "POST" && new Uri(response.Url).AbsolutePath == "/upload/avatar");
+            response => response.Request.Method == "POST" && new Uri(response.Url).AbsolutePath.StartsWith("/upload/avatar/", StringComparison.Ordinal));
         Assert.IsTrue(upload.Ok, $"Avatar upload returned HTTP {upload.Status}.");
         await Expect(uploader.Locator(".dropify-render img[src^='data:image/png']")).ToBeVisibleAsync();
-        await Expect(form.Locator("input[name=AvatarUrl]")).ToHaveValueAsync(avatarPath);
+        await Expect(form.Locator("input[name=AvatarUrl]")).ToHaveValueAsync(new Regex($"^avatar/[^/]+/{Regex.Escape(name)}$"));
 
         await form.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/Manage(?:/Index)?\\?Message=ChangeAvatarSuccess$", RegexOptions.IgnoreCase));
@@ -1915,7 +1999,7 @@ public class SmokeTests : BrowserTestBase
 
     private async Task ExpectCurrentAvatarAsync(string name)
     {
-        var avatar = Page.Locator($"img.rounded-circle[src$='/download/avatar/{name}?w=256&square=true']");
+        var avatar = Page.Locator($"img.rounded-circle[src$='/{name}?w=256&square=true']");
         await Expect(avatar).ToBeVisibleAsync();
         await Expect(avatar).ToHaveJSPropertyAsync("complete", true);
         Assert.IsTrue(await avatar.EvaluateAsync<int>("img => img.naturalWidth") > 0,

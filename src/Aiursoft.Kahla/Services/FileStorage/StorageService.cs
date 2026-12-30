@@ -106,7 +106,10 @@ public class StorageService(
             UploadPolicy: uploadPolicy);
 
         var protector = GetProtector();
-        return protector.Protect(JsonSerializer.Serialize(grant), TimeSpan.FromMinutes(60));
+        var lifetime = permission == FilePermission.Upload
+            ? TimeSpan.FromMinutes(15)
+            : TimeSpan.FromMinutes(60);
+        return protector.Protect(JsonSerializer.Serialize(grant), lifetime);
     }
 
     public bool ValidateToken(
@@ -194,7 +197,7 @@ public class StorageService(
         var policy = FileUploadPolicy.Create(
             maxSizeInMb,
             allowedExtensions,
-            configuration?.GetValue<bool>("Storage:UploadPolicy:RequireAuthenticatedUser") ?? false,
+            configuration?.GetValue<bool?>("Storage:UploadPolicy:RequireAuthenticatedUser") ?? true,
             configuration?.GetValue<bool>("Storage:UploadPolicy:ReplaceSpacesWithHyphens") ?? false);
         var token = Uri.EscapeDataString(GetToken(subfolder, FilePermission.Upload, isVault, policy));
         var route = isVault ? "upload-private" : "upload";
@@ -277,9 +280,35 @@ public class StorageService(
         await fileLock.WaitAsync(cancellationToken);
         try
         {
+            var originalFileName = Path.GetFileName(physicalPath);
+            var ext = Path.GetExtension(originalFileName);
+            if (ext.Length > 24)
+            {
+                ext = ext[..24];
+            }
+
+            var stem = Path.GetFileNameWithoutExtension(originalFileName);
+            const int maxStemLength = 100;
+            if (stem.Length > maxStemLength)
+            {
+                stem = stem[..maxStemLength];
+                physicalPath = Path.Combine(directory, stem + ext);
+            }
+
+            var attempts = 0;
             while (File.Exists(physicalPath))
             {
-                physicalPath = Path.Combine(directory, "_" + Path.GetFileName(physicalPath));
+                attempts++;
+                if (attempts <= 3 && stem.Length + attempts + ext.Length <= 128)
+                {
+                    physicalPath = Path.Combine(directory, new string('_', attempts) + stem + ext);
+                }
+                else
+                {
+                    var shortSuffix = Guid.NewGuid().ToString("N")[..8];
+                    var trimmedStem = stem.Length > 90 ? stem[..90] : stem;
+                    physicalPath = Path.Combine(directory, $"{trimmedStem}_{shortSuffix}{ext}");
+                }
             }
 
             File.Create(physicalPath).Dispose();

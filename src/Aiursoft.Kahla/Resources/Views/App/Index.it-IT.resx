@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Informazioni su Kahla</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>Colore di accento</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Account e profilo</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>Account e sicurezza</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>Account e stato</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>Chat attivo</value>
@@ -70,7 +70,7 @@
     <value>Consenti la ricerca del gruppo</value>
   </data>
   <data name="Allow listing members" xml:space="preserve">
-    <value>Consenti l&apos;elenco dei membri</value>
+    <value>Consenti l'elenco dei membri</value>
   </data>
   <data name="Allow members to send" xml:space="preserve">
     <value>Consenti ai membri di inviare</value>
@@ -79,13 +79,16 @@
     <value>Consenti ai membri di inviare messaggi</value>
   </data>
   <data name="Allow members to view member list" xml:space="preserve">
-    <value>Consenti ai membri di visualizzare l&apos;elenco dei membri</value>
+    <value>Consenti ai membri di visualizzare l'elenco dei membri</value>
   </data>
   <data name="Allow search by name" xml:space="preserve">
     <value>Consenti ricerca per nome</value>
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>Qualsiasi persona può unirsi senza invito</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Aspetto</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>Allega immagine, video o file</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>Conferma scioglimento</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Connesso</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>Connessione in corso...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Connessione</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>Contatto</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>Creazione...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>Messaggistica multipiattaforma e offline-first basata su Aiursoft ArrayDb, AiurObserver WebSockets e IndexedDB del browser.</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>Cremisi</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Scuro</value>
@@ -337,7 +349,7 @@
     <value>Impossibile rimuovere il membro.</value>
   </data>
   <data name="Failed to reset group icon." xml:space="preserve">
-    <value>Impossibile reimpostare l&apos;icona del gruppo.</value>
+    <value>Impossibile reimpostare l'icona del gruppo.</value>
   </data>
   <data name="Failed to save group settings." xml:space="preserve">
     <value>Impossibile salvare le impostazioni del gruppo.</value>
@@ -352,7 +364,7 @@
     <value>Impossibile condividere il messaggio.</value>
   </data>
   <data name="Failed to update group icon." xml:space="preserve">
-    <value>Impossibile aggiornare l&apos;icona del gruppo.</value>
+    <value>Impossibile aggiornare l'icona del gruppo.</value>
   </data>
   <data name="Failed to update mute status." xml:space="preserve">
     <value>Impossibile aggiornare lo stato di disattivazione.</value>
@@ -364,10 +376,13 @@
     <value>Aggiornamento del ruolo non riuscito.</value>
   </data>
   <data name="Failed to upload attachment." xml:space="preserve">
-    <value>Caricamento dell&apos;allegato non riuscito.</value>
+    <value>Caricamento dell'allegato non riuscito.</value>
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
-    <value>Caricamento dell&apos;avatar non riuscito.</value>
+    <value>Caricamento dell'avatar non riuscito.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Messaggistica multipiattaforma veloce e affidabile di Aiursoft.</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>File</value>
@@ -514,7 +529,7 @@
     <value>Unione...</value>
   </data>
   <data name="Jump to latest" xml:space="preserve">
-    <value>Vai all&apos;ultimo</value>
+    <value>Vai all'ultimo</value>
   </data>
   <data name="Kahla Test Notification" xml:space="preserve">
     <value>Notifica di test Kahla</value>
@@ -559,7 +574,7 @@
     <value>Caricamento dei dettagli della conversazione...</value>
   </data>
   <data name="Loading invitation..." xml:space="preserve">
-    <value>Caricamento dell&apos;invito...</value>
+    <value>Caricamento dell'invito...</value>
   </data>
   <data name="Loading profile..." xml:space="preserve">
     <value>Caricamento del profilo...</value>
@@ -583,7 +598,7 @@
     <value>Media e file</value>
   </data>
   <data name="Member list is hidden by group settings." xml:space="preserve">
-    <value>L&apos;elenco dei membri è nascosto dalle impostazioni del gruppo.</value>
+    <value>L'elenco dei membri è nascosto dalle impostazioni del gruppo.</value>
   </data>
   <data name="Member removed." xml:space="preserve">
     <value>Membro rimosso.</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>Messaggio</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Il messaggio n. {0} non è ancora stato caricato — fai clic su &quot;Carica messaggi precedenti&quot;.</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>Messaggia il contatto</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>Messaggio da condividere</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>I messaggi vengono memorizzati in cache localmente in IndexedDB e sincronizzati in tempo reale tramite i WebSockets di ArrayDb.</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>Permesso del microfono negato.</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>WebSocket multiplexato ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>Disattiva conversazione</value>
@@ -682,7 +688,7 @@
     <value>Nessun messaggio ancora. Inizia a chattare!</value>
   </data>
   <data name="No other conversations to share with yet." xml:space="preserve">
-    <value>Nessun&apos;altra conversazione con cui condividere al momento.</value>
+    <value>Nessun'altra conversazione con cui condividere al momento.</value>
   </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
     <value>Nessuna foto o video caricato ancora.</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>Offline</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>Archiviazione offline</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>Offline — i messaggi verranno messi in coda localmente</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>Apri originale</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>Apri il portale ERP per gestire utenti, ruoli, attività e configurazione del server</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>Apri il portale di amministrazione per gestire utenti, ruoli, attività e impostazioni del server</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>Gestito da</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>Proprietario</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>In coda</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>Trasporto in tempo reale</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>Ricevi notifiche dei messaggi in tempo reale in questo browser.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>Riconnessione...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>Registrazione {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>Registra questo browser utilizzando chiavi VAPID senza configurazione</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Rimuovi</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>Rispondi al messaggio</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>Risposta a {0} #{1}:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>Risposta a {0}:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>Segnala utente</value>
@@ -831,6 +834,9 @@
   <data name="Return" xml:space="preserve">
     <value>Indietro</value>
   </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>Sicurezza e segnalazioni</value>
+  </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>Salva preferenze</value>
   </data>
@@ -844,7 +850,7 @@
     <value>Salvataggio...</value>
   </data>
   <data name="Scroll to latest message" xml:space="preserve">
-    <value>Scorri all&apos;ultimo messaggio</value>
+    <value>Scorri all'ultimo messaggio</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Cerca</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>Invia un invito o un link al gruppo</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>Invia un messaggio per iniziare la conversazione.</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>Invio non riuscito</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>La richiesta di test push al server non è riuscita.</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>Session e Runtime</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Impostazioni</value>
@@ -987,6 +993,9 @@
   <data name="Test notification sent." xml:space="preserve">
     <value>Notifica di test inviata.</value>
   </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Questo messaggio non è ancora stato caricato — fai clic su "Carica messaggi precedenti".</value>
+  </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>
   </data>
@@ -1018,7 +1027,7 @@
     <value>Impossibile aggiungere il contatto.</value>
   </data>
   <data name="Unable to block user." xml:space="preserve">
-    <value>Impossibile bloccare l&apos;utente.</value>
+    <value>Impossibile bloccare l'utente.</value>
   </data>
   <data name="Unable to copy invite link." xml:space="preserve">
     <value>Impossibile copiare il link di invito.</value>
@@ -1048,7 +1057,7 @@
     <value>Impossibile salvare le preferenze in questo momento.</value>
   </data>
   <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
-    <value>Impossibile avviare il messaggio diretto (l&apos;utente potrebbe aver disattivato gli inviti diretti o aver ti bloccato).</value>
+    <value>Impossibile avviare il messaggio diretto (l'utente potrebbe aver disattivato gli inviti diretti o aver ti bloccato).</value>
   </data>
   <data name="Unable to start direct message with this user." xml:space="preserve">
     <value>Impossibile avviare un messaggio diretto con questo utente.</value>
@@ -1060,7 +1069,7 @@
     <value>Impossibile inviare la segnalazione.</value>
   </data>
   <data name="Unable to unblock user." xml:space="preserve">
-    <value>Impossibile sbloccare l&apos;utente.</value>
+    <value>Impossibile sbloccare l'utente.</value>
   </data>
   <data name="Unblock" xml:space="preserve">
     <value>Sblocca</value>

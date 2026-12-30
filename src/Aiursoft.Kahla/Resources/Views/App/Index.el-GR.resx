@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Σχετικά με το Kahla</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>Χρώμα τόνου</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Λογαριασμός &amp; Προφίλ</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>Λογαριασμός &amp; Ασφάλεια</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>Λογαριασμός και κατάσταση</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>Ενεργή συνομιλία</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>Οποιοσδήποτε μπορεί να συμμετάσχει χωρίς πρόσκληση</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Εμφάνιση</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>Συνηψίστε εικόνα, βίντεο ή αρχείο</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>Επιβεβαίωση Λύσης</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Συνδεδεμένο</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>Σύνδεση...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>Επαφή</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>Δημιουργία...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>Μετα-πλατφορμική, εκτός σύνδεσης προτεραιότητας αλληλογραφία με τεχνολογία Aiursoft ArrayDb, AiurObserver WebSockets και browser IndexedDB.</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>Βυσσινί</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Σκοτεινό</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>Αποτυχία ανέλιξης εικόνας προφίλ.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Γρήγορη και αξιόπιστη ανταλλαγή μηνυμάτων σε πολλές πλατφόρμες από την Aiursoft.</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>Αρχείο</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>Μήνυμα</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Το μήνυμα #{0} δεν έχει φορτωθεί ακόμα — κάντε κλικ στο «Φόρτωση παλαιότερων μηνυμάτων».</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>Συνομιλία με επαφή</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>Μήνυμα για κοινή χρήση</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>Τα μηνύματα αποθηκεύονται τοπικά στο IndexedDB και συγχρονίζονται σε πραγματικό χρόνο μέσω των ArrayDb WebSockets.</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>Η άδεια για το μικρόφωνο απορρίφθηκε.</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>Πολυπλεξικό WebSocket ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>Σίγαση συνομιλίας</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>Αποσυνδεδεμένο</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>Αποθήκευση εκτός σύνδεσης</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>Αποσυνδεδεμένος — τα μηνύματα θα αναμένουν στη σειρά τοπικά</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>Ανοίγτε το πρωτότυπο</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>Ανοίξτε το portal ERP για τη διαχείριση χρηστών, ρόλων, εργασιών και διαμόρφωσης server</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>Ανοίξτε την πύλη διαχείρισης για να διαχειριστείτε χρήστες, ρόλους, εργασίες και ρυθμίσεις διακομιστή</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>Διαχειριστής υπηρεσίας</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>Ιδιοκτήτης</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>Σε ουρά</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>Μεταφορά σε πραγματικό χρόνο</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>Λάβετε ειδοποιήσεις μηνυμάτων σε πραγματικό χρόνο σε αυτό το πρόγραμμα περιήγησης.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>Επανασύνδεση...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>Γραπτή {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>Εγγραφή αυτού του προγράμματος περιήγησης χρησιμοποιώντας κλειδιά VAPID χωρίς ρύθμιση</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Αφαίρεση</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>Απάντηση στο μήνυμα</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>Απάντηση στο {0} #{1}:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>Απάντηση στον χρήστη {0}:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>Αναφορά χρήστη</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>Επιστροφή</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>Ασφάλεια και κατάχρηση</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>Αποθήκευση προτιμήσεων</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>Αποστολή προσκλήσεως ή συνδέσμου ομάδας</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>Στείλτε ένα μήνυμα για να ξεκινήσετε τη συνομιλία.</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>Αποτυχία αποστολής</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>Αποτυχία αιτήματος δοκιμής push από τον διακομιστή.</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>Συνεδρία &amp; Εκτέλεση</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Ρυθμίσεις</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Η ειδοποίηση δοκιμής εστάλη.</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Αυτό το μήνυμα δεν έχει φορτωθεί ακόμα — κάντε κλικ στο «Φόρτωση προηγούμενων μηνυμάτων».</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Θέμα</value>

@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>关于 Kahla</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>强调色</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>账户与个人资料</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>账户与安全</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>账户与状态</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>当前聊天</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>无需邀请即可加入</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外观</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>附加图片、视频或文件</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>确认解散</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>正在连接...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>连接状态</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>联系人</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>创建中...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>跨平台、离线优先的即时通讯，由 Aiursoft ArrayDb、AiurObserver WebSockets 和浏览器 IndexedDB 提供支持。</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>绯红</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>深色</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>头像上传失败。</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>由 Aiursoft 打造的快速、可靠跨平台即时通讯。</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>文件</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>消息</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>消息 #{0} 尚未加载 — 点击“加载更早的消息”。</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>发送消息给联系人</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>要分享的消息</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>消息通过 IndexedDB 在本地缓存，并通过 ArrayDb WebSockets 实时同步。</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>麦克风权限已被拒绝。</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>多路复用 WebSocket（{0}）</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>静音会话</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>离线</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>离线存储</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>离线 — 消息将在本地排队</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>查看原图</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>打开 ERP 门户以管理用户、角色、作业和服务器配置</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>打开管理后台以管理用户、角色、任务和服务器设置</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>运营主体</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>所有者</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>已排队</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>实时传输</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>在此浏览器中接收实时消息通知。</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>正在重新连接...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>正在录制 {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>使用零配置 VAPID 密钥注册此浏览器</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>移除</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>回复消息</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>正在回复 {0} #{1}：</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>正在回复 {0}：</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>举报用户</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>返回</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>安全与举报</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>保存偏好设置</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>发送群组邀请或链接</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>发送消息以开始对话。</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>发送失败</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>服务器测试推送请求失败。</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>会话与运行时</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>设置</value>
@@ -983,6 +989,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>测试通知已发送。</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>该消息尚未加载 — 点击“加载更早的消息”。</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>主题</value>

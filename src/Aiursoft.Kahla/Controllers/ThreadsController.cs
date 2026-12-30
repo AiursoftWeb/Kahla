@@ -2,9 +2,7 @@ using Aiursoft.Kahla.Authorization;
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.Models.ThreadsViewModels;
 using Aiursoft.Kahla.Services;
-using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.Kahla.Services.Messages;
-using Aiursoft.Kahla.Services.Push;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -19,10 +17,8 @@ public class ThreadsController(
     TemplateDbContext dbContext,
     MessageStorageService messageStorage,
     ThreadMemberCacheService memberCache,
-    ReadIndexWriteBehindService readIndexBuffer,
     ThreadHeadWriteBehindService threadHeadBuffer,
-    KahlaRealtimeHub realtimeHub,
-    ChatStorageCleanupService chatStorageCleanup) : Controller
+    ThreadLifecycleService threadLifecycle) : Controller
 {
     public const int PageSize = 50;
     public const int MembersPageSize = 50;
@@ -232,15 +228,21 @@ public class ThreadsController(
             return NotFound();
         }
 
+        var hasLegalHold = await dbContext.Reports
+            .AsNoTracking()
+            .AnyAsync(r => r.TargetThreadId == id && r.LegalHold);
+
+        var memberUserIds = await dbContext.UserThreadRelations
+            .AsNoTracking()
+            .Where(r => r.ThreadId == id)
+            .Select(r => r.UserId)
+            .ToListAsync();
+
         dbContext.ChatThreads.Remove(thread);
         await dbContext.SaveChangesAsync();
 
-        memberCache.Invalidate(id);
-        readIndexBuffer.ClearForThread(id);
-        threadHeadBuffer.ClearForThread(id);
-        realtimeHub.RemoveThreadChannel(id);
-        await messageStorage.DeleteThreadPartitionAsync(id);
-        chatStorageCleanup.DeleteThreadStorageDirectories(id);
+        // Broadcast ThreadDissolved and clean up Vault/chat/{id} (never touches Vault/legal-hold/ or LegalHold threads).
+        await threadLifecycle.OnThreadDissolvedAsync(id, memberUserIds, preserveStorageForLegalHold: hasLegalHold);
 
         return RedirectToAction(nameof(Index));
     }

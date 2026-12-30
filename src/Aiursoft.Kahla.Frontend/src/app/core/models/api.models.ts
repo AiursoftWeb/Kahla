@@ -27,6 +27,7 @@ export interface SessionMe {
   authProvider: string;
   projectName: string;
   culture?: string;
+  csrfToken?: string;
   supportedCultures?: SupportedCulture[];
 }
 
@@ -154,6 +155,7 @@ export interface ChatMessageCommit {
   senderId: string;
   senderDisplayName: string;
   senderAvatarUrl: string;
+  senderDeleted?: boolean;
   content: string;
   preview: string;
   ats: string[];
@@ -205,7 +207,7 @@ export interface WsClientFrame {
 }
 
 export interface WsServerFrame {
-  type: 'subscribed' | 'unsubscribed' | 'messages' | 'thread_updated' | 'read_updated' | 'presence' | 'typing' | 'pong' | 'error';
+  type: 'subscribed' | 'unsubscribed' | 'messages' | 'thread_updated' | 'thread_dissolved' | 'read_updated' | 'presence' | 'typing' | 'pong' | 'error';
   threadId?: number;
   totalCount?: number;
   startOffset?: number;

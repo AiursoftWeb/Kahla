@@ -13,6 +13,7 @@ using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
 using Aiursoft.WebTools.OfficialPlugins;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -34,6 +35,7 @@ public class SessionApiController(
     GlobalSettingsService globalSettingsService,
     UserDisplayCacheService userDisplayCache,
     KahlaRealtimeHub realtimeHub,
+    IAntiforgery antiforgery,
     IOptions<AppSettings> appSettings) : ControllerBase
 {
     private static readonly HashSet<string> AdminPermissionKeys =
@@ -81,6 +83,8 @@ public class SessionApiController(
             culture = "en-US";
         }
 
+        var csrfToken = antiforgery.GetAndStoreTokens(HttpContext).RequestToken ?? string.Empty;
+
         return Ok(new
         {
             id = user.Id,
@@ -93,6 +97,7 @@ public class SessionApiController(
             authProvider = appSettings.Value.AuthProvider,
             projectName,
             culture,
+            csrfToken,
             supportedCultures = SupportedCulturesPayload
         });
     }
@@ -171,12 +176,20 @@ public class SessionApiController(
                     .AsNoTracking()
                     .Where(r => r.UserId == user.Id && r.Thread.IsDirectMessage)
                     .Select(r => r.ThreadId);
-                var peerIds = await dbContext.UserThreadRelations
+                var blockedPeerIds = (await dbContext.BlockRecords
+                    .AsNoTracking()
+                    .Where(b => b.CreatorId == user.Id || b.TargetId == user.Id)
+                    .Select(b => b.CreatorId == user.Id ? b.TargetId : b.CreatorId)
+                    .Distinct()
+                    .ToListAsync()).ToHashSet(StringComparer.Ordinal);
+                var peerIds = (await dbContext.UserThreadRelations
                     .AsNoTracking()
                     .Where(r => r.UserId != user.Id && dmThreadIds.Contains(r.ThreadId))
                     .Select(r => r.UserId)
                     .Distinct()
-                    .ToListAsync();
+                    .ToListAsync())
+                    .Where(id => !blockedPeerIds.Contains(id))
+                    .ToList();
                 if (peerIds.Count > 0)
                 {
                     await realtimeHub.BroadcastPresenceAsync(peerIds, user.Id, newVisible.Value);

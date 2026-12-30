@@ -134,6 +134,227 @@ const DECODE_CACHE_MAX = 512;
 const DECODE_CACHE_MAX_RAW_LEN = 32_768;
 const decodeEnvelopeCache = new Map<string, MessageEnvelopeV2>();
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function asOptionalString(value: unknown, maxLen = 512): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  return value.length > maxLen ? value.slice(0, maxLen) : value;
+}
+
+function asOptionalPositiveNumber(value: unknown): number | undefined {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
+    return undefined;
+  }
+  return value;
+}
+
+/**
+ * Allows only safe same-origin static/media avatar paths for message cards, blocking
+ * external tracking pixels (http/https/protocol-relative) and state-changing app routes
+ * such as /Account/LogOff.
+ */
+export function sanitizeSameOriginAvatarUrl(raw: unknown): string {
+  if (typeof raw !== 'string') {
+    return '/logo.svg';
+  }
+  const trimmed = raw.trim();
+  if (
+    !trimmed ||
+    trimmed.length > 512 ||
+    trimmed.startsWith('//') ||
+    trimmed.includes('..') ||
+    /[\u0000-\u001f\u007f]/.test(trimmed)
+  ) {
+    return '/logo.svg';
+  }
+
+  let candidatePath = trimmed;
+  if (/^https?:\/\//i.test(trimmed)) {
+    if (typeof window === 'undefined') {
+      return '/logo.svg';
+    }
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.origin !== window.location.origin) {
+        return '/logo.svg';
+      }
+      candidatePath = `${parsed.pathname}${parsed.search}`;
+    } catch {
+      return '/logo.svg';
+    }
+  }
+
+  const lower = candidatePath.toLowerCase();
+  if (
+    lower === '/logo.svg' ||
+    lower === '/favicon.svg' ||
+    lower === '/favicon.ico' ||
+    lower.startsWith('/download/') ||
+    lower.startsWith('/images/') ||
+    lower.startsWith('/app/icons/')
+  ) {
+    return candidatePath;
+  }
+
+  return '/logo.svg';
+}
+
+function parseReplyTo(raw: unknown): MessageReplyTo | undefined {
+  if (!isPlainObject(raw)) {
+    return undefined;
+  }
+  const offset = raw['offset'];
+  const senderId = raw['senderId'];
+  const preview = raw['preview'];
+  if (
+    typeof offset !== 'number' ||
+    !Number.isInteger(offset) ||
+    offset < 0 ||
+    typeof senderId !== 'string' ||
+    typeof preview !== 'string'
+  ) {
+    return undefined;
+  }
+  return {
+    offset,
+    senderId: senderId.slice(0, 128),
+    senderName: asOptionalString(raw['senderName'], 128),
+    preview: preview.slice(0, 256)
+  };
+}
+
+function parseSegment(seg: unknown, fallbackPreview: string): MessageSegment {
+  if (!isPlainObject(seg) || typeof seg['type'] !== 'string') {
+    return {
+      type: 'unknown',
+      originalType: 'invalid',
+      fallbackText: fallbackPreview || t('msg.unsupportedSegment', '[Unsupported message segment]')
+    };
+  }
+
+  const segType = seg['type'];
+  const rawContent = seg['content'];
+
+  switch (segType) {
+    case 'text':
+      return { type: 'text', content: typeof rawContent === 'string' ? rawContent : '' };
+
+    case 'image':
+      if (isPlainObject(rawContent) && typeof rawContent['file'] === 'string' && rawContent['file'].trim().length > 0) {
+        return {
+          type: 'image',
+          content: {
+            file: rawContent['file'].trim(),
+            alt: asOptionalString(rawContent['alt'], 256),
+            fileName: asOptionalString(rawContent['fileName'], 256),
+            size: asOptionalPositiveNumber(rawContent['size']),
+            width: asOptionalPositiveNumber(rawContent['width']),
+            height: asOptionalPositiveNumber(rawContent['height'])
+          }
+        };
+      }
+      break;
+
+    case 'voice':
+      if (isPlainObject(rawContent) && typeof rawContent['file'] === 'string' && rawContent['file'].trim().length > 0) {
+        return {
+          type: 'voice',
+          content: {
+            file: rawContent['file'].trim(),
+            alt: asOptionalString(rawContent['alt'], 256),
+            fileName: asOptionalString(rawContent['fileName'], 256),
+            size: asOptionalPositiveNumber(rawContent['size']),
+            duration: asOptionalPositiveNumber(rawContent['duration'])
+          }
+        };
+      }
+      break;
+
+    case 'video':
+      if (isPlainObject(rawContent) && typeof rawContent['file'] === 'string' && rawContent['file'].trim().length > 0) {
+        return {
+          type: 'video',
+          content: {
+            file: rawContent['file'].trim(),
+            alt: asOptionalString(rawContent['alt'], 256),
+            fileName: asOptionalString(rawContent['fileName'], 256),
+            size: asOptionalPositiveNumber(rawContent['size']),
+            duration: asOptionalPositiveNumber(rawContent['duration']),
+            width: asOptionalPositiveNumber(rawContent['width']),
+            height: asOptionalPositiveNumber(rawContent['height'])
+          }
+        };
+      }
+      break;
+
+    case 'file':
+      if (isPlainObject(rawContent) && typeof rawContent['file'] === 'string' && rawContent['file'].trim().length > 0) {
+        return {
+          type: 'file',
+          content: {
+            file: rawContent['file'].trim(),
+            alt: asOptionalString(rawContent['alt'], 256),
+            fileName: asOptionalString(rawContent['fileName'], 256),
+            size: asOptionalPositiveNumber(rawContent['size'])
+          }
+        };
+      }
+      break;
+
+    case 'contact-card':
+      if (
+        isPlainObject(rawContent) &&
+        typeof rawContent['userid'] === 'string' &&
+        rawContent['userid'].trim().length > 0 &&
+        typeof rawContent['name'] === 'string' &&
+        rawContent['name'].trim().length > 0
+      ) {
+        return {
+          type: 'contact-card',
+          content: {
+            userid: rawContent['userid'].trim().slice(0, 128),
+            name: rawContent['name'].trim().slice(0, 128),
+            userName: asOptionalString(rawContent['userName'], 128),
+            avatar: sanitizeSameOriginAvatarUrl(rawContent['avatar'])
+          }
+        };
+      }
+      break;
+
+    case 'thread-invitation':
+      if (
+        isPlainObject(rawContent) &&
+        typeof rawContent['token'] === 'string' &&
+        rawContent['token'].trim().length > 0 &&
+        typeof rawContent['name'] === 'string' &&
+        rawContent['name'].trim().length > 0 &&
+        (typeof rawContent['id'] === 'number' || typeof rawContent['id'] === 'string')
+      ) {
+        return {
+          type: 'thread-invitation',
+          content: {
+            token: rawContent['token'].trim(),
+            id: rawContent['id'],
+            name: rawContent['name'].trim().slice(0, 128),
+            avatar: sanitizeSameOriginAvatarUrl(rawContent['avatar']),
+            memberCount: asOptionalPositiveNumber(rawContent['memberCount']),
+            inviterName: asOptionalString(rawContent['inviterName'], 128),
+            expiresAt: asOptionalString(rawContent['expiresAt'], 64)
+          }
+        };
+      }
+      break;
+  }
+
+  return {
+    type: 'unknown',
+    originalType: segType || 'unknown',
+    fallbackText: fallbackPreview || t('msg.unsupportedSegment', '[Unsupported message segment]')
+  };
+}
+
 export function decodeMessageEnvelope(rawContent: string, fallbackPreview = ''): MessageEnvelopeV2 {
   if (!rawContent) {
     return { version: 2, preview: fallbackPreview, segments: [{ type: 'text', content: '' }] };
@@ -156,46 +377,24 @@ export function decodeMessageEnvelope(rawContent: string, fallbackPreview = ''):
   if (trimmed.startsWith('{')) {
     try {
       const parsed = JSON.parse(trimmed) as {
-        version?: number;
-        preview?: string;
-        replyTo?: MessageReplyTo;
-        segments?: Array<{ type?: string; content?: unknown }>;
+        version?: unknown;
+        preview?: unknown;
+        replyTo?: unknown;
+        segments?: unknown;
       };
 
-      if (parsed && Array.isArray(parsed.segments) && parsed.segments.length > 0) {
+      if (isPlainObject(parsed) && Array.isArray(parsed.segments) && parsed.segments.length > 0) {
         const preview = typeof parsed.preview === 'string' && parsed.preview.length > 0
           ? parsed.preview
           : fallbackPreview;
 
-        const segments: MessageSegment[] = parsed.segments.map((seg) => {
-          switch (seg.type) {
-            case 'text':
-              return { type: 'text', content: typeof seg.content === 'string' ? seg.content : '' };
-            case 'image':
-              return { type: 'image', content: seg.content as ImageSegmentContent };
-            case 'voice':
-              return { type: 'voice', content: seg.content as VoiceSegmentContent };
-            case 'video':
-              return { type: 'video', content: seg.content as VideoSegmentContent };
-            case 'file':
-              return { type: 'file', content: seg.content as FileSegmentContent };
-            case 'contact-card':
-              return { type: 'contact-card', content: seg.content as ContactCardContent };
-            case 'thread-invitation':
-              return { type: 'thread-invitation', content: seg.content as ThreadInvitationContent };
-            default:
-              return {
-                type: 'unknown',
-                originalType: seg.type || 'unknown',
-                fallbackText: preview || t('msg.unsupportedSegment', '[Unsupported message segment]')
-              };
-          }
-        });
+        const segments: MessageSegment[] = parsed.segments.map((seg) => parseSegment(seg, preview));
+        const replyTo = parseReplyTo(parsed.replyTo);
 
         result = {
-          version: typeof parsed.version === 'number' ? parsed.version : 2,
+          version: typeof parsed.version === 'number' && Number.isFinite(parsed.version) ? parsed.version : 2,
           preview,
-          replyTo: parsed.replyTo,
+          ...(replyTo ? { replyTo } : {}),
           segments
         };
       }

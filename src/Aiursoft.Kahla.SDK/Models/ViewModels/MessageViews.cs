@@ -11,6 +11,7 @@ public class ChatMessageCommit
     public required string SenderId { get; init; }
     public required string SenderDisplayName { get; init; }
     public required string SenderAvatarUrl { get; init; }
+    public bool SenderDeleted { get; init; }
     public required string Content { get; init; }
     public required string Preview { get; init; }
     public List<string> Ats { get; init; } = [];
@@ -51,6 +52,7 @@ public static class WsFrameTypes
     public const string ThreadUpdated = "thread_updated";
     public const string ReadUpdated = "read_updated";
     public const string Presence = "presence";
+    public const string ThreadDissolved = "thread_dissolved";
     public const string Pong = "pong";
     public const string Error = "error";
 }

@@ -65,7 +65,10 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
     private readonly ConcurrentDictionary<int, ThreadIdempotencyRing> _recentIds = new();
     private readonly SemaphoreSlim[] _threadLocks = Enumerable.Range(0, LockStripeCount).Select(_ => new SemaphoreSlim(1, 1)).ToArray();
     private readonly ILogger<MessageStorageService> _logger;
+    private int _dirtyWrites;
     private int _disposed;
+
+    public bool HasDirtyWrites => Volatile.Read(ref _dirtyWrites) != 0;
 
     public MessageStorageService(
         StorageRootPathProvider storageRootPathProvider,
@@ -163,20 +166,31 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             return cached;
         }
 
-        var (_, count, tailItems) = _bucket.ReadTail(threadId, 1);
-        if (count <= 0 || tailItems.Length == 0)
+        try
         {
-            var empty = new ThreadHeadInfo(0, null);
-            SetHeadCache(threadId, empty);
-            return empty;
-        }
+            var (_, count, tailItems) = _bucket.ReadTail(threadId, 1);
+            if (count <= 0 || tailItems.Length == 0)
+            {
+                var empty = new ThreadHeadInfo(0, null);
+                SetHeadCache(threadId, empty);
+                return empty;
+            }
 
-        var last = tailItems[^1];
-        var info = new ThreadHeadInfo(
-            count,
-            new MessageHeadSnapshot(last.GetPreview(), last.GetSendTimeUtc(), last.GetSenderId()));
-        SetHeadCache(threadId, info);
-        return info;
+            var last = tailItems[^1];
+            var info = new ThreadHeadInfo(
+                count,
+                new MessageHeadSnapshot(last.GetPreview(), last.GetSendTimeUtc(), last.GetSenderId()));
+            SetHeadCache(threadId, info);
+            return info;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Corrupt or unreadable ArrayDb partition detected for thread {ThreadId}; isolating from active reads.", threadId);
+            _existingPartitions.TryRemove(threadId, out _);
+            var fallback = new ThreadHeadInfo(0, null);
+            SetHeadCache(threadId, fallback);
+            return fallback;
+        }
     }
 
     public int GetCount(int threadId) => GetThreadHead(threadId).TotalCount;
@@ -273,6 +287,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             {
                 _bucket.AddToPartition(threadId, toAppend.ToArray());
                 _existingPartitions[threadId] = 1;
+                Interlocked.Exchange(ref _dirtyWrites, 1);
 
                 foreach (var outcome in outcomes)
                 {
@@ -320,6 +335,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             var startOffset = _existingPartitions.ContainsKey(threadId) ? _bucket.Count(threadId) : 0;
             _bucket.AddToPartition(threadId, entities);
             _existingPartitions[threadId] = 1;
+            Interlocked.Exchange(ref _dirtyWrites, 1);
 
             if (_recentIds.TryGetValue(threadId, out var ring))
             {
@@ -406,6 +422,7 @@ public class MessageStorageService : ISingletonDependency, IAsyncDisposable, IDi
             return;
         }
 
+        Interlocked.Exchange(ref _dirtyWrites, 0);
         await _bucket.SyncAsync();
     }
 

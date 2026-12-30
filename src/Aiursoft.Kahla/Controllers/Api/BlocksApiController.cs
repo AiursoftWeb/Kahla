@@ -5,6 +5,7 @@ using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.Messages;
+using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -23,6 +24,7 @@ public class BlocksApiController(
     TemplateDbContext dbContext,
     UserManager<User> userManager,
     ThreadMemberCacheService memberCache,
+    KahlaRealtimeHub realtimeHub,
     KahlaApiMapper mapper) : ControllerBase
 {
     [HttpGet]
@@ -73,11 +75,15 @@ public class BlocksApiController(
             return this.Protocol(Code.NoActionTaken, "This user is already blocked.");
         }
 
-        var existingContact = await dbContext.ContactRecords
-            .FirstOrDefaultAsync(c => c.CreatorId == currentUserId && c.TargetId == targetUserId);
-        if (existingContact != null)
+        // Remove bilateral contact records so the blocked user also stops seeing presence via contacts.
+        var relatedContacts = await dbContext.ContactRecords
+            .Where(c =>
+                (c.CreatorId == currentUserId && c.TargetId == targetUserId) ||
+                (c.CreatorId == targetUserId && c.TargetId == currentUserId))
+            .ToListAsync();
+        if (relatedContacts.Count > 0)
         {
-            dbContext.ContactRecords.Remove(existingContact);
+            dbContext.ContactRecords.RemoveRange(relatedContacts);
         }
 
         dbContext.BlockRecords.Add(new BlockRecord
@@ -87,6 +93,8 @@ public class BlocksApiController(
         });
         await dbContext.SaveChangesAsync();
         memberCache.InvalidateDirectMessageBetween(currentUserId, targetUserId);
+        await realtimeHub.BroadcastPresenceAsync([targetUserId], currentUserId, isOnline: false);
+        await realtimeHub.BroadcastPresenceAsync([currentUserId], targetUserId, isOnline: false);
         return this.Protocol(Code.JobDone, "Successfully blocked user.");
     }
 

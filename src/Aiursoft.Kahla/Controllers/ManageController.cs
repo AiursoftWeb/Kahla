@@ -4,9 +4,12 @@ using Aiursoft.Kahla.Models.ManageViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.Kahla.Services.Messages;
+using Aiursoft.Kahla.Services.Moderation;
 using Aiursoft.UiStack.Layout;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -30,7 +33,7 @@ public class ManageController(
     SignInManager<User> signInManager,
     GlobalSettingsService settingsService,
     UserDisplayCacheService userDisplayCache,
-    ThreadMemberCacheService memberCache,
+    ModerationService moderationService,
     ILogger<ManageController> logger)
     : Controller
 {
@@ -173,8 +176,23 @@ public class ManageController(
             return this.StackView(model);
         }
 
+        var user = await GetCurrentUserAsync();
+        if (user == null)
+        {
+            return Challenge();
+        }
+
+        var normalizedAvatar = ChatStorageCleanupService.NormalizeScopedLogicalPath(model.AvatarUrl);
+        if (normalizedAvatar == null ||
+            (normalizedAvatar != Entities.User.DefaultAvatarPath &&
+             !normalizedAvatar.StartsWith($"avatar/{user.Id}/", StringComparison.Ordinal)))
+        {
+            ModelState.AddModelError(string.Empty, localizer["Avatar path must belong to your own avatar folder."]);
+            return this.StackView(model);
+        }
+
         // Make sure the file is actually a photo.
-        var absolutePath = storageService.GetFilePhysicalPath(model.AvatarUrl);
+        var absolutePath = storageService.GetFilePhysicalPath(normalizedAvatar);
         if (!await image.IsValidImageAsync(absolutePath))
         {
             ModelState.AddModelError(string.Empty, localizer["The file is not a valid image."]);
@@ -182,19 +200,13 @@ public class ManageController(
         }
 
         // Save the new avatar in the database.
-        var user = await GetCurrentUserAsync();
-        if (user != null)
-        {
-            user.AvatarRelativePath = model.AvatarUrl;
-            await userManager.UpdateAsync(user);
-            userDisplayCache.Invalidate(user.Id);
+        user.AvatarRelativePath = normalizedAvatar;
+        await userManager.UpdateAsync(user);
+        userDisplayCache.Invalidate(user.Id);
 
-            // Sign in the user to refresh the avatar.
-            await signInManager.SignInAsync(user, isPersistent: false);
-            return RedirectToAction(nameof(Index), new { Message = ManageMessageId.ChangeAvatarSuccess });
-        }
-
-        return this.StackView(model);
+        // Sign in the user to refresh the avatar.
+        await signInManager.SignInAsync(user, isPersistent: false);
+        return RedirectToAction(nameof(Index), new { Message = ManageMessageId.ChangeAvatarSuccess });
     }
 
     //
@@ -214,11 +226,16 @@ public class ManageController(
         var user = await GetCurrentUserAsync();
         if (user != null)
         {
+            await moderationService.PurgeUserPiiAndDeleteAsync(user, HttpContext.RequestAborted);
+            if (appSettings.Value.OIDCEnabled)
+            {
+                logger.LogInformation(3, "User deleted their Kahla account and PII was purged successfully (OIDC sign-out).");
+                var properties = new AuthenticationProperties { RedirectUri = "/" };
+                return SignOut(properties, IdentityConstants.ApplicationScheme, OpenIdConnectDefaults.AuthenticationScheme);
+            }
+
             await signInManager.SignOutAsync();
-            await userManager.DeleteAsync(user);
-            userDisplayCache.Invalidate(user.Id);
-            memberCache.InvalidateAllForUser(user.Id);
-            logger.LogInformation(3, "User deleted their account successfully");
+            logger.LogInformation(3, "User deleted their account and PII was purged successfully.");
             return Redirect("/");
         }
         return RedirectToAction(nameof(Index), new { Message = ManageMessageId.Error });

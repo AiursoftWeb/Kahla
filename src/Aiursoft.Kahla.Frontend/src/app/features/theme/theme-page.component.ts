@@ -45,8 +45,8 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
           }
         </div>
 
-        <div class="theme-section-title" style="margin-top: 22px;">{{ t('theme.accentColor', 'Accent color') }}</div>
-        <div class="chip-row" role="group" [attr.aria-label]="t('theme.accentColor', 'Accent color')">
+        <div class="theme-section-title" style="margin-top: 22px;">{{ t('theme.appearance', 'Appearance') }}</div>
+        <div class="chip-row" role="group" [attr.aria-label]="t('theme.appearance', 'Appearance')">
           <button
             type="button"
             class="theme-chip"
@@ -149,7 +149,8 @@ import { KAHLA_COLOR_PALETTES, KahlaThemeMode, normalizeThemeId } from '../../co
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 0 14px 0 10px;
+      padding-block: 0;
+      padding-inline: 10px 14px;
       border: none;
       border-radius: 17px;
       background: var(--bg-surface);
@@ -247,8 +248,8 @@ export class ThemePageComponent {
         return t('theme.colorSakura', fallback);
       case 'violet':
         return t('theme.colorViolet', fallback);
-      case 'communist':
-        return t('theme.colorCommunist', fallback);
+      case 'crimson':
+        return t('theme.colorCrimson', fallback);
       case 'grass':
         return t('theme.colorGrass', fallback);
       case 'yellow':

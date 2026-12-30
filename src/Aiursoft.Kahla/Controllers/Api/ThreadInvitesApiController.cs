@@ -99,6 +99,20 @@ public class ThreadInvitesApiController(
             return this.Protocol(Code.Unauthorized, "Cannot invite a blocked user.");
         }
 
+        var existingBan = await dbContext.ThreadBans
+            .FirstOrDefaultAsync(b => b.ThreadId == threadId && b.UserId == invitedUserId);
+        if (existingBan != null)
+        {
+            if (!isAdminOrOwner)
+            {
+                return this.Protocol(Code.Unauthorized, "This user has been removed from the thread and can only be re-invited by a thread administrator.");
+            }
+
+            // Explicit re-invitation by Owner/Admin lifts the thread kick ban.
+            dbContext.ThreadBans.Remove(existingBan);
+            await dbContext.SaveChangesAsync();
+        }
+
         var dmKey = KahlaApiMapper.BuildDirectMessageKey(currentUserId, invitedUserId);
         var canSendDirectMessage = targetUser.AllowHardInvitation ||
                                    await dbContext.ChatThreads.AsNoTracking().AnyAsync(t => t.DirectMessageKey == dmKey) ||
@@ -263,6 +277,14 @@ public class ThreadInvitesApiController(
         if (isBlocked)
         {
             return (Code.Unauthorized, "Cannot accept an invitation from a blocked user.", null, null, default);
+        }
+
+        var isBannedFromThread = await dbContext.ThreadBans
+            .AsNoTracking()
+            .AnyAsync(b => b.ThreadId == grant.ThreadId && b.UserId == currentUserId);
+        if (isBannedFromThread)
+        {
+            return (Code.Unauthorized, "You have been removed from this thread and cannot rejoin.", null, null, default);
         }
 
         return (Code.JobDone, "Valid.", thread, inviterRelation.User, expireTimeUtc);

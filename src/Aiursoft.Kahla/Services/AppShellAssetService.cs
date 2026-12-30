@@ -1,16 +1,24 @@
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
 using Aiursoft.Scanner.Abstractions;
 
 namespace Aiursoft.Kahla.Services;
 
-public sealed record AppShellAssets(string HeadAssetsHtml, string BodyAssetsHtml);
+public sealed record AppShellAssets(
+    string HeadAssetsHtml,
+    string BodyAssetsHtml,
+    IReadOnlyList<string> InlineScriptCspHashes);
 
 /// <summary>
 /// Extracts Angular-emitted asset tags (inline critical CSS, hashed stylesheets, module scripts,
 /// and Beasties activation script) from the compiled <c>wwwroot/app/index.html</c> without relying
 /// on HTML comments, caching the parsed result by file path and last-write timestamp.
 /// </summary>
-public sealed class AppShellAssetService(IWebHostEnvironment environment) : ISingletonDependency
+public sealed partial class AppShellAssetService(IWebHostEnvironment environment) : ISingletonDependency
 {
+    [GeneratedRegex(@"<script(?![^>]*\bsrc\s*=)[^>]*>(?<body>[\s\S]*?)</script>", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex InlineScriptRegex();
     private sealed record CachedAssets(string IndexPath, DateTime LastWriteUtc, AppShellAssets Assets);
 
     private volatile CachedAssets? _cache;
@@ -76,7 +84,18 @@ public sealed class AppShellAssetService(IWebHostEnvironment environment) : ISin
         }
 
         var bodyAssets = html[(rootCloseIdx + "</kahla-root>".Length)..bodyCloseIdx].Trim();
-        return new AppShellAssets(headAssets, bodyAssets);
+        var scriptHashes = new List<string>();
+        foreach (Match match in InlineScriptRegex().Matches(headAssets + "\n" + bodyAssets))
+        {
+            var body = match.Groups["body"].Value;
+            if (!string.IsNullOrEmpty(body))
+            {
+                var hash = Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(body)));
+                scriptHashes.Add($"'sha256-{hash}'");
+            }
+        }
+
+        return new AppShellAssets(headAssets, bodyAssets, scriptHashes);
     }
 
     private static string ExtractFallbackHeadAssets(string headInner)

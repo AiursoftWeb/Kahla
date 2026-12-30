@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Over Kahla</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>Accentkleur</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Account en profiel</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>Account &amp; beveiliging</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>Account en status</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>Actieve chat</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>Iedereen kan lid worden zonder uitnodiging</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Weergave</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>Voeg een afbeelding, video of bestand toe</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>Bevestig opheffing</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Verbonden</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>Verbinding maken...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Verbinding</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>Contact</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>Aan het maken...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>Cross-platform, offline-first messaging aangedreven door Aiursoft ArrayDb, AiurObserver WebSockets en browser IndexedDB.</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>Karmozijnrood</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Donker</value>
@@ -369,6 +381,9 @@
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>Avatar uploaden mislukt.</value>
   </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Snelle en betrouwbare platformonafhankelijke berichten van Aiursoft.</value>
+  </data>
   <data name="File" xml:space="preserve">
     <value>Bestand</value>
   </data>
@@ -439,7 +454,7 @@
     <value>Afbeelding bijgevoegd ({0})</value>
   </data>
   <data name="Images, videos, audio, and documents supported" xml:space="preserve">
-    <value>Afbeeldingen, video&apos;s, audio en documenten worden ondersteund</value>
+    <value>Afbeeldingen, video's, audio en documenten worden ondersteund</value>
   </data>
   <data name="In group" xml:space="preserve">
     <value>In groep</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>Bericht</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Bericht #{0} is nog niet geladen — klik op &quot;Vorige berichten laden&quot;.</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>Contact berichten</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>Bericht om te delen</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>Berichten worden lokaal gecachet in IndexedDB en in realtime gesynchroniseerd via ArrayDb WebSockets.</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>Mictrofoonmachtiging is geweigerd.</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>Gemultiplexte WebSocket ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>Gesprek dempen</value>
@@ -685,7 +691,7 @@
     <value>Nog geen andere gesprekken om mee te delen.</value>
   </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
-    <value>Er zijn nog geen foto&apos;s of video&apos;s geladen.</value>
+    <value>Er zijn nog geen foto's of video's geladen.</value>
   </data>
   <data name="Not Now" xml:space="preserve">
     <value>Niet nu</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>Offline</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>Offline-opslag</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>Offline — berichten worden lokaal in de wachtrij geplaatst</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>Origineel openen</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>Open de ERP-portaal om gebruikers, rollen, taken en serverconfiguratie te beheren</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>Open het beheerportaal om gebruikers, rollen, taken en serverinstellingen te beheren</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>Beheerd door</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>Eigenaar</value>
@@ -733,7 +739,7 @@
     <value>Mensen op Kahla</value>
   </data>
   <data name="Photos &amp; Videos ({0})" xml:space="preserve">
-    <value>Foto&apos;s &amp; video&apos;s ({0})</value>
+    <value>Foto's &amp; video's ({0})</value>
   </data>
   <data name="Pick a contact or search by name to send an invitation." xml:space="preserve">
     <value>Kies een contact of zoek op naam om een uitnodiging te versturen.</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>In de wachtrij</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>Realtime-transport</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>Ontvang realtime berichtmeldingen in deze browser.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>Opnieuw verbinden...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>Opname {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>Registreer deze browser met zero-config VAPID-sleutels</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Verwijderen</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>Antwoorden op bericht</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>Beantwoorden van {0} #{1}:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>Antwoorden op {0}:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>Gebruiker melden</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>Terug</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>Veiligheid en misbruik</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>Voorkeuren opslaan</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>Stuur een groepsuitnodiging of link</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>Stuur een bericht om het gesprek te starten.</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>Verzenden mislukt</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>Servertestpushverzoek mislukt.</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>Sessie &amp; Runtime</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Instellingen</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Testmelding verzonden.</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Dat bericht is nog niet geladen — klik op "Eerdere berichten laden".</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Thema</value>

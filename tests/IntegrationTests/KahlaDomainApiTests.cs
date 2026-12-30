@@ -332,13 +332,33 @@ public class KahlaDomainApiTests : TestBase
         var bobKickCharlieOk = await ReadProtocolAsync<AiurResponse>(await bob.Client.DeleteAsync($"/api/threads/{created.Id}/members/{charlie.UserId}"));
         Assert.AreEqual(Code.JobDone, bobKickCharlieOk.Code);
 
-        // Now AllowDirectJoinWithoutInvitation == true -> Charlie can search and direct-join
+        // Kicked Charlie cannot directly rejoin even when AllowDirectJoinWithoutInvitation == true
         var searchGroups = await ReadProtocolAsync<SearchResponse>(await charlie.Client.GetAsync("/api/search?query=Core%20V2"));
         Assert.IsTrue(searchGroups.Threads.Any(t => t.Id == created.Id && t.AllowDirectJoinWithoutInvitation));
-        var charlieRejoin = await ReadProtocolAsync<AiurResponse>(await charlie.Client.PostAsync($"/api/threads/{created.Id}/join", null));
-        Assert.AreEqual(Code.JobDone, charlieRejoin.Code);
+        var charlieBlockedRejoin = await ReadProtocolAsync<AiurResponse>(await charlie.Client.PostAsync($"/api/threads/{created.Id}/join", null));
+        Assert.AreEqual(Code.Unauthorized, charlieBlockedRejoin.Code);
 
-        // Update personal muted/pinned/read index state
+        // Admin Bob explicitly re-invites Charlie -> lifts kick ban and allows Charlie back in
+        var reinvite = await ReadProtocolAsync<CreateSoftInviteResponse>(
+            await bob.Client.PostAsJsonAsync($"/api/threads/{created.Id}/soft-invite", new CreateSoftInviteRequest { InvitedUserId = charlie.UserId }));
+        Assert.AreEqual(Code.JobDone, reinvite.Code);
+        var charlieRejoin = await ReadProtocolAsync<ThreadDetailResponse>(
+            await charlie.Client.PostAsJsonAsync("/api/threads/soft-invite/complete", new SoftInviteTokenRequest { Token = reinvite.Token }));
+        Assert.AreEqual(Code.ResultShown, charlieRejoin.Code);
+
+        // Send 2 messages so ReadMessageIndex clamping preserves valid progress up to totalCount
+        var seedMsgs = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{created.Id}", new SendMessagesRequest
+            {
+                Commits =
+                [
+                    new PushMessageCommitInput { Content = "First" },
+                    new PushMessageCommitInput { Content = "Second" }
+                ]
+            }));
+        Assert.AreEqual(Code.JobDone, seedMsgs.Code);
+
+        // Update personal muted/pinned/read index state (oversized index clamps to totalCount = 2)
         var stateUpdate = await ReadProtocolAsync<AiurResponse>(
             await charlie.Client.PutAsJsonAsync($"/api/threads/{created.Id}/me", new UpdateMyThreadStateRequest
             {
@@ -352,7 +372,7 @@ public class KahlaDomainApiTests : TestBase
         var charlieEntry = charlieThreads.Items.Single(t => t.Id == created.Id);
         Assert.IsTrue(charlieEntry.Muted);
         Assert.IsTrue(charlieEntry.Pinned);
-        Assert.AreEqual(42, charlieEntry.ReadMessageIndex);
+        Assert.AreEqual(2, charlieEntry.ReadMessageIndex);
 
         // Owner cannot leave while others remain -> must transfer ownership first, then leave, then new owner dissolves
         var ownerLeaveConflict = await ReadProtocolAsync<AiurResponse>(await alice.Client.PostAsync($"/api/threads/{created.Id}/leave", null));

@@ -118,7 +118,7 @@
                   <div class="thread-bottom">
                     <span class="thread-preview truncate">
                       @if (row.thread.lastMessagePreview) {
-                        <span class="dir-arrow" [class.outgoing]="row.isMine">
+                        <span class="dir-arrow dir-glyph" [class.outgoing]="row.isMine">
                           {{ row.isMine ? '›' : '‹' }}
                         </span>
                         <span>{{ row.thread.lastMessagePreview }}</span>
@@ -395,6 +395,7 @@
             class="me-signout-form"
             (submit)="onSignOut($event, signOutForm)"
           >
+            <input type="hidden" name="__RequestVerificationToken" [value]="store.csrfToken()" />
             <button type="submit" class="me-signout-btn">{{ t('me.signOut', 'Sign out') }}</button>
           </form>
         </div>

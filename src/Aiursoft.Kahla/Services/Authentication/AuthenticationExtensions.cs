@@ -1,7 +1,9 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Security.Claims;
 using Aiursoft.Kahla.Authorization;
 using Aiursoft.Kahla.Configuration;
 using Aiursoft.Kahla.Entities;
+using Aiursoft.Kahla.Services.Moderation;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Identity;
@@ -78,6 +80,22 @@ public static class AuthenticationExtensions
 
                 context.Response.Redirect(context.RedirectUri);
                 return Task.CompletedTask;
+            };
+            options.Events.OnValidatePrincipal = async context =>
+            {
+                var userId = context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (string.IsNullOrEmpty(userId))
+                {
+                    return;
+                }
+
+                var banCache = context.HttpContext.RequestServices.GetRequiredService<UserBanCacheService>();
+                var dbContext = context.HttpContext.RequestServices.GetRequiredService<TemplateDbContext>();
+                if (await banCache.IsUserBannedOrMissingAsync(userId, dbContext, context.HttpContext.RequestAborted))
+                {
+                    context.RejectPrincipal();
+                    await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+                }
             };
         });
 

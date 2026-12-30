@@ -12,6 +12,7 @@ using Aiursoft.Kahla.MySql;
 using Aiursoft.Kahla.Services.Authentication;
 using Aiursoft.Kahla.Services.BackgroundJobs;
 using Aiursoft.Kahla.Services.Messages;
+using Aiursoft.Kahla.Services.Push;
 using Aiursoft.Kahla.Sqlite;
 using Aiursoft.UiStack.Layout;
 using Aiursoft.UiStack.Navigation;
@@ -20,6 +21,8 @@ using Aiursoft.ClickhouseLoggerProvider;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using System.Diagnostics.CodeAnalysis;
+using System.Net;
+using System.Net.Sockets;
 using System.Text.RegularExpressions;
 
 namespace Aiursoft.Kahla;
@@ -60,9 +63,41 @@ public partial class Startup : IWebStartup
         services.AddHttpClient("WebPush", client =>
         {
             client.Timeout = TimeSpan.FromSeconds(5);
-        }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+        }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
         {
-            AllowAutoRedirect = false
+            AllowAutoRedirect = false,
+            ConnectCallback = async (context, cancellationToken) =>
+            {
+                var host = context.DnsEndPoint.Host;
+                var addresses = await Dns.GetHostAddressesAsync(host, cancellationToken);
+                if (addresses.Length == 0)
+                {
+                    throw new HttpRequestException($"DNS resolution returned no addresses for Web Push host '{host}'.");
+                }
+
+                foreach (var address in addresses)
+                {
+                    if (WebPushSenderService.IsDisallowedIp(address))
+                    {
+                        throw new HttpRequestException($"Refused Web Push outbound connection to disallowed IP '{address}' for host '{host}'.");
+                    }
+                }
+
+                var socket = new Socket(SocketType.Stream, ProtocolType.Tcp)
+                {
+                    NoDelay = true
+                };
+                try
+                {
+                    await socket.ConnectAsync(addresses, context.DnsEndPoint.Port, cancellationToken);
+                    return new NetworkStream(socket, ownsSocket: true);
+                }
+                catch
+                {
+                    socket.Dispose();
+                    throw;
+                }
+            }
         });
         services.AddAssemblyDependencies(typeof(Startup).Assembly);
         services.AddSingleton<NavigationState<Startup>>();
@@ -107,6 +142,14 @@ public partial class Startup : IWebStartup
         app.UseStatusCodePagesWithReExecute("/Error/Code{0}");
         app.Use(async (context, next) =>
         {
+            context.Response.OnStarting(() =>
+            {
+                context.Response.Headers.TryAdd("X-Content-Type-Options", "nosniff");
+                context.Response.Headers.TryAdd("Referrer-Policy", "strict-origin-when-cross-origin");
+                context.Response.Headers.TryAdd("Content-Security-Policy", "frame-ancestors 'self'; object-src 'none'; base-uri 'self'");
+                return Task.CompletedTask;
+            });
+
             if (context.Request.Path.Equals("/app/index.html", StringComparison.OrdinalIgnoreCase))
             {
                 context.Response.Headers["Cache-Control"] = "no-cache";

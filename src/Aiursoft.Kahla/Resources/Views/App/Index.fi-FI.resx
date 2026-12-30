@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Tietoja Kahlasta</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>Korostusväri</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Tili ja profiili</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>Tili ja turvallisuus</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>Tili ja tila</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>Aktiivinen keskustelu</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>Kuka tahansa voi liittyä ilman kutsua</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Ulkoasu</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>Liitä kuva, video tai tiedosto</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>Vahvista purkaminen</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Yhdistetty</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>Yhdistetään...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Yhteys</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>Yhteys</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>Luodaan...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>Alustariippumaton, ensisijaisesti offline-viestintä, joka perustuu Aiursoft ArrayDb:hen, AiurObserver WebSocketsiin ja selaimen IndexedDB:hen.</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>Karmiininpunainen</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Tumma</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>Profiilikuvaan lataaminen epäonnistui.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Nopeaa ja luotettavaa monialustaista viestintää Aiursoftilta.</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>Tiedosto</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>Viesti</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Viesti #{0} ei ole vielä ladattu — napsauta &quot;Lataa aiemmat viestit&quot;.</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>Viestittämällä kontaktin</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>Jakava viesti</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>Viestit tallennetaan paikallisesti IndexedDB:hen ja synkronoidaan reaaliajassa ArrayDb WebSocketsin kautta.</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>Mikrofonin käyttöoikeus hylättiin.</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>Monipuolinen WebSocket ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>Mykistä keskustelu</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>Offline</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>Poistettu varastointi</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>Poissa verkosta — viestit jonottavat paikallisesti</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>Avaa alkuperäinen</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>Avaa ERP-portaali hallitaksesi käyttäjiä, rooleja, työtehtäviä ja palvelimen asetukset</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>Avaa hallintaportaali käyttäjien, roolien, tehtävien ja palvelimen asetusten hallintaan</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>Palveluntarjoaja</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>Omistaja</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>Jonossa</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>Reaaliaikainen siirto</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>Vastaanota reaaliaikaisia viesti-ilmoituksia tässä selaimessa.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>Yhdistetään uudelleen...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>Nauhoitetaan {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>Rekisteröi tämä selain käyttämällä zero-config VAPID-avaimia</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Poista</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>Vastaa viestiin</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>Vastataan käyttäjälle {0} #{1}:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>Vastataan käyttäjälle {0}:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>Ilmoita käyttäjästä</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>Palaa</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>Turvallisuus ja väärinkäytökset</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>Tallenna asetukset</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>Lähetä ryhmäkutsu tai linkki</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>Aloita keskustelu lähettämällä viesti.</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>Lähetys epäonnistui</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>Palvelimen testipush-pyyntö epäonnistui.</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>Istunto &amp; suoritus</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Asetukset</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Testihavainto lähetetty.</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Kyseistä viestiä ei ole vielä ladattu — napsauta "Lataa aiemmat viestit".</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Teema</value>

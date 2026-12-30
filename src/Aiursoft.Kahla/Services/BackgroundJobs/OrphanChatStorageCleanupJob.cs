@@ -20,6 +20,7 @@ public class OrphanChatStorageCleanupJob(
     MessageStorageService messageStorage,
     ChatStorageCleanupService chatStorageCleanup,
     GlobalSettingsService globalSettingsService,
+    IHostApplicationLifetime appLifetime,
     ILogger<OrphanChatStorageCleanupJob> logger) : IBackgroundJob
 {
     private const int BatchSize = 256;
@@ -28,22 +29,23 @@ public class OrphanChatStorageCleanupJob(
     public string Name => "Orphan Chat Storage Cleanup";
 
     public string Description =>
-        "Streams private chat Vault folders, ArrayDb message partitions, and thread icons in bounded batches " +
+        "Streams private chat Vault folders (excluding Vault/legal-hold), ArrayDb message partitions, and thread icons in bounded batches " +
         "to remove files belonging to dissolved threads or replaced thread icons older than 7 hours.";
 
     public async Task ExecuteAsync()
     {
+        var cancellationToken = appLifetime.ApplicationStopping;
         logger.LogInformation("OrphanChatStorageCleanupJob started.");
 
         var cutoff = DateTime.UtcNow - GracePeriod;
 
-        var deletedVaultDirs = await CleanupOrphanVaultChatFoldersAsync(cutoff);
+        var deletedVaultDirs = await CleanupOrphanVaultChatFoldersAsync(cutoff, cancellationToken);
         var retentionDays = Math.Max(0, await globalSettingsService.GetIntSettingAsync(SettingsMap.ChatAttachmentRetentionDays));
         var expiredAttachments = retentionDays > 0
-            ? CleanupExpiredChatAttachments(retentionDays)
+            ? await CleanupExpiredChatAttachmentsAsync(retentionDays, cancellationToken)
             : 0;
-        var deletedPartitions = await CleanupOrphanArrayDbPartitionsAsync(cutoff);
-        var deletedIcons = await CleanupOrphanThreadIconsAsync(cutoff);
+        var deletedPartitions = await CleanupOrphanArrayDbPartitionsAsync(cutoff, cancellationToken);
+        var deletedIcons = await CleanupOrphanThreadIconsAsync(cutoff, cancellationToken);
         var deletedDerived =
             chatStorageCleanup.CleanupOrphanDerivedCaches("Vault", "chat", cutoff) +
             chatStorageCleanup.CleanupOrphanDerivedCaches("Workspace", "thread-icons", cutoff);
@@ -58,8 +60,9 @@ public class OrphanChatStorageCleanupJob(
             deletedDerived);
     }
 
-    private async Task<int> CleanupOrphanVaultChatFoldersAsync(DateTime cutoff)
+    private async Task<int> CleanupOrphanVaultChatFoldersAsync(DateTime cutoff, CancellationToken cancellationToken)
     {
+        // Strictly scoped to Vault/chat — NEVER touches Vault/legal-hold/.
         var chatVaultRoot = Path.Combine(folders.GetVaultFolder(), "chat");
         if (!Directory.Exists(chatVaultRoot))
         {
@@ -71,6 +74,7 @@ public class OrphanChatStorageCleanupJob(
 
         foreach (var threadDir in Directory.EnumerateDirectories(chatVaultRoot))
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var dirName = Path.GetFileName(threadDir);
             if (!int.TryParse(dirName, out var threadId))
             {
@@ -127,11 +131,12 @@ public class OrphanChatStorageCleanupJob(
         return deleted;
     }
 
-    private async Task<int> CleanupOrphanArrayDbPartitionsAsync(DateTime cutoff)
+    private async Task<int> CleanupOrphanArrayDbPartitionsAsync(DateTime cutoff, CancellationToken cancellationToken)
     {
         var deleted = 0;
         foreach (var chunk in messageStorage.GetExistingPartitionIds().Chunk(BatchSize))
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var existingIds = (await dbContext.ChatThreads
                 .AsNoTracking()
                 .Where(t => chunk.Contains(t.Id))
@@ -171,7 +176,7 @@ public class OrphanChatStorageCleanupJob(
         return deleted;
     }
 
-    private async Task<int> CleanupOrphanThreadIconsAsync(DateTime cutoff)
+    private async Task<int> CleanupOrphanThreadIconsAsync(DateTime cutoff, CancellationToken cancellationToken)
     {
         var workspace = folders.GetWorkspaceFolder();
         var iconsRoot = Path.Combine(workspace, "thread-icons");
@@ -185,6 +190,7 @@ public class OrphanChatStorageCleanupJob(
 
         foreach (var file in Directory.EnumerateFiles(iconsRoot, "*", SearchOption.AllDirectories))
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var relativePath = Path.GetRelativePath(workspace, file).Replace('\\', '/');
             if (string.Equals(relativePath, KahlaConsts.DefaultAvatarPath, StringComparison.Ordinal))
             {
@@ -294,8 +300,9 @@ public class OrphanChatStorageCleanupJob(
         return deleted;
     }
 
-    private int CleanupExpiredChatAttachments(int retentionDays)
+    private async Task<int> CleanupExpiredChatAttachmentsAsync(int retentionDays, CancellationToken cancellationToken)
     {
+        // Strictly scoped to Vault/chat — NEVER touches Vault/legal-hold/.
         var vaultRoot = folders.GetVaultFolder();
         var chatVaultRoot = Path.Combine(vaultRoot, "chat");
         if (!Directory.Exists(chatVaultRoot))
@@ -308,6 +315,8 @@ public class OrphanChatStorageCleanupJob(
 
         foreach (var threadDir in Directory.EnumerateDirectories(chatVaultRoot))
         {
+            cancellationToken.ThrowIfCancellationRequested();
+            await Task.Yield();
             var threadName = Path.GetFileName(threadDir);
             if (!int.TryParse(threadName, out var threadId))
             {

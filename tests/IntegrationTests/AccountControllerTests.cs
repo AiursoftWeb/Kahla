@@ -39,24 +39,35 @@ public class AccountControllerTests : TestBase
     {
         // First registration
         var email1 = $"user-{Guid.NewGuid()}@a.com";
-        await PostForm("/Account/Register", new Dictionary<string, string>
+        var firstResponse = await PostForm("/Account/Register", new Dictionary<string, string>
         {
             { "Email", email1 },
             { "Password", "Password123!" },
             { "ConfirmPassword", "Password123!" }
         });
+        AssertRedirect(firstResponse, "/app");
+        await PostForm("/Account/LogOff", new Dictionary<string, string>());
 
-        // Second registration with same prefix but different domain
+        // Second registration with same prefix but different domain must succeed (no username-prefix collision DoS)
         var email2 = email1.Split('@')[0] + "@b.com";
-        var response = await PostForm("/Account/Register", new Dictionary<string, string>
+        var otherDomainResponse = await PostForm("/Account/Register", new Dictionary<string, string>
         {
             { "Email", email2 },
             { "Password", "Password123!" },
             { "ConfirmPassword", "Password123!" }
         });
+        AssertRedirect(otherDomainResponse, "/app");
+        await PostForm("/Account/LogOff", new Dictionary<string, string>());
 
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        var html = await response.Content.ReadAsStringAsync();
-        Assert.Contains("The username already exists. Please try another username.", html);
+        // Re-registering the exact same email must fail cleanly
+        var duplicateEmailResponse = await PostForm("/Account/Register", new Dictionary<string, string>
+        {
+            { "Email", email1 },
+            { "Password", "Password123!" },
+            { "ConfirmPassword", "Password123!" }
+        });
+        Assert.AreEqual(HttpStatusCode.OK, duplicateEmailResponse.StatusCode);
+        var html = await duplicateEmailResponse.Content.ReadAsStringAsync();
+        Assert.Contains("This email address is already registered.", html);
     }
 }
