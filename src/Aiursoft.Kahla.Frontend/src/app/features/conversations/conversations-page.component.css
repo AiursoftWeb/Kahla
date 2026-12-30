@@ -1,0 +1,247 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.chat-stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-app);
+}
+
+.chat-pane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-header-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 8px;
+}
+
+.chat-header-title {
+  max-width: 100%;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.chat-header-sub {
+  max-width: 100%;
+  font-size: 11px;
+  line-height: 1.15;
+  color: #ffffff;
+  opacity: 0.9;
+  font-weight: 400;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
+}
+
+.back-icon-mobile {
+  display: none;
+}
+
+.chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.chat-menu-anchor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 34px;
+  flex-shrink: 0;
+}
+
+.header-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  min-width: 204px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform-origin: top right;
+  z-index: 45;
+}
+
+:host-context([dir='rtl']) .header-menu {
+  transform-origin: top left;
+}
+
+.header-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: start;
+  transition: background 0.12s ease;
+}
+
+.header-menu-item:hover {
+  background: var(--bg-surface-hover);
+}
+
+/* Message list scrolls cleanly beneath floating 45px top bar and above flex composer */
+.message-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-anchor: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(45px + env(safe-area-inset-top, 0px) + 14px) 20px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.chat-empty {
+  margin: auto;
+  padding: 40px 24px;
+}
+
+.chat-empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chat-empty-sub {
+  font-size: 13px;
+  max-width: 340px;
+}
+
+.chat-empty-invite-btn {
+  margin-top: 8px;
+}
+
+.empty-thread-icon {
+  display: inline-flex;
+  margin-bottom: 6px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.divider-row {
+  display: flex;
+  justify-content: center;
+  margin: 14px 0 6px;
+}
+
+.date-bar,
+.last-read-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+.date-bar::before,
+.date-bar::after,
+.last-read-bar::before,
+.last-read-bar::after {
+  content: '';
+  width: 68px;
+  border-bottom: 1px solid var(--border-strong);
+  opacity: 0.7;
+}
+
+.last-read-bar {
+  color: var(--primary-2);
+  font-weight: 700;
+}
+
+.last-read-bar::before,
+.last-read-bar::after {
+  border-bottom: 2px solid var(--primary-2);
+  opacity: 0.9;
+}
+
+.drop-overlay {
+  position: absolute;
+  inset: calc(45px + env(safe-area-inset-top, 0px)) 0 0 0;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.drop-box {
+  padding: 28px 40px;
+  border-radius: 16px;
+  border: 2px dashed var(--primary-2);
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.drop-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.drop-hint {
+  font-size: 12.5px;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .close-icon-desktop {
+    display: none;
+  }
+
+  .back-icon-mobile {
+    display: inline;
+  }
+
+  .message-list {
+    padding: calc(45px + env(safe-area-inset-top, 0px) + 10px) 10px 10px;
+  }
+}

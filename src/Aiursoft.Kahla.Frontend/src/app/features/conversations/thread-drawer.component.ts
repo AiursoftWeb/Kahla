@@ -5,6 +5,7 @@ import {
   ChatMessageCommit,
   ThreadDetail,
   ThreadMember,
+  USER_THREAD_ROLE,
   UserPublicView
 } from '../../core/models/api.models';
 import { MessageEnvelopeV2, decodeMessageEnvelope, formatBytes } from '../../core/protocol/message-protocol';
@@ -295,7 +296,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                         <span class="menu-row-title truncate">{{ m.user.displayName }}</span>
                         @if (m.isOwner) {
                           <span class="role-tag">{{ t('common.owner', 'Owner') }}</span>
-                        } @else if (m.role === 1) {
+                        } @else if (m.role === USER_THREAD_ROLE.Admin) {
                           <span class="role-tag">{{ t('common.admin', 'Admin') }}</span>
                         }
                       </span>
@@ -315,7 +316,7 @@ import { KahlaThreadAvatarComponent } from '../../shared/thread-avatar.component
                           class="btn btn-sm btn-ghost action-compact"
                           (click)="toggleAdminRole(d.id, m)"
                         >
-                          {{ m.role === 1 ? t('drawer.demote', 'Demote') : t('common.admin', 'Admin') }}
+                          {{ m.role === USER_THREAD_ROLE.Admin ? t('drawer.demote', 'Demote') : t('common.admin', 'Admin') }}
                         </button>
                       }
                       <button
@@ -756,13 +757,15 @@ export class ThreadDrawerComponent implements OnChanges {
     }
   }
 
+  readonly USER_THREAD_ROLE = USER_THREAD_ROLE;
+
   isOwner(d: ThreadDetail): boolean {
     const me = this.store.session()?.id;
     return !!me && d.ownerUserId === me;
   }
 
   canManage(d: ThreadDetail): boolean {
-    return !d.isDirectMessage && (this.isOwner(d) || d.myRole === 1);
+    return !d.isDirectMessage && (this.isOwner(d) || d.myRole === USER_THREAD_ROLE.Admin);
   }
 
   canSoftInvite(d: ThreadDetail): boolean {
@@ -772,7 +775,7 @@ export class ThreadDrawerComponent implements OnChanges {
   canManageMember(d: ThreadDetail, m: ThreadMember): boolean {
     const me = this.store.session()?.id;
     if (!this.canManage(d) || m.isOwner || m.user.id === me) return false;
-    if (!this.isOwner(d) && m.role === 1) return false;
+    if (!this.isOwner(d) && m.role === USER_THREAD_ROLE.Admin) return false;
     return true;
   }
 
@@ -834,7 +837,7 @@ export class ThreadDrawerComponent implements OnChanges {
 
   async toggleAdminRole(threadId: number, m: ThreadMember): Promise<void> {
     try {
-      const nextRole = m.role === 1 ? 0 : 1;
+      const nextRole = m.role === USER_THREAD_ROLE.Admin ? USER_THREAD_ROLE.Member : USER_THREAD_ROLE.Admin;
       await this.api.setMemberRole(threadId, m.user.id, nextRole);
       await this.loadDetails(threadId);
       this.store.showToast(t('drawer.roleUpdated', 'Member role updated.'));

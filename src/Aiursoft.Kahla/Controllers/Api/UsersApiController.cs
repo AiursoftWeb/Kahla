@@ -6,6 +6,7 @@ using Aiursoft.Kahla.SDK.Models;
 using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
+using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -102,7 +103,7 @@ public class UsersApiController(
 
                 var ownerByThreadId = myCommonRelations
                     .ToDictionary(r => r.ThreadId, r => r.Thread.OwnerUserId);
-                var groupMemberAvatars = await KahlaApiMapper.LoadGroupCollageMembersAsync(
+                var groupMemberAvatars = await ThreadReadService.LoadGroupCollageMembersAsync(
                     dbContext,
                     collageGroupIds,
                     ownerByThreadId,

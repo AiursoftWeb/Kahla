@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { getCurrentLocale, t } from '../../core/i18n/i18n';
-import { UserProfileResponse } from '../../core/models/api.models';
+import { USER_THREAD_ROLE, UserProfileResponse } from '../../core/models/api.models';
 import { MessageEnvelopeV2 } from '../../core/protocol/message-protocol';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
@@ -666,7 +666,7 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
         !t.isDirectMessage &&
         !t.banned &&
         !commonIds.has(t.id) &&
-        (t.ownerUserId === me || t.myRole === 1 || !!t.allowMemberSoftInvitation)
+        (t.ownerUserId === me || t.myRole === USER_THREAD_ROLE.Admin || !!t.allowMemberSoftInvitation)
     );
   });
 

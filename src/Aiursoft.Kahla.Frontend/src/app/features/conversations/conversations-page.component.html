@@ -1,0 +1,268 @@
+<div
+  id="view-conversations"
+  class="chat-stage"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  @if (store.activeThread(); as active) {
+    <section class="chat-pane" [attr.aria-label]="t('chat.activeAria', 'Active chat')">
+      <header class="kahla-topbar kahla-topbar-float">
+        <button
+          type="button"
+          class="kahla-topbar-btn"
+          [title]="t('chat.closeConversation', 'Close conversation')"
+          [attr.aria-label]="t('chat.backToConversations', 'Back to conversations')"
+          (click)="closeActiveThread()"
+        >
+          <svg class="close-icon-desktop" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg class="back-icon-mobile" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <div class="chat-header-center">
+          <div id="active-thread-name" class="kahla-topbar-title chat-header-title truncate">{{ active.name }}</div>
+          @if (headerSubtitle(); as statusText) {
+            <div id="chat-header-status" class="chat-header-sub truncate">{{ statusText }}</div>
+          }
+        </div>
+
+        <div class="chat-header-actions">
+          @if (canInviteActive(active)) {
+            <button
+              id="btn-chat-invite-people"
+              type="button"
+              class="kahla-topbar-btn"
+              [title]="t('chat.invitePeople', 'Invite People')"
+              [attr.aria-label]="t('chat.invitePeople', 'Invite People')"
+              (click)="openInvitePeopleModal(active.id)"
+            >
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            </button>
+          }
+          <div class="chat-menu-anchor">
+            <button
+              id="btn-thread-menu"
+              type="button"
+              class="kahla-topbar-btn"
+              [title]="t('chat.menuTitle', 'Conversation menu')"
+              [attr.aria-label]="t('chat.menuTitle', 'Conversation menu')"
+              [attr.aria-expanded]="headerMenuOpen()"
+              (click)="toggleHeaderMenu($event)"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+            </button>
+
+            @if (headerMenuOpen()) {
+              <div class="popup-menu header-menu" role="menu" (click)="$event.stopPropagation()">
+                <button
+                  id="btn-thread-info"
+                  type="button"
+                  class="header-menu-item"
+                  role="menuitem"
+                  (click)="openDrawerFromMenu()"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  <span>{{ t('chat.conversationInfo', 'Conversation Info') }}</span>
+                </button>
+
+                <button
+                  id="btn-search-messages"
+                  type="button"
+                  class="header-menu-item"
+                  role="menuitem"
+                  (click)="openSearchBar()"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <span>{{ t('chat.searchMessages', 'Search messages') }}</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="header-menu-item"
+                  role="menuitem"
+                  (click)="togglePin(active.id, active.pinned); headerMenuOpen.set(false)"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" [attr.fill]="active.pinned ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                  <span>{{ active.pinned ? t('chat.unpin', 'Unpin conversation') : t('chat.pin', 'Pin conversation') }}</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="header-menu-item"
+                  role="menuitem"
+                  (click)="toggleMute(active.id, active.muted); headerMenuOpen.set(false)"
+                >
+                  @if (active.muted) {
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <span>{{ t('chat.unmute', 'Unmute conversation') }}</span>
+                  } @else {
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+                    <span>{{ t('chat.mute', 'Mute conversation') }}</span>
+                  }
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </header>
+
+      @if (searchOpen()) {
+        <kahla-chat-search-bar
+          [threadId]="active.id"
+          (closed)="searchOpen.set(false)"
+          (hitSelected)="onSearchHitClick($event)"
+        />
+      }
+
+      <div
+        #messageScroll
+        id="chat-message-list"
+        class="message-list"
+        (scroll)="onMessageScroll()"
+        (click)="closeFloatingPopovers()"
+      >
+        @if (store.hasMoreHistory()) {
+          <div class="history-bar">
+            <button
+              type="button"
+              class="btn btn-sm"
+              [disabled]="store.loadingHistory()"
+              (click)="store.loadOlderMessages()"
+            >
+              {{ store.loadingHistory() ? t('common.loading', 'Loading...') : t('chat.loadEarlier', 'Load earlier messages') }}
+            </button>
+          </div>
+        }
+
+        @if (store.activeMessages().length === 0 && store.activeOutbox().length === 0) {
+          <div class="empty-state chat-empty">
+            <div class="empty-thread-icon">
+              <kahla-thread-avatar
+                [iconUrl]="active.iconUrl"
+                [name]="active.name"
+                [isDirectMessage]="active.isDirectMessage"
+                [hasCustomIcon]="!!active.hasCustomIcon"
+                [memberAvatarUrls]="active.memberAvatarUrls ?? []"
+                [size]="72"
+              />
+            </div>
+            <div class="chat-empty-title">
+              {{ t('chat.startTalkingWith', 'Start talking with {0}', active.name) }}
+            </div>
+            <div class="muted chat-empty-sub">
+              {{ t('chat.localCacheNote', 'Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets.') }}
+            </div>
+            @if (canInviteActive(active)) {
+              <button
+                id="btn-empty-invite-people"
+                type="button"
+                class="btn btn-primary chat-empty-invite-btn"
+                (click)="openInvitePeopleModal(active.id)"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                <span>{{ t('chat.invitePeople', 'Invite People') }}</span>
+              </button>
+            }
+          </div>
+        }
+
+        @for (row of renderedMessages(); track row.commit.offset) {
+          @if (row.dateDividerLabel) {
+            <div class="divider-row">
+              <span class="date-bar">{{ row.dateDividerLabel }}</span>
+            </div>
+          }
+          @if (row.showLastRead) {
+            <div class="divider-row">
+              <span class="last-read-bar">{{ t('chat.lastRead', 'LAST READ') }}</span>
+            </div>
+          }
+          <kahla-message-bubble
+            [commit]="row.commit"
+            [grouped]="row.grouped"
+            [isLastInGroup]="row.isLastInGroup"
+            [isGroupChat]="!active.isDirectMessage"
+            [highlighted]="highlightedOffset() === row.commit.offset"
+            [mobileActionsOpen]="selectedMessageOffset() === row.commit.offset"
+            [acceptingInviteTokens]="acceptingInviteTokens()"
+            (toggleMobileActions)="toggleMessageActions($event)"
+            (replyToMessage)="setReply($event)"
+            (forwardMessage)="openForwardModal($event)"
+            (jumpToOffset)="scrollToOffset($event)"
+            (openLightbox)="lightboxUrl.set($event)"
+            (startDirectUser)="startDirectWith($event)"
+            (viewUserProfile)="openUserProfile($event)"
+            (openThread)="openThread($event)"
+            (acceptInviteToken)="acceptInviteFromCard($event)"
+            (mentionSender)="insertMention($event.id, $event.name)"
+            (mediaSettled)="onMediaSettled()"
+          />
+        }
+
+        @for (pending of store.activeOutbox(); track pending.id) {
+          <kahla-message-bubble
+            [outbox]="pending"
+            [isLastInGroup]="true"
+            [isGroupChat]="!active.isDirectMessage"
+            (retryOutbox)="store.retryOutboxItem($event)"
+            (discardOutbox)="store.discardOutboxItem($event)"
+            (mediaSettled)="onMediaSettled()"
+          />
+        }
+      </div>
+
+      @if (dragActive()) {
+        <div class="drop-overlay">
+          <div class="drop-box">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="drop-title">{{ t('chat.dropFilesTitle', 'Drop files to send in {0}', active.name) }}</div>
+            <div class="drop-hint">{{ t('chat.dropFilesHint', 'Images, videos, audio, and documents supported') }}</div>
+          </div>
+        </div>
+      }
+
+      <kahla-chat-composer
+        #composer
+        [threadId]="active.id"
+        [threadMembers]="threadMembers()"
+        [replyingTo]="replyingTo()"
+        [showScrollDown]="showScrollDown()"
+        [hasNewBelow]="hasNewBelow()"
+        (replyCleared)="replyingTo.set(null)"
+        (scrollBottomClicked)="scrollToBottom(true)"
+        (messageSent)="onComposerMessageSent()"
+        (popoverOpened)="headerMenuOpen.set(false)"
+      />
+    </section>
+
+    @if (drawerOpen() && store.activeThreadId(); as tid) {
+      <kahla-thread-drawer
+        [threadId]="tid"
+        (closed)="drawerOpen.set(false)"
+        (threadRemoved)="onThreadRemoved()"
+        (viewUserProfile)="openUserProfile($event)"
+        (openMediaUrl)="lightboxUrl.set($event)"
+        (openInvitePeople)="openInvitePeopleModal(tid)"
+      />
+    }
+  } @else {
+    <kahla-chat-welcome />
+  }
+</div>
+
+@if (forwardCommit(); as commit) {
+  <kahla-forward-modal [commit]="commit" (closed)="forwardCommit.set(null)" />
+}
+
+@if (inviteModalOpen() && store.activeThread(); as active) {
+  <kahla-invite-people-modal
+    [threadId]="active.id"
+    [threadName]="active.name"
+    [existingMemberIds]="inviteModalMemberIds()"
+    (closed)="inviteModalOpen.set(false)"
+  />
+}
+
+@if (lightboxUrl(); as url) {
+  <kahla-image-lightbox [url]="url" (closed)="lightboxUrl.set(null)" />
+}
