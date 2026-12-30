@@ -378,18 +378,21 @@ export class ConversationsPageComponent implements OnInit, OnDestroy {
   }
 
   async scrollToOffset(offset: number): Promise<void> {
+    if (!Number.isInteger(offset) || offset < 0) {
+      return;
+    }
     const tid = this.store.activeThreadId();
     if (tid !== null) {
       const ok = await this.store.ensureOffsetLoaded(tid, offset);
       if (!ok) {
-        this.store.showToast(t('chat.messageNotLoaded', 'Message #{0} is not loaded yet — click "Load earlier messages".', offset));
+        this.store.showToast(t('chat.messageNotLoaded', 'That message is not loaded yet — click "Load earlier messages".'));
         return;
       }
       await new Promise((r) => setTimeout(r, 30));
     }
     const el = this.messageScroll?.nativeElement?.querySelector(`[data-offset="${offset}"]`);
     if (!el) {
-      this.store.showToast(t('chat.messageNotLoaded', 'Message #{0} is not loaded yet — click "Load earlier messages".', offset));
+      this.store.showToast(t('chat.messageNotLoaded', 'That message is not loaded yet — click "Load earlier messages".'));
       return;
     }
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });

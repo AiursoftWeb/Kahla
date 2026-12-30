@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>कहला के बारे में</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>एक्सेंट रंग</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>खाता और प्रोफ़ाइल</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>खाता और सुरक्षा</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>खाता और स्थिति</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>सक्रिय चैट</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>बिना निमंत्रण के कोई भी शामिल हो सकता है</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>दिखावट</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>छवि, वीडियो या फ़ाइल जोड़ें</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>घुलाने की पुष्टि करें</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>कनेक्टेड</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>कनेक्ट हो रहा है...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>कनेक्शन</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>संपर्क</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>बनाया जा रहा है...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>क्रॉस-प्लेटफ़ॉर्म, ऑफ़लाइन-फ़र्स्ट मैसेजिंग, जो Aiursoft ArrayDb, AiurObserver WebSockets और ब्राउज़र IndexedDB द्वारा संचालित है।</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>गहरा लाल</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>डार्क</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>अवतार अपलोड करने में विफल रहा।</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Aiursoft की ओर से तेज़ और विश्वसनीय मल्टी-प्लेटफ़ॉर्म मैसेजिंग।</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>फ़ाइल</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>संदेश</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>संदेश #{0} अभी लोड नहीं हुआ है — &quot;पिछले संदेश लोड करें&quot; पर क्लिक करें।</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>संपर्क को संदेश भेजें</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>शेयर करने हेतु संदेश</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>संदेश IndexedDB में स्थानीय रूप से कैश किए जाते हैं और ArrayDb WebSockets के माध्यम से रीयल टाइम में सिंक किए जाते हैं।</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>माइक्रोफ़ोन की अनुमति अस्वीकार कर दी गई।</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>मल्टीप्लेक्सेड वेबसॉकेट ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>संवाद को म्यूट करें</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>ऑफ़लाइन</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>ऑफ़लाइन स्टोरेज</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>ऑफ़लाइन — संदेश स्थानीय रूप से कतार में रहेंगे</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>मूल खोलें</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>उपयोगकर्ताओं, भूमिकाओं, कार्य और सर्वर कॉन्फ़िगरेशन प्रबंधित करने के लिए ERP पोर्टल खोलें</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>उपयोगकर्ताओं, भूमिकाओं, कार्यों और सर्वर सेटिंग्स को प्रबंधित करने के लिए प्रशासन पोर्टल खोलें</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>संचालक</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>मालिक</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>कतार में</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>रीयलटाइम ट्रांसपोर्ट</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>इस ब्राउज़र में रीयल-टाइम संदेश सूचनाएं प्राप्त करें।</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>पुनः कनेक्ट हो रहा है...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>रिकॉर्डिंग {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>शून्य-कॉन्फ़िग VAPID कुंजियों का उपयोग करके इस ब्राउज़र को पंजीकृत करें</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>हटाएं</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>संदेश का उत्तर दें</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>{0} #{1} के जवाब में:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>{0} को उत्तर दे रहे हैं:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>उपयोगकर्ता की शिकायत करें</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>वापस जाएँ</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>सुरक्षा और दुरुपयोग रिपोर्ट</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>प्राथमिकताएँ सहेजें</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>समूह निमंत्रण या लिंक भेजें</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>बातचीत शुरू करने के लिए एक संदेश भेजें।</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>भेजना असफल रहा</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>सर्वर टेस्ट पुश अनुरोध विफल रहा।</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>सेशन और रनटाइम</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>सेटिंग्स</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>परीक्षण सूचना भेजी गई।</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>वह संदेश अभी लोड नहीं हुआ है — "पिछले संदेश लोड करें" पर क्लिक करें।</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>थीम</value>

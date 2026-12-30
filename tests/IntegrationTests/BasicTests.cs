@@ -33,11 +33,16 @@ public class BasicTests : TestBase
         });
         AssertRedirect(registerResponse, "/app");
 
-        // Step 2: Log off the user and assert a successful redirect.
+        // Step 2: GET /Account/LogOff must NOT sign out (CSRF/force-logout defense), POST with token signs out.
         var homePageResponse = await Http.GetAsync("/Manage/Index");
         homePageResponse.EnsureSuccessStatusCode();
-        
-        var logOffResponse = await Http.GetAsync("/Account/LogOff");
+
+        var getLogOffResponse = await Http.GetAsync("/Account/LogOff");
+        Assert.AreEqual(HttpStatusCode.OK, getLogOffResponse.StatusCode);
+        var stillLoggedInResponse = await Http.GetAsync("/Manage/Index");
+        stillLoggedInResponse.EnsureSuccessStatusCode();
+
+        var logOffResponse = await PostForm("/Account/LogOff", new Dictionary<string, string>());
         AssertRedirect(logOffResponse, "/");
 
         // Step 3: Log in with the newly created user and assert a successful redirect.
@@ -88,7 +93,7 @@ public class BasicTests : TestBase
         Assert.AreEqual(HttpStatusCode.Found, registerResponse.StatusCode);
 
         // Step 2: Log off to clear the current session.
-await PostForm("/Account/LogOff", new Dictionary<string, string>(), includeToken: false);
+        await PostForm("/Account/LogOff", new Dictionary<string, string>());
 
         // Step 3: Attempt to register again using the same email.
         var secondRegisterResponse = await PostForm("/Account/Register", new Dictionary<string, string>
@@ -101,7 +106,17 @@ await PostForm("/Account/LogOff", new Dictionary<string, string>(), includeToken
         // Step 4: Assert the registration fails and the correct error message is displayed.
         Assert.AreEqual(HttpStatusCode.OK, secondRegisterResponse.StatusCode);
         var html = await secondRegisterResponse.Content.ReadAsStringAsync();
-        Assert.Contains("The username already exists. Please try another username.", html);
+        Assert.Contains("This email address is already registered.", html);
+
+        // Step 5: Same email prefix on a different domain must succeed (no username-prefix collision DoS).
+        var samePrefixOtherDomain = $"{email.Split('@')[0]}@example.org";
+        var otherDomainResp = await PostForm("/Account/Register", new Dictionary<string, string>
+        {
+            { "Email", samePrefixOtherDomain },
+            { "Password", password },
+            { "ConfirmPassword", password }
+        });
+        AssertRedirect(otherDomainResp, "/app");
     }
 
     [TestMethod]
@@ -120,7 +135,7 @@ await PostForm("/Account/LogOff", new Dictionary<string, string>(), includeToken
         Assert.AreEqual(HttpStatusCode.Found, registerResponse.StatusCode);
 
         // Step 2: Log off the user.
-await PostForm("/Account/LogOff", new Dictionary<string, string>(), includeToken: false);
+        await PostForm("/Account/LogOff", new Dictionary<string, string>());
 
         // Step 3: Attempt to log in with the correct email but a wrong password.
         var loginResponse = await PostForm("/Account/Login", new Dictionary<string, string>
@@ -151,7 +166,7 @@ await PostForm("/Account/LogOff", new Dictionary<string, string>(), includeToken
             { "Password", correctPassword },
             { "ConfirmPassword", correctPassword }
         });
-await PostForm("/Account/LogOff", new Dictionary<string, string>(), includeToken: false);
+        await PostForm("/Account/LogOff", new Dictionary<string, string>());
 
         // Step 2: Attempt to log in with the wrong password multiple times to trigger lockout.
         HttpResponseMessage loginResponse = null!;
@@ -199,7 +214,7 @@ await PostForm("/Account/LogOff", new Dictionary<string, string>(), includeToken
         AssertRedirect(changePasswordResponse, "/Manage?Message=ChangePasswordSuccess");
 
         // Step 4: Log off to test the new password.
-await PostForm("/Account/LogOff", new Dictionary<string, string>(), includeToken: false);
+        await PostForm("/Account/LogOff", new Dictionary<string, string>());
 
         // Step 5: Verify that the old password no longer works for the original user.
         var oldLoginResponse = await PostForm("/Account/Login", new Dictionary<string, string>

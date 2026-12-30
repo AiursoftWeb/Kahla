@@ -10,6 +10,7 @@
   <base href="/app" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#18a4f9" />
+  <meta name="csrf-token" content="@Model.AntiforgeryToken" />
   <link id="kahla-favicon" rel="icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/app/manifest.webmanifest" />
@@ -18,23 +19,26 @@
 </head>
 <body>
   <kahla-root id="kahla-root"></kahla-root>
-  <div id="loc-data" hidden data-culture="@Model.CurrentCulture">
+  <div id="loc-data" hidden data-culture="@Model.CurrentCulture" data-user-id="@Model.CurrentUserId" data-csrf-token="@Model.AntiforgeryToken">
     <span data-key="about.accountSecurity">@Localizer["Account & Security"]</span>
     <span data-key="about.adminDashboard">@Localizer["Admin Dashboard"]</span>
-    <span data-key="about.adminDashboardDesc">@Localizer["Open the ERP portal to manage users, roles, jobs, and server configuration"]</span>
+    <span data-key="about.adminDashboardDesc">@Localizer["Open the administration portal to manage users, roles, jobs, and server settings"]</span>
     <span data-key="about.authLocal">@Localizer["Local"]</span>
     <span data-key="about.authentication">@Localizer["Authentication"]</span>
     <span data-key="about.close">@Localizer["Close about"]</span>
+    <span data-key="about.connectionStatus">@Localizer["Connection"]</span>
+    <span data-key="about.entity">@Localizer["Operated by"]</span>
     <span data-key="about.links">@Localizer["Links"]</span>
     <span data-key="about.logoAlt">@Localizer["Kahla logo"]</span>
-    <span data-key="about.multiplexedWs">@Localizer["Multiplexed WebSocket ({0})"].Value</span>
-    <span data-key="about.offlineStorage">@Localizer["Offline Storage"]</span>
-    <span data-key="about.realtimeTransport">@Localizer["Realtime Transport"]</span>
     <span data-key="about.serverAdmin">@Localizer["Server Administration"]</span>
-    <span data-key="about.sessionRuntime">@Localizer["Session & Runtime"]</span>
+    <span data-key="about.sessionRuntime">@Localizer["Account & Status"]</span>
     <span data-key="about.signedInAs">@Localizer["Signed in as"]</span>
     <span data-key="about.sourceCode">@Localizer["Source Code on GitHub"]</span>
-    <span data-key="about.subtitle">@Localizer["Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB."]</span>
+    <span data-key="about.statusConnected">@Localizer["Connected"]</span>
+    <span data-key="about.statusConnecting">@Localizer["Connecting..."]</span>
+    <span data-key="about.statusOffline">@Localizer["Offline"]</span>
+    <span data-key="about.subtitle">@Localizer["Fast, reliable cross-platform messaging by Aiursoft."]</span>
+    <span data-key="about.supportContact">@Localizer["Safety & Abuse"]</span>
     <span data-key="about.title">@Localizer["About Kahla"]</span>
     <span data-key="blocks.countTitle">@Localizer["Blocked Users ({0})"].Value</span>
     <span data-key="blocks.empty">@Localizer["No blocked users"]</span>
@@ -89,12 +93,12 @@
     <span data-key="chat.jumpLatestTitle">@Localizer["Jump to latest"]</span>
     <span data-key="chat.lastRead">@Localizer["LAST READ"]</span>
     <span data-key="chat.loadEarlier">@Localizer["Load earlier messages"]</span>
-    <span data-key="chat.localCacheNote">@Localizer["Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets."]</span>
+    <span data-key="chat.localCacheNote">@Localizer["Send a message to start the conversation."]</span>
     <span data-key="chat.matchCount">@Localizer["{0} match"].Value</span>
     <span data-key="chat.matchesCount">@Localizer["{0} matches"].Value</span>
     <span data-key="chat.mentionAria">@Localizer["Mention member"]</span>
     <span data-key="chat.menuTitle">@Localizer["Conversation menu"]</span>
-    <span data-key="chat.messageNotLoaded">@Localizer["Message #{0} is not loaded yet — click \"Load earlier messages\"."].Value</span>
+    <span data-key="chat.messageNotLoaded">@Localizer["That message is not loaded yet — click \"Load earlier messages\"."]</span>
     <span data-key="chat.micDenied">@Localizer["Microphone permission was denied."]</span>
     <span data-key="chat.mute">@Localizer["Mute conversation"]</span>
     <span data-key="chat.muteFailed">@Localizer["Failed to update mute status."]</span>
@@ -104,7 +108,7 @@
     <span data-key="chat.pinFailed">@Localizer["Failed to update pin status."]</span>
     <span data-key="chat.recordVoiceAria">@Localizer["Record voice message"]</span>
     <span data-key="chat.recordingTime">@Localizer["Recording {0}"].Value</span>
-    <span data-key="chat.replyingTo">@Localizer["Replying to {0} #{1}:"].Value</span>
+    <span data-key="chat.replyingTo">@Localizer["Replying to {0}:"].Value</span>
     <span data-key="chat.scrollLatestAria">@Localizer["Scroll to latest message"]</span>
     <span data-key="chat.searchMessages">@Localizer["Search messages"]</span>
     <span data-key="chat.searchPlaceholder">@Localizer["Search cached messages..."]</span>
@@ -354,7 +358,7 @@
     <span data-key="settings.prefsSaved">@Localizer["Preferences saved."]</span>
     <span data-key="settings.privacy">@Localizer["Privacy"]</span>
     <span data-key="settings.pushSettings">@Localizer["Push notification settings"]</span>
-    <span data-key="settings.pushSettingsSub">@Localizer["Register this browser using zero-config VAPID keys"]</span>
+    <span data-key="settings.pushSettingsSub">@Localizer["Receive real-time message notifications in this browser."]</span>
     <span data-key="settings.savePreferences">@Localizer["Save Preferences"]</span>
     <span data-key="settings.sendTestPush">@Localizer["Send test notification"]</span>
     <span data-key="settings.sendingTestPush">@Localizer["Sending test notification..."]</span>
@@ -386,8 +390,9 @@
     <span data-key="store.testNotifSent">@Localizer["Test notification sent."]</span>
     <span data-key="store.testNotifTitle">@Localizer["Kahla Test Notification"]</span>
     <span data-key="store.webPushUnsupported">@Localizer["Web Push is not supported in this browser."]</span>
-    <span data-key="theme.accentColor">@Localizer["Accent color"]</span>
+    <span data-key="theme.appearance">@Localizer["Appearance"]</span>
     <span data-key="theme.close">@Localizer["Close theme settings"]</span>
+    <span data-key="theme.colorCrimson">@Localizer["Crimson"]</span>
     <span data-key="theme.modeDark">@Localizer["Dark"]</span>
     <span data-key="theme.modeLight">@Localizer["Light"]</span>
     <span data-key="theme.modeSystem">@Localizer["System"]</span>

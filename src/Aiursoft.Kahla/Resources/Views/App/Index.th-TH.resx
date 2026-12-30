@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>เกี่ยวกับ Kahla</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>สีเน้น</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>บัญชีและโปรไฟล์</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>บัญชีและความปลอดภัย</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>บัญชีและสถานะ</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>แชทที่ใช้งานอยู่</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>ใครก็ได้เข้าร่วมโดยไม่ต้องมีคำเชิญ</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>ลักษณะที่ปรากฏ</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>แนบรูปภาพ วิดีโอ หรือไฟล์</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>ยืนยันการยุบกลุ่ม</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>เชื่อมต่อแล้ว</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>กำลังเชื่อมต่อ...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>การเชื่อมต่อ</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>ติดต่อ</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>กำลังสร้าง...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>การส่งข้อความข้ามแพลตฟอร์มแบบออฟไลน์ก่อน ขับเคลื่อนด้วย Aiursoft ArrayDb, AiurObserver WebSockets และ IndexedDB ของเบราว์เซอร์</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>สีแดงเข้ม</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>มืด</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>การอัปโหลดรูปภาพโปรไฟล์ล้มเหลว</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>การส่งข้อความข้ามแพลตฟอร์มที่รวดเร็วและเชื่อถือได้โดย Aiursoft</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>ไฟล์</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>ข้อความ</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>ข้อความ #{0} ยังไม่ถูกโหลด — คลิก &quot;โหลดข้อความก่อนหน้า&quot;</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>ส่งข้อความถึงผู้ติดต่อ</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>ข้อความที่จะแชร์</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>ข้อความจะถูกแคชไว้ในเครื่องด้วย IndexedDB และซิงค์แบบเรียลไทม์ผ่าน ArrayDb WebSockets</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>การเข้าถึงไมโครโฟนถูกปฏิเสธ</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>WebSocket แบบมัลติเพล็กซ์ ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>ปิดเสียงการสนทนา</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>ออฟไลน์</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>พื้นที่จัดเก็บข้อมูลแบบออฟไลน์</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>ออฟไลน์ — ข้อความจะถูกเก็บในคิวในเครื่อง</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>เปิดต้นฉบับ</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>เปิดพอร์ทัล ERP เพื่อจัดการผู้ใช้ บทบาท งาน และการกำหนดค่าเซิร์ฟเวอร์</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>เปิดพอร์ทัลผู้ดูแลระบบเพื่อจัดการผู้ใช้ บทบาท งาน และการตั้งค่าเซิร์ฟเวอร์</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>ดำเนินการโดย</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>เจ้าของ</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>รออยู่ในคิว</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>การส่งข้อมูลแบบเรียลไทม์</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>รับการแจ้งเตือนข้อความแบบเรียลไทม์ในเบราว์เซอร์นี้</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>กำลังเชื่อมต่อใหม่...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>กำลังบันทึก {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>ลงทะเบียนเบราว์เซอร์นี้โดยใช้คีย์ VAPID แบบไม่ต้องตั้งค่า</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>ลบ</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>ตอบกลับข้อความ</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>กำลังตอบกลับ {0} #{1}:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>กำลังตอบกลับ {0}:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>รายงานผู้ใช้</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>กลับ</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>ความปลอดภัยและการแจ้งละเมิด</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>บันทึกการตั้งค่า</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>ส่งคำเชิญหรือลิงก์ของกลุ่ม</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>ส่งข้อความเพื่อเริ่มการสนทนา</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>การส่งล้มเหลว</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>การส่งคำขอทดสอบ push จากเซิร์ฟเวอร์ล้มเหลว</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>เซสชันและรันไทม์</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>การตั้งค่า</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>ส่งการแจ้งเตือนทดสอบแล้ว</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>ข้อความนั้นยังไม่ถูกโหลด — คลิก "โหลดข้อความก่อนหน้า"</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>ธีม</value>

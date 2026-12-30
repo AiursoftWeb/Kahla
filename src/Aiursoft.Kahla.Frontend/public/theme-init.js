@@ -1,6 +1,6 @@
 (function () {
   try {
-    var names = ['kahla', 'sakura', 'violet', 'communist', 'grass', 'yellow'];
+    var names = ['kahla', 'sakura', 'violet', 'crimson', 'grass', 'yellow'];
     var lightColors = ['#18a4f9', '#cf4c78', '#5f4b8b', '#df2710', '#409344', '#d4a00a'];
     var darkColors = ['#18a4f9', '#cf4c78', '#5f4b8b', '#c92014', '#409344', '#c99708'];
     var raw = localStorage.getItem('kahla_theme_id');

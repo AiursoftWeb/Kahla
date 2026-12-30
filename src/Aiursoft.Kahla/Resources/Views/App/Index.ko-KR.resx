@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Kahla 정보</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>강조 색상</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>계정 및 프로필</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>계정 및 보안</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>계정 및 상태</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>활성 채팅</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>초대 없이 누구나 참여할 수 있습니다</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>모양</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>이미지, 동영상 또는 파일 첨부</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>해체 확인</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>연결 중...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>연결</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>연락처</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>생성 중...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>Aiursoft ArrayDb, AiurObserver WebSocket, 브라우저 IndexedDB 기반 크로스 플랫폼 오프라인 우선 메시징</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>크림슨</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>다크</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>프로필 사진 업로드에 실패했습니다.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Aiursoft의 빠르고 안정적인 크로스 플랫폼 메신저입니다.</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>파일</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>메시지</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>#{0}번째 메시지는 아직 로드되지 않았습니다 — &quot;이전 메시지 불러오기&quot;를 클릭하세요.</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>연락처에게 메시지 보내기</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>공유할 메시지</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>메시지는 IndexedDB에 로컬로 캐시되며 ArrayDb WebSockets를 통해 실시간으로 동기화됩니다.</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>마이크 권한이 거부되었습니다.</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>멀티플렉스드 WebSocket({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>대화 음소거</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>오프라인</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>오프라인 저장소</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>오프라인 — 메시지는 로컬에 대기됩니다</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>원본 열기</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>ERP 포털을 열어 사용자, 역할, 작업, 서버 구성을 관리하세요</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>관리 포털을 열어 사용자, 역할, 작업 및 서버 설정을 관리하세요</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>운영 주체</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>소유자</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>대기 중</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>실시간 전송</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>이 브라우저에서 실시간 메시지 알림을 받습니다.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>재연결 중...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>녹음 중 {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>제로-구성 VAPID 키를 사용하여 이 브라우저를 등록하세요</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>삭제</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>메시지에 답장</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>{0} #{1}에 답장 중:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>{0}님에게 답장 중:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>사용자 신고</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>돌아가기</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>안전 및 신고</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>설정 저장</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>그룹 초대 링크 또는 링크를 보내기</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>메시지를 보내 대화를 시작하세요.</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>전송 실패</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>서버 테스트 푸시 요청에 실패했습니다.</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>세션 및 런타임</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>설정</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>테스트 알림이 전송되었습니다.</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>해당 메시지가 아직 로드되지 않았습니다 — "이전 메시지 불러오기"를 클릭하세요.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>테마</value>

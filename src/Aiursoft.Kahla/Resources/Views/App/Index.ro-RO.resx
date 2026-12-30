@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Despre Kahla</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>Culoare de accent</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Cont &amp; Profil</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>Cont &amp; Securitate</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>Cont și stare</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>Conversație activă</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>Oricine poate participa fără o invitație</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Aspect</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>Atașează imagine, video sau fișier</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>Confirmă dizolvarea</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Conectat</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>Se conectează...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Conexiune</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>Contact</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>Se cree...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>Mesagerie multiplatformă, offline-first, bazată pe Aiursoft ArrayDb, AiurObserver WebSockets și IndexedDB din browser.</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>Carmin</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Întunecat</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>Încărcarea avatarului a eșuat.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Mesagerie multiplatformă rapidă și fiabilă oferită de Aiursoft.</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>Fișier</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>Mesaj</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Mesajul #{0} nu a încărcat încă — faceți clic pe „Încarcă mesaje anterioare”.</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>Trimiteți un mesaj contactului</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>Mesaj de partajat</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>Mesajele sunt stocate local în IndexedDB și sincronizate în timp real prin WebSockets ArrayDb.</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>Permisiunea microfonului a fost refuzată.</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>WebSocket multiplexat ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>Pune conversația pe mut</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>Offline</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>Stocare offline</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>Deconectat — mesajele vor fi stocate local</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>Deschide originalul</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>Deschideți portalul ERP pentru a gestiona utilizatorii, rolurile, joburile și configurația serverului</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>Deschideți portalul de administrare pentru a gestiona utilizatorii, rolurile, sarcinile și setările serverului</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>Operat de</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>Proprietar</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>În coadă</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>Transport în timp real</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>Primiți notificări pentru mesaje în timp real în acest browser.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>Se reconectează...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>Înregistrare {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>Înregistrați acest browser folosind chei VAPID fără configurare</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Eliminare</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>Răspunde la mesaj</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>Răspuns la {0} #{1}:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>Răspuns la {0}:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>Raportează utilizatorul</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>Înapoi</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>Siguranță și abuzuri</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>Salvare preferințe</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>Trimiteți o invitație sau un link pentru grup</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>Trimiteți un mesaj pentru a începe conversația.</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>Trimitere eșuată</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>Cererea de test push de pe server a eșuat.</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>Sesiune și runtime</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Setări</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Notificare de test trimisă.</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Acel mesaj nu a fost încărcat încă — faceți clic pe „Încarcă mesaje anterioare”.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Temă</value>

@@ -68,8 +68,8 @@ export class SettingsPageComponent implements OnInit {
         return t('theme.colorSakura', fallback);
       case 'violet':
         return t('theme.colorViolet', fallback);
-      case 'communist':
-        return t('theme.colorCommunist', fallback);
+      case 'crimson':
+        return t('theme.colorCrimson', fallback);
       case 'grass':
         return t('theme.colorGrass', fallback);
       case 'yellow':

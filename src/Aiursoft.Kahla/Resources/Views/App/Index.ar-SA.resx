@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>حول Kahla</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>اللون المميز</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>الحساب والملف الشخصي</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>الحساب والأمان</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>الحساب والحالة</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>الدردشة النشطة</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>يمكن لأي شخص الانضمام دون دعوة</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>المظهر</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>إرفاق صورة أو فيديو أو ملف</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>تأكيد الحل</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>جارٍ الاتصال...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>الاتصال</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>جهة الاتصال</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>جارٍ الإنشاء...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>تواصل عبر منصات متعددة، يعتمد على العمل دون اتصال أولاً، مدعوم بـ Aiursoft ArrayDb و AiurObserver WebSockets و IndexedDB في المتصفح.</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>قرمزي</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>داكن</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>فشل في رفع الصورة الرمزية.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>مراسلة سريعة وموثوقة عبر الأنظمة الأساسية من Aiursoft.</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>ملف</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>رسالة</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>لم يتم تحميل الرسالة #{0} بعد — انقر على &quot;تحميل الرسائل السابقة&quot;.</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>إرسال رسالة إلى جهة الاتصال</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>الرسالة للمشاركة</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>تُخزَّن الرسائل محليًا في IndexedDB وتُزامَن في الوقت الفعلي عبر WebSockets الخاصة بـ ArrayDb.</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>تم رفض إذن الميكروفون.</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>م multiplexed WebSocket ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>كتم المحادثة</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>غير متصل</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>التخزين دون اتصال</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>غير متصل — سيتم تخزين الرسائل محليًا</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>فتح الأصل</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>افتح بوابة ERP لإدارة المستخدمين والأدوار والمهام وإعدادات الخادم</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>افتح بوابة الإدارة لإدارة المستخدمين والأدوار والمهام وإعدادات الخادم</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>بإدارة</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>المالك</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>في قائمة الانتظار</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>نقل الوقت الحقيقي</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>تلقَّ إشعارات الرسائل الفورية في هذا المتصفح.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>جارٍ إعادة الاتصال...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>جارٍ التسجيل {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>سجّل هذا المتصفح باستخدام مفاتيح VAPID بدون إعداد مسبق</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>إزالة</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>الرد على الرسالة</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>جارٍ الرد على {0} #{1}:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>جارٍ الرد على {0}:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>الإبلاغ عن المستخدم</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>رجوع</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>السلامة والإبلاغ عن الإساءة</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>حفظ التفضيلات</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>أرسل دعوة أو رابطًا للمجموعة</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>أرسل رسالة لبدء المحادثة.</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>فشل الإرسال</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>فشل طلب دفع الاختبار من الخادم.</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>الجلسة وقت التشغيل</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>الإعدادات</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>تم إرسال إشعار الاختبار.</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>لم يتم تحميل تلك الرسالة بعد — انقر على "تحميل الرسائل السابقة".</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>المظهر</value>

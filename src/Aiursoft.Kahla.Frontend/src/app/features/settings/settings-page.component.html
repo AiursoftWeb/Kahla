@@ -107,19 +107,6 @@
 
       <div class="menu-section-title">{{ t('settings.notification', 'Notification') }}</div>
       <div class="menu-group">
-        <label class="menu-row toggle-row">
-          <span class="menu-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </span>
-          <span class="menu-row-title" style="flex: 1;">{{ t('settings.emailNotifications', 'Enable email notifications') }}</span>
-          <input
-            type="checkbox"
-            class="kahla-toggle"
-            [(ngModel)]="enableEmailNotification"
-            (ngModelChange)="autoSavePreferences()"
-          />
-        </label>
-
         <button
           type="button"
           class="menu-row"
@@ -131,7 +118,7 @@
           </span>
           <span class="menu-row-body">
             <span class="menu-row-title">{{ enablingPush() ? t('settings.subscribing', 'Subscribing...') : t('settings.pushSettings', 'Push notification settings') }}</span>
-            <span class="menu-row-sub">{{ t('settings.pushSettingsSub', 'Register this browser using zero-config VAPID keys') }}</span>
+            <span class="menu-row-sub">{{ t('settings.pushSettingsSub', 'Receive real-time message notifications in this browser.') }}</span>
           </span>
         </button>
 

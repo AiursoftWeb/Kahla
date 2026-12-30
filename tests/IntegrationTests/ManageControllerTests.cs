@@ -73,14 +73,18 @@ public class ManageControllerTests : TestBase
     public async Task TestChangeAvatarInvalidImage()
     {
         await RegisterAndLoginAsync();
+        var meResp = await Http.GetAsync("/api/session/me");
+        meResp.EnsureSuccessStatusCode();
+        var meDoc = System.Text.Json.JsonDocument.Parse(await meResp.Content.ReadAsStringAsync());
+        var currentUserId = meDoc.RootElement.GetProperty("id").GetString()!;
 
-        // Upload a non-image file
+        // Upload a non-image file into the user's own avatar folder
         var content = new StringContent("Not an image");
         var multipartContent = new MultipartFormDataContent();
         multipartContent.Add(content, "file", "test.txt");
 
         var storage = GetService<StorageService>();
-        var uploadUrl = storage.GetUploadUrl("avatar", isVault: false);
+        var uploadUrl = storage.GetUploadUrl($"avatar/{currentUserId}", isVault: false);
         var uploadResponse = await Http.PostAsync(uploadUrl, multipartContent);
         uploadResponse.EnsureSuccessStatusCode();
         var uploadResult = await uploadResponse.Content.ReadFromJsonAsync<UploadResult>();

@@ -13,13 +13,14 @@
       <button
         type="button"
         class="avatar-btn"
+        [disabled]="isSenderDeleted()"
         [title]="senderName()"
         (click)="toggleAvatarMenu($event)"
       >
         <img [src]="senderAvatar()" [alt]="senderName()" class="msg-avatar" />
       </button>
 
-      @if (avatarMenuOpen() && !isMine() && senderId()) {
+      @if (avatarMenuOpen() && !isMine() && !isSenderDeleted() && senderId()) {
         <div class="popup-menu avatar-menu" (click)="$event.stopPropagation()">
           <button type="button" class="avatar-menu-item" data-avatar-action="profile" (click)="onViewProfileClick()">
             {{ t('bubble.viewProfile', 'View Profile') }}
@@ -59,7 +60,7 @@
             class="reply-quote"
             (click)="jumpToOffset.emit(reply.offset)"
           >
-            <span class="reply-author">{{ reply.senderName || t('common.message', 'Message') }} #{{ reply.offset }}</span>
+            <span class="reply-author">{{ reply.senderName || t('common.message', 'Message') }}</span>
             <span class="reply-preview truncate">{{ reply.preview }}</span>
           </button>
         }

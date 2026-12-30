@@ -70,6 +70,8 @@ export class MessageBubbleComponent {
     return !!c && !!me && c.senderId === me;
   });
 
+  readonly isSenderDeleted = computed(() => Boolean(this.commit()?.senderDeleted));
+
   readonly senderName = computed(() => {
     const c = this.commit();
     if (c) return c.senderDisplayName;
@@ -200,6 +202,9 @@ export class MessageBubbleComponent {
 
   toggleAvatarMenu(event: Event): void {
     event.stopPropagation();
+    if (this.isSenderDeleted()) {
+      return;
+    }
     if (!this.isMine() && this.senderId()) {
       if (!this.isGroupChat()) {
         this.viewUserProfile.emit(this.senderId());

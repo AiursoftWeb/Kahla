@@ -97,7 +97,7 @@
   @if (replyingTo(); as rep) {
     <div class="reply-banner">
       <div class="truncate">
-        <strong>{{ t('chat.replyingTo', 'Replying to {0} #{1}:', rep.senderName || t('common.message', 'Message'), rep.offset) }}</strong>
+        <strong>{{ t('chat.replyingTo', 'Replying to {0}:', rep.senderName || t('common.message', 'Message')) }}</strong>
         {{ rep.preview }}
       </div>
       <button type="button" class="btn btn-sm btn-ghost" (click)="replyCleared.emit()">

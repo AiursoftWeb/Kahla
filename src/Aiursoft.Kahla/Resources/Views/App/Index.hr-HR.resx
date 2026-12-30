@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>O Kahli</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>Akcentna boja</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Račun i profil</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>Račun i sigurnost</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>Račun i status</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>Aktivni chat</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>Svatko se može pridružiti bez pozivnice</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Izgled</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>Priložite sliku, video ili datoteku</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>Potvrdi otkazivanje</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Povezano</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>Povezivanje...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Veza</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>Kontakt</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>Kreiranje...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>Višeplatformno, prijenosno prvo poručivanje pokrećeno Aiursoft ArrayDb, AiurObserver WebSockets i pregledničkim IndexedDB.</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>Grimizna</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Tamna</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>Prijenos avatara nije uspio.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Brza i pouzdana višeplatformska razmjena poruka tvrtke Aiursoft.</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>Datoteka</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>Poruka</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Poruka #{0} još nije učitana — kliknite „Učitaj ranije poruke“.</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>Pošalji poruku kontaktu</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>Poruka za dijeljenje</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>Poruke se lokalno keširaju u IndexedDB-u i sinkroniziraju u stvarnom vremenu putem ArrayDb WebSocketsa.</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>Dozvola za mikrofon je odbijena.</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>Multiplexirani WebSocket ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>Utišaj razgovor</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>Offline</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>Pohrana u odvojenom načinu rada</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>Offline — poruke će se privremeno pohraniti lokalno</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>Otvori izvornik</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>Otvorite ERP portal za upravljanje korisnicima, ulogama, poslovnim procesima i konfiguracijom poslužitelja</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>Otvorite administracijski portal za upravljanje korisnicima, ulogama, zadacima i postavkama poslužitelja</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>Upravlja</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>Vlasnik</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>U redu</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>Transport u stvarnom vremenu</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>Primajte obavijesti o porukama u stvarnom vremenu u ovom pregledniku.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>Ponovno povezivanje...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>Snimanje {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>Registrirajte ovaj preglednik koristeći VAPID ključeve bez konfiguracije</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Ukloni</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>Odgovori na poruku</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>Odgovaram na {0} #{1}:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>Odgovor za {0}:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>Prijavi korisnika</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>Povratak</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>Sigurnost i zlouporaba</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>Spremi postavke</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>Pošaljite pozivnicu za grupu ili vezu</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>Pošaljite poruku za početak razgovora.</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>Slanje nije uspjelo</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>Zahtjev za testni push s poslužitelja nije uspio.</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>Sesija i runtime</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Postavke</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Testna obavijest poslana.</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Ta poruka još nije učitana — kliknite „Učitaj ranije poruke“.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>

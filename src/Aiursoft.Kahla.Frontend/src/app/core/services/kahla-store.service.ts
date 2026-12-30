@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { t } from '../i18n/i18n';
+import { clearAppShellCache, t } from '../i18n/i18n';
 import {
   BlockView,
   ChatMessageCommit,
@@ -131,48 +131,85 @@ export class KahlaStoreService {
     }
   }
 
+  private readBootUserId(): string | null {
+    if (typeof document === 'undefined') {
+      return null;
+    }
+    const raw = document.getElementById('loc-data')?.getAttribute('data-user-id')?.trim();
+    return raw ? raw : null;
+  }
+
   async initialize(): Promise<void> {
     if (this.initialized) return;
     this.initialized = true;
 
-    // 1. Instant offline boot from IndexedDB (< 10ms)
-    const [cachedMe, cachedThreads, cachedOutbox, cachedThemeId] = await Promise.all([
-      this.idb.getMeta<SessionMe>('session_me'),
-      this.idb.getThreads(),
-      this.idb.getAllOutbox(),
-      this.idb.getMeta<number>('theme_id')
-    ]);
+    const bootUserId = this.readBootUserId();
+    if (bootUserId) {
+      // 1. Scope IndexedDB strictly to the server-authenticated user ID before reading any offline cache/outbox.
+      await this.idb.configureUserScope(bootUserId);
 
-    if (cachedMe) {
-      this.session.set(cachedMe);
-    }
-    if (cachedThreads.length > 0) {
-      this.threads.set(this.sortThreads(cachedThreads));
-    }
-    for (const item of cachedOutbox) {
-      if (item.status === 'sending') {
-        const normalized: OutboxCommit = { ...item, status: 'pending' };
-        this.allOutbox.set(normalized.id, normalized);
-        void this.idb.putOutboxItem(normalized);
-      } else {
-        this.allOutbox.set(item.id, item);
+      const [cachedMe, cachedThreads, cachedOutbox, cachedThemeId] = await Promise.all([
+        this.idb.getMeta<SessionMe>('session_me'),
+        this.idb.getThreads(),
+        this.idb.getAllOutbox(),
+        this.idb.getMeta<number>('theme_id')
+      ]);
+
+      if (cachedMe && cachedMe.id === bootUserId) {
+        this.session.set(cachedMe);
+        if (cachedThreads.length > 0) {
+          this.threads.set(this.sortThreads(cachedThreads));
+        }
+        for (const item of cachedOutbox) {
+          if (item.status === 'sending') {
+            const normalized: OutboxCommit = { ...item, status: 'pending' };
+            this.allOutbox.set(normalized.id, normalized);
+            void this.idb.putOutboxItem(normalized);
+          } else {
+            this.allOutbox.set(item.id, item);
+          }
+          this.persistedOutboxIds.add(item.id);
+        }
+      } else if (cachedMe && cachedMe.id !== bootUserId) {
+        await this.idb.clearAll();
       }
-      this.persistedOutboxIds.add(item.id);
+
+      this.applyThemeId(this.themeService.resolveInitialThemeId(cachedThemeId), false);
+      this.syncDocumentBadge();
+
+      // 2. Register /app/-scoped Service Worker quietly
+      this.pushService.registerServiceWorker();
+
+      // 3. Connect WebSocket and refresh session/threads/contacts in parallel
+      this.realtime.start();
+      await this.refreshSessionAndThreads();
+      return;
     }
 
-    this.applyThemeId(this.themeService.resolveInitialThemeId(cachedThemeId), false);
-    this.syncDocumentBadge();
-
-    // 2. Register /app/-scoped Service Worker quietly
+    // Fallback when shell HTML did not supply data-user-id (e.g., standalone dev harness):
+    // confirm identity via getMe() BEFORE reading any outbox or connecting WebSocket.
+    this.applyThemeId(this.themeService.resolveInitialThemeId(null), false);
     this.pushService.registerServiceWorker();
-
-    // 3. Connect WebSocket and refresh session/threads/contacts in parallel
-    this.realtime.start();
-    await this.refreshSessionAndThreads();
+    try {
+      const me = await this.api.getMe();
+      await this.idb.configureUserScope(me.id);
+      this.session.set(me);
+      await this.idb.setMeta('session_me', me);
+      const cachedOutbox = await this.idb.getAllOutbox();
+      for (const item of cachedOutbox) {
+        const normalized: OutboxCommit = item.status === 'sending' ? { ...item, status: 'pending' } : item;
+        this.allOutbox.set(normalized.id, normalized);
+        this.persistedOutboxIds.add(normalized.id);
+      }
+      this.realtime.start();
+      await this.refreshSessionAndThreads();
+    } catch {
+      // Auth interceptor handles 401 redirect cleanly.
+    }
   }
 
   async refreshSessionAndThreads(): Promise<void> {
-    const previousId = this.session()?.id ?? null;
+    const previousId = this.session()?.id ?? this.readBootUserId();
     const [meResult] = await Promise.allSettled([
       this.api.getMe(),
       (async () => {
@@ -193,12 +230,14 @@ export class KahlaStoreService {
       if (previousId && previousId !== me.id) {
         this.realtime.stop();
         await this.resetLocalUserData();
+        await this.idb.configureUserScope(me.id);
         this.session.set(me);
         await this.idb.setMeta('session_me', me);
         this.realtime.start();
         await Promise.all([this.refreshThreads(true), this.refreshContactsAndBlocks()]);
         return;
       }
+      await this.idb.configureUserScope(me.id);
       this.session.set(me);
       await this.idb.setMeta('session_me', me);
     }
@@ -570,6 +609,8 @@ export class KahlaStoreService {
   async prepareSignOut(): Promise<void> {
     this.realtime.stop();
     await this.resetLocalUserData();
+    await this.idb.deleteCurrentDatabase();
+    await clearAppShellCache();
     this.session.set(null);
     this.preferences.set(null);
   }
@@ -893,6 +934,20 @@ export class KahlaStoreService {
           lastMessageTime: frame.lastMessageTime ?? th.lastMessageTime,
           lastMessageSenderId: frame.senderId ?? th.lastMessageSenderId
         }));
+        this.syncDocumentBadge();
+        break;
+      }
+
+      case 'thread_dissolved': {
+        if (frame.threadId == null) return;
+        const dissolvedId = frame.threadId;
+        this.threads.update((list) => list.filter((th) => th.id !== dissolvedId));
+        if (this.activeThreadId() === dissolvedId) {
+          this.activeThreadId.set(null);
+          this.activeMessages.set([]);
+          this.activeOutbox.set([]);
+        }
+        await this.idb.deleteThreadData(dissolvedId);
         this.syncDocumentBadge();
         break;
       }

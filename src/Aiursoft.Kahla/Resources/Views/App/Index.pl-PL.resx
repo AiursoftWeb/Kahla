@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>O Kahla</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>Kolor akcentu</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>Konto i profil</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>Konto i bezpieczeństwo</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>Konto i status</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>Aktywna rozmowa</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>Każdy może dołączyć bez zaproszenia</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Wygląd</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>Dołącz obraz, wideo lub plik</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>Potwierdź rozwiązanie</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Połączono</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>Łączenie...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Połączenie</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>Kontakt</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>Tworzenie...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>Komunikator wieloplatformowy z priorytetem pracy offline, oparty na Aiursoft ArrayDb, AiurObserver WebSockets i IndexedDB przeglądarki.</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>Karmazynowy</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Ciemny</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>Nie udało się przesłać awatara.</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Szybka i niezawodna wieloplatformowa komunikacja od Aiursoft.</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>Plik</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>Wiadomość</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Wiadomość #{0} nie została jeszcze załadowana — kliknij „Załaduj wcześniejsze wiadomości”.</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>Napisz do kontaktu</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>Wiadomość do udostępnienia</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>Wiadomości są buforowane lokalnie w IndexedDB i synchronizowane w czasie rzeczywistym za pomocą WebSockets ArrayDb.</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>Odmówiono dostępu do mikrofonu.</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>Multiplexowany WebSocket ({0})</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>Wycisz rozmowę</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>Offline</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>Pamięć offline</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>Offline — wiadomości zostaną zapisane lokalnie</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>Otwórz oryginał</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>Otwórz portal ERP, aby zarządzać użytkownikami, rolami, zadaniami i konfiguracją serwera</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>Otwórz portal administracyjny, aby zarządzać użytkownikami, rolami, zadaniami i ustawieniami serwera</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>Operator</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>Właściciel</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>W kolejce</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>Transport w czasie rzeczywistym</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>Otrzymuj powiadomienia o wiadomościach w czasie rzeczywistym w tej przeglądarce.</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>Łączenie ponownie...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>Nagrywanie {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>Zarejestruj ten przeglądarkę za pomocą kluczy VAPID w konfiguracji zero-config</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Usuń</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>Odpowiedz na wiadomość</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>Odpowiadam na {0} #{1}:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>Odpowiadam na {0}:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>Zgłoś użytkownika</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>Wróć</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>Bezpieczeństwo i nadużycia</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>Zapisz preferencje</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>Wyślij zaproszenie do grupy lub link</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>Wyślij wiadomość, aby rozpocząć rozmowę.</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>Błąd wysyłania</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>Nie udało się wysłać testowego żądania push z serwera.</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>Sesja i czas uruchomienia</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Ustawienia</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>Wysłano powiadomienie testowe.</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>Ta wiadomość nie została jeszcze wczytana — kliknij „Wczytaj wcześniejsze wiadomości”.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Motyw</value>

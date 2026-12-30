@@ -11,8 +11,10 @@ public class SizeCalculatorTests
     [DataRow(2, 2)]
     [DataRow(3, 4)]
     [DataRow(15, 16)]
-    [DataRow(16384, 16384)]
-    [DataRow(16385, 16384)]
+    [DataRow(2048, 2048)]
+    [DataRow(4096, 2048)]
+    [DataRow(16384, 2048)]
+    [DataRow(16385, 2048)]
     public void TestCeiling(int input, int expected)
     {
         var result = SizeCalculator.Ceiling(input);

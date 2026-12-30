@@ -31,6 +31,12 @@ export class AppComponent implements OnInit, OnDestroy {
   readonly contactsSubTab = signal<ContactsSubTab>('people');
   readonly currentUrl = signal('/conversations');
   readonly leftTab = signal<LeftTab>('kahla');
+  readonly csrfToken =
+    typeof document !== 'undefined'
+      ? document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ??
+        document.getElementById('loc-data')?.getAttribute('data-csrf-token') ??
+        ''
+      : '';
 
   private navSub?: Subscription;
   private viewportRafId: number | null = null;

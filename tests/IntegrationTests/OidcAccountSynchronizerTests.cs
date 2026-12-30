@@ -4,6 +4,7 @@
 using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.Services.Authentication;
 using Aiursoft.Kahla.Services.Messages;
+using Aiursoft.Kahla.Services.Moderation;
 using Aiursoft.Kahla.Sqlite;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -135,6 +136,7 @@ public class OidcAccountSynchronizerTests : TestBase
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<SqliteContext>();
         services.AddSingleton<UserDisplayCacheService>();
+        services.AddSingleton<UserBanCacheService>();
         services.AddScoped<OidcAccountSynchronizer>();
 
         await using var provider = services.BuildServiceProvider();

@@ -138,7 +138,7 @@
   --bg-surface-active: #3d3852;
 }
 
-.theme-communist-light {
+.theme-crimson-light {
   --primary-1: #fc9e86;
   --primary-2: #bd161e;
   --primary-3: #df2710;
@@ -147,7 +147,7 @@
   --bg-surface-active: rgba(223, 39, 16, 0.1);
 }
 
-.theme-communist-dark {
+.theme-crimson-dark {
   --primary-1: #fc9e86;
   --primary-2: #e03a3e;
   --primary-3: #c92014;

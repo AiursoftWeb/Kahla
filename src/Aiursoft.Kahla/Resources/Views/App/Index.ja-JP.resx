@@ -30,14 +30,14 @@
   <data name="About Kahla" xml:space="preserve">
     <value>Kahla について</value>
   </data>
-  <data name="Accent color" xml:space="preserve">
-    <value>アクセントカラー</value>
-  </data>
   <data name="Account &amp; Profile" xml:space="preserve">
     <value>アカウントとプロフィール</value>
   </data>
   <data name="Account &amp; Security" xml:space="preserve">
     <value>アカウントとセキュリティ</value>
+  </data>
+  <data name="Account &amp; Status" xml:space="preserve">
+    <value>アカウントと状態</value>
   </data>
   <data name="Active chat" xml:space="preserve">
     <value>アクティブなチャット</value>
@@ -86,6 +86,9 @@
   </data>
   <data name="Anyone can join without an invite" xml:space="preserve">
     <value>招待なしで誰でも参加できます</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外観</value>
   </data>
   <data name="Attach image, video, or file" xml:space="preserve">
     <value>画像、動画、またはファイルを添付</value>
@@ -195,6 +198,15 @@
   <data name="Confirm Dissolve" xml:space="preserve">
     <value>解散を確認</value>
   </data>
+  <data name="Connected" xml:space="preserve">
+    <value>接続済み</value>
+  </data>
+  <data name="Connecting..." xml:space="preserve">
+    <value>接続中...</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>接続</value>
+  </data>
   <data name="Contact" xml:space="preserve">
     <value>連絡先</value>
   </data>
@@ -252,8 +264,8 @@
   <data name="Creating..." xml:space="preserve">
     <value>作成中...</value>
   </data>
-  <data name="Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB." xml:space="preserve">
-    <value>Aiursoft ArrayDb、AiurObserver WebSockets、およびブラウザの IndexedDB により駆動される、オフラインファーストのクロスプラットフォームメッセージング。</value>
+  <data name="Crimson" xml:space="preserve">
+    <value>クリムゾン</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>ダーク</value>
@@ -368,6 +380,9 @@
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
     <value>アバターをアップロードできませんでした。</value>
+  </data>
+  <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
+    <value>Aiursoftによる高速で信頼性の高いクロスプラットフォームメッセージング。</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>ファイル</value>
@@ -609,23 +624,14 @@
   <data name="Message" xml:space="preserve">
     <value>メッセージ</value>
   </data>
-  <data name="Message #{0} is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>メッセージ #{0} はまだ読み込まれていません。「以前のメッセージを読み込む」をクリックしてください。</value>
-  </data>
   <data name="Message contact" xml:space="preserve">
     <value>連絡先へメッセージを送信</value>
   </data>
   <data name="Message to Share" xml:space="preserve">
     <value>共有するメッセージ</value>
   </data>
-  <data name="Messages are cached locally in IndexedDB and synced in real time via ArrayDb WebSockets." xml:space="preserve">
-    <value>メッセージは IndexedDB にローカルでキャッシュされ、ArrayDb WebSockets を通じてリアルタイムで同期されます。</value>
-  </data>
   <data name="Microphone permission was denied." xml:space="preserve">
     <value>マイクへのアクセスが拒否されました。</value>
-  </data>
-  <data name="Multiplexed WebSocket ({0})" xml:space="preserve">
-    <value>多重化WebSocket（{0}）</value>
   </data>
   <data name="Mute conversation" xml:space="preserve">
     <value>会話をミュート</value>
@@ -702,9 +708,6 @@
   <data name="Offline" xml:space="preserve">
     <value>オフライン</value>
   </data>
-  <data name="Offline Storage" xml:space="preserve">
-    <value>オフラインストレージ</value>
-  </data>
   <data name="Offline — messages will queue locally" xml:space="preserve">
     <value>オフライン — メッセージはローカルにキューされます</value>
   </data>
@@ -717,8 +720,11 @@
   <data name="Open Original" xml:space="preserve">
     <value>元を表示</value>
   </data>
-  <data name="Open the ERP portal to manage users, roles, jobs, and server configuration" xml:space="preserve">
-    <value>ERPポータルを開いて、ユーザー、ロール、ジョブ、サーバー設定を管理します</value>
+  <data name="Open the administration portal to manage users, roles, jobs, and server settings" xml:space="preserve">
+    <value>管理ポータルを開いて、ユーザー、ロール、ジョブ、サーバー設定を管理します</value>
+  </data>
+  <data name="Operated by" xml:space="preserve">
+    <value>運営元</value>
   </data>
   <data name="Owner" xml:space="preserve">
     <value>オーナー</value>
@@ -783,8 +789,8 @@
   <data name="Queued" xml:space="preserve">
     <value>キュー済み</value>
   </data>
-  <data name="Realtime Transport" xml:space="preserve">
-    <value>リアルタイムトランスポート</value>
+  <data name="Receive real-time message notifications in this browser." xml:space="preserve">
+    <value>このブラウザでリアルタイムのメッセージ通知を受け取ります。</value>
   </data>
   <data name="Reconnecting..." xml:space="preserve">
     <value>再接続中...</value>
@@ -794,9 +800,6 @@
   </data>
   <data name="Recording {0}" xml:space="preserve">
     <value>録画中 {0}</value>
-  </data>
-  <data name="Register this browser using zero-config VAPID keys" xml:space="preserve">
-    <value>ゼロ設定VAPIDキーを使用してこのブラウザを登録します</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>削除</value>
@@ -810,8 +813,8 @@
   <data name="Reply to message" xml:space="preserve">
     <value>メッセージに返信</value>
   </data>
-  <data name="Replying to {0} #{1}:" xml:space="preserve">
-    <value>{0} #{1} に返信中:</value>
+  <data name="Replying to {0}:" xml:space="preserve">
+    <value>{0} に返信中:</value>
   </data>
   <data name="Report User" xml:space="preserve">
     <value>ユーザーを報告する</value>
@@ -830,6 +833,9 @@
   </data>
   <data name="Return" xml:space="preserve">
     <value>戻る</value>
+  </data>
+  <data name="Safety &amp; Abuse" xml:space="preserve">
+    <value>安全と不正報告</value>
   </data>
   <data name="Save Preferences" xml:space="preserve">
     <value>設定を保存</value>
@@ -900,6 +906,9 @@
   <data name="Send a group invitation or link" xml:space="preserve">
     <value>グループ招待またはリンクを送信</value>
   </data>
+  <data name="Send a message to start the conversation." xml:space="preserve">
+    <value>メッセージを送信して会話を始めましょう。</value>
+  </data>
   <data name="Send failed" xml:space="preserve">
     <value>送信に失敗しました</value>
   </data>
@@ -923,9 +932,6 @@
   </data>
   <data name="Server test push request failed." xml:space="preserve">
     <value>サーバーからのテストプッシュリクエストに失敗しました。</value>
-  </data>
-  <data name="Session &amp; Runtime" xml:space="preserve">
-    <value>セッションとランタイム</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>設定</value>
@@ -986,6 +992,9 @@
   </data>
   <data name="Test notification sent." xml:space="preserve">
     <value>テスト通知を送信しました。</value>
+  </data>
+  <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
+    <value>そのメッセージはまだ読み込まれていません。「以前のメッセージを読み込む」をクリックしてください。</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>テーマ</value>

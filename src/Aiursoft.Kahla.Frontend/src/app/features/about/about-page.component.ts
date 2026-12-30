@@ -28,21 +28,23 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
           <img src="/logo.svg" [alt]="t('about.logoAlt', 'Kahla logo')" class="hero-logo" />
           <h1 class="hero-title">{{ store.session()?.projectName || 'Aiursoft Kahla' }}</h1>
           <p class="hero-sub">
-            {{ t('about.subtitle', 'Cross-platform, offline-first messaging powered by Aiursoft ArrayDb, AiurObserver WebSockets, and browser IndexedDB.') }}
+            {{ t('about.subtitle', 'Fast, reliable cross-platform messaging by Aiursoft.') }}
           </p>
         </div>
 
-        <div class="menu-section-title">{{ t('about.sessionRuntime', 'Session & Runtime') }}</div>
+        <div class="menu-section-title">{{ t('about.sessionRuntime', 'Account & Status') }}</div>
         <div class="menu-group">
-          <div class="menu-row">
-            <span class="menu-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </span>
-            <span class="menu-row-body">
-              <span class="menu-row-sub">{{ t('about.signedInAs', 'Signed in as') }}</span>
-              <span class="menu-row-title">{{ store.session()?.displayName }} ({{ store.session()?.email }})</span>
-            </span>
-          </div>
+          @if (store.session(); as me) {
+            <div class="menu-row">
+              <span class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <span class="menu-row-body">
+                <span class="menu-row-sub">{{ t('about.signedInAs', 'Signed in as') }}</span>
+                <span class="menu-row-title">{{ me.displayName }}{{ me.email ? ' (' + me.email + ')' : '' }}</span>
+              </span>
+            </div>
+          }
 
           <div class="menu-row">
             <span class="menu-icon" aria-hidden="true">
@@ -59,18 +61,18 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             </span>
             <span class="menu-row-body">
-              <span class="menu-row-sub">{{ t('about.realtimeTransport', 'Realtime Transport') }}</span>
-              <span class="menu-row-title">{{ t('about.multiplexedWs', 'Multiplexed WebSocket ({0})', store.connectionState()) }}</span>
+              <span class="menu-row-sub">{{ t('about.connectionStatus', 'Connection') }}</span>
+              <span class="menu-row-title">{{ connectionLabel() }}</span>
             </span>
           </div>
 
           <div class="menu-row">
             <span class="menu-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
             </span>
             <span class="menu-row-body">
-              <span class="menu-row-sub">{{ t('about.offlineStorage', 'Offline Storage') }}</span>
-              <span class="menu-row-title">IndexedDB ([threadId, offset] + Outbox) &amp; /app/sw.js</span>
+              <span class="menu-row-sub">{{ t('about.entity', 'Operated by') }}</span>
+              <span class="menu-row-title">AIURSOFT LIMITED</span>
             </span>
           </div>
         </div>
@@ -84,6 +86,16 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
             <span class="menu-row-title" style="flex: 1;">{{ t('about.accountSecurity', 'Account & Security') }}</span>
             <span class="menu-row-chevron" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </a>
+
+          <a href="mailto:leadership@aiursoft.com" class="menu-row">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <span class="menu-row-body">
+              <span class="menu-row-title">{{ t('about.supportContact', 'Safety & Abuse') }}</span>
+              <span class="menu-row-sub">leadership&#64;aiursoft.com</span>
             </span>
           </a>
 
@@ -108,7 +120,7 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
                 </span>
                 <span class="menu-row-body">
                   <span class="menu-row-title" style="font-weight: 600;">{{ t('about.adminDashboard', 'Admin Dashboard') }}</span>
-                  <span class="menu-row-sub">{{ t('about.adminDashboardDesc', 'Open the ERP portal to manage users, roles, jobs, and server configuration') }}</span>
+                  <span class="menu-row-sub">{{ t('about.adminDashboardDesc', 'Open the administration portal to manage users, roles, jobs, and server settings') }}</span>
                 </span>
                 <span class="menu-row-chevron" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -193,6 +205,17 @@ export class AboutPageComponent {
   private readonly router = inject(Router);
   readonly store = inject(KahlaStoreService);
   readonly t = t;
+
+  connectionLabel(): string {
+    switch (this.store.connectionState()) {
+      case 'connected':
+        return t('about.statusConnected', 'Connected');
+      case 'connecting':
+        return t('about.statusConnecting', 'Connecting...');
+      default:
+        return t('about.statusOffline', 'Offline');
+    }
+  }
 
   closePage(): void {
     if (typeof window !== 'undefined' && window.innerWidth <= 768) {
