@@ -15,6 +15,9 @@ public abstract class TemplateDbContext(DbContextOptions options) : IdentityDbCo
     public DbSet<BlockRecord> BlockRecords => Set<BlockRecord>();
     public DbSet<Device> Devices => Set<Device>();
     public DbSet<Report> Reports => Set<Report>();
+    public DbSet<EvidenceHold> EvidenceHolds => Set<EvidenceHold>();
+    public DbSet<BannedOidcSubject> BannedOidcSubjects => Set<BannedOidcSubject>();
+    public DbSet<ThreadBan> ThreadBans => Set<ThreadBan>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -80,18 +83,53 @@ public abstract class TemplateDbContext(DbContextOptions options) : IdentityDbCo
 
         builder.Entity<Report>(entity =>
         {
+            entity.HasIndex(r => new { r.TriggerId, r.TargetId, r.Status });
+            entity.HasIndex(r => r.RetentionUntilUtc);
             entity.HasOne(r => r.Trigger)
                 .WithMany(u => u.Reported)
                 .HasForeignKey(r => r.TriggerId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(r => r.Target)
                 .WithMany(u => u.ByReported)
                 .HasForeignKey(r => r.TargetId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(r => r.TargetThread)
                 .WithMany()
                 .HasForeignKey(r => r.TargetThreadId)
                 .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        builder.Entity<EvidenceHold>(entity =>
+        {
+            entity.HasIndex(e => e.ReportId);
+            entity.HasIndex(e => e.ExpiresAtUtc);
+            entity.HasOne(e => e.Report)
+                .WithMany(r => r.EvidenceHolds)
+                .HasForeignKey(e => e.ReportId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<BannedOidcSubject>(entity =>
+        {
+            entity.HasIndex(b => b.SubjectHash).IsUnique();
+            entity.HasIndex(b => b.ExpiresAtUtc);
+            entity.HasOne(b => b.RelatedReport)
+                .WithMany()
+                .HasForeignKey(b => b.RelatedReportId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        builder.Entity<ThreadBan>(entity =>
+        {
+            entity.HasIndex(b => new { b.ThreadId, b.UserId }).IsUnique();
+            entity.HasOne(b => b.Thread)
+                .WithMany()
+                .HasForeignKey(b => b.ThreadId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(b => b.User)
+                .WithMany()
+                .HasForeignKey(b => b.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 

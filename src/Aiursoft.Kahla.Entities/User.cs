@@ -34,6 +34,16 @@ public class User : IdentityUser
 
     public bool EnableHideMyOnlineStatus { get; set; }
 
+    public bool IsBanned { get; set; }
+
+    [MaxLength(500)]
+    public string? BanReason { get; set; }
+
+    public DateTime? BannedUntilUtc { get; set; }
+
+    public bool IsCurrentlyBanned(DateTime utcNow) =>
+        IsBanned && (!BannedUntilUtc.HasValue || BannedUntilUtc.Value > utcNow);
+
     [JsonIgnore]
     [InverseProperty(nameof(UserThreadRelation.User))]
     public IEnumerable<UserThreadRelation> ThreadsRelations { get; init; } = new List<UserThreadRelation>();
