@@ -1,6 +1,17 @@
 using System.Net;
+using System.Security.Claims;
+using Aiursoft.Kahla.Configuration;
+using Aiursoft.Kahla.Controllers;
+using Aiursoft.Kahla.Entities;
 using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.FileStorage;
+using Aiursoft.Kahla.Services.Messages;
+using Aiursoft.Kahla.Services.Moderation;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 
 namespace Aiursoft.Kahla.Tests.IntegrationTests;
 
@@ -16,7 +27,7 @@ public class ManageControllerTests : TestBase
         using (var scope = Server!.Services.CreateScope())
         {
             var settingsService = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
-            await settingsService.UpdateSettingAsync(Configuration.SettingsMap.AllowUserAdjustNickname, "True");
+            await settingsService.UpdateSettingAsync(SettingsMap.AllowUserAdjustNickname, "True");
         }
 
         // 1. Index
@@ -112,6 +123,54 @@ public class ManageControllerTests : TestBase
         Assert.Contains("data-allowed-file-extensions=\"png bmp jpg jpeg\"", html);
         Assert.Contains("data-valid-extensions=\"png bmp jpg jpeg\"", html);
         Assert.Contains("src=\"/scripts/file-upload.js", html);
+    }
+
+    [TestMethod]
+    public async Task DeleteAccountPostInOidcModePurgesUserAndSignsOutOidcScheme()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+
+        using var scope = Server!.Services.CreateScope();
+        var sp = scope.ServiceProvider;
+        var userManager = sp.GetRequiredService<UserManager<User>>();
+        var user = await userManager.FindByEmailAsync(email);
+        Assert.IsNotNull(user);
+
+        var existingSettings = sp.GetRequiredService<IOptions<AppSettings>>().Value;
+        var controller = new ManageController(
+            sp.GetRequiredService<ImageProcessingService>(),
+            sp.GetRequiredService<StorageService>(),
+            sp.GetRequiredService<IStringLocalizer<ManageController>>(),
+            Options.Create(new AppSettings
+            {
+                AuthProvider = "OIDC",
+                OIDC = existingSettings.OIDC,
+                Local = existingSettings.Local
+            }),
+            userManager,
+            sp.GetRequiredService<SignInManager<User>>(),
+            sp.GetRequiredService<GlobalSettingsService>(),
+            sp.GetRequiredService<UserDisplayCacheService>(),
+            sp.GetRequiredService<ModerationService>(),
+            sp.GetRequiredService<ILogger<ManageController>>())
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = new ClaimsPrincipal(new ClaimsIdentity(
+                        [new Claim(ClaimTypes.NameIdentifier, user.Id)],
+                        IdentityConstants.ApplicationScheme))
+                }
+            }
+        };
+
+        var result = await controller.DeleteAccountPost();
+        var signOut = result as SignOutResult;
+        Assert.IsNotNull(signOut, "OIDC DeleteAccountPost must return SignOutResult to sign out of IdP and prevent 1-second silent respawn.");
+        CollectionAssert.Contains(signOut.AuthenticationSchemes.ToList(), IdentityConstants.ApplicationScheme);
+        CollectionAssert.Contains(signOut.AuthenticationSchemes.ToList(), OpenIdConnectDefaults.AuthenticationScheme);
+        Assert.IsNull(await userManager.FindByIdAsync(user.Id), "User must be deleted before returning OIDC SignOutResult.");
     }
 
     private class UploadResult

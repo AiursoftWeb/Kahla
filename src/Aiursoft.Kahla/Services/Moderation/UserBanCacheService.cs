@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.Kahla.Services.Moderation;
 
-public sealed record UserBanCacheEntry(bool IsBanned, DateTime? BannedUntilUtc, long ExpiresAtMs);
+public sealed record UserBanCacheEntry(bool Exists, bool IsBanned, DateTime? BannedUntilUtc, long ExpiresAtMs);
 
 /// <summary>
 /// Bounded short-TTL cache for user global ban status and OIDC subject hashing pepper.
@@ -27,16 +27,38 @@ public class UserBanCacheService : ISingletonDependency
         TemplateDbContext dbContext,
         CancellationToken cancellationToken = default)
     {
+        var entry = await GetOrLoadEntryAsync(userId, dbContext, cancellationToken);
+        return entry != null && IsEntryCurrentlyBanned(entry, DateTime.UtcNow);
+    }
+
+    public async Task<bool> IsUserBannedOrMissingAsync(
+        string userId,
+        TemplateDbContext dbContext,
+        CancellationToken cancellationToken = default)
+    {
         if (string.IsNullOrEmpty(userId))
         {
-            return false;
+            return true;
+        }
+
+        var entry = await GetOrLoadEntryAsync(userId, dbContext, cancellationToken);
+        return entry == null || !entry.Exists || IsEntryCurrentlyBanned(entry, DateTime.UtcNow);
+    }
+
+    private async Task<UserBanCacheEntry?> GetOrLoadEntryAsync(
+        string userId,
+        TemplateDbContext dbContext,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrEmpty(userId))
+        {
+            return null;
         }
 
         var nowMs = Environment.TickCount64;
-        var utcNow = DateTime.UtcNow;
         if (_cache.TryGetValue(userId, out var cached) && nowMs < cached.ExpiresAtMs)
         {
-            return cached.IsBanned && (!cached.BannedUntilUtc.HasValue || cached.BannedUntilUtc.Value > utcNow);
+            return cached;
         }
 
         var state = await dbContext.Users
@@ -45,15 +67,13 @@ public class UserBanCacheService : ISingletonDependency
             .Select(u => new { u.IsBanned, u.BannedUntilUtc })
             .FirstOrDefaultAsync(cancellationToken);
 
-        if (state == null)
-        {
-            SetCache(userId, false, null);
-            return false;
-        }
-
-        SetCache(userId, state.IsBanned, state.BannedUntilUtc);
-        return state.IsBanned && (!state.BannedUntilUtc.HasValue || state.BannedUntilUtc.Value > utcNow);
+        return state == null
+            ? SetCache(userId, exists: false, isBanned: false, bannedUntilUtc: null)
+            : SetCache(userId, exists: true, isBanned: state.IsBanned, bannedUntilUtc: state.BannedUntilUtc);
     }
+
+    private static bool IsEntryCurrentlyBanned(UserBanCacheEntry entry, DateTime utcNow) =>
+        entry.IsBanned && (!entry.BannedUntilUtc.HasValue || entry.BannedUntilUtc.Value > utcNow);
 
     public void SetBannedState(string userId, bool isBanned, DateTime? bannedUntilUtc)
     {
@@ -62,7 +82,17 @@ public class UserBanCacheService : ISingletonDependency
             return;
         }
 
-        SetCache(userId, isBanned, bannedUntilUtc);
+        SetCache(userId, exists: true, isBanned: isBanned, bannedUntilUtc: bannedUntilUtc);
+    }
+
+    public void SetDeletedState(string userId)
+    {
+        if (string.IsNullOrEmpty(userId))
+        {
+            return;
+        }
+
+        SetCache(userId, exists: false, isBanned: false, bannedUntilUtc: null);
     }
 
     public void Invalidate(string userId)
@@ -95,7 +125,10 @@ public class UserBanCacheService : ISingletonDependency
             }
 
             var loaded = await loaderAsync();
-            _cachedPepper = loaded;
+            if (!string.IsNullOrWhiteSpace(loaded))
+            {
+                _cachedPepper = loaded;
+            }
             return loaded;
         }
         finally
@@ -111,7 +144,7 @@ public class UserBanCacheService : ISingletonDependency
         return Convert.ToHexString(digest).ToLowerInvariant();
     }
 
-    private void SetCache(string userId, bool isBanned, DateTime? bannedUntilUtc)
+    private UserBanCacheEntry SetCache(string userId, bool exists, bool isBanned, DateTime? bannedUntilUtc)
     {
         if (_cache.Count >= MaxEntries && !_cache.ContainsKey(userId))
         {
@@ -125,6 +158,8 @@ public class UserBanCacheService : ISingletonDependency
             }
         }
 
-        _cache[userId] = new UserBanCacheEntry(isBanned, bannedUntilUtc, Environment.TickCount64 + TtlMs);
+        var entry = new UserBanCacheEntry(exists, isBanned, bannedUntilUtc, Environment.TickCount64 + TtlMs);
+        _cache[userId] = entry;
+        return entry;
     }
 }

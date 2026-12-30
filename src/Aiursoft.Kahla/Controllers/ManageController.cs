@@ -8,6 +8,8 @@ using Aiursoft.Kahla.Services.Moderation;
 using Aiursoft.UiStack.Layout;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -224,8 +226,15 @@ public class ManageController(
         var user = await GetCurrentUserAsync();
         if (user != null)
         {
-            await signInManager.SignOutAsync();
             await moderationService.PurgeUserPiiAndDeleteAsync(user, HttpContext.RequestAborted);
+            if (appSettings.Value.OIDCEnabled)
+            {
+                logger.LogInformation(3, "User deleted their Kahla account and PII was purged successfully (OIDC sign-out).");
+                var properties = new AuthenticationProperties { RedirectUri = "/" };
+                return SignOut(properties, IdentityConstants.ApplicationScheme, OpenIdConnectDefaults.AuthenticationScheme);
+            }
+
+            await signInManager.SignOutAsync();
             logger.LogInformation(3, "User deleted their account and PII was purged successfully.");
             return Redirect("/");
         }

@@ -13,6 +13,7 @@ using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Services.Push;
 using Aiursoft.WebTools.Attributes;
 using Aiursoft.WebTools.OfficialPlugins;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -34,6 +35,7 @@ public class SessionApiController(
     GlobalSettingsService globalSettingsService,
     UserDisplayCacheService userDisplayCache,
     KahlaRealtimeHub realtimeHub,
+    IAntiforgery antiforgery,
     IOptions<AppSettings> appSettings) : ControllerBase
 {
     private static readonly HashSet<string> AdminPermissionKeys =
@@ -81,6 +83,8 @@ public class SessionApiController(
             culture = "en-US";
         }
 
+        var csrfToken = antiforgery.GetAndStoreTokens(HttpContext).RequestToken ?? string.Empty;
+
         return Ok(new
         {
             id = user.Id,
@@ -93,6 +97,7 @@ public class SessionApiController(
             authProvider = appSettings.Value.AuthProvider,
             projectName,
             culture,
+            csrfToken,
             supportedCultures = SupportedCulturesPayload
         });
     }

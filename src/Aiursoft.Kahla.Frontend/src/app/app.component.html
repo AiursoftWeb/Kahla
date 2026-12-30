@@ -395,7 +395,7 @@
             class="me-signout-form"
             (submit)="onSignOut($event, signOutForm)"
           >
-            <input type="hidden" name="__RequestVerificationToken" [value]="csrfToken" />
+            <input type="hidden" name="__RequestVerificationToken" [value]="store.csrfToken()" />
             <button type="submit" class="me-signout-btn">{{ t('me.signOut', 'Sign out') }}</button>
           </form>
         </div>

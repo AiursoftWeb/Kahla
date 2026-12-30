@@ -583,6 +583,14 @@ public class ThreadsApiController(
             return this.Protocol(Code.Unauthorized, "Only the thread owner can dissolve this thread.");
         }
 
+        var hasLegalHold = await dbContext.Reports
+            .AsNoTracking()
+            .AnyAsync(r => r.TargetThreadId == threadId && r.LegalHold);
+        if (hasLegalHold)
+        {
+            return this.Protocol(Code.Conflict, "This conversation is under an active legal hold and cannot be dissolved.");
+        }
+
         var memberUserIds = await dbContext.UserThreadRelations
             .AsNoTracking()
             .Where(r => r.ThreadId == threadId)

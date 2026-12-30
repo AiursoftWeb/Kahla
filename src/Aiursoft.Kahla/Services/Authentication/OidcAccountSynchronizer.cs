@@ -24,6 +24,7 @@ public class OidcAccountSynchronizer(
     TemplateDbContext dbContext,
     UserDisplayCacheService userDisplayCache,
     UserBanCacheService banCache,
+    GlobalSettingsService globalSettingsService,
     ILogger<OidcAccountSynchronizer> logger) : IScopedDependency
 {
     public async Task<IdentityResult> SynchronizeAsync(
@@ -68,16 +69,8 @@ public class OidcAccountSynchronizer(
     {
         // Line 1: Reject banned OIDC subjects BEFORE looking up or provisioning any local user
         // so deleting a banned account cannot respawn a fresh account on next sign-in.
-        var pepper = banCache.TryGetCachedPepper();
-        if (string.IsNullOrWhiteSpace(pepper))
-        {
-            pepper = await dbContext.GlobalSettings
-                .AsNoTracking()
-                .Where(s => s.Key == SettingsMap.OidcBanPepper)
-                .Select(s => s.Value)
-                .FirstOrDefaultAsync();
-        }
-
+        var pepper = await banCache.GetOrInitPepperAsync(() =>
+            globalSettingsService.GetSettingValueAsync(SettingsMap.OidcBanPepper));
         if (!string.IsNullOrWhiteSpace(pepper))
         {
             var subjectHash = UserBanCacheService.ComputeSubjectHash(pepper, profile.LoginProvider, profile.ProviderKey);

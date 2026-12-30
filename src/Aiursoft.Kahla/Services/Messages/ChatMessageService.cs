@@ -147,7 +147,7 @@ public class ChatMessageService(
             return new SendMessagesResult(Code.InvalidInput, $"Cannot send more than {MaxBatchCommits} messages in a single batch.", 0, 0, []);
         }
 
-        if (await banCache.IsUserBannedAsync(currentUserId, dbContext, cancellationToken))
+        if (await banCache.IsUserBannedOrMissingAsync(currentUserId, dbContext, cancellationToken))
         {
             return new SendMessagesResult(Code.Unauthorized, "Your account has been suspended.", 0, 0, []);
         }

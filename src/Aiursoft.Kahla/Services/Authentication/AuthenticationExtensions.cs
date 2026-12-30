@@ -91,7 +91,7 @@ public static class AuthenticationExtensions
 
                 var banCache = context.HttpContext.RequestServices.GetRequiredService<UserBanCacheService>();
                 var dbContext = context.HttpContext.RequestServices.GetRequiredService<TemplateDbContext>();
-                if (await banCache.IsUserBannedAsync(userId, dbContext, context.HttpContext.RequestAborted))
+                if (await banCache.IsUserBannedOrMissingAsync(userId, dbContext, context.HttpContext.RequestAborted))
                 {
                     context.RejectPrincipal();
                     await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);

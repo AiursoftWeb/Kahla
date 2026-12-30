@@ -247,7 +247,7 @@ public class ModerationService(
 
         userDisplayCache.Invalidate(userId);
         memberCache.InvalidateAllForUser(userId);
-        banCache.Invalidate(userId);
+        banCache.SetDeletedState(userId);
 
         // Clean up any direct-message threads where BOTH participants have now deleted their accounts,
         // unless an active LegalHold report references that thread.

@@ -228,6 +228,10 @@ public class ThreadsController(
             return NotFound();
         }
 
+        var hasLegalHold = await dbContext.Reports
+            .AsNoTracking()
+            .AnyAsync(r => r.TargetThreadId == id && r.LegalHold);
+
         var memberUserIds = await dbContext.UserThreadRelations
             .AsNoTracking()
             .Where(r => r.ThreadId == id)
@@ -237,8 +241,8 @@ public class ThreadsController(
         dbContext.ChatThreads.Remove(thread);
         await dbContext.SaveChangesAsync();
 
-        // Broadcast ThreadDissolved and clean up Vault/chat/{id} (never touches Vault/legal-hold/).
-        await threadLifecycle.OnThreadDissolvedAsync(id, memberUserIds);
+        // Broadcast ThreadDissolved and clean up Vault/chat/{id} (never touches Vault/legal-hold/ or LegalHold threads).
+        await threadLifecycle.OnThreadDissolvedAsync(id, memberUserIds, preserveStorageForLegalHold: hasLegalHold);
 
         return RedirectToAction(nameof(Index));
     }

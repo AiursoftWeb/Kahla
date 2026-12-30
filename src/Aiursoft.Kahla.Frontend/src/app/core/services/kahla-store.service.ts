@@ -62,6 +62,13 @@ export class KahlaStoreService {
   readonly newGroupModalOpen = signal<boolean>(false);
   readonly pwaInstallPrompt = signal<BeforeInstallPromptEvent | null>(null);
   readonly viewportHeight = signal<number>(typeof window !== 'undefined' ? window.innerHeight : 0);
+  readonly csrfToken = signal<string>(
+    typeof document !== 'undefined'
+      ? document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ??
+        document.getElementById('loc-data')?.getAttribute('data-csrf-token') ??
+        ''
+      : ''
+  );
 
   // Delegated reactive views from focused core services
   readonly connectionState = this.realtime.connectionState;
@@ -103,6 +110,7 @@ export class KahlaStoreService {
   private threadsRefreshPromise: Promise<void> | null = null;
   private readonly allOutbox = new Map<string, OutboxCommit>();
   private initialized = false;
+  private sessionVerified = false;
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
@@ -192,8 +200,10 @@ export class KahlaStoreService {
     this.pushService.registerServiceWorker();
     try {
       const me = await this.api.getMe();
+      this.syncCsrfToken(me.csrfToken);
       await this.idb.configureUserScope(me.id);
       this.session.set(me);
+      this.sessionVerified = true;
       await this.idb.setMeta('session_me', me);
       const cachedOutbox = await this.idb.getAllOutbox();
       for (const item of cachedOutbox) {
@@ -227,19 +237,57 @@ export class KahlaStoreService {
 
     if (meResult.status === 'fulfilled') {
       const me = meResult.value;
+      this.syncCsrfToken(me.csrfToken);
       if (previousId && previousId !== me.id) {
+        this.sessionVerified = false;
         this.realtime.stop();
         await this.resetLocalUserData();
         await this.idb.configureUserScope(me.id);
         this.session.set(me);
         await this.idb.setMeta('session_me', me);
+        const userOutbox = await this.idb.getAllOutbox();
+        for (const item of userOutbox) {
+          const normalized: OutboxCommit = item.status === 'sending' ? { ...item, status: 'pending' } : item;
+          this.allOutbox.set(normalized.id, normalized);
+          this.persistedOutboxIds.add(normalized.id);
+        }
+        this.sessionVerified = true;
         this.realtime.start();
         await Promise.all([this.refreshThreads(true), this.refreshContactsAndBlocks()]);
+        this.flushAllVerifiedOutbox();
         return;
       }
       await this.idb.configureUserScope(me.id);
       this.session.set(me);
+      this.sessionVerified = true;
       await this.idb.setMeta('session_me', me);
+      this.flushAllVerifiedOutbox();
+    }
+  }
+
+  private syncCsrfToken(token?: string): void {
+    if (!token) {
+      return;
+    }
+    this.csrfToken.set(token);
+    if (typeof document !== 'undefined') {
+      document.querySelector('meta[name="csrf-token"]')?.setAttribute('content', token);
+      document.getElementById('loc-data')?.setAttribute('data-csrf-token', token);
+    }
+  }
+
+  private flushAllVerifiedOutbox(): void {
+    if (!this.sessionVerified || this.connectionState() !== 'connected') {
+      return;
+    }
+    const threadIds = new Set<number>();
+    for (const item of this.allOutbox.values()) {
+      if (item.status === 'pending' && this.persistedOutboxIds.has(item.id)) {
+        threadIds.add(item.threadId);
+      }
+    }
+    for (const tid of threadIds) {
+      this.tryFlushOutboxForThread(tid);
     }
   }
 
@@ -799,7 +847,9 @@ export class KahlaStoreService {
   }
 
   private tryFlushOutboxForThread(threadId: number): void {
-    if (this.awaitingCatchUpThreadId === threadId) {
+    // Never flush persisted offline outbox messages until GET /api/session/me has verified the live
+    // server identity (protects shared browsers when a cached /app SW shell briefly reports an older user).
+    if (!this.sessionVerified || this.awaitingCatchUpThreadId === threadId) {
       return;
     }
 

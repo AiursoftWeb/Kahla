@@ -284,6 +284,16 @@ namespace Aiursoft.Kahla.MySql.Migrations
                 principalTable: "AspNetUsers",
                 principalColumn: "Id",
                 onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.Sql("""
+                UPDATE Reports
+                SET TriggerUserIdSnapshot = COALESCE(TriggerId, ''),
+                    TargetUserIdSnapshot = COALESCE(TargetId, ''),
+                    RetentionUntilUtc = DATE_ADD(ReportTime, INTERVAL 180 DAY)
+                WHERE TriggerUserIdSnapshot = ''
+                   OR TargetUserIdSnapshot = ''
+                   OR RetentionUntilUtc < '1970-01-01 00:00:00';
+                """);
         }
 
         /// <inheritdoc />

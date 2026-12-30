@@ -168,7 +168,10 @@ public class ThreadMembersApiController(
             return this.Protocol(Code.Conflict, "Transfer thread ownership or dissolve the thread before leaving.");
         }
 
-        var dissolvedByLastMember = memberCount == 1;
+        var hasLegalHold = memberCount == 1 && await dbContext.Reports
+            .AsNoTracking()
+            .AnyAsync(r => r.TargetThreadId == threadId && r.LegalHold);
+        var dissolvedByLastMember = memberCount == 1 && !hasLegalHold;
         if (dissolvedByLastMember)
         {
             dbContext.ChatThreads.Remove(thread);

@@ -2,13 +2,16 @@
 // ReSharper disable RedundantSuppressNullableWarningExpression
 
 using Aiursoft.Kahla.Entities;
+using Aiursoft.Kahla.Services;
 using Aiursoft.Kahla.Services.Authentication;
+using Aiursoft.Kahla.Services.FileStorage;
 using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Services.Moderation;
 using Aiursoft.Kahla.Sqlite;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.Extensions.Configuration;
 
 namespace Aiursoft.Kahla.Tests.IntegrationTests;
 
@@ -128,6 +131,15 @@ public class OidcAccountSynchronizerTests : TestBase
     {
         var services = new ServiceCollection();
         services.AddLogging();
+        services.AddMemoryCache();
+        services.AddDataProtection();
+        var config = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Storage:Path"] = Path.Combine(Path.GetTempPath(), $"kahla-oidc-test-{Guid.NewGuid():N}")
+            })
+            .Build();
+        services.AddSingleton<IConfiguration>(config);
         services.AddDbContext<SqliteContext>(options => options
             .UseSqlite("Data Source=:memory:")
             .ReplaceService<IExecutionStrategyFactory, RetryingExecutionStrategyFactory>());
@@ -135,6 +147,11 @@ public class OidcAccountSynchronizerTests : TestBase
         services.AddIdentityCore<User>()
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<SqliteContext>();
+        services.AddSingleton<StorageRootPathProvider>();
+        services.AddSingleton<FeatureFoldersProvider>();
+        services.AddSingleton<FileLockProvider>();
+        services.AddScoped<StorageService>();
+        services.AddScoped<GlobalSettingsService>();
         services.AddSingleton<UserDisplayCacheService>();
         services.AddSingleton<UserBanCacheService>();
         services.AddScoped<OidcAccountSynchronizer>();
@@ -156,6 +173,65 @@ public class OidcAccountSynchronizerTests : TestBase
             Roles: new HashSet<string>()));
 
         Assert.IsTrue(result.Succeeded);
+    }
+
+    [TestMethod]
+    public async Task ColdStartConfigOidcBanPepperEnforcesSubjectBanWithoutDbRow()
+    {
+        const string envPepper = "cold-start-env-override-pepper-secret";
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddMemoryCache();
+        services.AddDataProtection();
+        var config = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Storage:Path"] = Path.Combine(Path.GetTempPath(), $"kahla-oidc-pepper-{Guid.NewGuid():N}"),
+                ["GlobalSettings:OidcBanPepper"] = envPepper
+            })
+            .Build();
+        services.AddSingleton<IConfiguration>(config);
+        services.AddDbContext<SqliteContext>(options => options
+            .UseSqlite("Data Source=:memory:"));
+        services.AddScoped<TemplateDbContext>(provider => provider.GetRequiredService<SqliteContext>());
+        services.AddIdentityCore<User>()
+            .AddRoles<IdentityRole>()
+            .AddEntityFrameworkStores<SqliteContext>();
+        services.AddSingleton<StorageRootPathProvider>();
+        services.AddSingleton<FeatureFoldersProvider>();
+        services.AddSingleton<FileLockProvider>();
+        services.AddScoped<StorageService>();
+        services.AddScoped<GlobalSettingsService>();
+        services.AddSingleton<UserDisplayCacheService>();
+        services.AddSingleton<UserBanCacheService>();
+        services.AddScoped<OidcAccountSynchronizer>();
+
+        await using var provider = services.BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<SqliteContext>();
+        await context.Database.OpenConnectionAsync();
+        await context.Database.EnsureCreatedAsync();
+
+        // Seed a BannedOidcSubject using the env-overridden pepper with ZERO rows in GlobalSettings table
+        const string providerKey = "banned-cold-start-sub-999";
+        context.BannedOidcSubjects.Add(new BannedOidcSubject
+        {
+            SubjectHash = UserBanCacheService.ComputeSubjectHash(envPepper, "OpenIdConnect", providerKey),
+            ReasonCategory = "ZeroTolerance"
+        });
+        await context.SaveChangesAsync();
+
+        var synchronizer = scope.ServiceProvider.GetRequiredService<OidcAccountSynchronizer>();
+        var result = await synchronizer.SynchronizeAsync(new OidcUserProfile(
+            LoginProvider: "OpenIdConnect",
+            ProviderKey: providerKey,
+            UserName: "banned-cold",
+            DisplayName: "Banned Cold",
+            Email: "banned-cold@example.com",
+            Roles: new HashSet<string>()));
+
+        Assert.IsFalse(result.Succeeded, "Cold-start env-var OidcBanPepper must reject banned OIDC subjects even with no DB row.");
+        Assert.IsTrue(result.Errors.Any(e => e.Code == "AccountBanned"));
     }
 
     private static User CreateUser(string userName, string displayName, string email)

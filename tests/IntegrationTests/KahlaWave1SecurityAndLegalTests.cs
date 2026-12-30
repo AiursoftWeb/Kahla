@@ -9,6 +9,7 @@ using Aiursoft.Kahla.SDK.Models.ViewModels;
 using Aiursoft.Kahla.Services.Authentication;
 using Aiursoft.Kahla.Services.BackgroundJobs;
 using Aiursoft.Kahla.Services.FileStorage;
+using Aiursoft.Kahla.Services.Messages;
 using Aiursoft.Kahla.Services.Moderation;
 using Aiursoft.Kahla.Services.Push;
 using Microsoft.AspNetCore.Identity;
@@ -561,6 +562,84 @@ public class KahlaWave1SecurityAndLegalTests : TestBase
 
         var bobDetails = await ReadProtocolAsync<ThreadDetailResponse>(await bob.Client.GetAsync($"/api/threads/{group.Id}"));
         Assert.AreEqual(1, bobDetails.UnreadCount, "Clamped ReadMessageIndex must allow subsequent messages to increment unreadCount.");
+    }
+
+    [TestMethod]
+    public async Task LegalHoldBlocksDissolveAndPreservesStorageOnLastMemberLeave()
+    {
+        using var alice = await CreateUserSessionAsync("lh_owner");
+        var group = await ReadProtocolAsync<ThreadDetailResponse>(
+            await alice.Client.PostAsJsonAsync("/api/threads/group", new CreateGroupThreadRequest { Name = "LegalHold Thread" }));
+
+        var sendResp = await ReadProtocolAsync<SendMessageResponse>(
+            await alice.Client.PostAsJsonAsync($"/api/messages/{group.Id}", new SendMessagesRequest
+            {
+                Commits = [new PushMessageCommitInput { Content = "Evidence message under legal hold" }]
+            }));
+        Assert.AreEqual(Code.JobDone, sendResp.Code);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            db.Reports.Add(new Report
+            {
+                TriggerId = alice.UserId,
+                TriggerUserIdSnapshot = alice.UserId,
+                TargetId = alice.UserId,
+                TargetUserIdSnapshot = alice.UserId,
+                TargetThreadId = group.Id,
+                Reason = "Active legal hold on thread",
+                LegalHold = true
+            });
+            await db.SaveChangesAsync();
+        }
+
+        // 1. Group owner cannot dissolve a thread under LegalHold
+        var dissolveResp = await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.DeleteAsync($"/api/threads/{group.Id}"));
+        Assert.AreEqual(Code.Conflict, dissolveResp.Code);
+
+        // 2. Last member leaving a thread under LegalHold leaves membership cleanly while preserving thread & ArrayDb messages
+        var leaveResp = await ReadProtocolAsync<AiurResponse>(
+            await alice.Client.PostAsync($"/api/threads/{group.Id}/leave", null));
+        Assert.AreEqual(Code.JobDone, leaveResp.Code);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var storage = scope.ServiceProvider.GetRequiredService<MessageStorageService>();
+            Assert.IsNotNull(await db.ChatThreads.AsNoTracking().FirstOrDefaultAsync(t => t.Id == group.Id),
+                "Thread row under LegalHold must not be deleted when last member leaves.");
+            Assert.AreEqual(1, storage.GetCount(group.Id),
+                "ArrayDb messages under LegalHold must remain intact when last member leaves.");
+        }
+    }
+
+    [TestMethod]
+    public async Task DeletedUserCookieIsImmediatelyRejectedAndSessionMeReturnsFreshCsrfToken()
+    {
+        using var victim = await CreateUserSessionAsync("delcookie");
+
+        // 1. Active session returns fresh csrfToken in /api/session/me
+        var meResp = await victim.Client.GetAsync("/api/session/me");
+        meResp.EnsureSuccessStatusCode();
+        var meJson = JsonConvert.DeserializeAnonymousType(await meResp.Content.ReadAsStringAsync(), new { id = "", csrfToken = "" })!;
+        Assert.AreEqual(victim.UserId, meJson.id);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(meJson.csrfToken), "/api/session/me must return a fresh csrfToken.");
+
+        // 2. Admin deletes the user while the user still holds their existing auth cookie
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+            var moderation = scope.ServiceProvider.GetRequiredService<ModerationService>();
+            var user = await userManager.FindByIdAsync(victim.UserId);
+            Assert.IsNotNull(user);
+            await moderation.PurgeUserPiiAndDeleteAsync(user);
+        }
+
+        // 3. Subsequent request with the old cookie MUST be rejected immediately (401), never surviving 30 minutes
+        var afterDelete = await victim.Client.GetAsync("/api/session/me");
+        Assert.AreEqual(HttpStatusCode.Unauthorized, afterDelete.StatusCode);
     }
 
     private static async Task<HttpResponseMessage> ownerAllowJoinAndJoinAsync(UserSession owner, UserSession member, int threadId)

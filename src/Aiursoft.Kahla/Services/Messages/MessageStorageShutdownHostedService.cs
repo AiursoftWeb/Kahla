@@ -119,25 +119,28 @@ public class MessageStorageShutdownHostedService(
                 return;
             }
 
+            var existingPartitionIds = messageStorage.GetExistingPartitionIds();
             var trackedThreads = await dbContext.ChatThreads
-                .Where(t => t.TotalMessageCount > 0)
+                .Where(t => t.TotalMessageCount > 0 || existingPartitionIds.Contains(t.Id))
                 .ToListAsync(cancellationToken);
             if (trackedThreads.Count == 0)
             {
                 return;
             }
 
-            var repairedThreadIds = new List<(int ThreadId, int ActualCount)>();
+            var loweredThreadIds = new List<(int ThreadId, int ActualCount)>();
+            var anyUpdated = false;
             foreach (var thread in trackedThreads)
             {
                 var diskHead = messageStorage.GetThreadHead(thread.Id);
-                if (diskHead.TotalCount < thread.TotalMessageCount)
+                if (diskHead.TotalCount != thread.TotalMessageCount)
                 {
                     logger.LogWarning(
-                        "Reconciling thread {ThreadId}: SQL TotalMessageCount={SqlCount} exceeded ArrayDb count={DiskCount} after unclean shutdown.",
+                        "Reconciling thread {ThreadId}: SQL TotalMessageCount={SqlCount} differed from ArrayDb count={DiskCount} after unclean shutdown.",
                         thread.Id,
                         thread.TotalMessageCount,
                         diskHead.TotalCount);
+                    var wasLowered = diskHead.TotalCount < thread.TotalMessageCount;
                     thread.TotalMessageCount = diskHead.TotalCount;
                     if (diskHead.LastMessage != null)
                     {
@@ -153,26 +156,33 @@ public class MessageStorageShutdownHostedService(
                         thread.LastMessageSenderId = null;
                     }
 
-                    repairedThreadIds.Add((thread.Id, diskHead.TotalCount));
+                    anyUpdated = true;
+                    if (wasLowered)
+                    {
+                        loweredThreadIds.Add((thread.Id, diskHead.TotalCount));
+                    }
                 }
             }
 
-            if (repairedThreadIds.Count == 0)
+            if (!anyUpdated)
             {
                 return;
             }
 
-            var idsToClamp = repairedThreadIds.Select(x => x.ThreadId).ToList();
-            var countByThread = repairedThreadIds.ToDictionary(x => x.ThreadId, x => x.ActualCount);
-            var relations = await dbContext.UserThreadRelations
-                .Where(r => idsToClamp.Contains(r.ThreadId))
-                .ToListAsync(cancellationToken);
-            foreach (var rel in relations)
+            if (loweredThreadIds.Count > 0)
             {
-                var actualCount = countByThread[rel.ThreadId];
-                if (rel.ReadMessageIndex > actualCount)
+                var idsToClamp = loweredThreadIds.Select(x => x.ThreadId).ToList();
+                var countByThread = loweredThreadIds.ToDictionary(x => x.ThreadId, x => x.ActualCount);
+                var relations = await dbContext.UserThreadRelations
+                    .Where(r => idsToClamp.Contains(r.ThreadId))
+                    .ToListAsync(cancellationToken);
+                foreach (var rel in relations)
                 {
-                    rel.ReadMessageIndex = actualCount;
+                    var actualCount = countByThread[rel.ThreadId];
+                    if (rel.ReadMessageIndex > actualCount)
+                    {
+                        rel.ReadMessageIndex = actualCount;
+                    }
                 }
             }
 

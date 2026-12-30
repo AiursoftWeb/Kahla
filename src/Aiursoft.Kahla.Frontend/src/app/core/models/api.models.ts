@@ -27,6 +27,7 @@ export interface SessionMe {
   authProvider: string;
   projectName: string;
   culture?: string;
+  csrfToken?: string;
   supportedCultures?: SupportedCulture[];
 }
 

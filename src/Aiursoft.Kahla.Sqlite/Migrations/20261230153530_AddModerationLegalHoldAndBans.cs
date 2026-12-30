@@ -261,6 +261,16 @@ namespace Aiursoft.Kahla.Sqlite.Migrations
                 principalTable: "AspNetUsers",
                 principalColumn: "Id",
                 onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.Sql("""
+                UPDATE Reports
+                SET TriggerUserIdSnapshot = COALESCE(TriggerId, ''),
+                    TargetUserIdSnapshot = COALESCE(TargetId, ''),
+                    RetentionUntilUtc = datetime(ReportTime, '+180 days')
+                WHERE TriggerUserIdSnapshot = ''
+                   OR TargetUserIdSnapshot = ''
+                   OR RetentionUntilUtc < '1970-01-01';
+                """);
         }
 
         /// <inheritdoc />
