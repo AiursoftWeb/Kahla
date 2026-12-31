@@ -1938,7 +1938,7 @@ public class SmokeTests : BrowserTestBase
         await Expect(Page.Locator("#view-about")).ToBeVisibleAsync();
         var aboutText = await Page.Locator("#view-about").InnerTextAsync();
         Assert.Contains("AIURSOFT LIMITED", aboutText);
-        Assert.Contains("leadership@aiursoft.com", aboutText);
+        Assert.Contains("abuse@aiursoft.com", aboutText);
         Assert.DoesNotContain("IndexedDB", aboutText);
         Assert.DoesNotContain("ArrayDb", aboutText);
         Assert.DoesNotContain("Multiplexed WebSocket", aboutText);
@@ -2005,7 +2005,7 @@ public class SmokeTests : BrowserTestBase
         await Expect(Page.Locator("footer a[href='/terms']")).ToBeVisibleAsync();
         await Expect(Page.Locator("footer a[href='/aup']")).ToBeVisibleAsync();
         await Expect(Page.Locator("footer a[href='/privacy']")).ToBeVisibleAsync();
-        await Expect(Page.Locator("footer a[href='mailto:leadership@aiursoft.com']")).ToBeVisibleAsync();
+        await Expect(Page.Locator("footer a[href='mailto:abuse@aiursoft.com']")).ToBeVisibleAsync();
 
         // Check mobile 390x844 dark scheme: footer stays inside document width and fully visible on scroll
         await using var mobileCtx = await Context.Browser!.NewContextAsync(new BrowserNewContextOptions
@@ -2024,16 +2024,16 @@ public class SmokeTests : BrowserTestBase
         Assert.IsFalse(horizontalOverflow, "Mobile landing page must not horizontally overflow.");
 
         // 2. Anonymous legal trio pages render HTTP 200 without auth
-        foreach (var (path, expectedText) in new[]
+        foreach (var (path, expectedText, expectedEmail) in new[]
                  {
-                     ("/terms", "Kahla Terms of Service"),
-                     ("/aup", "Kahla Acceptable Use Policy"),
-                     ("/privacy", "Kahla Privacy Notice")
+                     ("/terms", "Kahla Terms of Service", "legal@aiursoft.com"),
+                     ("/aup", "Kahla Acceptable Use Policy", "abuse@aiursoft.com"),
+                     ("/privacy", "Kahla Privacy Notice", "privacy@aiursoft.com")
                  })
         {
             await NavigateAsync(path);
             await Expect(Page.Locator("article.kahla-legal-article h1")).ToContainTextAsync(expectedText);
-            await Expect(Page.Locator("article.kahla-legal-article")).ToContainTextAsync("leadership@aiursoft.com");
+            await Expect(Page.Locator("article.kahla-legal-article")).ToContainTextAsync(expectedEmail);
         }
 
         // 3. First entry into /app shows blocking 18+ & Legal Terms gate; button stays disabled until checked
