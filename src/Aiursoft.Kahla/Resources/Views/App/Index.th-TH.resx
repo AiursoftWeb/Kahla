@@ -1015,7 +1015,7 @@
     <value>ส่งการแจ้งเตือนทดสอบแล้ว</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>ข้อความนั้นยังไม่ถูกโหลด — คลิก "โหลดข้อความก่อนหน้า"</value>
+    <value>ข้อความนั้นยังไม่ถูกโหลด — คลิก &quot;โหลดข้อความก่อนหน้า&quot;</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>ธีม</value>

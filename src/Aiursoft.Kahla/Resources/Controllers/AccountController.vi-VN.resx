@@ -24,11 +24,20 @@
   <data name="Invalid login attempt. Please check username and password." xml:space="preserve">
     <value>Đăng nhập không hợp lệ. Vui lòng kiểm tra lại tên đăng nhập và mật khẩu.</value>
   </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
   <data name="The username already exists. Please try another username." xml:space="preserve">
     <value>Tên người dùng đã tồn tại. Vui lòng thử tên người dùng khác.</value>
   </data>
   <data name="This account has been locked out, please try again later." xml:space="preserve">
     <value>Tài khoản này đã bị khóa, vui lòng thử lại sau.</value>
+  </data>
+  <data name="This account has been suspended." xml:space="preserve">
+    <value>Tài khoản này đã bị đình chỉ.</value>
+  </data>
+  <data name="This email address is already registered." xml:space="preserve">
+    <value>Địa chỉ email này đã được đăng ký.</value>
   </data>
 
 </root>

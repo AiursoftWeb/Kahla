@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Özel sohbet ekleri için megabayt cinsinden maksimum dosya boyutu (1 ile 500 MB arasında sınırlandırılır).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>Denetim Konusu Özet Biberi</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Tarayıcı Web Push bildirimlerini imzalamak için kullanılan özel anahtar. Boşsa ilk açılışta otomatik olarak oluşturulur.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Tarayıcı Web Push abonelikleri için kullanılan genel anahtar. Boşsa ilk açılışta otomatik olarak oluşturulur.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>Dış OIDC öznelerinin yasaklanmasını, düz metin PII saklamadan özneleri hashlemek için kullanılan gizli sunucu biberi. Boşsa ilk kullanımda otomatik olarak oluşturulur.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Çin ana karasındaki kullanıcılar için ICP lisans numarası. Gizlemek için boş bırakın.</value>

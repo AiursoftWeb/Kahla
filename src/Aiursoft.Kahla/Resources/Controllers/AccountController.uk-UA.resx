@@ -21,11 +21,20 @@
       <data name="Invalid login attempt. Please check username and password." xml:space="preserve">
     <value>Невдала спроба входу. Будь ласка, перевірте ім&apos;я користувача та пароль.</value>
   </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Вийти</value>
+  </data>
   <data name="The username already exists. Please try another username." xml:space="preserve">
     <value>Це ім&apos;я користувача вже існує. Будь ласка, спробуйте інше.</value>
   </data>
   <data name="This account has been locked out, please try again later." xml:space="preserve">
     <value>Цей обліковий запис заблоковано, будь ласка, спробуйте пізніше.</value>
+  </data>
+  <data name="This account has been suspended." xml:space="preserve">
+    <value>Цей акаунт було призупинено.</value>
+  </data>
+  <data name="This email address is already registered." xml:space="preserve">
+    <value>Цю адресу електронної пошти вже зареєстровано.</value>
   </data>
 
 </root>

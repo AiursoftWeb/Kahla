@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>Detalii Profil</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>Suspendă utilizatorul</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>Suspendat</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>Acest utilizator nu are permisiuni efective.</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>Acestui utilizator nu i-au fost atribuite roluri.</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>Dezbanare utilizator</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>Detalii Utilizator:</value>

@@ -175,7 +175,7 @@
     <value>Kapat</value>
   </data>
   <data name="Close about" xml:space="preserve">
-    <value>Hakkında'yi Kapat</value>
+    <value>Hakkında&apos;yi Kapat</value>
   </data>
   <data name="Close conversation" xml:space="preserve">
     <value>Sohbeti kapat</value>
@@ -268,7 +268,7 @@
     <value>Yeni Grup Oluştur</value>
   </data>
   <data name="Create a group or discover teammates in Contacts." xml:space="preserve">
-    <value>Bir grup oluşturun veya Kişiler'den takım arkadaşları keşfedin.</value>
+    <value>Bir grup oluşturun veya Kişiler&apos;den takım arkadaşları keşfedin.</value>
   </data>
   <data name="Creating..." xml:space="preserve">
     <value>Oluşturuluyor...</value>
@@ -415,7 +415,7 @@
     <value>Kişi ve Grup Bul</value>
   </data>
   <data name="Find people on Kahla" xml:space="preserve">
-    <value>Kahla'da insanları bul</value>
+    <value>Kahla&apos;da insanları bul</value>
   </data>
   <data name="Forward" xml:space="preserve">
     <value>İleri Gönder</value>
@@ -751,7 +751,7 @@
     <value>Davet bağlantısını veya kodunu yapıştırın...</value>
   </data>
   <data name="People on Kahla" xml:space="preserve">
-    <value>Kahla'daki Kişiler</value>
+    <value>Kahla&apos;daki Kişiler</value>
   </data>
   <data name="Photos &amp; Videos ({0})" xml:space="preserve">
     <value>Fotoğraflar ve Videolar ({0})</value>
@@ -760,7 +760,7 @@
     <value>Davet göndermek için bir kişi seçin veya ada göre arama yapın.</value>
   </data>
   <data name="Pin Kahla to home" xml:space="preserve">
-    <value>Kahla'yı ana ekrana sabitle</value>
+    <value>Kahla&apos;yı ana ekrana sabitle</value>
   </data>
   <data name="Pin conversation" xml:space="preserve">
     <value>Sohbeti sabitle</value>
@@ -910,7 +910,7 @@
     <value>Ara...</value>
   </data>
   <data name="Searching everyone on Kahla..." xml:space="preserve">
-    <value>Kahla'da herkes aranıyor...</value>
+    <value>Kahla&apos;da herkes aranıyor...</value>
   </data>
   <data name="Searching..." xml:space="preserve">
     <value>Aranıyor...</value>
@@ -958,7 +958,7 @@
     <value>Kişiyi Paylaş</value>
   </data>
   <data name="Share to Kahla" xml:space="preserve">
-    <value>Kahla'ya Paylaş</value>
+    <value>Kahla&apos;ya Paylaş</value>
   </data>
   <data name="Share {0}" xml:space="preserve">
     <value>{0} Paylaş</value>
@@ -988,7 +988,7 @@
     <value>Biri</value>
   </data>
   <data name="Source Code on GitHub" xml:space="preserve">
-    <value>GitHub'daki Kaynak Kodu</value>
+    <value>GitHub&apos;daki Kaynak Kodu</value>
   </data>
   <data name="Start talking now!" xml:space="preserve">
     <value>Hemen konuşmaya başla!</value>
@@ -1015,7 +1015,7 @@
     <value>Test bildirimi gönderildi.</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Bu mesaj henüz yüklenmedi — "Daha önceki mesajları yükle" seçeneğine tıklayın.</value>
+    <value>Bu mesaj henüz yüklenmedi — &quot;Daha önceki mesajları yükle&quot; seçeneğine tıklayın.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>
@@ -1159,7 +1159,7 @@
     <value>Tekrar hoş geldiniz.</value>
   </data>
   <data name="Welcome to Aiursoft Kahla" xml:space="preserve">
-    <value>Aiursoft Kahla'ya Hoş Geldiniz</value>
+    <value>Aiursoft Kahla&apos;ya Hoş Geldiniz</value>
   </data>
   <data name="Write a message..." xml:space="preserve">
     <value>Bir mesaj yazın...</value>

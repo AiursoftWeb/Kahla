@@ -73,7 +73,7 @@
     <value>Consenti la ricerca del gruppo</value>
   </data>
   <data name="Allow listing members" xml:space="preserve">
-    <value>Consenti l'elenco dei membri</value>
+    <value>Consenti l&apos;elenco dei membri</value>
   </data>
   <data name="Allow members to send" xml:space="preserve">
     <value>Consenti ai membri di inviare</value>
@@ -82,7 +82,7 @@
     <value>Consenti ai membri di inviare messaggi</value>
   </data>
   <data name="Allow members to view member list" xml:space="preserve">
-    <value>Consenti ai membri di visualizzare l'elenco dei membri</value>
+    <value>Consenti ai membri di visualizzare l&apos;elenco dei membri</value>
   </data>
   <data name="Allow search by name" xml:space="preserve">
     <value>Consenti ricerca per nome</value>
@@ -358,7 +358,7 @@
     <value>Impossibile rimuovere il membro.</value>
   </data>
   <data name="Failed to reset group icon." xml:space="preserve">
-    <value>Impossibile reimpostare l'icona del gruppo.</value>
+    <value>Impossibile reimpostare l&apos;icona del gruppo.</value>
   </data>
   <data name="Failed to save group settings." xml:space="preserve">
     <value>Impossibile salvare le impostazioni del gruppo.</value>
@@ -373,7 +373,7 @@
     <value>Impossibile condividere il messaggio.</value>
   </data>
   <data name="Failed to update group icon." xml:space="preserve">
-    <value>Impossibile aggiornare l'icona del gruppo.</value>
+    <value>Impossibile aggiornare l&apos;icona del gruppo.</value>
   </data>
   <data name="Failed to update mute status." xml:space="preserve">
     <value>Impossibile aggiornare lo stato di disattivazione.</value>
@@ -385,10 +385,10 @@
     <value>Aggiornamento del ruolo non riuscito.</value>
   </data>
   <data name="Failed to upload attachment." xml:space="preserve">
-    <value>Caricamento dell'allegato non riuscito.</value>
+    <value>Caricamento dell&apos;allegato non riuscito.</value>
   </data>
   <data name="Failed to upload avatar." xml:space="preserve">
-    <value>Caricamento dell'avatar non riuscito.</value>
+    <value>Caricamento dell&apos;avatar non riuscito.</value>
   </data>
   <data name="Fast, reliable cross-platform messaging by Aiursoft." xml:space="preserve">
     <value>Messaggistica multipiattaforma veloce e affidabile di Aiursoft.</value>
@@ -457,7 +457,7 @@
     <value>Gruppi</value>
   </data>
   <data name="I confirm that I am at least 18 years old, and I have read and agree to the Kahla Terms of Service, Acceptable Use Policy, and Kahla Privacy Notice." xml:space="preserve">
-    <value>Confermo di avere almeno 18 anni e di aver letto e accettato i Termini di servizio, la Politica di uso accettabile e l'Informativa sulla privacy di Kahla.</value>
+    <value>Confermo di avere almeno 18 anni e di aver letto e accettato i Termini di servizio, la Politica di uso accettabile e l&apos;Informativa sulla privacy di Kahla.</value>
   </data>
   <data name="Image" xml:space="preserve">
     <value>Immagine</value>
@@ -541,7 +541,7 @@
     <value>Unione...</value>
   </data>
   <data name="Jump to latest" xml:space="preserve">
-    <value>Vai all'ultimo</value>
+    <value>Vai all&apos;ultimo</value>
   </data>
   <data name="Kahla Test Notification" xml:space="preserve">
     <value>Notifica di test Kahla</value>
@@ -589,7 +589,7 @@
     <value>Caricamento dei dettagli della conversazione...</value>
   </data>
   <data name="Loading invitation..." xml:space="preserve">
-    <value>Caricamento dell'invito...</value>
+    <value>Caricamento dell&apos;invito...</value>
   </data>
   <data name="Loading profile..." xml:space="preserve">
     <value>Caricamento del profilo...</value>
@@ -613,7 +613,7 @@
     <value>Media e file</value>
   </data>
   <data name="Member list is hidden by group settings." xml:space="preserve">
-    <value>L'elenco dei membri è nascosto dalle impostazioni del gruppo.</value>
+    <value>L&apos;elenco dei membri è nascosto dalle impostazioni del gruppo.</value>
   </data>
   <data name="Member removed." xml:space="preserve">
     <value>Membro rimosso.</value>
@@ -703,7 +703,7 @@
     <value>Nessun messaggio ancora. Inizia a chattare!</value>
   </data>
   <data name="No other conversations to share with yet." xml:space="preserve">
-    <value>Nessun'altra conversazione con cui condividere al momento.</value>
+    <value>Nessun&apos;altra conversazione con cui condividere al momento.</value>
   </data>
   <data name="No photos or videos loaded yet." xml:space="preserve">
     <value>Nessuna foto o video caricato ancora.</value>
@@ -868,7 +868,7 @@
     <value>Salvataggio...</value>
   </data>
   <data name="Scroll to latest message" xml:space="preserve">
-    <value>Scorri all'ultimo messaggio</value>
+    <value>Scorri all&apos;ultimo messaggio</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Cerca</value>
@@ -1015,7 +1015,7 @@
     <value>Notifica di test inviata.</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Questo messaggio non è ancora stato caricato — fai clic su "Carica messaggi precedenti".</value>
+    <value>Questo messaggio non è ancora stato caricato — fai clic su &quot;Carica messaggi precedenti&quot;.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>
@@ -1048,7 +1048,7 @@
     <value>Impossibile aggiungere il contatto.</value>
   </data>
   <data name="Unable to block user." xml:space="preserve">
-    <value>Impossibile bloccare l'utente.</value>
+    <value>Impossibile bloccare l&apos;utente.</value>
   </data>
   <data name="Unable to copy invite link." xml:space="preserve">
     <value>Impossibile copiare il link di invito.</value>
@@ -1081,7 +1081,7 @@
     <value>Impossibile salvare le preferenze in questo momento.</value>
   </data>
   <data name="Unable to start direct message (user may disable direct invites or blocked you)." xml:space="preserve">
-    <value>Impossibile avviare il messaggio diretto (l'utente potrebbe aver disattivato gli inviti diretti o aver ti bloccato).</value>
+    <value>Impossibile avviare il messaggio diretto (l&apos;utente potrebbe aver disattivato gli inviti diretti o aver ti bloccato).</value>
   </data>
   <data name="Unable to start direct message with this user." xml:space="preserve">
     <value>Impossibile avviare un messaggio diretto con questo utente.</value>
@@ -1093,7 +1093,7 @@
     <value>Impossibile inviare la segnalazione.</value>
   </data>
   <data name="Unable to unblock user." xml:space="preserve">
-    <value>Impossibile sbloccare l'utente.</value>
+    <value>Impossibile sbloccare l&apos;utente.</value>
   </data>
   <data name="Unblock" xml:space="preserve">
     <value>Sblocca</value>

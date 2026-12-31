@@ -1015,7 +1015,7 @@
     <value>Đã gửi thông báo thử nghiệm.</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Tin nhắn đó chưa được tải — nhấp vào "Tải tin nhắn trước đó".</value>
+    <value>Tin nhắn đó chưa được tải — nhấp vào &quot;Tải tin nhắn trước đó&quot;.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Giao diện</value>

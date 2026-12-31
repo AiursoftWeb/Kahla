@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>تفاصيل الملف الشخصي</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>تعليق المستخدم</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>موقوف</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>هذا المستخدم ليس لديه أذونات فعالة.</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>لم يتم تعيين أي أدوار لهذا المستخدم.</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>إلغاء حظر المستخدم</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>تفاصيل المستخدم:</value>

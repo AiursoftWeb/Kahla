@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>プロフィール詳細</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>ユーザーを停止する</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>停止中</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>このユーザーには有効な権限がありません。</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>このユーザーにはロールが割り当てられていません。</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>ユーザーのBAN解除</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>ユーザー詳細:</value>

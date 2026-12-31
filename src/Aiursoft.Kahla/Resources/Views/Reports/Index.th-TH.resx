@@ -36,8 +36,14 @@
   <data name="Dismissed" xml:space="preserve">
     <value>ถูกปฏิเสธ</value>
   </data>
+  <data name="Evidence" xml:space="preserve">
+    <value>หลักฐาน</value>
+  </data>
   <data name="ID" xml:space="preserve">
     <value>รหัส</value>
+  </data>
+  <data name="Legal Hold" xml:space="preserve">
+    <value>การระงับทางกฎหมาย</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>ถัดไป</value>

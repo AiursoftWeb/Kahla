@@ -1015,7 +1015,7 @@
     <value>Testavisering skickad.</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Det meddelandet har inte laddats än — klicka på "Ladda in tidigare meddelanden".</value>
+    <value>Det meddelandet har inte laddats än — klicka på &quot;Ladda in tidigare meddelanden&quot;.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>

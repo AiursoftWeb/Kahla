@@ -36,8 +36,14 @@
   <data name="Dismissed" xml:space="preserve">
     <value>已驳回</value>
   </data>
+  <data name="Evidence" xml:space="preserve">
+    <value>证据</value>
+  </data>
   <data name="ID" xml:space="preserve">
     <value>ID</value>
+  </data>
+  <data name="Legal Hold" xml:space="preserve">
+    <value>法律保留</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>下一页</value>

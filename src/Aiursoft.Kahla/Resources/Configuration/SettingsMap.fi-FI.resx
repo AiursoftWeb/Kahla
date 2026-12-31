@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Suurin tiedostokoko megabYTEissa yksityisille keskusteluliitteille (rajoitettu välille 1–500 Mt).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>Moderaatiotunnuksen hashin pepper</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Salainen avain, jota käytetään selaimen Web Push -ilmoitusten allekirjoittamiseen. Luodaan automaattisesti ensimmäisellä käynnistyksellä, jos kenttä on tyhjä.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Julkinen avain, jota käytetään selaimen Web Push -tilauksiin. Generoidaan automaattisesti ensimmäisellä käynnistyskerralla, jos kenttä on tyhjä.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>Salainen palvelimen maustetta (pepper) käytetään kiellettyjen ulkoisten OIDC-aiheiden (subjects) hashaukseen ilman, että selkokielisiä PII-tietoja tallennetaan. Generoidaan automaattisesti ensimmäisellä käytöllä, jos kenttä on tyhjä.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP-lisenssinumero Manner-Kiinan käyttäjille. Jätä tyhjäksi piilottaaksesi.</value>

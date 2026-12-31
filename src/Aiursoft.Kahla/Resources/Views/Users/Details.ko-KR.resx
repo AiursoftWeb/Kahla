@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>프로필 세부 정보</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>사용자 정지</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>정지됨</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>이 사용자에게는 유효한 권한이 없습니다.</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>이 사용자에게는 역할이 할당되지 않았습니다.</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>사용자 정지 해제</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>사용자 세부 정보:</value>

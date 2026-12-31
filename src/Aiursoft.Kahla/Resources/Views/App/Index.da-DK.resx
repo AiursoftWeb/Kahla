@@ -1015,7 +1015,7 @@
     <value>Testnotifikation sendt.</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Den besked er ikke indlæst endnu — klik på "Indlæs tidligere beskeder".</value>
+    <value>Den besked er ikke indlæst endnu — klik på &quot;Indlæs tidligere beskeder&quot;.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>

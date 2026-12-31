@@ -24,11 +24,20 @@
   <data name="Invalid login attempt. Please check username and password." xml:space="preserve">
     <value>登入嘗試無效。請檢查使用者名稱和密碼。</value>
   </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>登出</value>
+  </data>
   <data name="The username already exists. Please try another username." xml:space="preserve">
     <value>該使用者名稱已被使用。請嘗試其他使用者名稱。</value>
   </data>
   <data name="This account has been locked out, please try again later." xml:space="preserve">
     <value>此帳戶已被鎖定，請稍後再試。</value>
+  </data>
+  <data name="This account has been suspended." xml:space="preserve">
+    <value>此帳戶已被停用。</value>
+  </data>
+  <data name="This email address is already registered." xml:space="preserve">
+    <value>此電子郵件地址已註冊。</value>
   </data>
 
 </root>

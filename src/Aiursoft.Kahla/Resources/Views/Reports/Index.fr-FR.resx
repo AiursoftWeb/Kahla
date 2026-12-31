@@ -36,8 +36,14 @@
   <data name="Dismissed" xml:space="preserve">
     <value>Rejeté</value>
   </data>
+  <data name="Evidence" xml:space="preserve">
+    <value>Preuve</value>
+  </data>
   <data name="ID" xml:space="preserve">
     <value>ID</value>
+  </data>
+  <data name="Legal Hold" xml:space="preserve">
+    <value>Saisine juridique</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>Suivant</value>

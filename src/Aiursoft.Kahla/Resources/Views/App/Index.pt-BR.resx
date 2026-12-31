@@ -1015,7 +1015,7 @@
     <value>Notificação de teste enviada.</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>Essa mensagem ainda não foi carregada — clique em "Carregar mensagens anteriores".</value>
+    <value>Essa mensagem ainda não foi carregada — clique em &quot;Carregar mensagens anteriores&quot;.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>

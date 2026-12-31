@@ -24,11 +24,20 @@
   <data name="Invalid login attempt. Please check username and password." xml:space="preserve">
     <value>잘못된 로그인 시도입니다. 사용자 이름과 비밀번호를 확인해 주세요.</value>
   </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>로그아웃</value>
+  </data>
   <data name="The username already exists. Please try another username." xml:space="preserve">
     <value>이미 사용 중인 사용자 이름입니다. 다른 사용자 이름을 사용해 주세요.</value>
   </data>
   <data name="This account has been locked out, please try again later." xml:space="preserve">
     <value>이 계정이 잠겼습니다. 나중에 다시 시도해 주세요.</value>
+  </data>
+  <data name="This account has been suspended." xml:space="preserve">
+    <value>이 계정은 정지되었습니다.</value>
+  </data>
+  <data name="This email address is already registered." xml:space="preserve">
+    <value>이 이메일 주소는 이미 등록되어 있습니다.</value>
   </data>
 
 </root>

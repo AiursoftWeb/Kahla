@@ -21,6 +21,9 @@
       <data name="An error has occurred." xml:space="preserve">
     <value>오류가 발생했습니다.</value>
   </data>
+  <data name="Avatar path must belong to your own avatar folder." xml:space="preserve">
+    <value>아바타 경로는 본인의 아바타 폴더에 있어야 합니다.</value>
+  </data>
   <data name="The file is not a valid image." xml:space="preserve">
     <value>유효한 이미지 파일이 아닙니다.</value>
   </data>

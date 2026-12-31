@@ -1015,7 +1015,7 @@
     <value>테스트 알림이 전송되었습니다.</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>해당 메시지가 아직 로드되지 않았습니다 — "이전 메시지 불러오기"를 클릭하세요.</value>
+    <value>해당 메시지가 아직 로드되지 않았습니다 — &quot;이전 메시지 불러오기&quot;를 클릭하세요.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>테마</value>

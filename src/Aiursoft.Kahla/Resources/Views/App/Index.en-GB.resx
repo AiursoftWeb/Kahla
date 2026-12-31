@@ -1012,7 +1012,7 @@
     <value>Test notification sent.</value>
   </data>
   <data name="That message is not loaded yet — click &quot;Load earlier messages&quot;." xml:space="preserve">
-    <value>That message is not loaded yet — click "Load earlier messages".</value>
+    <value>That message is not loaded yet — click &quot;Load earlier messages&quot;.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Theme</value>

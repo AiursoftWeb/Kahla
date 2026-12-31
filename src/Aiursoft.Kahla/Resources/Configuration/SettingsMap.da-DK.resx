@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Maksimal filstørrelse i megabyte for vedhæftninger i private chats (begrænset til mellem 1 og 500 MB).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>Moderation Subject Hash Pepper</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Privat nøgle, der bruges til at signere browser Web Push-notifikationer. Genereres automatisk ved første opstart, hvis den er tom.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Offentlig nøgle, der bruges til browserens Web Push-abonnementer. Genereres automatisk ved første opstart, hvis den er tom.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>Hemmelig serverpepper, der bruges til at hash&apos;e forbudte eksterne OIDC-subjekter, uden at opbevare PII i klartekst. Genereres automatisk ved første brug, hvis feltet er tomt.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP-licensenr. for brugere i Kina. Lad stå tomt for at skjule.</value>

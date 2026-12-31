@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Maksymalny rozmiar pliku w megabajtach załączników w prywatnych czatach (ograniczony do zakresu od 1 do 500 MB).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>Sól do hashowania podmiotu moderacji</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Klucz prywatny używany do podpisywania powiadomień Web Push w przeglądarce. Automatycznie generowany przy pierwszym uruchomieniu, jeśli jest pusty.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Klucz publiczny używany do subskrypcji Web Push w przeglądarce. Automatycznie generowany przy pierwszym uruchomieniu, jeśli jest pusty.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>Tajna serwerowa sól (pepper) używana do hashowania zakazanych zewnętrznych podmiotów OIDC bez przechowywania PII w postaci jawnej. Automatycznie generowana przy pierwszym użyciu, jeśli jest pusta.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Numer licencji ICP dla użytkowników z Chin. Pozostaw puste, aby ukryć.</value>

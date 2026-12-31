@@ -21,6 +21,9 @@
       <data name="An error has occurred." xml:space="preserve">
     <value>حدث خطأ.</value>
   </data>
+  <data name="Avatar path must belong to your own avatar folder." xml:space="preserve">
+    <value>يجب أن ينتمي مسار الصورة الرمزية إلى مجلد الصور الرمزية الخاص بك.</value>
+  </data>
   <data name="The file is not a valid image." xml:space="preserve">
     <value>الملف ليس صورة صالحة.</value>
   </data>

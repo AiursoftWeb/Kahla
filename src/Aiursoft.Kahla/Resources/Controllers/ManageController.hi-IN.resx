@@ -21,6 +21,9 @@
       <data name="An error has occurred." xml:space="preserve">
     <value>एक त्रुटि हुई है।</value>
   </data>
+  <data name="Avatar path must belong to your own avatar folder." xml:space="preserve">
+    <value>एवेटार पथ आपके अपने एवेटार फ़ोल्डर में होना चाहिए।</value>
+  </data>
   <data name="The file is not a valid image." xml:space="preserve">
     <value>यह फ़ाइल एक वैध छवि नहीं है।</value>
   </data>

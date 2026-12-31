@@ -21,11 +21,20 @@
       <data name="Invalid login attempt. Please check username and password." xml:space="preserve">
     <value>Μη έγκυρη προσπάθεια σύνδεσης. Παρακαλώ ελέγξτε το όνομα χρήστη και τον κωδικό πρόσβασης.</value>
   </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Αποσύνδεση</value>
+  </data>
   <data name="The username already exists. Please try another username." xml:space="preserve">
     <value>Το όνομα χρήστη υπάρχει ήδη. Παρακαλώ δοκιμάστε ένα άλλο όνομα χρήστη.</value>
   </data>
   <data name="This account has been locked out, please try again later." xml:space="preserve">
     <value>Αυτός ο λογαριασμός έχει κλειδωθεί, παρακαλώ δοκιμάστε ξανά αργότερα.</value>
+  </data>
+  <data name="This account has been suspended." xml:space="preserve">
+    <value>Αυτός ο λογαριασμός έχει ανασταλεί.</value>
+  </data>
+  <data name="This email address is already registered." xml:space="preserve">
+    <value>Αυτό το ηλεκτρονικό ταχυδρομείο έχει ήδη καταχωρηθεί.</value>
   </data>
 
 </root>

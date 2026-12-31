@@ -36,8 +36,14 @@
   <data name="Dismissed" xml:space="preserve">
     <value>Reddedilen</value>
   </data>
+  <data name="Evidence" xml:space="preserve">
+    <value>Kanıt</value>
+  </data>
   <data name="ID" xml:space="preserve">
     <value>ID</value>
+  </data>
+  <data name="Legal Hold" xml:space="preserve">
+    <value>Hukuki Tutum</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>Sonraki</value>

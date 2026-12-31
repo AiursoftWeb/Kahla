@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Максимальный размер файла в мегабайтах для вложений в личных чатах (ограничено значением от 1 до 500 МБ).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>Соль хэша субъекта модерации</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Закрытый ключ, используемый для подписи уведомлений Web Push в браузере. Автоматически генерируется при первом запуске, если поле пустое.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Публичный ключ, используемый для подписок на Web Push в браузере. Автоматически генерируется при первом запуске, если поле пустое.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>Секретный серверный перец, используемый для хеширования запрещённых внешних субъектов OIDC без хранения PII в открытом виде. Автоматически генерируется при первом использовании, если значение пустое.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Номер лицензии ICP для пользователей из материкового Китая. Оставьте пустым, чтобы скрыть.</value>

@@ -21,11 +21,20 @@
       <data name="Invalid login attempt. Please check username and password." xml:space="preserve">
     <value>अमान्य लॉगिन प्रयास। कृपया उपयोगकर्ता नाम और पासवर्ड जांचें।</value>
   </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>साइन आउट</value>
+  </data>
   <data name="The username already exists. Please try another username." xml:space="preserve">
     <value>यह उपयोगकर्ता नाम पहले से मौजूद है। कृपया कोई अन्य उपयोगकर्ता नाम आज़माएँ।</value>
   </data>
   <data name="This account has been locked out, please try again later." xml:space="preserve">
     <value>यह खाता लॉक कर दिया गया है, कृपया बाद में पुनः प्रयास करें।</value>
+  </data>
+  <data name="This account has been suspended." xml:space="preserve">
+    <value>यह खाता निलंबित कर दिया गया है।</value>
+  </data>
+  <data name="This email address is already registered." xml:space="preserve">
+    <value>यह ईमेल पता पहले से ही पंजीकृत है।</value>
   </data>
 
 </root>

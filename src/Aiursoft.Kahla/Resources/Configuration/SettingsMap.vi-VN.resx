@@ -66,6 +66,9 @@
   <data name="Maximum file size in megabytes for private chat attachments (clamped between 1 and 500 MB)." xml:space="preserve">
     <value>Kích thước tệp tối đa tính bằng megabyte cho tệp đính kèm trong chat riêng tư (được giới hạn trong khoảng từ 1 đến 500 MB).</value>
   </data>
+  <data name="Moderation Subject Hash Pepper" xml:space="preserve">
+    <value>Hạt muối băm chủ thể điều chỉnh</value>
+  </data>
   <data name="Private key used to sign browser Web Push notifications. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Khóa riêng được sử dụng để ký các thông báo Web Push của trình duyệt. Được tạo tự động khi khởi động lần đầu nếu để trống.</value>
   </data>
@@ -77,6 +80,9 @@
   </data>
   <data name="Public key used for browser Web Push subscriptions. Automatically generated on first startup if empty." xml:space="preserve">
     <value>Khóa công khai được sử dụng cho các đăng ký Web Push của trình duyệt. Được tạo tự động khi khởi động lần đầu tiên nếu để trống.</value>
+  </data>
+  <data name="Secret server pepper used to hash banned external OIDC subjects without storing plaintext PII. Automatically generated on first use if empty." xml:space="preserve">
+    <value>Pepper bí mật của máy chủ được sử dụng để băm các chủ thể OIDC bên ngoài bị cấm mà không lưu trữ PII dạng văn bản thuần. Được tự động tạo khi sử dụng lần đầu nếu trống.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Số giấy phép ICP cho người dùng tại Trung Quốc đại lục. Để trống để ẩn.</value>
