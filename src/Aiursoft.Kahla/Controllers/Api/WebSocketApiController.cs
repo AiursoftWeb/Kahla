@@ -104,6 +104,12 @@ public class WebSocketApiController(
         }
     }
 
+    // COE WARNING — NEVER use HostString.FromUriComponent(Uri) for same-origin comparisons:
+    // On .NET 10, HostString.FromUriComponent(new Uri("https://kahla.aiursoft.com")) appends explicit
+    // ":443" (and ":80" for http), which fails equality against Request.Host ("kahla.aiursoft.com")
+    // and breaks every production WebSocket upgrade behind Cloudflare/Caddy with HTTP 403.
+    // Always compare exact Host, normalized default ports (443/80), and non-downgradeable Scheme / X-Forwarded-Proto,
+    // and maintain the default-port (443/80) and reverse-proxy matrix tests in KahlaWave1SecurityAndLegalTests.
     public static bool IsAllowedWebSocketOrigin(HttpRequest request)
     {
         if (!request.Headers.TryGetValue("Origin", out var originValues))
