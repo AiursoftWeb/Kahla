@@ -250,8 +250,18 @@ public class KahlaWave1SecurityAndLegalTests : TestBase
             BuildRequest("http", "kahla.aiursoft.com", "https://kahla.aiursoft.com")));
         Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
             BuildRequest("https", "kahla.aiursoft.com", "https://kahla.aiursoft.com")));
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("https", "kahla.aiursoft.com", "https://kahla.aiursoft.com:443")));
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("https", "kahla.aiursoft.com:443", "https://kahla.aiursoft.com")));
 
-        // Local plain-HTTP development / native client without Origin
+        // Local plain-HTTP development (including default port :80 normalization) / native client without Origin
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "kahla.local", "http://kahla.local")));
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "kahla.local:80", "http://kahla.local")));
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "kahla.local", "http://kahla.local:80")));
         Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
             BuildRequest("http", "localhost:5000", "http://localhost:5000")));
         Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(

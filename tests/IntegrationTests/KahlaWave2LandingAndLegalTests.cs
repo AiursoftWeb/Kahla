@@ -34,6 +34,8 @@ public class KahlaWave2LandingAndLegalTests : TestBase
         StringAssert.Contains(homeHtml, "/aup");
         StringAssert.Contains(homeHtml, "/privacy");
         StringAssert.Contains(homeHtml, "leadership@aiursoft.com");
+        StringAssert.Contains(homeHtml, "<!--email_off-->");
+        StringAssert.Contains(homeHtml, "<!--/email_off-->");
         StringAssert.Contains(homeHtml, "AIURSOFT LIMITED");
 
         var terms = await Http.GetAsync("/terms");
@@ -46,6 +48,8 @@ public class KahlaWave2LandingAndLegalTests : TestBase
         StringAssert.Contains(termsHtml, "20 MB");
         StringAssert.Contains(termsHtml, "120 days");
         StringAssert.Contains(termsHtml, "leadership@aiursoft.com");
+        StringAssert.Contains(termsHtml, "<!--email_off-->");
+        StringAssert.Contains(termsHtml, "<!--/email_off-->");
 
         var aup = await Http.GetAsync("/aup");
         Assert.AreEqual(HttpStatusCode.OK, aup.StatusCode);
@@ -55,6 +59,8 @@ public class KahlaWave2LandingAndLegalTests : TestBase
         StringAssert.Contains(aupHtml, "CSAM");
         StringAssert.Contains(aupHtml, "180 days");
         StringAssert.Contains(aupHtml, "leadership@aiursoft.com");
+        StringAssert.Contains(aupHtml, "<!--email_off-->");
+        StringAssert.Contains(aupHtml, "<!--/email_off-->");
 
         var privacy = await Http.GetAsync("/privacy");
         Assert.AreEqual(HttpStatusCode.OK, privacy.StatusCode);
@@ -64,6 +70,8 @@ public class KahlaWave2LandingAndLegalTests : TestBase
         StringAssert.Contains(privacyHtml, "not end-to-end encrypted");
         StringAssert.Contains(privacyHtml, "Deleted User");
         StringAssert.Contains(privacyHtml, "leadership@aiursoft.com");
+        StringAssert.Contains(privacyHtml, "<!--email_off-->");
+        StringAssert.Contains(privacyHtml, "<!--/email_off-->");
     }
 
     private static void AssertStrictPublicCsp(HttpResponseMessage response)
