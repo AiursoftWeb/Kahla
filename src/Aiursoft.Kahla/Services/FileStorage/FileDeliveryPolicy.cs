@@ -19,6 +19,9 @@ public class FileDeliveryPolicy(IConfiguration configuration) : ISingletonDepend
     private readonly HashSet<string> _allowedInlineMediaExtensions = GetConfiguredExtensions(configuration);
     private readonly string[] _safeInlineSvgSubfolders = GetConfiguredSvgSubfolders(configuration);
 
+    // NEVER use HostString.FromUriComponent(Uri) here: on .NET 10 it appends explicit :443/:80
+    // for default ports and breaks reverse-proxied Host comparisons.
+    // Always compare exact host, normalized default port (443/80), and non-downgradeable scheme / X-Forwarded-Proto.
     public bool CanRenderInline(HttpRequest request)
     {
         if (!configuration.GetValue<bool>("Storage:RequireDedicatedInlineOrigin"))
@@ -27,9 +30,62 @@ public class FileDeliveryPolicy(IConfiguration configuration) : ISingletonDepend
         }
 
         var publicOrigin = StorageService.GetPublicOrigin(configuration);
-        return publicOrigin is not null &&
-               string.Equals(request.Scheme, publicOrigin.Scheme, StringComparison.OrdinalIgnoreCase) &&
-               string.Equals(request.Host.Value, publicOrigin.Authority, StringComparison.OrdinalIgnoreCase);
+        if (publicOrigin is null || !request.Host.HasValue)
+        {
+            return false;
+        }
+
+        var publicIsHttps = string.Equals(publicOrigin.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
+        var publicIsHttp = string.Equals(publicOrigin.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase);
+        if (!publicIsHttps && !publicIsHttp)
+        {
+            return false;
+        }
+
+        var requestIsSecure = IsRequestSecure(request);
+        if (publicIsHttps != requestIsSecure)
+        {
+            return false;
+        }
+
+        if (!string.Equals(request.Host.Host, publicOrigin.Host, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var defaultPort = requestIsSecure ? 443 : 80;
+        var publicPort = publicOrigin.IsDefaultPort ? (int?)null : publicOrigin.Port;
+        var requestPort = request.Host.Port is { } port && port != defaultPort ? port : (int?)null;
+        return requestPort == publicPort;
+    }
+
+    private static bool IsRequestSecure(HttpRequest request)
+    {
+        if (string.Equals(request.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (request.Headers.TryGetValue("X-Forwarded-Proto", out var forwardedProto))
+        {
+            foreach (var rawValue in forwardedProto)
+            {
+                if (string.IsNullOrWhiteSpace(rawValue))
+                {
+                    continue;
+                }
+
+                foreach (var segment in rawValue.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                {
+                    if (string.Equals(segment, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
     }
 
     public bool CanRenderArbitraryContentInline(HttpRequest request)
