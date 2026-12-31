@@ -69,7 +69,11 @@ public partial class KahlaAppLocalizationTests : TestBase
     {
         await RegisterAndLoginAsync();
 
-        var setCulture = await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=%2Fapp%23%2Fsettings");
+        var setCulture = await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["culture"] = "zh-CN",
+            ["returnUrl"] = "/app#/settings"
+        }));
         AssertRedirect(setCulture, "/app#/settings");
         Assert.IsTrue(
             setCulture.Headers.TryGetValues("Set-Cookie", out var setCookies) &&
@@ -166,7 +170,11 @@ public partial class KahlaAppLocalizationTests : TestBase
                      ("ar-SA", "rtl", @"[\u0600-\u06ff]")
                  })
         {
-            var setCulture = await Http.GetAsync($"/Culture/Set?culture={culture}&returnUrl=%2Fapp%23%2Fsettings");
+            var setCulture = await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["culture"] = culture,
+                ["returnUrl"] = "/app#/settings"
+            }));
             AssertRedirect(setCulture, "/app#/settings");
 
             var appResponse = await Http.GetAsync("/app");
