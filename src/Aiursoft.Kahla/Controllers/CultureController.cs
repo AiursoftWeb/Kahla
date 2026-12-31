@@ -11,6 +11,7 @@ namespace Aiursoft.Kahla.Controllers;
 [LimitPerMin]
 public class CultureController : ControllerBase
 {
+    [HttpPost]
     public IActionResult Set(string culture, string returnUrl)
     {
         if (string.IsNullOrEmpty(culture))

@@ -74,7 +74,25 @@ export async function clearAppShellCache(): Promise<void> {
   }
 }
 
-export function buildSetCultureUrl(culture: string, hashPath = '/settings'): string {
+export function submitSetCulture(culture: string, hashPath = '/settings'): void {
   const normalizedHash = hashPath.startsWith('/') ? hashPath : `/${hashPath}`;
-  return `/Culture/Set?culture=${encodeURIComponent(culture)}&returnUrl=${encodeURIComponent(`/app#${normalizedHash}`)}`;
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = '/Culture/Set';
+  form.style.display = 'none';
+
+  const cultureInput = document.createElement('input');
+  cultureInput.type = 'hidden';
+  cultureInput.name = 'culture';
+  cultureInput.value = culture;
+  form.appendChild(cultureInput);
+
+  const returnUrlInput = document.createElement('input');
+  returnUrlInput.type = 'hidden';
+  returnUrlInput.name = 'returnUrl';
+  returnUrlInput.value = `/app#${normalizedHash}`;
+  form.appendChild(returnUrlInput);
+
+  document.body.appendChild(form);
+  form.submit();
 }

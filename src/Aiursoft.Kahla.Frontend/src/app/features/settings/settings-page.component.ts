@@ -1,7 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { buildSetCultureUrl, clearAppShellCache, getCurrentLocale, t } from '../../core/i18n/i18n';
+import { clearAppShellCache, getCurrentLocale, submitSetCulture, t } from '../../core/i18n/i18n';
 import { DeviceView, SupportedCulture } from '../../core/models/api.models';
 import { KahlaApiService } from '../../core/services/kahla-api.service';
 import { KahlaStoreService } from '../../core/services/kahla-store.service';
@@ -94,7 +94,7 @@ export class SettingsPageComponent implements OnInit {
     this.switchingLanguage.set(true);
     try {
       await clearAppShellCache();
-      window.location.assign(buildSetCultureUrl(targetCulture, '/settings'));
+      submitSetCulture(targetCulture, '/settings');
     } catch {
       select.value = current;
       this.switchingLanguage.set(false);

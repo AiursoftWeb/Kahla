@@ -38,7 +38,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#landing-sign-in-btn").ClickAsync();
         await Page.Locator("#EmailOrUserName").FillAsync("admin@default.com");
         await Page.Locator("#Password").FillAsync("Admin@123456!");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
         await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync("admin@default.com");
@@ -67,7 +67,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(email);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
         await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync(email);
@@ -88,7 +88,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(email);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
         await Expect(Page.Locator("#kahla-user-email")).ToHaveTextAsync(email);
@@ -236,7 +236,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#landing-sign-in-btn").ClickAsync();
         await Page.Locator("#EmailOrUserName").FillAsync("admin@default.com");
         await Page.Locator("#Password").FillAsync("Admin@123456!");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -338,7 +338,7 @@ public class SmokeTests : BrowserTestBase
             await Page.Locator("#landing-sign-in-btn").ClickAsync();
             await Page.Locator("#EmailOrUserName").FillAsync(ownerEmail);
             await Page.Locator("#Password").FillAsync("Test-Password-123");
-            await Page.Locator("button[type=submit]").ClickAsync();
+            await Page.Locator("main button[type=submit]").ClickAsync();
             await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
             await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -373,7 +373,7 @@ public class SmokeTests : BrowserTestBase
 
             await Page.Locator("#EmailOrUserName").FillAsync(member1Email);
             await Page.Locator("#Password").FillAsync("Test-Password-123");
-            await Page.Locator("button[type=submit]").ClickAsync();
+            await Page.Locator("main button[type=submit]").ClickAsync();
             await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
             await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -393,7 +393,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(email);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -518,7 +518,7 @@ public class SmokeTests : BrowserTestBase
             await Page.Locator("#landing-sign-in-btn").ClickAsync();
             await Page.Locator("#EmailOrUserName").FillAsync(aliceEmail);
             await Page.Locator("#Password").FillAsync("Test-Password-123");
-            await Page.Locator("button[type=submit]").ClickAsync();
+            await Page.Locator("main button[type=submit]").ClickAsync();
             await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
             await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -577,7 +577,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(email);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -754,7 +754,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(email);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -846,7 +846,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(aliceEmail);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -963,7 +963,7 @@ public class SmokeTests : BrowserTestBase
         await NavigateAsync("/Account/Login");
         await Page.Locator("#EmailOrUserName").FillAsync(aliceEmail);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -1019,7 +1019,7 @@ public class SmokeTests : BrowserTestBase
             await bobPage.GotoAsync($"{Http.BaseAddress}Account/Login");
             await bobPage.Locator("#EmailOrUserName").FillAsync(bobEmail);
             await bobPage.Locator("#Password").FillAsync("Test-Password-123");
-            await bobPage.Locator("button[type=submit]").ClickAsync();
+            await bobPage.Locator("main button[type=submit]").ClickAsync();
             await Expect(bobPage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
             await AcceptLegalGateIfVisibleAsync(bobPage);
 
@@ -1054,7 +1054,7 @@ public class SmokeTests : BrowserTestBase
             await charliePage.GotoAsync($"{Http.BaseAddress}Account/Login");
             await charliePage.Locator("#EmailOrUserName").FillAsync(charlieEmail);
             await charliePage.Locator("#Password").FillAsync("Test-Password-123");
-            await charliePage.Locator("button[type=submit]").ClickAsync();
+            await charliePage.Locator("main button[type=submit]").ClickAsync();
             await Expect(charliePage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
             await AcceptLegalGateIfVisibleAsync(charliePage);
 
@@ -1182,7 +1182,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(bobEmail);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -1240,7 +1240,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(email);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -1346,7 +1346,7 @@ public class SmokeTests : BrowserTestBase
             await bobPage.GotoAsync($"{Http.BaseAddress}Account/Login");
             await bobPage.Locator("#EmailOrUserName").FillAsync(bobEmail);
             await bobPage.Locator("#Password").FillAsync("Test-Password-123");
-            await bobPage.Locator("button[type=submit]").ClickAsync();
+            await bobPage.Locator("main button[type=submit]").ClickAsync();
             await Expect(bobPage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
             await AcceptLegalGateIfVisibleAsync(bobPage);
 
@@ -1369,7 +1369,7 @@ public class SmokeTests : BrowserTestBase
         await NavigateAsync("/Account/Login");
         await Page.Locator("#EmailOrUserName").FillAsync(aliceEmail);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -1446,7 +1446,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(email);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -1602,7 +1602,7 @@ public class SmokeTests : BrowserTestBase
         await mobilePage.Locator("#Email").FillAsync(email);
         await mobilePage.Locator("#Password").FillAsync("Test-Password-123");
         await mobilePage.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await mobilePage.Locator("button[type=submit]").ClickAsync();
+        await mobilePage.Locator("main button[type=submit]").ClickAsync();
         await Expect(mobilePage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(mobilePage);
 
@@ -1703,7 +1703,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(email);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -1771,7 +1771,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(ownerEmail);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -1797,7 +1797,7 @@ public class SmokeTests : BrowserTestBase
         await bobPage.Locator("#Email").FillAsync(bobEmail);
         await bobPage.Locator("#Password").FillAsync("Test-Password-123");
         await bobPage.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await bobPage.Locator("button[type=submit]").ClickAsync();
+        await bobPage.Locator("main button[type=submit]").ClickAsync();
         await Expect(bobPage).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(bobPage);
 
@@ -1917,7 +1917,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(email);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
         await AcceptLegalGateIfVisibleAsync(Page);
 
@@ -2043,7 +2043,7 @@ public class SmokeTests : BrowserTestBase
         await Page.Locator("#Email").FillAsync(email);
         await Page.Locator("#Password").FillAsync("Test-Password-123");
         await Page.Locator("#ConfirmPassword").FillAsync("Test-Password-123");
-        await Page.Locator("button[type=submit]").ClickAsync();
+        await Page.Locator("main button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/app#/conversations$", RegexOptions.IgnoreCase));
 
         var gate = Page.Locator("#kahla-legal-gate");
