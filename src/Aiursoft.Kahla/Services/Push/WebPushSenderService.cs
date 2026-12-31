@@ -24,7 +24,7 @@ public class WebPushSenderService(
     IHttpClientFactory httpClientFactory,
     ILogger<WebPushSenderService> logger) : IScopedDependency
 {
-    public const string DefaultSubject = "mailto:leadership@aiursoft.com";
+    public const string DefaultSubject = "mailto:security@aiursoft.com";
     private const uint DefaultRecordSize = 4096;
     private const int AuthTagBytes = 16;
     private const int SaltBytes = 16;

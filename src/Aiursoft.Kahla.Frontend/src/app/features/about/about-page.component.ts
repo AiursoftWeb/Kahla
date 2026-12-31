@@ -89,13 +89,13 @@ import { KahlaStoreService } from '../../core/services/kahla-store.service';
             </span>
           </a>
 
-          <a href="mailto:leadership@aiursoft.com" class="menu-row">
+          <a href="mailto:abuse@aiursoft.com" class="menu-row">
             <span class="menu-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             </span>
             <span class="menu-row-body">
               <span class="menu-row-title">{{ t('about.supportContact', 'Safety & Abuse') }}</span>
-              <span class="menu-row-sub">leadership&#64;aiursoft.com</span>
+              <span class="menu-row-sub">abuse&#64;aiursoft.com</span>
             </span>
           </a>
 

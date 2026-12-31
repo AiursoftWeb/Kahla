@@ -16,7 +16,7 @@ public class AppShellControllerTests : TestBase
         Assert.Contains("/terms", rootHtml);
         Assert.Contains("/aup", rootHtml);
         Assert.Contains("/privacy", rootHtml);
-        Assert.Contains("leadership@aiursoft.com", rootHtml);
+        Assert.Contains("abuse@aiursoft.com", rootHtml);
         Assert.Contains("AIURSOFT LIMITED", rootHtml);
 
         var appResponse = await Http.GetAsync("/app");

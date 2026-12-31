@@ -112,7 +112,7 @@ public class ReportsApiController(
         await dbContext.SaveChangesAsync();
 
         logger.LogWarning(
-            "[AbuseReportAlert] Report #{ReportId} filed by {TriggerId} against {TargetId} (thread={ThreadId}, offset={Offset}). Escalation contact: leadership@aiursoft.com",
+            "[AbuseReportAlert] Report #{ReportId} filed by {TriggerId} against {TargetId} (thread={ThreadId}, offset={Offset}). Escalation contact: abuse@aiursoft.com",
             report.Id,
             currentUserId,
             request.TargetUserId,
