@@ -217,6 +217,124 @@ public class KahlaWave1SecurityAndLegalTests : TestBase
     }
 
     [TestMethod]
+    public void WebSocketOriginValidationHandlesReverseProxyAndBlocksDowngradeAndCrossOrigin()
+    {
+        static HttpRequest BuildRequest(string scheme, string host, string? origin, string? forwardedProto = null)
+        {
+            var context = new DefaultHttpContext();
+            context.Request.Scheme = scheme;
+            context.Request.Host = new HostString(host);
+            if (origin != null)
+            {
+                context.Request.Headers.Origin = origin;
+            }
+
+            if (forwardedProto != null)
+            {
+                context.Request.Headers["X-Forwarded-Proto"] = forwardedProto;
+            }
+
+            return context.Request;
+        }
+
+        // Same-origin HTTPS behind reverse proxy (Caddy/Cloudflare -> plain HTTP Kestrel)
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "kahla.aiursoft.com", "https://kahla.aiursoft.com", "https")));
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "kahla.aiursoft.com", "https://kahla.aiursoft.com", "https, http")));
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "kahla.aiursoft.com", "https://kahla.aiursoft.com", "wss")));
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "kahla.aiursoft.com:443", "https://kahla.aiursoft.com", "https")));
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "kahla.aiursoft.com", "https://kahla.aiursoft.com")));
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("https", "kahla.aiursoft.com", "https://kahla.aiursoft.com")));
+
+        // Local plain-HTTP development / native client without Origin
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "localhost:5000", "http://localhost:5000")));
+        Assert.IsTrue(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("https", "kahla.aiursoft.com", null)));
+
+        // HTTP downgrade must be strictly blocked when request is HTTPS (direct or proxied)
+        Assert.IsFalse(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "kahla.aiursoft.com", "http://kahla.aiursoft.com", "https")));
+        Assert.IsFalse(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("https", "kahla.aiursoft.com", "http://kahla.aiursoft.com")));
+
+        // Cross-subdomain, cross-domain, cross-port, and invalid origins must be strictly blocked
+        Assert.IsFalse(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "kahla.aiursoft.com", "https://evil.aiursoft.com", "https")));
+        Assert.IsFalse(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("https", "kahla.aiursoft.com", "https://evil.com")));
+        Assert.IsFalse(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("https", "kahla.aiursoft.com", "https://kahla.aiursoft.com:8443")));
+        Assert.IsFalse(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("http", "localhost:5000", "http://localhost:5001")));
+        Assert.IsFalse(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("https", "kahla.aiursoft.com", "null")));
+        Assert.IsFalse(WebSocketApiController.IsAllowedWebSocketOrigin(
+            BuildRequest("https", "kahla.aiursoft.com", "javascript:alert(1)")));
+    }
+
+    [TestMethod]
+    public async Task WebSocketAllowsReverseProxiedHttpsOriginAndRejectsHttpDowngradeEndToEnd()
+    {
+        using var alice = await CreateUserSessionAsync("wsproxy");
+        var wsUri = BuildWsUri();
+        var cookieHeader = alice.Cookies.GetCookieHeader(Http.BaseAddress!);
+
+        // 1. Reverse-proxied HTTPS origin (single hop X-Forwarded-Proto: https) must connect
+        using (var proxiedWs = new ClientWebSocket())
+        {
+            proxiedWs.Options.SetRequestHeader("Cookie", cookieHeader);
+            proxiedWs.Options.SetRequestHeader("X-Forwarded-Proto", "https");
+            proxiedWs.Options.SetRequestHeader("X-Forwarded-Host", "kahla.aiursoft.com");
+            proxiedWs.Options.SetRequestHeader("Origin", "https://kahla.aiursoft.com");
+            await proxiedWs.ConnectAsync(wsUri, CancellationToken.None);
+            Assert.AreEqual(WebSocketState.Open, proxiedWs.State);
+            await proxiedWs.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", CancellationToken.None);
+        }
+
+        // 2. Multi-hop Cloudflare -> Caddy (X-Forwarded-Proto: https, http) must also connect
+        using (var multiHopWs = new ClientWebSocket())
+        {
+            multiHopWs.Options.SetRequestHeader("Cookie", cookieHeader);
+            multiHopWs.Options.SetRequestHeader("X-Forwarded-Proto", "https, http");
+            multiHopWs.Options.SetRequestHeader("X-Forwarded-Host", "kahla.aiursoft.com");
+            multiHopWs.Options.SetRequestHeader("Origin", "https://kahla.aiursoft.com");
+            await multiHopWs.ConnectAsync(wsUri, CancellationToken.None);
+            Assert.AreEqual(WebSocketState.Open, multiHopWs.State);
+            await multiHopWs.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", CancellationToken.None);
+        }
+
+        // 3. Insecure HTTP downgrade Origin against proxied HTTPS must be rejected with 403
+        using (var downgradeWs = new ClientWebSocket())
+        {
+            downgradeWs.Options.SetRequestHeader("Cookie", cookieHeader);
+            downgradeWs.Options.SetRequestHeader("X-Forwarded-Proto", "https");
+            downgradeWs.Options.SetRequestHeader("X-Forwarded-Host", "kahla.aiursoft.com");
+            downgradeWs.Options.SetRequestHeader("Origin", "http://kahla.aiursoft.com");
+            var ex = await Assert.ThrowsAsync<WebSocketException>(async () =>
+                await downgradeWs.ConnectAsync(wsUri, CancellationToken.None));
+            Assert.Contains("403", ex.Message);
+        }
+
+        // 4. Cross-subdomain Origin against proxied HTTPS must still be rejected with 403
+        using (var crossSubdomainWs = new ClientWebSocket())
+        {
+            crossSubdomainWs.Options.SetRequestHeader("Cookie", cookieHeader);
+            crossSubdomainWs.Options.SetRequestHeader("X-Forwarded-Proto", "https");
+            crossSubdomainWs.Options.SetRequestHeader("X-Forwarded-Host", "kahla.aiursoft.com");
+            crossSubdomainWs.Options.SetRequestHeader("Origin", "https://evil.aiursoft.com");
+            var ex = await Assert.ThrowsAsync<WebSocketException>(async () =>
+                await crossSubdomainWs.ConnectAsync(wsUri, CancellationToken.None));
+            Assert.Contains("403", ex.Message);
+        }
+    }
+
+    [TestMethod]
     public async Task ReportSurvivesTargetDeletionAndEvidenceHoldSurvivesDissolveAndCleanup()
     {
         using var alice = await CreateUserSessionAsync("repali");

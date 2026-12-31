@@ -38,7 +38,13 @@ public class WebSocketApiController(
 
         if (!IsAllowedWebSocketOrigin(HttpContext.Request))
         {
-            logger.LogWarning("Rejected cross-origin WebSocket upgrade from Origin '{Origin}'.", Request.Headers.Origin.ToString());
+            logger.LogWarning(
+                "Rejected cross-origin WebSocket upgrade from Origin '{Origin}' (Scheme='{Scheme}', Host='{Host}', X-Forwarded-Proto='{ForwardedProto}', X-Forwarded-Host='{ForwardedHost}').",
+                Request.Headers.Origin.ToString(),
+                Request.Scheme,
+                Request.Host.Value,
+                Request.Headers["X-Forwarded-Proto"].ToString(),
+                Request.Headers["X-Forwarded-Host"].ToString());
             HttpContext.Response.StatusCode = StatusCodes.Status403Forbidden;
             return;
         }
@@ -98,7 +104,7 @@ public class WebSocketApiController(
         }
     }
 
-    private static bool IsAllowedWebSocketOrigin(HttpRequest request)
+    public static bool IsAllowedWebSocketOrigin(HttpRequest request)
     {
         if (!request.Headers.TryGetValue("Origin", out var originValues))
         {
@@ -117,9 +123,62 @@ public class WebSocketApiController(
             return false;
         }
 
-        var originHost = HostString.FromUriComponent(originUri);
-        return string.Equals(originUri.Scheme, request.Scheme, StringComparison.OrdinalIgnoreCase) &&
-               string.Equals(originHost.Value, request.Host.Value, StringComparison.OrdinalIgnoreCase);
+        var originIsHttps = string.Equals(originUri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
+        var originIsHttp = string.Equals(originUri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase);
+        if (!originIsHttps && !originIsHttp)
+        {
+            return false;
+        }
+
+        if (!request.Host.HasValue ||
+            !string.Equals(originUri.Host, request.Host.Host, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var requestIsSecure = IsRequestSecure(request);
+        if (originIsHttp && requestIsSecure)
+        {
+            // Never permit an insecure HTTP origin to upgrade a secure (HTTPS / reverse-proxied HTTPS) WebSocket.
+            return false;
+        }
+
+        // Compare normalized ports (default 443 for https, 80 for http; omitted port equals default).
+        var originPort = originUri.IsDefaultPort ? (int?)null : originUri.Port;
+        var effectiveDefaultPort = (originIsHttps || requestIsSecure) ? 443 : 80;
+        var requestPort = request.Host.Port is { } p && p != effectiveDefaultPort ? p : (int?)null;
+        return originPort == requestPort;
+    }
+
+    private static bool IsRequestSecure(HttpRequest request)
+    {
+        if (string.Equals(request.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(request.Scheme, "wss", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (request.Headers.TryGetValue("X-Forwarded-Proto", out var forwardedProto))
+        {
+            foreach (var rawValue in forwardedProto)
+            {
+                if (string.IsNullOrWhiteSpace(rawValue))
+                {
+                    continue;
+                }
+
+                foreach (var segment in rawValue.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                {
+                    if (string.Equals(segment, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(segment, "wss", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
     }
 
     private async Task BroadcastPresenceToDmPeersAsync(string userId, bool isOnline)
