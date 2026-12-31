@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>Στοιχεία Προφίλ</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>Στοίχιση Χρήστη</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>Σε αναστολή</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>Αυτός ο χρήστης δεν έχει ενεργά δικαιώματα.</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>Αυτός ο χρήστης δεν έχει ανατεθεί σε κανένα ρόλο.</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>Αναίρεση απαγόρευσης χρήστη</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>Στοιχεία Χρήστη:</value>

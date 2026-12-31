@@ -18,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Acceptable Use &amp; Safety" xml:space="preserve">
+      <data name="Acceptable Use &amp; Safety" xml:space="preserve">
     <value>Prihvatljiva upotreba i sigurnost</value>
   </data>
   <data name="Aiursoft Kahla - Fast, offline-first business messaging." xml:space="preserve">
@@ -75,4 +75,5 @@
   <data name="Terms of Service" xml:space="preserve">
     <value>Uvjeti pružanja usluge</value>
   </data>
+
 </root>
