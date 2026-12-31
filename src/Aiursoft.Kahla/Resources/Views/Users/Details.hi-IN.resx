@@ -57,11 +57,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>प्रोफ़ाइल विवरण</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>उपयोगकर्ता को निलंबित करें</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>सस्पेंड किया गया</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>इस उपयोगकर्ता के पास कोई प्रभावी अनुमतियाँ नहीं हैं।</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>इस उपयोगकर्ता को कोई भूमिका नहीं दी गई है।</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>उपयोगकर्ता को अनबैन करें</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>उपयोगकर्ता विवरण:</value>

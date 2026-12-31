@@ -42,11 +42,20 @@
   <data name="Profile Details" xml:space="preserve">
     <value>Detalji profila</value>
   </data>
+  <data name="Suspend User" xml:space="preserve">
+    <value>Suspendir korisnika</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>Suspendiran</value>
+  </data>
   <data name="This user has no effective permissions." xml:space="preserve">
     <value>Ovaj korisnik nema nijednu aktivnu dozvolu.</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>Ovom korisniku nisu dodijeljene nikakve uloge.</value>
+  </data>
+  <data name="Unban User" xml:space="preserve">
+    <value>Ukloni suspenziju korisniku</value>
   </data>
   <data name="User Details:" xml:space="preserve">
     <value>Podaci o korisniku:</value>
